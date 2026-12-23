@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>이음 정서발달연구소 · 상담 진행 방법</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --green: #2A5C46;
+      --green-box: #EAF2EE;
+      --pink: #E2A8A0;
+      --pink-box: #F7E4E1;
+      --pink-deep: #B0675D;
+      --gray-box: #F6F5F2;
+      --ink: #222B26;
+      --muted: #5F6A64;
+      --line: #E8E6E1;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      text-align: center;
+      padding-bottom: calc(102px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--green) 80%, var(--pink) 80%, var(--pink) 100%);
+    }
+
+    .wrap {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      padding: 13px 0 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 10px;
+    }
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 3px;
+    }
+    .sprout {
+      width: 19px;
+      height: 19px;
+      display: block;
+      transform: translateY(-1px);
+    }
+    .brand-text {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+
+    /* Compact 5-tab website navigation bar */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin: 0 0 7px;
+    }
+    .tab-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 4px 2px;
+      border-radius: 9px;
+      background: #F4F3EF;
+      color: #55615B;
+      text-decoration: none;
+      font-size: 11.2px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .tab-link.active {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+
+    .card {
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+    }
+    .card-green { background: var(--green-box); }
+    .card-pink { background: var(--pink-box); }
+    .card-gray { background: var(--gray-box); }
+
+    /* Same 13px bold heading across all Ieum pages */
+    .label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .label-pink { color: var(--pink-deep); }
+
+    /* Box 1: Equal-height 3-step grid */
+    .steps {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      border-top: 1px solid rgba(42, 92, 70, 0.14);
+      padding-top: 4px;
+      text-align: left;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 2px;
+      min-height: 68px;
+    }
+    .step + .step {
+      border-top: 1px solid rgba(42, 92, 70, 0.10);
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-body strong {
+      display: block;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .step-body span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Box 2: Pink 이용 안내 matching step row rhythm */
+    .info-rows {
+      border-top: 1px solid rgba(176, 103, 93, 0.18);
+      padding-top: 4px;
+      text-align: left;
+    }
+    .info-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 6.5px 2px;
+    }
+    .info-row + .info-row {
+      border-top: 1px solid rgba(176, 103, 93, 0.13);
+    }
+    .info-key {
+      flex-shrink: 0;
+      width: 58px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--pink-deep);
+    }
+    .info-val {
+      font-size: 11.6px;
+      color: #3B443F;
+      line-height: 1.45;
+    }
+
+    /* Box 3: Light gray small tips */
+    .tip-list {
+      margin: 2px 0 0;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+    .tip-list li {
+      font-size: 11.3px;
+      color: var(--muted);
+      line-height: 1.5;
+      padding: 2px 0;
+    }
+
+    .biz-footer {
+      border-top: 1px solid var(--line);
+      padding: 8px 4px 2px;
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: #8C938F;
+      line-height: 1.45;
+    }
+
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 7px 16px calc(7px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+    }
+    .sticky .inner {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 42px;
+      border-radius: 11px;
+      background: var(--green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand-row">
+        <svg class="sprout" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 20V11.5" stroke="#2A5C46" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M12 12C12 8.2 9 5.5 5 5.5C5 9.5 7.8 12 12 12Z" fill="#BBD47A" stroke="#2A5C46" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M12 12C12 8.2 15 5.5 19 5.5C19 9.5 16.2 12 12 12Z" fill="#BBD47A" stroke="#2A5C46" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">이음 정서발달연구소</span>
+      </div>
+      <p class="tagline">
+        아이의 행동은 마음의 신호입니다.<br/>
+        따뜻한 이해와 지지로 마음을 함께 읽습니다.
+      </p>
+    </header>
+
+    <div class="card card-green">
+      <div class="label">진행 순서</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>채팅방에 문의 남기기</strong>
+            <span>성함 / 연락처 / 자녀 연령·성별 / 고민 내용을 남겨 주세요. 상담 중에는 바로 답변이 어려워 확인 후 순차적으로 답드립니다.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>일정 조율 및 계좌이체</strong>
+            <span>원하시는 날짜·시간을 맞춘 뒤 계좌를 안내드립니다. 입금 확인 후 예약이 확정되며, 현금영수증 발행이 가능합니다.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>1:1 Zoom 비대면 화상상담</strong>
+            <span>확정된 일정에 맞춰 Zoom 접속 링크를 보내드립니다. 약속된 시간에 부모님 1인과 초기상담 60분 · 본상담 50분간 진행합니다.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-pink">
+      <div class="label label-pink">이용 안내</div>
+      <div class="info-rows">
+        <div class="info-row">
+          <span class="info-key">참여 대상</span>
+          <span class="info-val">만 12세 이하 자녀를 둔 부모님 및 예비 부모님 (부모 1인 참여)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">진행 방식</span>
+          <span class="info-val">한국어 · 1:1 Zoom 화상 전용 (전화·문자·외국어 미진행)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">카메라·녹화</span>
+          <span class="info-val">카메라는 권장하되 필수는 아니며, 상담 내용은 녹화하지 않습니다</span>
+        </div>
+        <div class="info-row">
+          <span class="info-key">형제·자매</span>
+          <span class="info-val">두 자녀 상담은 각각 접수·결제로 진행됩니다</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-gray">
+      <div class="label">참고 사항</div>
+      <ul class="tip-list">
+        <li>· 남겨 주신 내용은 상담 안내·일정 조율에만 쓰며, 미진행 시 지체 없이 파기합니다.</li>
+        <li>· 조용한 공간에서 이어폰을 착용하시면 더 편안하게 이야기 나누실 수 있어요.</li>
+      </ul>
+    </div>
+
+    <div class="biz-footer">
+      이음 정서발달연구소 · 사업자등록번호 142-29-01997<br/>
+      인천 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<br/>
+      전화 010-2255-4279
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div class="inner">
+      <nav class="tab-nav" aria-label="페이지 이동">
+            <a class="tab-link active" href="./process.html">진행</a>
+            <a class="tab-link" href="./price.html">시간·비용</a>
+            <a class="tab-link" href="./faq.html">질문</a>
+            <a class="tab-link" href="./expert.html">전문가</a>
+            <a class="tab-link" href="./location.html">위치</a>
+          </nav>
+      <a class="btn" href="https://pf.kakao.com/_ZkexmX/chat">카카오톡으로 문의 남기기</a>
+    </div>
+  </div>
+</body>
+</html>

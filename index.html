@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>이음 정서발달연구소 · 1:1 온라인 양육코칭</title>
+  <meta name="description" content="아동의 정서와 행동을 다루는 온라인 양육코칭 전문연구소, 이음 정서발달연구소입니다." />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --green: #2A5C46;
+      --green-box: #EAF2EE;
+      --green-soft: #DCE8E2;
+      --pink: #E2A8A0;
+      --pink-box: #F7E4E1;
+      --pink-deep: #B0675D;
+      --gray-box: #F6F5F2;
+      --ink: #222B26;
+      --muted: #5F6A64;
+      --line: #E8E6E1;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      padding-bottom: calc(106px + env(safe-area-inset-bottom));
+    }
+
+    .topbar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--green) 80%, var(--pink) 80%, var(--pink) 100%);
+    }
+
+    .wrap {
+      max-width: 460px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      padding: 20px 0 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .sprout {
+      width: 21px;
+      height: 21px;
+      display: block;
+      transform: translateY(-1px);
+    }
+    .brand-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      font-size: 12.8px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .card {
+      border-radius: 14px;
+      padding: 15px 15px;
+      margin-bottom: 10px;
+    }
+    .card-green { background: var(--green-box); }
+    .card-pink { background: var(--pink-box); }
+    .card-gray { background: var(--gray-box); }
+
+    .hero-eyebrow {
+      font-size: 11.2px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.01em;
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .hero-desc {
+      font-size: 12.3px;
+      color: #46524C;
+      line-height: 1.55;
+      margin: 0 0 12px;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--green);
+      font-size: 11.2px;
+      font-weight: 600;
+      border: 1px solid rgba(42, 92, 70, 0.14);
+    }
+
+    .price-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      padding: 13px 15px;
+    }
+    .price-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin-bottom: 2px;
+    }
+    .price-main {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .price-strike {
+      color: #8E7370;
+      font-weight: 500;
+      font-size: 12px;
+      text-decoration: line-through;
+      margin-right: 4px;
+    }
+    .price-sub {
+      font-size: 11.2px;
+      color: #6B5552;
+      margin-top: 2px;
+    }
+    .price-more {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: var(--pink-deep);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(176, 103, 93, 0.22);
+      white-space: nowrap;
+    }
+
+    .section-head {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      text-align: left;
+      margin: 14px 2px 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .menu-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 13px 13px;
+      border-radius: 13px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--ink);
+      transition: background 0.15s ease;
+    }
+    .menu-card:active {
+      background: var(--green-box);
+    }
+    .menu-card.full {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .menu-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 3px;
+    }
+    .menu-desc {
+      font-size: 11.3px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .menu-arrow {
+      font-size: 14px;
+      color: var(--green);
+      font-weight: 700;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .cred-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 5px;
+    }
+    .cred-text {
+      font-size: 11.6px;
+      color: #48534D;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .biz-footer {
+      border-top: 1px solid var(--line);
+      padding: 10px 4px 2px;
+      margin-top: 12px;
+      font-size: 10.5px;
+      color: #8C938F;
+      line-height: 1.5;
+    }
+
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 7px 16px calc(7px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--line);
+    }
+    .sticky .inner {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin: 0 0 7px;
+    }
+    .tab-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 30px;
+      padding: 4px 2px;
+      border-radius: 9px;
+      background: #F4F3EF;
+      color: #55615B;
+      text-decoration: none;
+      font-size: 11.2px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 42px;
+      border-radius: 11px;
+      background: var(--green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand-row">
+        <svg class="sprout" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 20V11.5" stroke="#2A5C46" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M12 12C12 8.2 9 5.5 5 5.5C5 9.5 7.8 12 12 12Z" fill="#BBD47A" stroke="#2A5C46" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M12 12C12 8.2 15 5.5 19 5.5C19 9.5 16.2 12 12 12Z" fill="#BBD47A" stroke="#2A5C46" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">이음 정서발달연구소</span>
+      </div>
+      <p class="tagline">
+        아이의 행동은 마음의 신호입니다.<br/>
+        따뜻한 이해와 지지로 마음을 함께 읽습니다.
+      </p>
+    </header>
+
+    <section class="card card-green">
+      <div class="hero-eyebrow">1:1 비대면 온라인 양육코칭</div>
+      <h1 class="hero-title">
+        자녀가 왜 그렇게 행동하는지<br/>혼자 고민되실 때
+      </h1>
+      <p class="hero-desc">
+        이음 정서발달연구소는 아동의 행동·놀이·심리를 함께 살피며<br/>
+        일상에서 바로 시도할 수 있는 상호작용 방법을 찾는<br/>
+        온라인 양육코칭 전문연구소입니다.
+      </p>
+      <div class="chip-row">
+        <span class="chip">만 12세 이하 · 예비 부모님</span>
+        <span class="chip">Zoom 화상 전용</span>
+        <span class="chip">월~토 09:00~20:00</span>
+      </div>
+    </section>
+
+    <section class="card card-pink price-strip">
+      <div>
+        <div class="price-label">신규 초기상담 할인</div>
+        <div class="price-main">
+          <span class="price-strike">70,000원</span>50,000원
+        </div>
+        <div class="price-sub">1인 1회 · 60분 / 본상담 1회 60,000원 (50분)</div>
+      </div>
+      <a class="price-more" href="./price.html">자세히 보기</a>
+    </section>
+
+    <div class="section-head">안내 바로가기</div>
+    <div class="menu-grid">
+      <a class="menu-card" href="./process.html">
+        <span class="menu-title">진행 방법</span>
+        <span class="menu-desc">문의부터 Zoom 상담까지 3단계 순서</span>
+      </a>
+      <a class="menu-card" href="./price.html">
+        <span class="menu-title">시간 · 비용</span>
+        <span class="menu-desc">운영시간, 비용, 할인 및 환불 기준</span>
+      </a>
+      <a class="menu-card" href="./faq.html">
+        <span class="menu-title">자주 묻는 질문</span>
+        <span class="menu-desc">신청 전 많이 궁금해하시는 안내</span>
+      </a>
+      <a class="menu-card" href="./expert.html">
+        <span class="menu-title">전문가 소개</span>
+        <span class="menu-desc">이음의 방향과 주요 자격·이력</span>
+      </a>
+      <a class="menu-card full" href="./location.html">
+        <div>
+          <span class="menu-title">위치 안내</span>
+          <span class="menu-desc">송도 사업장 주소 및 카카오맵 약도</span>
+        </div>
+        <span class="menu-arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+
+    <section class="card card-gray">
+      <div class="cred-label">함께하는 전문가 이력</div>
+      <p class="cred-text">
+        놀이치료사 · 플로어타임치료사<br/>
+        삼성아동행동전문가 · 교원4대분야 정서심리강사
+      </p>
+    </section>
+
+    <div class="biz-footer">
+      이음 정서발달연구소 · 사업자등록번호 142-29-01997<br/>
+      인천 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<br/>
+      전화 010-2255-4279
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div class="inner">
+      <nav class="tab-nav" aria-label="페이지 이동">
+        <a class="tab-link" href="./process.html">진행</a>
+        <a class="tab-link" href="./price.html">시간·비용</a>
+        <a class="tab-link" href="./faq.html">질문</a>
+        <a class="tab-link" href="./expert.html">전문가</a>
+        <a class="tab-link" href="./location.html">위치</a>
+      </nav>
+      <a class="btn" href="https://pf.kakao.com/_ZkexmX/chat">카카오톡으로 문의 남기기</a>
+    </div>
+  </div>
+</body>
+</html>
