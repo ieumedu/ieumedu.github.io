@@ -334,6 +334,27 @@
       padding: 3px 9px;
       border-radius: 6px;
     }
+    .price-row .vat {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      margin-left: 2px;
+    }
+    .panel-list li .v .vat {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      margin-left: 3px;
+    }
+    .vat-global-note {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      margin: 8px 0 0;
+    }
     .panel-list {
       list-style: none;
       margin: 16px 0 0;
@@ -855,12 +876,13 @@
                 <div class="caption">신규 초기상담 · 현재 상황 정리 (60분)</div>
                 <div class="price-row">
                   <span class="price-old">70,000원</span>
-                  <span class="price-new">50,000원</span>
+                  <span class="price-new">50,000원<span class="vat">(VAT 포함)</span></span>
                   <span class="price-meta">2만원 할인</span>
                 </div>
+                <p class="vat-global-note">모든 비용은 VAT 포함 금액입니다.</p>
               </div>
               <ul class="panel-list">
-                <li><span class="k">본상담 · 가정 적용 점검 (50분)</span><span class="v">60,000원</span></li>
+                <li><span class="k">본상담 · 가정 적용 점검 (50분)</span><span class="v">60,000원<span class="vat">(VAT 포함)</span></span></li>
                 <li><span class="k">상담 방식</span><span class="v">1:1 비대면 화상</span></li>
                 <li><span class="k">운영 시간</span><span class="v">월~토 09:00 ~ 20:00</span></li>
                 <li><span class="k">예약·변경</span><span class="v">상담 하루 전까지 가능</span></li>

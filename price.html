@@ -132,12 +132,21 @@
     }
     .main-text-green { color: var(--green); }
     .main-text .vat { font-size: 0.7em; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; margin-left: 3px; }
+    .label .vat { font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; margin-left: 4px; }
 
     .sub {
       font-size: 13px;
       font-weight: 400;
       color: var(--muted);
       margin-top: 2px;
+    }
+
+    .vat-global-note {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      margin: -3px 0 8px;
     }
 
     /* Discount card — pink kept <25% overall */
@@ -332,6 +341,7 @@
       .brand-text { font-size: 26px !important; }
       .sprout { width: 28px !important; height: 28px !important; }
       .tagline { font-size: 15.5px !important; margin-top: 6px; }
+      .vat-global-note { font-size: 14px; margin: -12px 0 16px; }
 
       .card {
         border-radius: 18px;
@@ -451,6 +461,8 @@
       </p>
     </header>
 
+    <p class="vat-global-note">모든 비용은 VAT 포함 금액입니다.</p>
+
     <div class="card card-green">
       <div class="label">상담 시간</div>
       <div class="main-text main-text-green">월~토 09:00 ~ 20:00 / 1회 50분</div>
@@ -459,7 +471,7 @@
 
     <div class="card card-green">
       <div class="label">상담 비용</div>
-      <div class="main-text main-text-green">60,000원</div>
+      <div class="main-text main-text-green">60,000원<span class="vat">(VAT 포함)</span></div>
       <div class="sub">1회 정상가</div>
     </div>
 
@@ -470,7 +482,7 @@
     </a>
 
     <div class="discount-card">
-      <div class="label label-pink">할인 안내</div>
+      <div class="label label-pink">할인 안내<span class="vat">(VAT 포함)</span></div>
       <div class="discount-list">
         <div class="disc-row">
           <div class="disc-name">신규 초기상담<span class="disc-note">1인 1회 · 60분</span></div>
