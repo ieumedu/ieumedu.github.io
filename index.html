@@ -342,11 +342,12 @@
       margin-left: 2px;
     }
     .panel-list li .v .vat {
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--muted);
       letter-spacing: -0.01em;
-      margin-left: 3px;
+      margin-left: 0;
+      white-space: nowrap;
     }
     .vat-global-note {
       font-size: 12.5px;
@@ -372,7 +373,15 @@
       border-radius: 12px;
     }
     .panel-list li .k { color: var(--muted); font-size: 13.5px; }
-    .panel-list li .v { font-weight: 700; color: var(--ink); }
+    .panel-list li .v {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
 
     /* ================= SECTION BASE ================= */
     section {
@@ -814,6 +823,8 @@
       .hub-card.featured .title { font-size: 21px; }
       .cta-box { padding: 48px 32px; }
       .cta-box h2 { font-size: 28px; }
+      .panel-list li .v { display: block; white-space: normal; }
+      .panel-list li .v .vat { display: inline; font-size: 11.5px; margin-left: 3px; }
     }
   </style>
 </head>
