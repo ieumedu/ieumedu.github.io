@@ -595,6 +595,37 @@
       line-height: 1.45;
     }
     .hub-card.wide { grid-column: span 2; }
+    .hub-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 16px;
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--green-soft) 100%);
+      border-color: var(--green-line);
+    }
+    .hub-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    .hub-featured-body { display: flex; flex-direction: column; gap: 6px; }
+    .hub-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--pink-deep);
+    }
+    .hub-card.featured .title { font-size: 19px; color: var(--green-deep); letter-spacing: -0.02em; }
+    .hub-card.featured .sub { font-size: 13.5px; color: var(--ink-soft); }
+    .hub-go {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap;
+    }
 
     /* ================= CLOSING CTA ================= */
     .cta-box {
@@ -719,6 +750,12 @@
     .news-strip a:hover { text-decoration: underline; }
 
     /* ================= DESKTOP BREAKPOINT ================= */
+    @media (min-width: 768px) and (max-width: 1000px) {
+      .topnav-inner { padding: 12px 16px; gap: 10px; }
+      .nav-links { gap: 12px; font-size: 13px; }
+      .brand-name { font-size: 15px; }
+      .nav-cta { padding: 8px 12px; font-size: 12.5px; }
+    }
     @media (min-width: 768px) {
       body { padding-bottom: 36px; }
       .nav-links { display: flex; }
@@ -746,6 +783,13 @@
       .expert-brand img { width: 92px; height: 92px; }
       .hub-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
       .hub-card.wide { grid-column: span 2; }
+      .hub-card.featured {
+        grid-template-columns: 240px 1fr auto;
+        align-items: center;
+        gap: 22px;
+        padding: 18px 22px;
+      }
+      .hub-card.featured .title { font-size: 21px; }
       .cta-box { padding: 48px 32px; }
       .cta-box h2 { font-size: 28px; }
     }
@@ -763,11 +807,11 @@
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="./index.html" class="active">홈</a>
+        <a href="./programs.html">프로그램</a>
         <a href="./process.html">진행 방법</a>
         <a href="./price.html">시간·비용</a>
-        <a href="./faq.html">자주 묻는 질문</a>
         <a href="./expert.html">전문가 소개</a>
-        <a href="./location.html">위치 안내</a>
+        <a href="./faq.html">자주 묻는 질문</a>
       </nav>
       <a href="https://pf.kakao.com/_ZkexmX/chat" class="nav-cta" target="_blank" rel="noopener">카카오톡 문의</a>
     </div>
@@ -930,6 +974,19 @@
           <h2 class="sec-title">필요한 안내만 바로 확인하세요</h2>
         </div>
         <div class="hub-grid">
+          <a href="./temperament.html" class="hub-card featured">
+            <img class="hub-thumb" src="./gunghap_v3.png" alt="‘우리 아이와 나’ 기질 궁합" />
+            <span class="hub-featured-body">
+              <span class="hub-tag">PROGRAM · 기질 + 양육상담</span>
+              <span class="title">‘우리 아이와 나’ 기질 궁합 · 80,000원</span>
+              <span class="sub">TCI 기질검사(아이+부모) + 온라인 부모상담 60분 + 해석보고서</span>
+            </span>
+            <span class="hub-go">자세히 보기 →</span>
+          </a>
+          <a href="./programs.html" class="hub-card">
+            <span class="title">프로그램</span>
+            <span class="sub">기질 궁합·초기상담·본상담 한눈에 보기</span>
+          </a>
           <a href="./process.html" class="hub-card">
             <span class="title">진행 방법</span>
             <span class="sub">문의부터 화상 상담까지 순서와 준비 안내</span>
@@ -946,9 +1003,9 @@
             <span class="title">전문가 소개</span>
             <span class="sub">자격·경력과 이음의 상담 철학</span>
           </a>
-          <a href="./location.html" class="hub-card wide">
+          <a href="./location.html" class="hub-card">
             <span class="title">위치 안내</span>
-            <span class="sub">송도GTX센트럴빌딩 7층 707호 (상담은 비대면 화상 전용으로 진행됩니다)</span>
+            <span class="sub">송도GTX센트럴빌딩 7층 707호 (상담은 비대면 화상 전용입니다)</span>
           </a>
         </div>
       </div>
@@ -981,17 +1038,17 @@
   <footer class="biz-footer">
     <strong>이음 정서발달연구소</strong> · 사업자등록번호 142-29-01997<br />
     인천 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<br />
-    전화 010-2255-4279 · <a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a>
+    전화 010-2255-4279 · <a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a> · <a href="./location.html">위치 안내</a>
   </footer>
 
   <!-- Mobile Sticky Bottom Navigation -->
   <div class="sticky" aria-label="하단 빠른 이동">
     <nav class="sticky-nav">
+      <a href="./programs.html">프로그램</a>
       <a href="./process.html">진행 방법</a>
       <a href="./price.html">시간·비용</a>
-      <a href="./faq.html">질문</a>
       <a href="./expert.html">전문가</a>
-      <a href="./location.html">위치</a>
+      <a href="./faq.html">질문</a>
     </nav>
     <a href="https://pf.kakao.com/_ZkexmX/chat" class="sticky-cta" target="_blank" rel="noopener">카카오톡으로 문의 남기기</a>
   </div>

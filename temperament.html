@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>이음 정서발달연구소 · ‘우리 아이와 나’ 기질 궁합</title>
+  <meta name="description" content="‘우리 아이와 나’ 기질 궁합 — TCI 기질검사(아이+부모) + 온라인 부모상담 60분 + 해석보고서. 80,000원. 이음 정서발달연구소." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #FBFBF9;
+      --surface: #FFFFFF;
+      --green: #2A5C46;
+      --green-deep: #1E4433;
+      --green-soft: #EAF2EE;
+      --green-line: #CFE0D7;
+      --pink: #E2A8A0;
+      --pink-soft: #F8EAE7;
+      --pink-deep: #A65E54;
+      --ink: #1F2924;
+      --ink-soft: #4B5751;
+      --muted: #6C7771;
+      --line: #E7E4DD;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
+      --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.62;
+      word-break: keep-all;
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
+    }
+
+    a { color: inherit; }
+
+    /* Top accent bar */
+    .accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--pink) 76%, var(--pink) 100%);
+    }
+
+    /* Sticky Top Navigation */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 251, 249, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topnav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: block;
+    }
+    .brand-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .nav-links a {
+      text-decoration: none;
+      padding: 4px 2px;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--green);
+      font-weight: 700;
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: background 0.15s ease, transform 0.15s ease;
+      flex-shrink: 0;
+    }
+    .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      padding: 22px 0 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .t-hero-media { order: -1; }
+    .t-hero-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink);
+    }
+    .hero h1 {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+    .hero h1 .hl {
+      position: relative;
+      display: inline-block;
+      color: var(--green-deep);
+      z-index: 1;
+    }
+    .hero h1 .hl::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      bottom: 2px;
+      height: 11px;
+      background: rgba(226, 168, 160, 0.45);
+      border-radius: 4px;
+      z-index: -1;
+    }
+    .hero-sub {
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 1.68;
+      margin: 0 0 16px;
+      max-width: 520px;
+    }
+    .keyline {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-line);
+      color: var(--green-deep);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.45;
+      margin: 0 0 16px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .price-cap {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .price-now {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(42, 92, 70, 0.18);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      color: var(--green);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1.5px solid var(--green-line);
+      transition: background 0.15s ease;
+    }
+    .btn-secondary:hover { background: var(--green-soft); }
+
+    /* ================= SECTION BASE ================= */
+    section { padding: 42px 0; }
+    .sec-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-head { margin-bottom: 24px; }
+    .sec-eyebrow {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.38;
+      margin: 0 0 8px;
+    }
+    .sec-desc {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* ================= RECOMMEND ================= */
+    .rec-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .rec-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .rec-check {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .rec-card p {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+    }
+
+    /* ================= STEPS ================= */
+    .step-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .step-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .step-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      line-height: 1.45;
+    }
+    .step-card h3 .step-sub {
+      display: inline-block;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ================= TABLE ================= */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .info-table th,
+    .info-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+    .info-table tr:last-child th,
+    .info-table tr:last-child td { border-bottom: none; }
+    .info-table th {
+      width: 76px;
+      white-space: nowrap;
+      color: var(--green);
+      font-weight: 700;
+      background: var(--green-soft);
+    }
+    .info-table td { color: var(--ink); font-weight: 500; }
+    .info-table tr.cost td strong {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+
+    /* ================= FAQ ================= */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .faq-q {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+    }
+    .faq-q .q-mark { color: var(--pink-deep); margin-right: 5px; }
+    .faq-a {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin: 8px 0 0;
+      line-height: 1.62;
+      padding-left: 22px;
+      position: relative;
+    }
+    .faq-a::before {
+      content: "A.";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    /* ================= CLOSING CTA ================= */
+    .cta-box {
+      background: var(--pink-soft);
+      border-radius: var(--radius-lg);
+      padding: 34px 24px;
+      text-align: center;
+    }
+    .cta-box h2 {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .cta-box p {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0 auto 22px;
+      max-width: 480px;
+    }
+
+    /* ================= FOOTER ================= */
+    .biz-footer {
+      padding: 28px 20px 16px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.75;
+      border-top: 1px solid var(--line);
+    }
+    .biz-footer a {
+      color: var(--green);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .biz-footer strong { color: var(--ink-soft); }
+
+    /* ================= MOBILE STICKY BAR ================= */
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+    .sticky-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .sticky-nav a {
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 6px 2px;
+      border-radius: 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .sticky-nav a:hover, .sticky-nav a.on {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .sticky-cta {
+      display: block;
+      width: 100%;
+      background: var(--green);
+      color: #FFFFFF;
+      text-decoration: none;
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    @media (min-width: 768px) and (max-width: 1000px) {
+      .nav-links { gap: 14px; font-size: 13.5px; }
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 36px; }
+      .nav-links { display: flex; }
+      .sticky { display: none; }
+      .hero { padding: 54px 0 60px; }
+      .hero-grid {
+        grid-template-columns: 1.04fr 0.96fr;
+        gap: 46px;
+      }
+      .t-hero-media { order: 0; }
+      .hero h1 { font-size: 42px; }
+      .hero-sub { font-size: 16.5px; }
+      .keyline { font-size: 15px; padding: 12px 16px; }
+      .price-now { font-size: 40px; }
+      section { padding: 60px 0; }
+      .sec-title { font-size: 29px; }
+      .rec-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .rec-card { flex-direction: column; gap: 12px; padding: 22px; }
+      .rec-card p { font-size: 16px; }
+      .step-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .step-card { padding: 20px 18px; }
+      .info-table th { width: 110px; }
+      .info-table th,
+      .info-table td { padding: 18px 22px; font-size: 15px; }
+      .faq-item { padding: 22px 24px; }
+      .cta-box { padding: 48px 32px; }
+      .cta-box h2 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="accent-bar"></div>
+
+  <!-- Top Navigation -->
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./logo.png" alt="이음 정서발달연구소 로고" />
+        <span class="brand-name">이음 정서발달연구소</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="./index.html">홈</a>
+        <a href="./programs.html" class="active">프로그램</a>
+        <a href="./process.html">진행 방법</a>
+        <a href="./price.html">시간·비용</a>
+        <a href="./expert.html">전문가 소개</a>
+        <a href="./faq.html">자주 묻는 질문</a>
+      </nav>
+      <a href="https://pf.kakao.com/_ZkexmX/chat" class="nav-cta" target="_blank" rel="noopener">카카오톡 문의</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-badge"><span class="dot"></span>기질 + 양육상담</div>
+            <h1>‘우리 아이와 나’ <span class="hl">기질 궁합</span></h1>
+            <p class="hero-sub">
+              우리 아이는 왜 이럴까? 왜 우리는 자꾸 부딪힐까?<br />
+              두 사람의 기질을 알면 양육 방법이 달라집니다.
+            </p>
+            <p class="keyline">TCI 기질검사 + 온라인 부모상담 60분 + 해석보고서</p>
+            <div class="price-row">
+              <span class="price-cap">프로그램 비용</span>
+              <span class="price-now">80,000원</span>
+            </div>
+            <div class="hero-actions">
+              <a href="https://pf.kakao.com/_ZkexmX/chat" class="btn-primary" target="_blank" rel="noopener">카카오톡으로 신청하기</a>
+              <a href="#info" class="btn-secondary">대상·구성·비용 보기</a>
+            </div>
+          </div>
+
+          <div class="t-hero-media">
+            <img src="./gunghap_v3.png" alt="‘우리 아이와 나’ 기질 궁합 — 우리 아이와 나, 기질 궁합은? TCI 검사 + 부모상담 60분" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 이런 분께 추천해요 -->
+    <section class="sec-alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-eyebrow">Who is this for</div>
+          <h2 class="sec-title">이런 분께 추천해요</h2>
+        </div>
+        <div class="rec-grid">
+          <div class="rec-card">
+            <span class="rec-check" aria-hidden="true">✓</span>
+            <p>유독 특정 상황에서 아이랑 자꾸 부딪히는 분</p>
+          </div>
+          <div class="rec-card">
+            <span class="rec-check" aria-hidden="true">✓</span>
+            <p>우리 아이가 원래 이런 기질일까 궁금한 분</p>
+          </div>
+          <div class="rec-card">
+            <span class="rec-check" aria-hidden="true">✓</span>
+            <p>육아책대로 해도 우리 집엔 잘 안 맞는 분</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 진행 순서 -->
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-eyebrow">How it works</div>
+          <h2 class="sec-title">진행 순서</h2>
+        </div>
+        <div class="step-grid">
+          <div class="step-card">
+            <span class="step-tag">STEP 01</span>
+            <h3>카톡 신청·입금</h3>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">STEP 02</span>
+            <h3>온라인 검사 코드 발송<br /><span class="step-sub">(아이+부모, 약 10~15분)</span></h3>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">STEP 03</span>
+            <h3>온라인 부모상담 60분</h3>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">STEP 04</span>
+            <h3>상담 후 해석보고서 PDF 2부 발송</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 대상 · 구성 · 비용 한눈에 -->
+    <section class="sec-alt" id="info">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-eyebrow">At a glance</div>
+          <h2 class="sec-title">대상 · 구성 · 비용 한눈에</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="info-table">
+            <tbody>
+              <tr>
+                <th scope="row">대상</th>
+                <td>만 3세 ~ 초등 6학년 아이와 부모 1인</td>
+              </tr>
+              <tr>
+                <th scope="row">검사</th>
+                <td>TCI 기질검사 (만 3세 미만 STS 6요인 기질검사)</td>
+              </tr>
+              <tr>
+                <th scope="row">구성</th>
+                <td>기질검사 + 온라인 부모상담 60분 + 해석보고서</td>
+              </tr>
+              <tr class="cost">
+                <th scope="row">비용</th>
+                <td><strong>80,000원</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section>
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-eyebrow">FAQ</div>
+          <h2 class="sec-title">자주 묻는 질문</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q"><span class="q-mark">Q.</span>엄마·아빠 둘 다 검사할 수 있나요?</div>
+            <p class="faq-a">기본은 부모 1인 기준이며, 추가 검사는 카톡으로 문의해 주세요.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span class="q-mark">Q.</span>검사는 얼마나 걸리나요?</div>
+            <p class="faq-a">집에서 편하게 약 10~15분 정도 걸려요.</p>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"><span class="q-mark">Q.</span>만 3세 미만 아이도 신청할 수 있나요?</div>
+            <p class="faq-a">네, 만 3세 미만은 STS 6요인 기질검사로 진행돼요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section style="padding-top: 0; padding-bottom: 52px;">
+      <div class="container">
+        <div class="cta-box">
+          <h2>‘우리 아이와 나’ 기질 궁합 시작하기</h2>
+          <p>자녀 연령과 함께 기질 궁합 신청을 남겨 주시면, 검사 코드부터 차근히 안내해 드립니다.</p>
+          <a href="https://pf.kakao.com/_ZkexmX/chat" class="btn-primary" target="_blank" rel="noopener">카카오톡으로 신청하기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="biz-footer">
+    <strong>이음 정서발달연구소</strong> · 사업자등록번호 142-29-01997<br />
+    인천 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<br />
+    전화 010-2255-4279 · <a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a> · <a href="./location.html">위치 안내</a>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Navigation -->
+  <div class="sticky" aria-label="하단 빠른 이동">
+    <nav class="sticky-nav">
+      <a href="./programs.html" class="on">프로그램</a>
+      <a href="./process.html">진행 방법</a>
+      <a href="./price.html">시간·비용</a>
+      <a href="./expert.html">전문가</a>
+      <a href="./faq.html">질문</a>
+    </nav>
+    <a href="https://pf.kakao.com/_ZkexmX/chat" class="sticky-cta" target="_blank" rel="noopener">카카오톡으로 신청하기</a>
+  </div>
+</body>
+</html>
