@@ -34,7 +34,7 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: #f5f8f6; }
 
     body {
       margin: 0;
@@ -135,7 +135,12 @@
 
     /* ================= HERO (centered, calm) ================= */
     .hero {
-      padding: 36px 0 30px;
+      padding: 36px 0 32px;
+      background:
+        radial-gradient(58% 130% at 12% -10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(46% 120% at 88% -5%, rgba(198, 224, 210, 0.55) 0%, rgba(198, 224, 210, 0) 64%),
+        radial-gradient(36% 90% at 84% 110%, rgba(226, 168, 160, 0.10) 0%, rgba(226, 168, 160, 0) 70%),
+        #eef4f0;
     }
     .hero-inner {
       max-width: 720px;
@@ -148,10 +153,11 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--green-soft);
+      background: #dcebe2;
       color: var(--green);
       font-size: 13px;
       font-weight: 700;
+      line-height: 1.25;
       letter-spacing: -0.01em;
       margin-bottom: 16px;
     }
@@ -197,14 +203,8 @@
       height: 24px;
     }
     .programs-tint {
-      background: #f5f8f6;
+      background: transparent;
       padding: 6px 0 40px;
-    }
-    .thread-bottom {
-      display: block;
-      width: 100%;
-      height: 14px;
-      margin-top: -14px;
     }
     .program-grid {
       display: grid;
@@ -301,7 +301,8 @@
       font-size: 12.5px;
       color: var(--muted);
       line-height: 1.8;
-      border-top: 1px solid var(--line);
+      background: #f5f8f6;
+      border-top: 1px solid #dbe6e0;
     }
     .biz-footer-inner {
       max-width: 1040px;
@@ -337,26 +338,28 @@
       display: inline-flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      padding: 12px 12px 10px;
+      gap: 0;
+      padding: 5px 6px;
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
+      border: 1px solid #d9e3dd;
+      border-radius: 8px;
       text-decoration: none;
       flex-shrink: 0;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .biz-qr:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); }
     .biz-qr img {
-      width: 108px;
-      height: 108px;
+      width: 60px;
+      height: 60px;
       display: block;
-      border-radius: 6px;
+      border-radius: 4px;
     }
     .biz-qr-caption {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--green);
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #4c5b53;
       letter-spacing: -0.01em;
       white-space: nowrap;
     }
@@ -433,7 +436,7 @@
         gap: 32px;
       }
       .biz-info { text-align: left; }
-      .biz-qr img { width: 112px; height: 112px; }
+      .biz-qr img { width: 60px; height: 60px; }
     }
     /* ================= COMPACT DESKTOP: fits one 1440x900 screen ================= */
     @media (min-width: 960px) {
@@ -443,25 +446,25 @@
       .brand-name { font-size: 15.5px; }
       .nav-links { gap: 20px; font-size: 14px; }
       .nav-cta { padding: 7px 14px; font-size: 13px; }
-      .hero { padding: 16px 0 10px; }
-      .hero-badge { margin-bottom: 10px; padding: 5px 12px; font-size: 12.5px; }
-      .hero h1 { font-size: 30px; line-height: 1.3; letter-spacing: -0.03em; }
-      .hero h1 .hl::after { height: 9px; bottom: 1px; }
-      .thread-divider { height: 30px; }
-      .programs-tint { padding: 8px 0 30px; }
-      .program-grid { max-width: 1000px; margin: 0 auto; gap: 18px; }
-      .program-body { padding: 12px 16px 14px; gap: 7px; }
+      .hero { padding: 36px 0 32px; }
+      .hero-badge { margin-bottom: 12px; padding: 6px 14px; font-size: 13.5px; }
+      .hero h1 { font-size: 36px; line-height: 1.3; letter-spacing: -0.03em; }
+      .hero h1 .hl::after { height: 10px; bottom: 1px; }
+      .thread-divider { height: 28px; }
+      .programs-tint { padding: 25px 0; }
+      .program-grid { max-width: 1040px; margin: 0 auto; gap: 18px; }
+      .program-thumb { aspect-ratio: 16 / 10; }
+      .program-body { padding: 12px 16px; gap: 6px; }
       .program-badge { padding: 4px 10px; font-size: 12px; }
-      .program-title { font-size: 17.5px; line-height: 1.36; }
-      .program-link { padding: 7px 14px; font-size: 12.5px; }
-      .thread-bottom { height: 12px; margin-top: -12px; }
-      .biz-footer { padding: 12px 20px; font-size: 12px; line-height: 1.62; }
+      .program-title { font-size: 17px; line-height: 1.36; }
+      .program-link { padding: 6px 13px; font-size: 12.5px; }
+      .biz-footer { padding: 6px 20px; font-size: 12px; line-height: 1.45; }
       .biz-footer-inner { gap: 28px; }
-      .biz-footer strong { margin-bottom: 4px; font-size: 13px; }
-      .biz-footer .biz-loc { margin-top: 4px; }
-      .biz-qr { padding: 7px 9px 6px; gap: 4px; border-radius: 12px; }
-      .biz-qr img { width: 78px; height: 78px; }
-      .biz-qr-caption { font-size: 11px; }
+      .biz-footer strong { margin-bottom: 2px; font-size: 12.5px; line-height: 1.4; }
+      .biz-footer .biz-loc { margin-top: 3px; }
+      .biz-qr { padding: 5px 6px; border-radius: 8px; }
+      .biz-qr img { width: 60px; height: 60px; }
+      .biz-qr-caption { font-size: 10.5px; }
     }
   </style>
 </head>
@@ -504,10 +507,10 @@
 
     <!-- Program 3-Card Row -->
     <section class="programs" aria-label="프로그램">
-      <svg class="thread-divider" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path fill="#f5f8f6" d="M0,21 C240,10 480,30 720,18 C960,8 1200,28 1440,14 L1440,34 L0,34 Z"/>
-        <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,12 C240,2 480,22 720,10 C960,0 1200,20 1440,6"/>
-        <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,24 C240,14 480,32 720,22 C960,12 1200,30 1440,18"/>
+      <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path fill="#eef4f0" d="M0,0 H1440 V10 C1200,0 960,20 720,10 C480,0 240,20 0,10 Z"/>
+        <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,16 C240,26 480,6 720,16 C960,26 1200,6 1440,16"/>
+        <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,21 C240,31 480,11 720,21 C960,31 1200,11 1440,21"/>
       </svg>
       <div class="programs-tint">
       <div class="container">
@@ -545,9 +548,6 @@
         </div>
       </div>
       </div>
-      <svg class="thread-bottom" viewBox="0 0 1440 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path fill="#FBFBF9" d="M0,14 L0,4 C240,14 480,0 720,6 C960,12 1200,2 1440,8 L1440,14 Z"/>
-      </svg>
     </section>
   </main>
 
@@ -563,7 +563,7 @@
       </div>
       <a class="biz-qr" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" aria-label="카메라로 스캔해 카카오톡 채널 추가">
         <img src="./kakao_qr.png" alt="카카오톡 채널 추가 QR 코드" width="600" height="600" loading="lazy" />
-        <span class="biz-qr-caption">카메라로 스캔해 채널 추가</span>
+        <span class="biz-qr-caption">채널 추가</span>
       </a>
     </div>
   </footer>
