@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>이음 정서발달연구소 · 자주 묻는 질문</title>
-  <meta name="description" content="이음 정서발달연구소 자주 묻는 질문 — 기록, 참여 대상, 1회 상담, 검사 진행, 무료 자료 안내." />
+  <meta name="description" content="이음 정서발달연구소 자주 묻는 질문 50선 — 상담·프로그램 안내, 예약·진행 방법, 비용·결제·환불, 개인정보·기록·안전, 자주 묻는 양육 고민." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -324,15 +324,94 @@
     .disc-old { font-size: 13px; color: #8C8280; text-decoration: line-through; margin-right: 6px; }
     .disc-new { font-size: 22px; font-weight: 700; color: var(--green); letter-spacing: -0.02em; }
 
-    /* faq */
+    /* faq filter tabs */
+    .faq-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 0 18px;
+    }
+    .faq-tab {
+      -webkit-appearance: none;
+      appearance: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: var(--green-deep);
+      background: #FFFFFF;
+      border: 1px solid var(--green-line);
+      border-radius: 999px;
+      padding: 9px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .faq-tab:hover { border-color: var(--green); }
+    .faq-tab.is-active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .faq-tab:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+    /* faq accordion */
+    .faq-cat { animation: faqFade 0.22s ease; }
+    .faq-cat.is-hidden { display: none; }
+    @keyframes faqFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
     .faq-list { display: grid; }
-    .faq-item { padding: 16px 0; }
-    .faq-item:first-child { padding-top: 2px; }
-    .faq-item + .faq-item { border-top: 1px solid rgba(42, 92, 70, 0.14); }
-    .faq-item:last-child { padding-bottom: 0; }
-    .faq-q { font-size: 15.5px; font-weight: 700; color: var(--green-deep); line-height: 1.55; letter-spacing: -0.01em; margin: 0 0 6px; }
-    .faq-a { font-size: 15.5px; color: var(--ink-soft); line-height: 1.65; margin: 0; }
-    .faq-a a { color: var(--green); font-weight: 700; text-decoration: underline; }
+    .faq-item { border-top: 1px solid rgba(42, 92, 70, 0.14); }
+    .faq-item:first-child { border-top: 0; }
+    .faq-q {
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 15px 0;
+      cursor: pointer;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--green-deep);
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+    }
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-q:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 6px; }
+    .faq-num {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1.85;
+      min-width: 24px;
+    }
+    .faq-qt { flex: 1 1 auto; min-width: 0; }
+    .faq-mark {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 50%;
+      border: 1px solid var(--green-line);
+      background: #FFFFFF;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1;
+      transition: background 0.15s ease;
+    }
+    .faq-mark::before { content: "+"; }
+    .faq-item[open] .faq-mark { background: var(--green-soft); }
+    .faq-item[open] .faq-mark::before { content: "\2212"; }
+    .faq-a-wrap { padding: 0 32px 17px 34px; }
+    .faq-a { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.65; }
+    .faq-a a { color: var(--green); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 
     /* expert */
     .expert-bio { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.75; }
@@ -569,29 +648,243 @@
 
     <section class="doc" aria-label="자주 묻는 질문">
       <div class="container">
+        <div class="faq-tabs" role="group" aria-label="자주 묻는 질문 카테고리">
+          <button type="button" class="faq-tab is-active" data-filter="all" aria-pressed="true">전체 (50)</button>
+          <button type="button" class="faq-tab" data-filter="1" aria-pressed="false">상담·프로그램 안내</button>
+          <button type="button" class="faq-tab" data-filter="2" aria-pressed="false">예약·진행 방법</button>
+          <button type="button" class="faq-tab" data-filter="3" aria-pressed="false">비용·결제·환불</button>
+          <button type="button" class="faq-tab" data-filter="4" aria-pressed="false">개인정보·기록·안전</button>
+          <button type="button" class="faq-tab" data-filter="5" aria-pressed="false">자주 묻는 양육 고민</button>
+        </div>
+
         <div class="doc-stack">
-          <section class="doc-card doc-card--cream">
+          <section class="doc-card doc-card--cream faq-cat" id="faq-cat-1" data-cat="1" aria-labelledby="faq-h-1">
+            <h2 class="doc-title" id="faq-h-1">상담·프로그램 안내</h2>
             <div class="faq-list">
-              <div class="faq-item">
-                <div class="faq-q">Q. 병원 기록이나 보험 기록이 남나요?</div>
-                <p class="faq-a">아니요. 비의료기관 온라인 양육코칭으로 병원·보험·학교 기록이 전혀 남지 않습니다.</p>
-              </div>
-              <div class="faq-item">
-                <div class="faq-q">Q. 자녀도 함께 참여하나요?</div>
-                <p class="faq-a">아니요. 초기상담과 본상담 모두 부모님 1인이 참여하며, 만 12세 이하 및 예비 부모님이 대상입니다.</p>
-              </div>
-              <div class="faq-item">
-                <div class="faq-q">Q. 1회만 받아도 괜찮은가요?</div>
-                <p class="faq-a">네. 부담 없이 부모상담 1회(50분)만 받아보셔도 되며, 이후 필요하실 때 이어가시면 됩니다.</p>
-              </div>
-              <div class="faq-item">
-                <div class="faq-q">Q. 심리·발달검사도 진행하나요?</div>
-                <p class="faq-a">현재는 별도의 심리·발달검사는 진행하지 않으며, 1:1 부모 양육코칭에 집중하고 있습니다.</p>
-              </div>
-              <div class="faq-item">
-                <div class="faq-q">Q. 집에서 편하게 참고해 볼 무료 자료가 있나요?</div>
-                <p class="faq-a">삼성복지재단 × 육아정책연구소가 함께 만든 무료 플랫폼 <a href="https://www.xn--vb0b95ij3kspcfxd.org/child/index.do" target="_blank" rel="noopener">새싹과단비</a>가 있어요. 만 12개월~5세 아이 발달을 가볍게 살펴보고, 집에서 해 볼 놀이 아이디어도 함께 볼 수 있습니다.</p>
-              </div>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q1</span><span class="faq-qt">이음 정서발달연구소는 어떤 곳인가요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">아동의 정서발달과 부모·아이 상호작용을 다루는 비대면 부모상담·양육코칭 전문기관입니다. 아이의 기질과 행동에 맞는 양육 방향을 함께 찾습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q2</span><span class="faq-qt">아이도 함께 상담에 참여하나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">아니요. 모든 상담은 부모님(또는 주양육자)이 참여하는 온라인 부모상담으로 진행합니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q3</span><span class="faq-qt">만 몇 세 아이의 부모님이 이용할 수 있나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">만 12세 이하(초등학교 6학년 이하) 아이를 둔 부모님과 예비 부모님이 대상입니다. 생후 40일 영아부터 초등학생까지 연령에 맞춰 다룹니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q4</span><span class="faq-qt">중학생·고등학생 부모님도 상담할 수 있나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">신규 상담은 만 12세 이하 아이를 둔 부모님을 대상으로 진행합니다. 다만 상담을 이어 오시던 중 아이가 중학교에 진학한 경우에는 계속 이용하실 수 있습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q5</span><span class="faq-qt">출산 전 예비 부모나 조부모도 상담할 수 있나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">네, 가능합니다. 출산 전 예비 부모님의 육아·애착 준비 상담과 주양육자인 조부모님 혼자 참여하시는 상담 모두 가능합니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q6</span><span class="faq-qt">1회만 받아도 괜찮은가요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">네. 부담 없이 1회만 받아 보셔도 되며, 이후 필요하실 때 이어가시면 됩니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q7</span><span class="faq-qt">일반 부모상담과 검사 결합 프로그램은 뭐가 다른가요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">일반 부모상담(50분)은 지금 겪는 양육 고민을 중심으로 이야기 나누고, 검사 결합 프로그램은 온라인 검사를 먼저 진행한 뒤 결과를 바탕으로 부모상담과 보고서를 함께 제공합니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q8</span><span class="faq-qt">어떤 검사+상담 프로그램이 있나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">양육태도검사(PAT-2) 기반 「나의 양육 스타일, 나는 어떤 부모일까?」(1인 30분·부부 2인 60분)와 기질검사(TCI, 만 3세 미만 STS 6요인) 기반 「‘우리 아이와 나’ 기질 궁합」(아이+부모 60분) 두 가지를 운영합니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q9</span><span class="faq-qt">어린이집·유치원 교사도 상담할 수 있나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">선생님이 학급에서 아이를 지도하며 겪는 어려움은 상담하실 수 있습니다. 다만 부모님을 대신해 특정 아이의 개별 상담을 받으실 수는 없습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q10</span><span class="faq-qt">집에서 부모님이 직접 해 볼 수 있는 자가점검 자료가 있나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">네. 홈페이지 상단 [양육 자료] → [<a href="./free-check.html">발달·양육 자가점검</a>]에서 외부 기관·연구진이 공개한 검사 도구(새싹과 단비, EPAQ 양육 신념 점검)를 바로 살펴보실 수 있습니다.</p></div>
+              </details>
+            </div>
+          </section>
+
+          <section class="doc-card doc-card--soft faq-cat" id="faq-cat-2" data-cat="2" aria-labelledby="faq-h-2">
+            <h2 class="doc-title" id="faq-h-2">예약·진행 방법</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q1</span><span class="faq-qt">상담은 어디서, 어떤 방식으로 진행되나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">모든 상담은 Zoom을 이용한 비대면 온라인 화상으로 진행합니다. 별도의 방문 상담소나 주차 공간은 운영하지 않습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q2</span><span class="faq-qt">상담 운영 시간과 휴무일은 어떻게 되나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">월요일~토요일 오전 9시부터 오후 8시까지 운영합니다. 일요일과 공휴일은 휴무이며, 휴무 중 남기신 문의는 운영 재개 후 순차적으로 안내드립니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q3</span><span class="faq-qt">평일 저녁이나 토요일에도 상담이 가능한가요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">네. 평일 저녁(오후 8시 종료 기준)과 토요일에도 예약 가능한 시간에 상담하실 수 있습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q4</span><span class="faq-qt">예약은 어떻게 신청하고 언제 확정되나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">카카오톡 채널 채팅방에 희망 요일·시간대를 남겨 주시면, 상담사가 확인 후 순차적으로 일정을 조율하고 확정해 드립니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q5</span><span class="faq-qt">예약은 보통 얼마나 미리 해야 하나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">정해진 사전 예약 기간은 없습니다. 원하시는 날짜와 시간대를 남겨 주시면 예약 가능한 가장 가까운 일정을 안내해 드립니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q6</span><span class="faq-qt">Zoom을 처음 쓰는데 어렵지 않을까요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">전혀 어렵지 않습니다. 상담 확정 후 접속 링크와 간단한 이용 안내를 함께 보내 드립니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q7</span><span class="faq-qt">전화·문자나 외국어(영어) 상담도 가능한가요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">본상담은 한국어로 진행하는 Zoom 화상 상담만 운영합니다. 전화·문자·외국어 상담은 진행하지 않습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q8</span><span class="faq-qt">50분 상담은 어떤 순서로 진행되나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">먼저 가장 고민되시는 상황을 충분히 듣고, 아이의 발달·기질과 일상의 상호작용을 함께 살펴본 뒤 가정에서 적용해 볼 수 있는 구체적인 방향을 정리합니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q9</span><span class="faq-qt">어떤 이야기부터 꺼내야 할지 모르겠어요.</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">미리 정리하지 않으셔도 괜찮습니다. 요즘 가장 마음에 걸리는 장면부터 편하게 말씀해 주시면 함께 정리해 나갑니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q10</span><span class="faq-qt">아이 놀이 영상을 미리 보여 드려도 되나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">아이의 놀이 영상은 행동과 상호작용을 이해하는 데 도움이 될 수 있습니다. 개인정보 보호를 위해 활용 여부와 전달 방법은 상담 전에 꼭 확인해 주세요.</p></div>
+              </details>
+            </div>
+          </section>
+
+          <section class="doc-card doc-card--cream faq-cat" id="faq-cat-3" data-cat="3" aria-labelledby="faq-h-3">
+            <h2 class="doc-title" id="faq-h-3">비용·결제·환불</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q1</span><span class="faq-qt">부모상담 1회 비용과 시간은 얼마인가요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">1회 50분 기준 60,000원(VAT 포함)입니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q2</span><span class="faq-qt">첫 상담(초기상담) 할인이 있나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">아니요. 초기상담과 본상담 모두 동일하게 1회 50분 60,000원(VAT 포함)으로 운영합니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q3</span><span class="faq-qt">양육태도검사·기질검사 프로그램 비용은 얼마인가요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">「나의 양육 스타일, 나는 어떤 부모일까?」는 1인(30분) 55,000원, 부부 2인(60분) 80,000원이며, 「‘우리 아이와 나’ 기질 궁합」(아이+부모, 60분)은 80,000원입니다. 모두 검사와 결과보고서가 포함된 VAT 포함 금액입니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q4</span><span class="faq-qt">5회기·10회기 패키지 할인 금액은 얼마인가요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">부모상담 5회기 패키지는 5% 할인된 285,000원(정가 300,000원), 10회기 패키지는 10% 할인된 540,000원(정가 600,000원)입니다. 모두 VAT 포함 금액입니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q5</span><span class="faq-qt">패키지 종료 후 1회 더 받으면 얼마인가요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">패키지 할인은 해당 회기권에만 적용됩니다. 패키지를 모두 마치신 뒤 1회 더 받으시면 60,000원(VAT 포함)입니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q6</span><span class="faq-qt">결제는 어떤 방법으로 하나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">상담 일정 조율 후 안내드리는 사업자 계좌로 계좌이체해 주시면 됩니다. 현재 카드 결제는 지원하지 않습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q7</span><span class="faq-qt">현금영수증 발급이 가능한가요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">네, 계좌이체 결제 시 현금영수증 발급이 가능합니다. 입금 후 발급을 원하시는 휴대폰 번호(또는 사업자 번호)를 남겨 주세요.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q8</span><span class="faq-qt">예약 변경과 취소·환불 기준은 어떻게 되나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">상담 하루 전(24시간 이상 전)까지 취소하시면 전액 환불되며, 1회 일정 변경도 가능합니다. 당일 취소·불참은 환불이 어렵고, 본인·아이 질병 및 천재지변은 증빙 제출 시 1회 조정해 드립니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q9</span><span class="faq-qt">상담사 사정으로 취소되면 어떻게 되나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">상담사 사정으로 상담이 취소될 경우, 일정을 다시 조율하거나 전액 환불해 드립니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q10</span><span class="faq-qt">패키지 유효기간과 양도 규정은 어떻게 되나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">이용 유효기간은 결제일로부터 1년이며, 중도 환불 시 진행한 회기는 정상가(60,000원) 기준으로 차감합니다. 타인 양도는 어렵지만 같은 가정 내 다른 아이의 상담으로는 남은 회기를 사용하실 수 있습니다.</p></div>
+              </details>
+            </div>
+          </section>
+
+          <section class="doc-card doc-card--soft faq-cat" id="faq-cat-4" data-cat="4" aria-labelledby="faq-h-4">
+            <h2 class="doc-title" id="faq-h-4">개인정보·기록·안전</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q1</span><span class="faq-qt">병원 기록·보험 기록·학교 기록이 남나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">아니요. 비의료기관 온라인 부모상담·양육코칭이므로 병원·보험·학교 기록이 전혀 남지 않습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q2</span><span class="faq-qt">상담에서 나눈 이야기는 비밀이 보장되나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">네, 상담에서 나눈 이야기는 비밀 보장을 원칙으로 합니다. 다만 아동학대나 긴급한 생명 위험 등 법령상 신고·보호가 필요한 경우는 예외입니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q3</span><span class="faq-qt">문의할 때 남긴 개인정보는 어떻게 관리되나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">채팅방에 남겨 주신 문의 내용은 상담 안내와 일정 조율 목적으로만 사용하며, 본상담으로 이어지지 않으면 보관하지 않습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q4</span><span class="faq-qt">개인정보 삭제를 요청할 수 있나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">네, 가능합니다. 카카오톡 채널 채팅방으로 삭제 요청을 남겨 주시면 확인 후 순차적으로 처리하고 안내드립니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q5</span><span class="faq-qt">대표 상담사는 어떤 자격과 경력을 갖고 있나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">유아교육 석사(숙명여대 대학원) 출신으로, 한국놀이치료학회 놀이심리상담사 2급·플로어타임치료사·삼성아동행동전문가·교원4대분야 정서심리강사로 활동하고 있습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q6</span><span class="faq-qt">놀이치료사인데 온라인 부모상담도 도움이 되나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">네. 놀이치료의 핵심인 아이의 정서 이해와 부모·아이 상호작용 지도는 온라인 부모상담에서도 충분히 다루실 수 있습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q7</span><span class="faq-qt">플로어타임은 어떤 접근 방식인가요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">아이의 발달 수준과 관심, 감각적 특성을 존중하면서 부모와의 정서적 교류와 상호작용을 단계적으로 확장해 가는 접근입니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q8</span><span class="faq-qt">삼성아동행동전문가는 어떤 도움을 주나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">아이의 일상 속 행동을 관찰하고 맥락을 분석해, 가정에서 바로 적용할 수 있는 구체적인 양육 전략을 함께 세우는 데 도움이 됩니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q9</span><span class="faq-qt">아이가 자해·응급 위험 상황일 때는 어떻게 해야 하나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">지금 아이나 가족이 위험한 상황이라면 안전을 먼저 확보하시고, 즉시 119 또는 112에 연락해 주세요.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q10</span><span class="faq-qt">아동학대·체벌 등 안전이 우려될 때는 어디로 연락하나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">아동의 안전이 우려되거나 긴급한 보호가 필요할 경우 즉시 경찰(112)이나 관련 아동보호기관에 도움을 요청하시기 바랍니다.</p></div>
+              </details>
+            </div>
+          </section>
+
+          <section class="doc-card doc-card--cream faq-cat" id="faq-cat-5" data-cat="5" aria-labelledby="faq-h-5">
+            <h2 class="doc-title" id="faq-h-5">자주 묻는 양육 고민</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q1</span><span class="faq-qt">짜증과 떼쓰기가 심해요. 어떻게 반응해야 할까요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">어떤 순간에 짜증과 떼쓰기가 시작되는지, 그때 아이의 감정과 부모님의 반응을 함께 살펴보며 일상에 맞는 대처 방법을 찾습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q2</span><span class="faq-qt">어린이집·유치원 등원 때 울어요. 분리불안일까요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">분리불안 여부는 전문적인 평가가 필요한 부분입니다. 상담에서는 헤어질 때의 모습과 평소 기질, 등원 과정을 함께 살펴봅니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q3</span><span class="faq-qt">산만하고 가만히 있지 못해요. 혹시 ADHD일까요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">ADHD 여부는 의료기관의 전문적인 평가와 진단이 필요한 영역입니다. 상담에서는 집중하기 어려운 상황과 흥미를 느끼는 활동, 일상의 어려움을 함께 정리합니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q4</span><span class="faq-qt">밤에 자주 깨거나 편식이 심해요. 상담이 도움이 될까요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">네. 잠들기 전·식사 시간의 일과와 감각적 특성, 최근 생활환경 변화를 함께 살펴보며 부모님의 대응 방향을 찾습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q5</span><span class="faq-qt">친구와 갈등이 있거나 물고 밀치는 행동을 해요.</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">아이의 놀이 방식과 갈등이 생기는 상황, 감정 표현 방식을 살펴보고 집과 기관에서 알려 줄 수 있는 말과 개입 방법을 함께 찾습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q6</span><span class="faq-qt">스마트폰·영상 시청 때문에 매일 싸워요.</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">영상 시청을 두고 갈등이 반복되는 시간대와 아이의 반응을 함께 살펴보며, 우리 집에 맞는 규칙과 대안을 정리합니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q7</span><span class="faq-qt">동생이 태어난 뒤 첫째 행동이 달라졌어요.</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">동생 출생 전후의 변화와 첫째가 부모님과 보내는 시간을 함께 살펴보며, 첫째가 느끼는 마음을 다독이고 일상을 조정할 방법을 찾습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q8</span><span class="faq-qt">훈육할 때마다 나쁜 부모 같고 화가 먼저 나와요.</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">훈육 상황에서 올라오는 부모님의 감정과 아이의 반응을 함께 살펴보며, 죄책감만 남지 않는 현실적인 한계 설정 방법을 찾습니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q9</span><span class="faq-qt">엄마·아빠의 양육 방식이 너무 달라서 부딪혀요.</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">서로 다른 양육 태도가 아이에게 어떤 영향을 주는지 함께 살펴보고, 두 분이 합의할 수 있는 최소한의 기준을 정리합니다.</p></div>
+              </details>
+              <details class="faq-item">
+                <summary class="faq-q"><span class="faq-num">Q10</span><span class="faq-qt">발달이 느리거나 자폐스펙트럼 진단을 받은 아이 부모도 상담받을 수 있나요?</span><span class="faq-mark" aria-hidden="true"></span></summary>
+                <div class="faq-a-wrap"><p class="faq-a">네, 가능합니다. 아이의 현재 발달 수준과 감각적 특성, 관심 활동을 바탕으로 가정에서의 소통 방식과 정서적 상호작용을 함께 살펴봅니다.</p></div>
+              </details>
             </div>
           </section>
 
@@ -626,5 +919,26 @@
     </nav>
     <a href="https://pf.kakao.com/_ZkexmX/friend" class="sticky-cta" target="_blank" rel="noopener">카카오톡으로 문의 남기기</a>
   </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.faq-tab');
+      var cats = document.querySelectorAll('.faq-cat');
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener('click', function () {
+          var filter = this.getAttribute('data-filter');
+          for (var j = 0; j < tabs.length; j++) {
+            var on = tabs[j] === this;
+            tabs[j].classList.toggle('is-active', on);
+            tabs[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+          }
+          for (var k = 0; k < cats.length; k++) {
+            var hide = filter !== 'all' && cats[k].getAttribute('data-cat') !== filter;
+            cats[k].classList.toggle('is-hidden', hide);
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
