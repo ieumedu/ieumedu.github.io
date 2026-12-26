@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>이음 정서발달연구소 · 프로그램</title>
-  <meta name="description" content="이음 정서발달연구소 프로그램 안내 — 상담(부모상담 50분 60,000원), 검사+상담(‘나는 어떤 부모일까?’ 55,000원, ‘우리 아이와 나’ 기질 궁합 80,000원, 발달에 딱 맞는 양육 방식은? 80,000원), 코칭·강의 준비 중. 모든 비용 VAT 포함." />
+  <meta name="description" content="이음 정서발달연구소 프로그램 안내 — 01 상담 안내(초기상담·본상담 50분 60,000원), 02 검사 + 상담 안내(‘나는 어떤 부모일까?’ 55,000원, ‘우리 아이와 나’ 기질 궁합 80,000원, 발달에 딱 맞는 양육 방식은? 80,000원), 03 코칭 및 강의 준비 중. 모든 비용 VAT 포함." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -586,6 +586,89 @@
     @media (min-width: 960px) and (max-width: 1080px) {
       .nav-links { gap: 13px; font-size: 13.5px; }
     }
+
+    /* ================= 113: 01 상담 안내 overview + 03 준비 중 통합 카드 ================= */
+    .counsel-card {
+      background: var(--surface);
+      border: 1px solid var(--green-line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .counsel-card .prog-body { gap: 8px; }
+    .counsel-lead { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
+    .counsel-pair {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .counsel-item {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .counsel-item--first { background: #F7F2E6; border-color: #EDE4D2; }
+    .counsel-item-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .counsel-name {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--green-deep);
+    }
+    .counsel-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pink-deep);
+      background: var(--pink-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .counsel-desc { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
+    .counsel-terms { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: -0.01em; }
+    .counsel-terms .vat { font-weight: 600; color: var(--muted); }
+    .counsel-card .prog-btn { margin-top: 2px; }
+
+    .coming-card--unified { align-items: flex-start; }
+    .coming-body { flex: 1 1 260px; min-width: 0; }
+    .coming-title {
+      margin: 0 0 3px !important;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink) !important;
+      letter-spacing: -0.015em;
+      line-height: 1.5;
+    }
+    .coming-link {
+      display: inline-flex;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      text-decoration: none;
+    }
+    .coming-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (min-width: 768px) {
+      .counsel-card { padding: 26px 28px; }
+      .counsel-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .counsel-name { font-size: 20px; }
+      .counsel-item { padding: 16px 18px; }
+    }
   </style>
 </head>
 <body>
@@ -621,7 +704,7 @@
       <div class="container">
         <div class="sec-eyebrow">Programs</div>
         <h1>프로그램</h1>
-        <p class="sec-desc">이음의 프로그램을 상담 · 검사+상담 · 코칭 · 강의, 네 갈래로 정리했습니다. 지금 필요한 것을 골라 보세요.</p>
+        <p class="sec-desc">이음의 프로그램을 상담 안내 · 검사 + 상담 안내 · 코칭 및 강의, 세 갈래로 정리했습니다. 지금 필요한 것을 골라 보세요.</p>
         <p class="vat-global-note">모든 비용은 VAT 포함 금액입니다.</p>
       </div>
     </section>
@@ -629,24 +712,40 @@
     <section style="padding: 0 0 8px;">
       <div class="container">
 
-        <!-- 1. 상담 -->
+        <!-- 1. 상담 안내 -->
         <div class="pillar">
           <div class="pillar-head">
             <span class="pillar-num">01</span>
-            <h2 class="pillar-title">상담</h2>
-            <span class="pillar-sub">지금 상황을 정리하고 가정에서 적용할 방법을 찾습니다</span>
+            <h2 class="pillar-title">상담 안내</h2>
+            <span class="pillar-sub">초기상담과 본상담, 1회 50분 · 60,000원 (VAT 포함)</span>
           </div>
           <div class="prog-list">
-            <a href="./price.html" class="prog-card minor">
-              <span class="prog-body">
-                <span class="prog-title">부모상담 (50분)</span>
-                <span class="prog-role">초기·본상담 동일, 1회 정상가</span>
-              </span>
-              <span class="prog-side">
-                <span class="prog-price"><span class="now">60,000원</span><span class="vat">(VAT 포함)</span></span>
-                <span class="prog-link">이용 안내 보기 →</span>
-              </span>
-            </a>
+            <article class="counsel-card">
+              <div class="prog-body">
+                <span class="prog-badge">1:1 온라인 부모상담</span>
+                <h3 class="prog-title">초기상담 · 본상담</h3>
+                <p class="counsel-lead">검사 없이도 고민부터 편하게 이야기 나누는 1:1 온라인 부모상담입니다.</p>
+              </div>
+              <div class="counsel-pair">
+                <div class="counsel-item counsel-item--first">
+                  <div class="counsel-item-head">
+                    <span class="counsel-name">초기상담</span>
+                    <span class="counsel-tag">첫 만남</span>
+                  </div>
+                  <p class="counsel-desc">아이의 평소 모습과 요즘 마음에 걸리는 순간을 듣고, 앞으로의 방향을 함께 정합니다.</p>
+                  <p class="counsel-terms">50분 · 60,000원 <span class="vat">(VAT 포함)</span></p>
+                </div>
+                <div class="counsel-item">
+                  <div class="counsel-item-head">
+                    <span class="counsel-name">본상담</span>
+                    <span class="counsel-tag">이어 가는 상담</span>
+                  </div>
+                  <p class="counsel-desc">지난 상담 이후의 변화를 점검하고, 아이에게 맞는 말과 대응 방법을 다듬습니다.</p>
+                  <p class="counsel-terms">50분 · 60,000원 <span class="vat">(VAT 포함)</span></p>
+                </div>
+              </div>
+              <a href="./counseling.html" class="prog-btn">초기·본상담 자세히 보기 →</a>
+            </article>
           </div>
         </div>
 
@@ -654,7 +753,7 @@
         <div class="pillar">
           <div class="pillar-head">
             <span class="pillar-num">02</span>
-            <h2 class="pillar-title">검사 + 상담</h2>
+            <h2 class="pillar-title">검사 + 상담 안내</h2>
             <span class="pillar-sub">검사 결과를 바탕으로 나와 아이를 함께 읽습니다</span>
           </div>
           <div class="prog-list">
@@ -726,27 +825,19 @@
           </div>
         </div>
 
-        <!-- 3. 코칭 -->
+        <!-- 3. 코칭 및 강의 -->
         <div class="pillar">
           <div class="pillar-head">
             <span class="pillar-num">03</span>
-            <h2 class="pillar-title">코칭</h2>
+            <h2 class="pillar-title">코칭 및 강의</h2>
           </div>
-          <div class="coming-card">
+          <div class="coming-card coming-card--unified">
             <span class="coming-badge">준비 중</span>
-            <p>추후 3회기 집중코칭 등 안내 예정입니다.</p>
-          </div>
-        </div>
-
-        <!-- 4. 강의 -->
-        <div class="pillar">
-          <div class="pillar-head">
-            <span class="pillar-num">04</span>
-            <h2 class="pillar-title">강의</h2>
-          </div>
-          <div class="coming-card">
-            <span class="coming-badge">준비 중</span>
-            <p>부모교육 · 기관/교원 정서심리 강의를 준비하고 있습니다.</p>
+            <div class="coming-body">
+              <p class="coming-title">1:1 집중 양육코칭 · 부모·기관 강의</p>
+              <p>현재 프로그램을 준비 중입니다. 오픈 소식은 카카오톡 채널과 홈페이지에서 안내해 드리겠습니다.</p>
+              <a href="https://pf.kakao.com/_ZkexmX/friend" class="coming-link" target="_blank" rel="noopener">카카오톡으로 문의 남기기 →</a>
+            </div>
           </div>
         </div>
 
