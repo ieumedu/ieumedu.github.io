@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>이음 정서발달연구소 · 양육 칼럼</title>
+  <meta name="description" content="아이의 발달과 부모의 마음을 이해하는 양육 칼럼. 차례로 정리해 곧 공개할 예정입니다. 이음 정서발달연구소." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #FBFBF9;
+      --surface: #FFFFFF;
+      --green: #2A5C46;
+      --green-deep: #1E4433;
+      --green-soft: #EAF2EE;
+      --green-line: #CFE0D7;
+      --pink: #E2A8A0;
+      --pink-soft: #F8EAE7;
+      --pink-deep: #A65E54;
+      --cream-band: #F7F2E6;
+      --blush-band: #FCEEEB;
+      --rose: #BA6258;
+      --rose-deep: #8C3E36;
+      --rose-text: #9B5C54;
+      --ink: #1F2924;
+      --ink-soft: #4B5751;
+      --muted: #6C7771;
+      --line: #E7E4DD;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
+      --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; background: #f5f8f6; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.62;
+      word-break: keep-all;
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
+    }
+
+    main { flex: 1 0 auto; }
+    a { color: inherit; }
+
+    /* Top accent bar (same as index.html) */
+    .accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--pink) 76%, var(--pink) 100%);
+    }
+
+    /* Sticky Top Navigation (same as index.html / free-check.html / resources.html) */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 251, 249, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topnav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; display: block; }
+    .brand-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .nav-links a { text-decoration: none; padding: 4px 2px; white-space: nowrap; transition: color 0.15s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 700; }
+    .nav-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-qr {
+      display: none;
+      width: 34px;
+      height: 34px;
+      padding: 2px;
+      background: #FFFFFF;
+      border: 1px solid #d9e3dd;
+      border-radius: 6px;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-qr:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); }
+    .nav-qr img { display: block; width: 100%; height: 100%; border-radius: 2px; object-fit: contain; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: background 0.15s ease, transform 0.15s ease;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
+
+    /* Container */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= HERO (centered, calm — same air as index.html) ================= */
+    .hero {
+      padding: 36px 0 32px;
+      background:
+        radial-gradient(58% 130% at 12% -10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(46% 120% at 88% -5%, rgba(198, 224, 210, 0.55) 0%, rgba(198, 224, 210, 0) 64%),
+        radial-gradient(36% 90% at 84% 110%, rgba(226, 168, 160, 0.10) 0%, rgba(226, 168, 160, 0) 70%),
+        #eef4f0;
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #dcebe2;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .hub-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink);
+    }
+    .hero h1 {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0;
+    }
+    .hub-sub {
+      margin: 14px auto 0;
+      max-width: 560px;
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 1.62;
+    }
+
+    /* Signature thread divider (same SVG as index.html) */
+    .thread-divider {
+      display: block;
+      width: 100%;
+      height: 24px;
+    }
+
+    /* ================= EMPTY NOTE CARD ================= */
+    .columns { padding: 10px 0 52px; }
+    .empty-card {
+      background: var(--surface);
+      border: 1px solid #ECE6D8;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.06);
+      padding: 44px 24px 40px;
+      text-align: center;
+    }
+    .empty-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--blush-band);
+      color: var(--rose);
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .empty-note {
+      margin: 0 auto 24px;
+      max-width: 460px;
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+    .empty-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: var(--rose-deep);
+      border: 1.5px solid #D99A90;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .empty-btn:hover { background: var(--blush-band); border-color: var(--rose); }
+
+    /* ================= FOOTER (2 editorial lines, same as index.html) ================= */
+    .biz-footer {
+      padding: 16px 20px 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      background: #f5f8f6;
+      border-top: 1px solid #dbe6e0;
+    }
+    .biz-footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+    }
+    .biz-line { margin: 0; }
+    .biz-line strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .biz-line .nw { white-space: nowrap; }
+    .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 700; }
+    .biz-line a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
+    .biz-line a:hover { color: var(--green); }
+
+    /* ================= MOBILE STICKY BAR ================= */
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+    .sticky-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .sticky-nav a {
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 6px 2px;
+      border-radius: 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .sticky-nav a:hover { background: var(--green-soft); color: var(--green); }
+    .sticky-cta {
+      display: block;
+      width: 100%;
+      background: var(--green);
+      color: #FFFFFF;
+      text-decoration: none;
+      text-align: center;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    /* ================= BREAKPOINTS ================= */
+    @media (min-width: 768px) and (max-width: 959px) {
+      .topnav-inner { padding: 10px 16px; gap: 10px; }
+      .brand-name { display: none; }
+      .nav-links { display: flex; gap: 10px; font-size: 13px; }
+      .nav-cta { padding: 7px 12px; font-size: 13px; }
+    }
+    @media (min-width: 768px) {
+      body { padding-bottom: 36px; }
+      .sticky { display: none; }
+      .hero { padding: 44px 0 34px; }
+      .hero h1 { font-size: 36px; line-height: 1.34; }
+      .thread-divider { height: 28px; }
+      .columns { padding: 16px 0 60px; }
+      .empty-card { padding: 56px 40px 52px; }
+      .biz-footer { padding: 13px 20px 14px; }
+      .biz-footer-inner { align-items: flex-start; text-align: left; }
+    }
+    @media (min-width: 960px) {
+      body { padding-bottom: 0; }
+      .topnav-inner { padding: 9px 20px; }
+      .brand img { width: 30px; height: 30px; }
+      .brand-name { font-size: 15.5px; }
+      .nav-links { display: flex; gap: 20px; font-size: 14px; }
+      .nav-cta { padding: 7px 14px; font-size: 13px; }
+      .nav-qr { display: inline-flex; }
+      .hero { padding: 36px 0 32px; }
+      .hub-badge { margin-bottom: 12px; }
+      .hero h1 { font-size: 36px; line-height: 1.32; letter-spacing: -0.03em; }
+      .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
+    }
+    @media (min-width: 960px) and (max-width: 1080px) {
+      .nav-links { gap: 13px; font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="accent-bar"></div>
+
+  <!-- Top Navigation -->
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./logo.png" alt="이음 정서발달연구소 로고" />
+        <span class="brand-name">이음 정서발달연구소</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="./index.html">홈</a>
+        <a href="./programs.html">프로그램</a>
+        <a href="./process.html">진행 방법</a>
+        <a href="./price.html">시간·비용</a>
+        <a href="./resources.html" class="active">양육 자료</a>
+        <a href="./expert.html">전문가 소개</a>
+        <a href="./faq.html">자주 묻는 질문</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-qr" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" title="카카오톡 채널 추가 QR" aria-label="카카오톡 채널 추가 QR">
+          <img src="./kakao_qr.png" alt="" width="600" height="600" />
+        </a>
+        <a href="https://pf.kakao.com/_ZkexmX/friend" class="nav-cta" target="_blank" rel="noopener">카카오톡 문의</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hub-badge"><span class="dot" aria-hidden="true"></span>양육 칼럼</div>
+          <h1>양육 칼럼</h1>
+          <p class="hub-sub">차례로 정리해 곧 공개할 예정입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature thread divider (same as index.html) -->
+    <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path fill="#eef4f0" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
+      <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
+      <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
+    </svg>
+
+    <section class="columns" aria-label="양육 칼럼 안내">
+      <div class="container">
+        <div class="empty-card">
+          <span class="empty-mark" aria-hidden="true">✎</span>
+          <p class="empty-note">아직 공개된 글이 없습니다.<br />곧 새 글로 찾아뵙겠습니다.</p>
+          <a class="empty-btn" href="./resources.html">← 양육 자료로 돌아가기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="biz-footer">
+    <div class="biz-footer-inner">
+      <p class="biz-line"><strong>이음 정서발달연구소</strong><span class="nw"><span class="sep" aria-hidden="true">·</span>사업자등록번호 142-29-01997</span><span class="nw"><span class="sep" aria-hidden="true">·</span>전화 010-2255-4279</span></p>
+      <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<span class="nw"><span class="sep" aria-hidden="true">·</span><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></span></p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Navigation -->
+  <div class="sticky" aria-label="하단 빠른 이동">
+    <nav class="sticky-nav">
+      <a href="./programs.html">프로그램</a>
+      <a href="./process.html">진행 방법</a>
+      <a href="./price.html">시간·비용</a>
+      <a href="./expert.html">전문가</a>
+      <a href="./faq.html">질문</a>
+    </nav>
+    <a href="https://pf.kakao.com/_ZkexmX/friend" class="sticky-cta" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+  </div>
+</body>
+</html>
