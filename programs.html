@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>이음 정서발달연구소 · 프로그램</title>
-  <meta name="description" content="이음 정서발달연구소 프로그램 안내 — 01 상담 안내(초기상담·본상담 50분 60,000원), 02 검사 + 상담 안내(‘나는 어떤 부모일까?’ 55,000원, ‘우리 아이와 나’ 기질 궁합 80,000원, 발달에 딱 맞는 양육 방식은? 80,000원), 03 코칭 및 강의 준비 중. 모든 비용 VAT 포함." />
+  <meta name="description" content="이음 정서발달연구소 프로그램 안내 — 01 맞춤형 부모상담(단회기 집중 60,000원 · 3회기 심화 180,000원 · 8회기 부모·아이 상호작용 코칭 준비 중 450,000원), 02 검사 기반 부모상담(‘나는 어떤 부모일까?’ 55,000원, ‘우리 아이와 나’ 기질 궁합 80,000원, 발달에 딱 맞는 양육 방식은? 80,000원), 03 자가점검. 모든 비용 VAT 포함." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -669,6 +669,119 @@
       .counsel-name { font-size: 20px; }
       .counsel-item { padding: 16px 18px; }
     }
+
+    /* ================= 114: 01 맞춤형 부모상담 tier links + 03 자가점검 row ================= */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    .tier-link {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--green-line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .tier-link--cream { background: #F7F2E6; border-color: #EDE4D2; }
+    .tier-link:hover { border-color: var(--green); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .tier-link-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .tier-link-num { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--pink-deep); }
+    .tier-link-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .tier-link-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .tier-link-title {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--green-deep);
+    }
+    .tier-link-desc { font-size: 15px; color: var(--ink-soft); line-height: 1.6; }
+    .tier-link-terms { font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: -0.01em; line-height: 1.5; }
+    .tier-link-go { margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 700; color: var(--green); }
+    .tier-foot { margin: 12px 0 0; text-align: right; }
+    .tier-foot a { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; }
+    .tier-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .selfcheck-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: #F7F2E6;
+      border: 1px solid #DCE6DE;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .selfcheck-row:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .selfcheck-row-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .selfcheck-row-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .selfcheck-row-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .selfcheck-row-title {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .selfcheck-row-sub { font-size: 13px; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; }
+    .selfcheck-row-go { flex-shrink: 0; font-size: 14px; font-weight: 700; color: var(--green); white-space: nowrap; }
+
+    @media (max-width: 559px) {
+      .selfcheck-row { align-items: flex-start; }
+      .selfcheck-row-main { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (min-width: 768px) {
+      .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .tier-link { padding: 22px 20px; }
+      .tier-link-title { font-size: 19px; }
+      .selfcheck-row { padding: 18px 24px; }
+    }
   </style>
 </head>
 <body>
@@ -704,7 +817,7 @@
       <div class="container">
         <div class="sec-eyebrow">Programs</div>
         <h1>프로그램</h1>
-        <p class="sec-desc">이음의 프로그램을 상담 안내 · 검사 + 상담 안내 · 코칭 및 강의, 세 갈래로 정리했습니다. 지금 필요한 것을 골라 보세요.</p>
+        <p class="sec-desc">이음의 프로그램을 맞춤형 부모상담 · 검사 기반 부모상담, 두 갈래와 자가점검으로 정리했습니다. 지금 필요한 것을 골라 보세요.</p>
         <p class="vat-global-note">모든 비용은 VAT 포함 금액입니다.</p>
       </div>
     </section>
@@ -712,49 +825,45 @@
     <section style="padding: 0 0 8px;">
       <div class="container">
 
-        <!-- 1. 상담 안내 -->
+        <!-- 1. 맞춤형 부모상담 -->
         <div class="pillar">
           <div class="pillar-head">
             <span class="pillar-num">01</span>
-            <h2 class="pillar-title">상담 안내</h2>
-            <span class="pillar-sub">초기상담과 본상담, 1회 50분 · 60,000원 (VAT 포함)</span>
+            <h2 class="pillar-title">맞춤형 부모상담</h2>
+            <span class="pillar-sub">집에서 반복되는 행동, 어떻게 도울지 고민될 때</span>
           </div>
-          <div class="prog-list">
-            <article class="counsel-card">
-              <div class="prog-body">
-                <span class="prog-badge">1:1 온라인 부모상담</span>
-                <h3 class="prog-title">초기상담 · 본상담</h3>
-                <p class="counsel-lead">검사 없이도 고민부터 편하게 이야기 나누는 1:1 온라인 부모상담입니다.</p>
-              </div>
-              <div class="counsel-pair">
-                <div class="counsel-item counsel-item--first">
-                  <div class="counsel-item-head">
-                    <span class="counsel-name">초기상담</span>
-                    <span class="counsel-tag">첫 만남</span>
-                  </div>
-                  <p class="counsel-desc">아이의 평소 모습과 요즘 마음에 걸리는 순간을 듣고, 앞으로의 방향을 함께 정합니다.</p>
-                  <p class="counsel-terms">50분 · 60,000원 <span class="vat">(VAT 포함)</span></p>
-                </div>
-                <div class="counsel-item">
-                  <div class="counsel-item-head">
-                    <span class="counsel-name">본상담</span>
-                    <span class="counsel-tag">이어 가는 상담</span>
-                  </div>
-                  <p class="counsel-desc">지난 상담 이후의 변화를 점검하고, 아이에게 맞는 말과 대응 방법을 다듬습니다.</p>
-                  <p class="counsel-terms">50분 · 60,000원 <span class="vat">(VAT 포함)</span></p>
-                </div>
-              </div>
-              <a href="./counseling.html" class="prog-btn">초기·본상담 자세히 보기 →</a>
-            </article>
+          <div class="tier-grid">
+            <a class="tier-link" href="./counseling.html#single">
+              <span class="tier-link-top"><span class="tier-link-num">01</span><span class="tier-link-tag">단회기 · 50분</span></span>
+              <span class="tier-link-title">단회기 집중 부모상담</span>
+              <span class="tier-link-desc">사전질문지와 ABC 행동관찰로 반복되는 장면을 정리하고, 50분 상담에서 바로 써 볼 대응법을 찾습니다.</span>
+              <span class="tier-link-terms">사전질문지 · ABC 행동관찰 · 50분 · 60,000원</span>
+              <span class="tier-link-go">자세히 보기 →</span>
+            </a>
+            <a class="tier-link tier-link--cream" href="./counseling.html#deep">
+              <span class="tier-link-top"><span class="tier-link-num">02</span><span class="tier-link-tag">3회기 · 각 50분</span></span>
+              <span class="tier-link-title">3회기 심화 부모상담</span>
+              <span class="tier-link-desc">아이 기질검사와 부모 1인 양육태도검사로 방향을 잡고, 세 번에 걸쳐 가정 내 실천을 점검합니다.</span>
+              <span class="tier-link-terms">아이 기질검사 + 부모 1인 양육태도검사 포함 · 3회 · 180,000원</span>
+              <span class="tier-link-go">자세히 보기 →</span>
+            </a>
+            <a class="tier-link" href="./counseling.html#coaching">
+              <span class="tier-link-top"><span class="tier-link-num">03</span><span class="tier-link-tag">8회기</span><span class="tier-link-pill">준비 중</span></span>
+              <span class="tier-link-title">8회기 부모·아이 상호작용 코칭</span>
+              <span class="tier-link-desc">부모와 아이가 함께 노는 시간을 통해 상호작용의 주고받음을 회기마다 연습합니다.</span>
+              <span class="tier-link-terms">놀이·상호작용 코칭 · 8회 · 450,000원</span>
+              <span class="tier-link-go">자세히 보기 →</span>
+            </a>
           </div>
+          <p class="tier-foot"><a href="./counseling.html">맞춤형 부모상담 전체 보기 →</a></p>
         </div>
 
-        <!-- 2. 검사 + 상담 -->
+        <!-- 2. 검사 기반 부모상담 -->
         <div class="pillar">
           <div class="pillar-head">
             <span class="pillar-num">02</span>
-            <h2 class="pillar-title">검사 + 상담 안내</h2>
-            <span class="pillar-sub">검사 결과를 바탕으로 나와 아이를 함께 읽습니다</span>
+            <h2 class="pillar-title">검사 기반 부모상담</h2>
+            <span class="pillar-sub">아이의 기질과 발달, 나의 양육 태도가 궁금할 때</span>
           </div>
           <div class="prog-list">
 
@@ -825,20 +934,22 @@
           </div>
         </div>
 
-        <!-- 3. 코칭 및 강의 -->
+        <!-- 3. 자가점검 -->
         <div class="pillar">
           <div class="pillar-head">
             <span class="pillar-num">03</span>
-            <h2 class="pillar-title">코칭 및 강의</h2>
+            <h2 class="pillar-title">자가점검</h2>
           </div>
-          <div class="coming-card coming-card--unified">
-            <span class="coming-badge">준비 중</span>
-            <div class="coming-body">
-              <p class="coming-title">1:1 집중 양육코칭 · 부모·기관 강의</p>
-              <p>현재 프로그램을 준비 중입니다. 오픈 소식은 카카오톡 채널과 홈페이지에서 안내해 드리겠습니다.</p>
-              <a href="https://pf.kakao.com/_ZkexmX/friend" class="coming-link" target="_blank" rel="noopener">카카오톡으로 문의 남기기 →</a>
-            </div>
-          </div>
+          <a class="selfcheck-row" href="./free-check.html">
+            <span class="selfcheck-row-main">
+              <span class="selfcheck-row-pill">자가점검</span>
+              <span class="selfcheck-row-text">
+                <span class="selfcheck-row-title">부모가 직접 해 보는 자가점검</span>
+                <span class="selfcheck-row-sub">외부 기관·연구진이 공개한 발달·양육신념 점검 도구</span>
+              </span>
+            </span>
+            <span class="selfcheck-row-go">살펴보기 →</span>
+          </a>
         </div>
 
       </div>

@@ -4,8 +4,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>상담 안내 · 이음 정서발달연구소</title>
-  <meta name="description" content="이음 정서발달연구소 상담 안내 — 1:1 온라인 부모상담. 초기상담(첫 만남 · 50분 · 60,000원 VAT 포함)과 본상담(이어 가는 상담 · 50분 · 60,000원 VAT 포함)의 진행 내용, 5회기·10회기 패키지, 비대면 Zoom 안내." />
+  <title>맞춤형 부모상담 · 이음 정서발달연구소</title>
+  <meta name="description" content="이음 정서발달연구소 맞춤형 부모상담 — 단회기 집중 부모상담(사전질문지·ABC 행동관찰·50분·60,000원), 3회기 심화 부모상담(아이 기질검사+부모 1인 양육태도검사 포함·3회·180,000원), 8회기 부모·아이 상호작용 코칭(놀이·상호작용 코칭·8회·450,000원·준비 중). 모든 비용 VAT 포함." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,13 +24,12 @@
       --pink-deep: #A65E54;
       --cream-band: #F7F2E6;
       --blush-band: #FCEEEB;
-      --rose: #BA6258;
-      --rose-deep: #8C3E36;
       --ink: #1F2924;
       --ink-soft: #4B5751;
       --muted: #6C7771;
       --line: #E7E4DD;
       --radius-lg: 22px;
+      --radius-md: 16px;
       --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
       --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
     }
@@ -62,7 +61,7 @@
       background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--pink) 76%, var(--pink) 100%);
     }
 
-    /* Sticky Top Navigation (same as index.html / free-check.html) */
+    /* Sticky Top Navigation (same as index.html / price.html) */
     .topnav {
       position: sticky;
       top: 0;
@@ -139,63 +138,132 @@
     }
     .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
 
-    /* Container (same balanced width as resources.html / free-check.html) */
+    /* Container (same balanced width as price.html / resources.html) */
     .container {
       max-width: 1040px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* ================= HERO (centered, calm — same air as index.html) ================= */
+    /* ================= HERO BANNER ================= */
     .hero {
-      padding: 36px 0 32px;
-      background:
-        radial-gradient(58% 130% at 12% -10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 62%),
-        radial-gradient(46% 120% at 88% -5%, rgba(198, 224, 210, 0.55) 0%, rgba(198, 224, 210, 0) 64%),
-        radial-gradient(36% 90% at 84% 110%, rgba(226, 168, 160, 0.10) 0%, rgba(226, 168, 160, 0) 70%),
-        #eef4f0;
+      padding: 24px 0 18px;
+      background: #eef4f0;
     }
-    .hero-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
+    .counsel-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      aspect-ratio: 16 / 9;
+      background: #2b4437;
+      box-shadow: var(--shadow-md);
     }
-    .hub-badge {
+    .counsel-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .counsel-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(14, 38, 28, 0.64) 0%, rgba(14, 38, 28, 0.56) 36%, rgba(14, 38, 28, 0.42) 48%, rgba(14, 38, 28, 0.18) 56%, rgba(14, 38, 28, 0) 63%);
+    }
+    .counsel-banner-overlay {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 58%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 14px 4% 14px 7%;
+    }
+    .banner-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+      gap: 7px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: #dcebe2;
-      color: var(--green);
-      font-size: 13px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      color: #F5EDDD;
+      font-size: 11.5px;
       font-weight: 700;
-      line-height: 1.25;
       letter-spacing: -0.01em;
-      margin-bottom: 16px;
+      line-height: 1.35;
+      white-space: nowrap;
     }
-    .hub-badge .dot {
-      width: 7px;
-      height: 7px;
+    .banner-kicker::before {
+      content: "";
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--pink);
+      flex-shrink: 0;
     }
-    .hero h1 {
+    .counsel-banner h1 {
       font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 30px;
-      font-weight: 600;
-      line-height: 1.4;
+      font-size: 27px;
+      font-weight: 700;
+      line-height: 1.24;
       letter-spacing: -0.025em;
-      color: var(--ink);
+      color: #FFFFFF;
       margin: 0;
+      word-break: keep-all;
     }
-    .hub-sub {
+    .counsel-banner-sub {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: #F3EBDC;
+      word-break: keep-all;
+    }
+
+    .counsel-intro {
       margin: 14px auto 0;
-      max-width: 560px;
-      font-size: 15.5px;
+      max-width: 700px;
+      text-align: center;
+      font-size: 15px;
       color: var(--ink-soft);
-      line-height: 1.62;
+      line-height: 1.6;
     }
+    .tier-nav {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .tier-nav a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--green-line);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .tier-nav a:hover { border-color: var(--green); transform: translateY(-1px); }
+    .tier-nav-num { font-size: 12px; font-weight: 800; color: var(--pink-deep); letter-spacing: 0.04em; }
+    .tier-nav-price { margin-left: auto; font-size: 13px; font-weight: 800; color: var(--green); white-space: nowrap; }
 
     /* Signature thread divider (same SVG as index.html) */
     .thread-divider {
@@ -204,279 +272,228 @@
       height: 24px;
     }
 
-    /* ================= INFO BOXES (clean 2×2 + 이용 절차 strip) ================= */
-    .doc { padding: 10px 0 20px; }
-    .doc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .box {
-      display: flex;
-      flex-direction: column;
+    /* ================= 3 TIER CARDS ================= */
+    .counsel { padding: 14px 0 24px; }
+    .tier-list-wrap { display: grid; gap: 18px; }
+    .tier-card {
       background: var(--surface);
-      border: 1px solid #ECE6D8;
-      border-radius: var(--radius-lg);
-      padding: 22px 20px;
-      color: inherit;
-      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.05);
-    }
-    .box--cream { background: var(--cream-band); border-color: #EDE4D2; }
-    .box--fees { background: var(--surface); border-color: #ECE6D8; }
-    .box--pay { background: var(--cream-band); border-color: #EDE4D2; }
-    .box--refund { background: #F4F6F4; border-color: #E1E7E3; box-shadow: none; }
-    .box--steps { background: var(--surface); border-color: #ECE6D8; }
-
-    .box-title {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0 10px;
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 22px;
-      font-weight: 600;
-      line-height: 1.4;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin: 0 0 16px;
-    }
-    .box-title::before {
-      content: "";
-      flex-shrink: 0;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--pink);
-    }
-    .box--cream .box-title, .box--fees .box-title, .box--pay .box-title, .box--steps .box-title { color: var(--green-deep); }
-    .box--refund .box-title::before { background: #9DB5A8; }
-    .box-vat {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-      line-height: 1.4;
-    }
-
-    /* Box 1 — 상담 시간 */
-    .time-body { display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto; }
-    .time-main {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.4;
-      letter-spacing: -0.02em;
-      color: var(--green);
-    }
-    .time-list {
-      list-style: none;
-      margin: 14px 0 0;
-      padding: 14px 0 0;
-      border-top: 1px dashed rgba(42, 92, 70, 0.22);
-      display: grid;
-      gap: 6px;
-    }
-    .time-list li { font-size: 15.5px; color: var(--ink-soft); line-height: 1.55; }
-    .time-days { display: flex; gap: 6px; margin-top: 16px; }
-    .day {
-      flex: 1 1 0;
-      max-width: 34px;
-      height: 30px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid #E6DCC8;
-      color: var(--green-deep);
-    }
-    .day--off { background: transparent; border: 1px dashed #D6CBB6; color: #A9A597; font-weight: 600; }
-
-    /* Box 2 — 전체 비용표 */
-    .fee-table { display: grid; }
-    .fee-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      color: inherit;
-      text-decoration: none;
-    }
-    .fee-row:first-child { padding-top: 0; }
-    .fee-row:last-child { padding-bottom: 0; }
-    .fee-row + .fee-row { border-top: 1px solid #EFEBE0; }
-    .fee-info { display: grid; gap: 2px; min-width: 0; }
-    .fee-name {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.45;
-    }
-    .fee-sub { font-size: 13px; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; }
-    .fee-go { color: var(--green); font-weight: 700; margin-left: 2px; }
-    .fee-price { flex-shrink: 0; text-align: right; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; }
-    .fee-old { font-size: 13px; color: #8C8280; text-decoration: line-through; }
-    .fee-amount {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-    }
-    .fee-row--link { transition: color 0.15s ease; }
-    .fee-row--link:hover .fee-name { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-    .fee-row--link:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; border-radius: 6px; }
-    .fee-foot {
-      margin: 14px 0 0;
-      padding-top: 12px;
-      border-top: 1px solid #EFEBE0;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 4px 12px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .fee-foot a { color: var(--green); font-weight: 700; text-decoration: none; white-space: nowrap; }
-    .fee-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-    /* lists */
-    .rule-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .rule-list li { font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
-    .rule-list li strong { color: var(--ink); font-weight: 700; }
-
-    /* Box 3 — payment / bank transfer */
-    .bank-box {
-      background: #FFFFFF;
       border: 1px solid var(--green-line);
-      border-radius: 16px;
-      padding: 16px 16px 18px;
-      text-align: center;
-      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.06);
+      padding: 24px 20px;
+      scroll-margin-top: 76px;
     }
-    .bank-name {
+    .tier-card--cream { background: var(--cream-band); border-color: #EDE4D2; }
+    .tier-card--soft { background: #F4F6F4; border-color: #DCE4DF; box-shadow: none; }
+    .tier-head { padding-bottom: 14px; border-bottom: 1px dashed rgba(42, 92, 70, 0.25); }
+    .tier-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .tier-num { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--pink-deep); }
+    .tier-tag {
       display: inline-flex;
       align-items: center;
-      padding: 4px 12px;
+      gap: 6px;
+      padding: 4px 11px;
       border-radius: 999px;
       background: var(--green-soft);
       color: var(--green);
       font-size: 13px;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.35;
       letter-spacing: -0.01em;
     }
-    .bank-holder {
-      display: block;
-      margin-top: 7px;
+    .tier-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pink);
+      flex-shrink: 0;
+    }
+    .tier-pill-soon {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
       font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .tier-title {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 24px;
       font-weight: 600;
-      color: var(--muted);
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--green-deep);
+      margin: 10px 0 0;
+    }
+    .tier-meta {
+      margin: 6px 0 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--green);
       letter-spacing: -0.01em;
       line-height: 1.5;
     }
-    .bank-number {
-      margin: 6px 0 0;
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      font-size: clamp(22px, 6.4vw, 26px);
-      font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: 0.01em;
-      color: var(--green-deep);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      -webkit-user-select: all;
-      user-select: all;
+    .tier-meta .vat { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+    .tier-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      padding-top: 16px;
     }
-    .copy-btn {
-      display: inline-flex;
+    .tier-block h3 {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 12px;
-      padding: 11px 22px;
-      border: none;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      line-height: 1.45;
+    }
+    .tier-block h3::before {
+      content: "";
+      flex-shrink: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink);
+    }
+    .tier-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .tier-list li {
+      position: relative;
+      padding-left: 13px;
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 1.62;
+    }
+    .tier-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      opacity: 0.6;
+    }
+    .tier-list li strong { color: var(--ink); font-weight: 700; }
+    .tier-fit {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid #E5DECE;
+      border-radius: var(--radius-md);
+      padding: 16px 16px 18px;
+    }
+    .tier-fit h3::before { background: var(--green); opacity: 0.55; }
+    .tier-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .tier-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .tier-step-num {
+      min-width: 62px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--green);
       color: #FFFFFF;
-      font-family: inherit;
-      font-size: 14.5px;
+      font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .copy-btn:hover { background: var(--green-deep); transform: translateY(-1px); }
-    .copy-btn:active { transform: translateY(0); }
-    .copy-btn:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 2px; }
-    .copy-btn.copied { background: var(--green-deep); }
-    .pay-notes { margin-top: 16px; }
-
-    /* Box 5 — 이용 절차 strip */
-    .proc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
-    .proc-step { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; }
-    .proc-step:first-child { padding-top: 0; }
-    .proc-step:last-child { padding-bottom: 0; }
-    .proc-step + .proc-step { border-top: 1px solid #EFEBE0; }
-    .proc-num {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 1.45;
       margin-top: 1px;
     }
-    .proc-body { min-width: 0; }
-    .proc-head {
+    .tier-step-k {
       margin: 0;
       font-size: 15.5px;
       font-weight: 700;
       color: var(--ink);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
       line-height: 1.45;
     }
-    .proc-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; }
-    .proc-foot {
-      margin: 14px 0 0;
-      padding-top: 12px;
-      border-top: 1px solid #EFEBE0;
-      text-align: right;
-    }
-    .proc-foot a { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; }
-    .proc-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-    /* CTA */
-    .doc-cta { margin-top: 24px; display: flex; justify-content: center; }
-    .doc-cta a {
+    .tier-step-d { margin: 2px 0 0; font-size: 15px; color: var(--ink-soft); line-height: 1.6; }
+    .tier-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .tier-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      max-width: 360px;
-      padding: 15px 22px;
-      border-radius: 14px;
+      gap: 6px;
+      padding: 12px 22px;
+      border-radius: 12px;
       background: var(--green);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.01em;
       box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16);
       transition: background 0.15s ease, transform 0.15s ease;
     }
-    .doc-cta a:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .tier-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
+
+    /* Bottom CTA */
+    .counsel-cta {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 100%;
+      max-width: 320px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .cta-btn--primary { background: var(--green); color: #FFFFFF; box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16); }
+    .cta-btn--primary:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .cta-btn--ghost { background: #FFFFFF; color: var(--green); border: 1px solid var(--green-line); }
+    .cta-btn--ghost:hover { border-color: var(--green); transform: translateY(-1px); }
+    .counsel-note {
+      margin: 16px 0 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+    }
+    .counsel-note a { color: var(--green); font-weight: 700; text-decoration: none; }
+    .counsel-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .back-wrap { margin-top: 18px; text-align: center; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--green-line);
+      background: #FFFFFF;
+      color: var(--green);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .back-link:hover { border-color: var(--green); transform: translateY(-1px); }
 
     /* ================= FOOTER (2 editorial lines, same as index.html) ================= */
     .biz-footer {
@@ -562,21 +579,29 @@
       .nav-links { display: flex; gap: 10px; font-size: 13px; }
       .nav-cta { padding: 7px 12px; font-size: 13px; }
     }
+    @media (min-width: 600px) {
+      .counsel-banner h1 { font-size: 34px; }
+      .counsel-banner-sub { font-size: 14px; }
+      .banner-kicker { font-size: 12px; padding: 5px 13px; }
+    }
     @media (min-width: 768px) {
       body { padding-bottom: 36px; }
       .sticky { display: none; }
-      .hero { padding: 44px 0 34px; }
-      .hero h1 { font-size: 36px; line-height: 1.34; }
+      .hero { padding: 26px 0 20px; }
+      .counsel-banner { aspect-ratio: 16 / 7; }
+      .counsel-banner-overlay { gap: 8px; padding: 18px 4% 18px 7%; }
+      .counsel-banner h1 { font-size: 40px; }
+      .counsel-banner-sub { font-size: 15.5px; }
+      .counsel-intro { margin-top: 16px; font-size: 15.5px; }
+      .tier-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+      .tier-nav a { padding: 10px 14px; }
       .thread-divider { height: 28px; }
-      .doc { padding: 16px 0 56px; }
-      .doc-grid { gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
-      .box { padding: 26px 24px; }
-      .box--steps { grid-column: 1 / -1; }
-      .proc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .proc-step { padding: 0 18px; }
-      .proc-step:first-child { padding-left: 0; }
-      .proc-step:last-child { padding-right: 0; }
-      .proc-step + .proc-step { border-top: 0; border-left: 1px solid #EFEBE0; }
+      .counsel { padding: 18px 0 56px; }
+      .tier-card { padding: 30px 32px; }
+      .tier-title { font-size: 26px; }
+      .tier-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 26px; align-items: start; }
+      .tier-fit { padding: 18px 20px 20px; height: 100%; }
+      .cta-btn { flex: 0 0 auto; max-width: none; padding: 15px 30px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
@@ -588,142 +613,14 @@
       .nav-links { display: flex; gap: 20px; font-size: 14px; }
       .nav-cta { padding: 7px 14px; font-size: 13px; }
       .nav-qr { display: inline-flex; }
-      .hero { padding: 36px 0 32px; }
-      .hub-badge { margin-bottom: 12px; }
-      .hero h1 { font-size: 36px; line-height: 1.32; letter-spacing: -0.03em; }
-      .doc { padding: 22px 0 56px; }
-      .box { padding: 30px 32px; }
+      .hero { padding: 20px 0 16px; }
+      .counsel-banner-overlay { padding-left: 8%; }
+      .counsel-banner h1 { font-size: 44px; }
+      .counsel { padding: 18px 0 56px; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
     @media (min-width: 960px) and (max-width: 1080px) {
       .nav-links { gap: 13px; font-size: 13.5px; }
-    }
-
-    /* ================= 113 상담 안내 — key pill · hero CTA · 초기/본상담 비교 · 참고 ================= */
-    .key-pill {
-      display: inline-block;
-      margin: 16px auto 0;
-      max-width: 100%;
-      padding: 8px 18px;
-      border-radius: 16px;
-      background: #FFFFFF;
-      border: 1px solid var(--green-line);
-      color: var(--green-deep);
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.45;
-      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04);
-    }
-    .key-pill .nw { white-space: nowrap; }
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
-    .hero-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      flex: 1 1 100%; max-width: 320px;
-      padding: 13px 20px; border-radius: 14px;
-      font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3;
-      text-decoration: none; text-align: center;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-    }
-    .hero-btn--primary { background: var(--green); color: #FFFFFF; box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16); }
-    .hero-btn--primary:hover { background: var(--green-deep); transform: translateY(-1px); }
-    .hero-btn--ghost { background: #FFFFFF; color: var(--green); border: 1px solid var(--green-line); }
-    .hero-btn--ghost:hover { border-color: var(--green); transform: translateY(-1px); }
-
-    .counsel { padding: 10px 0 24px; }
-    .cmp-head { max-width: 720px; margin: 0 auto 18px; text-align: center; }
-    .cmp-eyebrow { font-size: 13px; font-weight: 700; color: var(--pink-deep); letter-spacing: 0.04em; margin-bottom: 6px; }
-    .cmp-head h2 {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.38;
-      color: var(--green-deep); margin: 0;
-    }
-    .cmp-lead { margin: 8px auto 0; max-width: 560px; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
-
-    .cmp-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: stretch; }
-    .cmp-card {
-      display: flex; flex-direction: column;
-      background: var(--surface); border: 1px solid var(--green-line);
-      border-radius: var(--radius-lg); padding: 22px 20px;
-      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.06);
-    }
-    .cmp-card--first { background: var(--cream-band); border-color: #EDE4D2; }
-    .cmp-top { padding-bottom: 14px; border-bottom: 1px dashed rgba(42, 92, 70, 0.25); }
-    .cmp-tag {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 4px 11px; border-radius: 999px;
-      background: var(--green-soft); color: var(--green);
-      font-size: 13px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em;
-    }
-    .cmp-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
-    .cmp-title {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3;
-      color: var(--green-deep); margin: 10px 0 0;
-    }
-    .cmp-meta { margin: 6px 0 0; font-size: 15.5px; font-weight: 700; color: var(--green); letter-spacing: -0.01em; }
-    .cmp-meta .vat { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 4px; }
-
-    .cmp-body { display: flex; flex-direction: column; flex: 1 1 auto; gap: 16px; padding-top: 16px; }
-    .cmp-block h4 {
-      display: flex; align-items: center; gap: 8px;
-      margin: 0 0 9px; font-size: 15.5px; font-weight: 700; color: var(--ink);
-      letter-spacing: -0.015em; line-height: 1.45;
-    }
-    .cmp-block h4::before { content: ""; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
-    .cmp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-    .cmp-list li { position: relative; padding-left: 13px; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
-    .cmp-list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 5px; height: 5px; border-radius: 50%; background: var(--green); opacity: 0.6; }
-    .cmp-fit { margin-top: auto; padding-top: 16px; border-top: 1px solid #E5DECE; }
-    .cmp-fit p { margin: 0; font-size: 15.5px; color: var(--ink); font-weight: 600; line-height: 1.62; }
-    .cmp-fit .cmp-note { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; line-height: 1.5; }
-
-    .notes { margin-top: 20px; background: #F4F6F4; border: 1px solid #E1E7E3; border-radius: var(--radius-lg); padding: 22px 20px; }
-    .notes-title {
-      display: flex; align-items: center; gap: 10px;
-      margin: 0 0 14px;
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink);
-    }
-    .notes-title::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #9DB5A8; }
-    .notes-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .notes-item { min-width: 0; }
-    .notes-k { display: block; font-size: 15.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.45; }
-    .notes-d { margin: 2px 0 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.55; }
-    .notes-foot {
-      margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #DCE4DF;
-      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px;
-      font-size: 13px; color: var(--muted); line-height: 1.5;
-    }
-    .notes-foot a { color: var(--green); font-weight: 700; text-decoration: none; white-space: nowrap; }
-    .notes-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-    .back-wrap { margin-top: 24px; text-align: center; }
-    .back-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 10px 20px; border-radius: 999px;
-      border: 1px solid var(--green-line); background: #FFFFFF;
-      color: var(--green); font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .back-link:hover { border-color: var(--green); transform: translateY(-1px); }
-
-    @media (min-width: 768px) {
-      .hero-btn { flex: 0 0 auto; max-width: none; padding: 14px 26px; }
-      .counsel { padding: 16px 0 56px; }
-      .cmp-grid { gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .cmp-card { padding: 26px 24px; }
-      .notes { padding: 26px 24px; }
-      .notes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
-      .notes-item { padding: 0 18px; }
-      .notes-item:first-child { padding-left: 0; }
-      .notes-item:last-child { padding-right: 0; }
-      .notes-item + .notes-item { border-left: 1px solid #DCE4DF; }
-    }
-    @media (min-width: 960px) {
-      .counsel { padding: 22px 0 56px; }
-      .cmp-card { padding: 30px 32px; }
-      .cmp-title { font-size: 26px; }
     }
   </style>
 </head>
@@ -756,19 +653,23 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero Banner -->
     <section class="hero">
       <div class="container">
-        <div class="hero-inner">
-          <div class="hub-badge"><span class="dot" aria-hidden="true"></span>상담 안내</div>
-          <h1>1:1 온라인 부모상담</h1>
-          <p class="hub-sub">검사 없이도 고민부터 편하게 나눌 수 있습니다. 초기상담과 본상담의 진행 내용을 안내합니다.</p>
-          <p class="key-pill"><span class="nw">초기·본상담 동일</span> · <span class="nw">1회 50분</span> · <span class="nw">60,000원 (VAT 포함)</span></p>
-          <div class="hero-actions">
-            <a class="hero-btn hero-btn--primary" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
-            <a class="hero-btn hero-btn--ghost" href="./price.html">이용 안내 보기</a>
+        <div class="counsel-banner">
+          <img src="./hero_custom_green.png" alt="나무 미니어처 집과 체크리스트 클립보드, 펜이 놓인 초록 배경" width="1344" height="756" />
+          <div class="counsel-banner-overlay">
+            <span class="banner-kicker">1:1 온라인 부모상담</span>
+            <h1>맞춤형 부모상담</h1>
+            <p class="counsel-banner-sub">집에서 반복되는 행동, 어떻게 도울지 고민될 때</p>
           </div>
         </div>
+        <p class="counsel-intro">사전질문지·ABC 행동관찰에서 시작해 기질·양육태도검사, 놀이 상호작용까지 — 지금 상황에 맞는 회기 수로 함께 살펴봅니다.</p>
+        <nav class="tier-nav" aria-label="맞춤형 부모상담 구성">
+          <a href="#single"><span class="tier-nav-num">01</span>단회기 집중 부모상담<span class="tier-nav-price">60,000원</span></a>
+          <a href="#deep"><span class="tier-nav-num">02</span>3회기 심화 부모상담<span class="tier-nav-price">180,000원</span></a>
+          <a href="#coaching"><span class="tier-nav-num">03</span>8회기 부모·아이 상호작용 코칭<span class="tier-nav-price">450,000원</span></a>
+        </nav>
       </div>
     </section>
 
@@ -779,82 +680,128 @@
       <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
     </svg>
 
-    <section class="counsel" aria-labelledby="cmp-title">
+    <section class="counsel" aria-label="맞춤형 부모상담 3가지">
       <div class="container">
-        <div class="cmp-head">
-          <div class="cmp-eyebrow">상담 구성</div>
-          <h2 id="cmp-title">초기상담 vs 본상담</h2>
-          <p class="cmp-lead">초기상담은 첫 만남, 본상담은 이어 가는 상담입니다.</p>
-        </div>
+        <div class="tier-list-wrap">
 
-        <div class="cmp-grid">
-          <!-- 초기상담 -->
-          <article class="cmp-card cmp-card--first" aria-labelledby="first-title">
-            <div class="cmp-top">
-              <span class="cmp-tag">첫 만남</span>
-              <h3 class="cmp-title" id="first-title">초기상담</h3>
-              <p class="cmp-meta">50분 · 60,000원<span class="vat">(VAT 포함)</span></p>
-            </div>
-            <div class="cmp-body">
-              <div class="cmp-block">
-                <h4>무엇을 하나요?</h4>
-                <ul class="cmp-list">
-                  <li>아이의 평소 모습, 생활 리듬, 요즘 가장 마음에 걸리는 순간을 차근히 듣습니다.</li>
-                  <li>문제의 흐름과 반복되는 장면을 함께 정리합니다.</li>
-                  <li>앞으로 필요한 방향(단회 마무리 · 정기 본상담 · 검사 병행 여부)을 함께 정합니다.</li>
+          <!-- #single — 단회기 집중 부모상담 -->
+          <article class="tier-card" id="single" aria-labelledby="single-title">
+            <header class="tier-head">
+              <div class="tier-top">
+                <span class="tier-num">01</span>
+                <span class="tier-tag">단회기 · 50분</span>
+              </div>
+              <h2 class="tier-title" id="single-title">단회기 집중 부모상담</h2>
+              <p class="tier-meta">사전질문지 · ABC 행동관찰 · 50분 · 60,000원 <span class="vat">(VAT 포함)</span></p>
+            </header>
+            <div class="tier-body">
+              <div class="tier-block">
+                <h3>무엇을 하나요?</h3>
+                <ul class="tier-list">
+                  <li>예약 후 <strong>사전질문지</strong>와 <strong>ABC 행동관찰 기록지</strong>를 보내 드립니다. 요즘 가장 마음에 걸리는 장면을 미리 적어 오시면 상담 시간을 더 알차게 쓸 수 있습니다.</li>
+                  <li>보내 주신 사전질문지와 ABC 행동관찰 기록을 <strong>상담 전에 미리 검토</strong>합니다.</li>
+                  <li>50분 Zoom 상담에서 반복되는 장면과 그 앞뒤 상황을 함께 분석하고, <strong>바로 써 볼 수 있는 구체적인 대응 방법</strong>을 정리해 드립니다.</li>
                 </ul>
               </div>
-              <div class="cmp-block cmp-fit">
-                <h4>이런 분께 맞아요</h4>
-                <p>어디서부터 말해야 할지 막막하거나, 검사 없이 우선 이야기 나눠 보고 싶은 부모님</p>
+              <div class="tier-block tier-fit">
+                <h3>이런 분께 맞아요</h3>
+                <ul class="tier-list">
+                  <li>한 가지 고민을 깊이 살펴보고, 바로 써 볼 대응법을 찾고 싶은 분</li>
+                  <li>상담 전에 질문을 정리해 핵심부터 이야기하고 싶은 분</li>
+                  <li>검사 없이 지금의 행동 장면부터 짚어 보고 싶은 분</li>
+                </ul>
               </div>
             </div>
           </article>
 
-          <!-- 본상담 -->
-          <article class="cmp-card" aria-labelledby="next-title">
-            <div class="cmp-top">
-              <span class="cmp-tag">이어 가는 상담</span>
-              <h3 class="cmp-title" id="next-title">본상담</h3>
-              <p class="cmp-meta">50분 · 60,000원<span class="vat">(VAT 포함)</span></p>
-            </div>
-            <div class="cmp-body">
-              <div class="cmp-block">
-                <h4>무엇을 하나요?</h4>
-                <ul class="cmp-list">
-                  <li>지난 상담 이후 집에서 시도해 본 변화와 어려웠던 장면을 점검합니다.</li>
-                  <li>아이의 반응에 맞는 구체적인 말과 대응 방법을 함께 다듬습니다.</li>
-                  <li>일상에서 바로 써 볼 작은 실천 1~2가지를 정리합니다.</li>
-                </ul>
+          <!-- #deep — 3회기 심화 부모상담 -->
+          <article class="tier-card tier-card--cream" id="deep" aria-labelledby="deep-title">
+            <header class="tier-head">
+              <div class="tier-top">
+                <span class="tier-num">02</span>
+                <span class="tier-tag">3회기 · 각 50분</span>
               </div>
-              <div class="cmp-block cmp-fit">
-                <h4>이런 분께 맞아요</h4>
-                <p>꾸준히 양육 패턴을 점검하고 실제 변화까지 이어 가고 싶은 부모님</p>
-                <p class="cmp-note">(5회기 285,000원 · 10회기 540,000원 패키지 선택 가능)</p>
+              <h2 class="tier-title" id="deep-title">3회기 심화 부모상담</h2>
+              <p class="tier-meta">아이 기질검사 + 부모 1인 양육태도검사 포함 · 3회(각 50분) · 180,000원 <span class="vat">(VAT 포함)</span></p>
+            </header>
+            <div class="tier-body">
+              <div class="tier-block">
+                <h3>회기별 진행</h3>
+                <ol class="tier-steps">
+                  <li class="tier-step">
+                    <span class="tier-step-num">1회기</span>
+                    <div>
+                      <p class="tier-step-k">검사·관찰 기반 방향 설정</p>
+                      <p class="tier-step-d">아이 기질검사와 부모 1인 양육태도검사 결과, 사전 관찰 내용을 함께 보며 지금 가장 중요한 방향을 정합니다.</p>
+                    </div>
+                  </li>
+                  <li class="tier-step">
+                    <span class="tier-step-num">2회기</span>
+                    <div>
+                      <p class="tier-step-k">가정 내 실천 점검·피드백</p>
+                      <p class="tier-step-d">1회기 이후 집에서 해 본 방법과 아이의 반응을 점검하고, 말과 대응 방법을 함께 다듬습니다.</p>
+                    </div>
+                  </li>
+                  <li class="tier-step">
+                    <span class="tier-step-num">3회기</span>
+                    <div>
+                      <p class="tier-step-k">패턴 조정·일상 정착</p>
+                      <p class="tier-step-d">남은 어려움을 조정하고, 우리 집 일상에서 계속 이어 갈 수 있도록 정리합니다.</p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+              <div class="tier-block tier-fit">
+                <h3>이런 분께 맞아요</h3>
+                <ul class="tier-list">
+                  <li>검사 결과를 바탕으로 방향을 잡고, 세 번에 걸쳐 실천까지 이어 가고 싶은 분</li>
+                  <li>한 번의 상담으로 끝내기보다 집에서 달라지는 과정을 함께 점검받고 싶은 분</li>
+                </ul>
               </div>
             </div>
           </article>
+
+          <!-- #coaching — 8회기 부모·아이 상호작용 코칭 -->
+          <article class="tier-card tier-card--soft" id="coaching" aria-labelledby="coaching-title">
+            <header class="tier-head">
+              <div class="tier-top">
+                <span class="tier-num">03</span>
+                <span class="tier-tag">8회기</span>
+                <span class="tier-pill-soon">준비 중</span>
+              </div>
+              <h2 class="tier-title" id="coaching-title">8회기 부모·아이 상호작용 코칭</h2>
+              <p class="tier-meta">놀이·상호작용 코칭 · 8회 · 450,000원 <span class="vat">(VAT 포함)</span></p>
+            </header>
+            <div class="tier-body">
+              <div class="tier-block">
+                <h3>어떤 코칭인가요?</h3>
+                <ul class="tier-list">
+                  <li>부모와 아이가 함께 노는 시간을 통해 상호작용의 주고받음을 연습하는 8회기 코칭입니다.</li>
+                  <li>아이가 먼저 다가오는 방식과 놀이의 흐름을 읽고, 부모가 반응하는 말과 태도를 회기마다 점검합니다.</li>
+                  <li>8회기 프로그램은 현재 준비 중입니다. 오픈 일정은 카카오톡으로 먼저 안내해 드립니다.</li>
+                </ul>
+                <div class="tier-actions">
+                  <a class="tier-cta" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 오픈 문의</a>
+                </div>
+              </div>
+              <div class="tier-block tier-fit">
+                <h3>이런 분께 맞아요</h3>
+                <ul class="tier-list">
+                  <li>놀이 시간마다 어떻게 반응해 줄지 막막한 분</li>
+                  <li>아이와의 상호작용을 꾸준히 연습하며 바꿔 가고 싶은 분</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
         </div>
 
-        <!-- 진행 흐름 & 참고 사항 -->
-        <section class="notes" aria-labelledby="notes-title">
-          <h2 class="notes-title" id="notes-title">진행 흐름 &amp; 참고 사항</h2>
-          <ul class="notes-grid">
-            <li class="notes-item">
-              <strong class="notes-k">1회만 받아도 OK</strong>
-              <p class="notes-d">초기상담 한 번으로 마무리해도 괜찮습니다. 이어서 받고 싶을 때 본상담으로 진행합니다.</p>
-            </li>
-            <li class="notes-item">
-              <strong class="notes-k">비대면 Zoom</strong>
-              <p class="notes-d">모든 상담은 1:1 Zoom 화상으로 진행합니다.</p>
-            </li>
-            <li class="notes-item">
-              <strong class="notes-k">모든 비용 VAT 포함</strong>
-              <p class="notes-d">표시된 금액은 모두 VAT 포함 금액입니다.</p>
-            </li>
-          </ul>
-          <p class="notes-foot">자세한 절차·결제·환불은 이용 안내에서 확인하세요. <a href="./price.html">이용 안내 →</a></p>
-        </section>
+        <!-- Bottom CTA -->
+        <div class="counsel-cta">
+          <a class="cta-btn cta-btn--primary" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+          <a class="cta-btn cta-btn--ghost" href="./price.html">이용 안내 보기</a>
+        </div>
+        <p class="counsel-note">모든 상담은 1:1 Zoom 화상으로 진행합니다. 예약·변경·환불 기준은 <a href="./price.html">이용 안내</a>에서 확인하세요. 모든 비용은 VAT 포함 금액입니다.</p>
 
         <div class="back-wrap">
           <a class="back-link" href="./programs.html">← 프로그램 전체 보기</a>
