@@ -227,7 +227,7 @@
       border-radius: 4px;
       z-index: -1;
     }
-    /* ================= PROGRAM 3-CARD ROW ================= */
+    /* ================= PROGRAM CARD GRID (모바일 1열 · 태블릿 2×2 · 1100px+ 4카드 1렬) ================= */
     .programs {
       padding: 0;
     }
@@ -432,7 +432,7 @@
       .hero h1 { font-size: 42px; line-height: 1.36; }
       .thread-divider { height: 28px; }
       .programs-tint { padding: 8px 0 44px; }
-      .program-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .program-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
       .program-title { font-size: 19.5px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner {
@@ -454,7 +454,6 @@
       .hero h1 .hl::after { height: 10px; bottom: 1px; }
       .thread-divider { height: 28px; }
       .programs-tint { padding: 25px 0; }
-      .program-grid { max-width: 1040px; margin: 0 auto; gap: 18px; }
       .program-thumb { aspect-ratio: 16 / 10; }
       .program-body { padding: 12px 16px; gap: 6px; }
       .program-badge { padding: 4px 10px; font-size: 12px; }
@@ -465,6 +464,11 @@
     }
     @media (min-width: 960px) and (max-width: 1080px) {
       .nav-links { gap: 13px; font-size: 13.5px; }
+    }
+    /* ================= 4-CARD SINGLE ROW (>=1100px) ================= */
+    @media (min-width: 1100px) {
+      .programs-tint .container { max-width: 1240px; }
+      .program-grid { grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin: 0 auto; }
     }
   </style>
 </head>
@@ -511,7 +515,7 @@
       </div>
     </section>
 
-    <!-- Program 3-Card Row -->
+    <!-- Program Card Grid (4 cards in a row on desktop) -->
     <section class="programs" aria-label="프로그램">
       <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path fill="#eef4f0" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
@@ -523,7 +527,7 @@
         <div class="program-grid">
           <a class="program-card" href="./free-check.html">
             <div class="program-thumb">
-              <img src="./selfcheck_v1.png" alt="부모가 직접 해 보는 자가점검" width="800" height="600" loading="lazy" />
+              <img src="./selfcheck_v2.png" alt="부모가 직접 해 보는 자가점검" width="800" height="600" loading="lazy" />
             </div>
             <div class="program-body">
               <span class="program-badge free">무료</span>
@@ -548,6 +552,16 @@
             <div class="program-body">
               <span class="program-badge price">80,000원 (VAT 포함)</span>
               <h2 class="program-title">‘우리 아이와 나’ 기질 궁합</h2>
+              <span class="program-link">자세히 보기 →</span>
+            </div>
+          </a>
+          <a class="program-card" href="./development.html">
+            <div class="program-thumb">
+              <img src="./development_v4.png" alt="발달에 딱 맞는 양육 방식은?" width="800" height="600" loading="lazy" />
+            </div>
+            <div class="program-body">
+              <span class="program-badge price">80,000원 (VAT 포함)</span>
+              <h2 class="program-title">발달에 딱 맞는 양육 방식은?</h2>
               <span class="program-link">자세히 보기 →</span>
             </div>
           </a>
