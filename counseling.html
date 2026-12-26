@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>상담 안내 · 이음 정서발달연구소</title>
+  <meta name="description" content="이음 정서발달연구소 상담 안내 — 1:1 온라인 부모상담. 초기상담(첫 만남 · 50분 · 60,000원 VAT 포함)과 본상담(이어 가는 상담 · 50분 · 60,000원 VAT 포함)의 진행 내용, 5회기·10회기 패키지, 비대면 Zoom 안내." />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #FBFBF9;
+      --surface: #FFFFFF;
+      --green: #2A5C46;
+      --green-deep: #1E4433;
+      --green-soft: #EAF2EE;
+      --green-line: #CFE0D7;
+      --pink: #E2A8A0;
+      --pink-soft: #F8EAE7;
+      --pink-deep: #A65E54;
+      --cream-band: #F7F2E6;
+      --blush-band: #FCEEEB;
+      --rose: #BA6258;
+      --rose-deep: #8C3E36;
+      --ink: #1F2924;
+      --ink-soft: #4B5751;
+      --muted: #6C7771;
+      --line: #E7E4DD;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
+      --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html { scroll-behavior: smooth; background: #f5f8f6; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.62;
+      word-break: keep-all;
+      padding-bottom: calc(108px + env(safe-area-inset-bottom));
+    }
+
+    main { flex: 1 0 auto; }
+    a { color: inherit; }
+
+    /* Top accent bar (same as index.html) */
+    .accent-bar {
+      height: 4px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--pink) 76%, var(--pink) 100%);
+    }
+
+    /* Sticky Top Navigation (same as index.html / free-check.html) */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 251, 249, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topnav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 50%; display: block; }
+    .brand-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .nav-links a { text-decoration: none; padding: 4px 2px; white-space: nowrap; transition: color 0.15s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 700; }
+    .nav-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-qr {
+      display: none;
+      width: 34px;
+      height: 34px;
+      padding: 2px;
+      background: #FFFFFF;
+      border: 1px solid #d9e3dd;
+      border-radius: 6px;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-qr:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); }
+    .nav-qr img { display: block; width: 100%; height: 100%; border-radius: 2px; object-fit: contain; }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: background 0.15s ease, transform 0.15s ease;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
+
+    /* Container (same balanced width as resources.html / free-check.html) */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= HERO (centered, calm — same air as index.html) ================= */
+    .hero {
+      padding: 36px 0 32px;
+      background:
+        radial-gradient(58% 130% at 12% -10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(46% 120% at 88% -5%, rgba(198, 224, 210, 0.55) 0%, rgba(198, 224, 210, 0) 64%),
+        radial-gradient(36% 90% at 84% 110%, rgba(226, 168, 160, 0.10) 0%, rgba(226, 168, 160, 0) 70%),
+        #eef4f0;
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #dcebe2;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .hub-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink);
+    }
+    .hero h1 {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0;
+    }
+    .hub-sub {
+      margin: 14px auto 0;
+      max-width: 560px;
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 1.62;
+    }
+
+    /* Signature thread divider (same SVG as index.html) */
+    .thread-divider {
+      display: block;
+      width: 100%;
+      height: 24px;
+    }
+
+    /* ================= INFO BOXES (clean 2×2 + 이용 절차 strip) ================= */
+    .doc { padding: 10px 0 20px; }
+    .doc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .box {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid #ECE6D8;
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      color: inherit;
+      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.05);
+    }
+    .box--cream { background: var(--cream-band); border-color: #EDE4D2; }
+    .box--fees { background: var(--surface); border-color: #ECE6D8; }
+    .box--pay { background: var(--cream-band); border-color: #EDE4D2; }
+    .box--refund { background: #F4F6F4; border-color: #E1E7E3; box-shadow: none; }
+    .box--steps { background: var(--surface); border-color: #ECE6D8; }
+
+    .box-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 10px;
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 16px;
+    }
+    .box-title::before {
+      content: "";
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink);
+    }
+    .box--cream .box-title, .box--fees .box-title, .box--pay .box-title, .box--steps .box-title { color: var(--green-deep); }
+    .box--refund .box-title::before { background: #9DB5A8; }
+    .box-vat {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+
+    /* Box 1 — 상담 시간 */
+    .time-body { display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto; }
+    .time-main {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      color: var(--green);
+    }
+    .time-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed rgba(42, 92, 70, 0.22);
+      display: grid;
+      gap: 6px;
+    }
+    .time-list li { font-size: 15.5px; color: var(--ink-soft); line-height: 1.55; }
+    .time-days { display: flex; gap: 6px; margin-top: 16px; }
+    .day {
+      flex: 1 1 0;
+      max-width: 34px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid #E6DCC8;
+      color: var(--green-deep);
+    }
+    .day--off { background: transparent; border: 1px dashed #D6CBB6; color: #A9A597; font-weight: 600; }
+
+    /* Box 2 — 전체 비용표 */
+    .fee-table { display: grid; }
+    .fee-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      color: inherit;
+      text-decoration: none;
+    }
+    .fee-row:first-child { padding-top: 0; }
+    .fee-row:last-child { padding-bottom: 0; }
+    .fee-row + .fee-row { border-top: 1px solid #EFEBE0; }
+    .fee-info { display: grid; gap: 2px; min-width: 0; }
+    .fee-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.45;
+    }
+    .fee-sub { font-size: 13px; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; }
+    .fee-go { color: var(--green); font-weight: 700; margin-left: 2px; }
+    .fee-price { flex-shrink: 0; text-align: right; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; }
+    .fee-old { font-size: 13px; color: #8C8280; text-decoration: line-through; }
+    .fee-amount {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .fee-row--link { transition: color 0.15s ease; }
+    .fee-row--link:hover .fee-name { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .fee-row--link:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; border-radius: 6px; }
+    .fee-foot {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid #EFEBE0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .fee-foot a { color: var(--green); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .fee-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* lists */
+    .rule-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .rule-list li { font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
+    .rule-list li strong { color: var(--ink); font-weight: 700; }
+
+    /* Box 3 — payment / bank transfer */
+    .bank-box {
+      background: #FFFFFF;
+      border: 1px solid var(--green-line);
+      border-radius: 16px;
+      padding: 16px 16px 18px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04);
+    }
+    .bank-name {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .bank-holder {
+      display: block;
+      margin-top: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+    }
+    .bank-number {
+      margin: 6px 0 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: clamp(22px, 6.4vw, 26px);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      color: var(--green-deep);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      -webkit-user-select: all;
+      user-select: all;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 11px 22px;
+      border: none;
+      border-radius: 999px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .copy-btn:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .copy-btn:active { transform: translateY(0); }
+    .copy-btn:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 2px; }
+    .copy-btn.copied { background: var(--green-deep); }
+    .pay-notes { margin-top: 16px; }
+
+    /* Box 5 — 이용 절차 strip */
+    .proc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+    .proc-step { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; }
+    .proc-step:first-child { padding-top: 0; }
+    .proc-step:last-child { padding-bottom: 0; }
+    .proc-step + .proc-step { border-top: 1px solid #EFEBE0; }
+    .proc-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .proc-body { min-width: 0; }
+    .proc-head {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.45;
+    }
+    .proc-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; }
+    .proc-foot {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid #EFEBE0;
+      text-align: right;
+    }
+    .proc-foot a { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; }
+    .proc-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* CTA */
+    .doc-cta { margin-top: 24px; display: flex; justify-content: center; }
+    .doc-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 360px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      background: var(--green);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .doc-cta a:hover { background: var(--green-deep); transform: translateY(-1px); }
+
+    /* ================= FOOTER (2 editorial lines, same as index.html) ================= */
+    .biz-footer {
+      padding: 16px 20px 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      background: #f5f8f6;
+      border-top: 1px solid #dbe6e0;
+    }
+    .biz-footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+    }
+    .biz-line { margin: 0; }
+    .biz-line strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .biz-line .nw { white-space: nowrap; }
+    .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 700; }
+    .biz-line a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
+    .biz-line a:hover { color: var(--green); }
+
+    /* ================= MOBILE STICKY BAR ================= */
+    .sticky {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+    .sticky-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .sticky-nav a {
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 6px 2px;
+      border-radius: 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .sticky-nav a:hover, .sticky-nav a.on {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .sticky-cta {
+      display: block;
+      width: 100%;
+      background: var(--green);
+      color: #FFFFFF;
+      text-decoration: none;
+      text-align: center;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    /* ================= BREAKPOINTS ================= */
+    @media (min-width: 768px) and (max-width: 959px) {
+      .topnav-inner { padding: 10px 16px; gap: 10px; }
+      .brand-name { display: none; }
+      .nav-links { display: flex; gap: 10px; font-size: 13px; }
+      .nav-cta { padding: 7px 12px; font-size: 13px; }
+    }
+    @media (min-width: 768px) {
+      body { padding-bottom: 36px; }
+      .sticky { display: none; }
+      .hero { padding: 44px 0 34px; }
+      .hero h1 { font-size: 36px; line-height: 1.34; }
+      .thread-divider { height: 28px; }
+      .doc { padding: 16px 0 56px; }
+      .doc-grid { gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+      .box { padding: 26px 24px; }
+      .box--steps { grid-column: 1 / -1; }
+      .proc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .proc-step { padding: 0 18px; }
+      .proc-step:first-child { padding-left: 0; }
+      .proc-step:last-child { padding-right: 0; }
+      .proc-step + .proc-step { border-top: 0; border-left: 1px solid #EFEBE0; }
+      .biz-footer { padding: 13px 20px 14px; }
+      .biz-footer-inner { align-items: flex-start; text-align: left; }
+    }
+    @media (min-width: 960px) {
+      body { padding-bottom: 0; }
+      .topnav-inner { padding: 9px 20px; }
+      .brand img { width: 30px; height: 30px; }
+      .brand-name { font-size: 15.5px; }
+      .nav-links { display: flex; gap: 20px; font-size: 14px; }
+      .nav-cta { padding: 7px 14px; font-size: 13px; }
+      .nav-qr { display: inline-flex; }
+      .hero { padding: 36px 0 32px; }
+      .hub-badge { margin-bottom: 12px; }
+      .hero h1 { font-size: 36px; line-height: 1.32; letter-spacing: -0.03em; }
+      .doc { padding: 22px 0 56px; }
+      .box { padding: 30px 32px; }
+      .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
+    }
+    @media (min-width: 960px) and (max-width: 1080px) {
+      .nav-links { gap: 13px; font-size: 13.5px; }
+    }
+
+    /* ================= 113 상담 안내 — key pill · hero CTA · 초기/본상담 비교 · 참고 ================= */
+    .key-pill {
+      display: inline-block;
+      margin: 16px auto 0;
+      max-width: 100%;
+      padding: 8px 18px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--green-line);
+      color: var(--green-deep);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.45;
+      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+    .hero-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      flex: 1 1 100%; max-width: 320px;
+      padding: 13px 20px; border-radius: 14px;
+      font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3;
+      text-decoration: none; text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .hero-btn--primary { background: var(--green); color: #FFFFFF; box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16); }
+    .hero-btn--primary:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .hero-btn--ghost { background: #FFFFFF; color: var(--green); border: 1px solid var(--green-line); }
+    .hero-btn--ghost:hover { border-color: var(--green); transform: translateY(-1px); }
+
+    .counsel { padding: 10px 0 24px; }
+    .cmp-head { max-width: 720px; margin: 0 auto 18px; text-align: center; }
+    .cmp-eyebrow { font-size: 13px; font-weight: 700; color: var(--pink-deep); letter-spacing: 0.04em; margin-bottom: 6px; }
+    .cmp-head h2 {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.38;
+      color: var(--green-deep); margin: 0;
+    }
+    .cmp-lead { margin: 8px auto 0; max-width: 560px; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
+
+    .cmp-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: stretch; }
+    .cmp-card {
+      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--green-line);
+      border-radius: var(--radius-lg); padding: 22px 20px;
+      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.06);
+    }
+    .cmp-card--first { background: var(--cream-band); border-color: #EDE4D2; }
+    .cmp-top { padding-bottom: 14px; border-bottom: 1px dashed rgba(42, 92, 70, 0.25); }
+    .cmp-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--green-soft); color: var(--green);
+      font-size: 13px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em;
+    }
+    .cmp-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
+    .cmp-title {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3;
+      color: var(--green-deep); margin: 10px 0 0;
+    }
+    .cmp-meta { margin: 6px 0 0; font-size: 15.5px; font-weight: 700; color: var(--green); letter-spacing: -0.01em; }
+    .cmp-meta .vat { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+
+    .cmp-body { display: flex; flex-direction: column; flex: 1 1 auto; gap: 16px; padding-top: 16px; }
+    .cmp-block h4 {
+      display: flex; align-items: center; gap: 8px;
+      margin: 0 0 9px; font-size: 15.5px; font-weight: 700; color: var(--ink);
+      letter-spacing: -0.015em; line-height: 1.45;
+    }
+    .cmp-block h4::before { content: ""; flex-shrink: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
+    .cmp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .cmp-list li { position: relative; padding-left: 13px; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
+    .cmp-list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 5px; height: 5px; border-radius: 50%; background: var(--green); opacity: 0.6; }
+    .cmp-fit { margin-top: auto; padding-top: 16px; border-top: 1px solid #E5DECE; }
+    .cmp-fit p { margin: 0; font-size: 15.5px; color: var(--ink); font-weight: 600; line-height: 1.62; }
+    .cmp-fit .cmp-note { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; line-height: 1.5; }
+
+    .notes { margin-top: 20px; background: #F4F6F4; border: 1px solid #E1E7E3; border-radius: var(--radius-lg); padding: 22px 20px; }
+    .notes-title {
+      display: flex; align-items: center; gap: 10px;
+      margin: 0 0 14px;
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink);
+    }
+    .notes-title::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #9DB5A8; }
+    .notes-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .notes-item { min-width: 0; }
+    .notes-k { display: block; font-size: 15.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.45; }
+    .notes-d { margin: 2px 0 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.55; }
+    .notes-foot {
+      margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #DCE4DF;
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px;
+      font-size: 13px; color: var(--muted); line-height: 1.5;
+    }
+    .notes-foot a { color: var(--green); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .notes-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .back-wrap { margin-top: 24px; text-align: center; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 20px; border-radius: 999px;
+      border: 1px solid var(--green-line); background: #FFFFFF;
+      color: var(--green); font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .back-link:hover { border-color: var(--green); transform: translateY(-1px); }
+
+    @media (min-width: 768px) {
+      .hero-btn { flex: 0 0 auto; max-width: none; padding: 14px 26px; }
+      .counsel { padding: 16px 0 56px; }
+      .cmp-grid { gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cmp-card { padding: 26px 24px; }
+      .notes { padding: 26px 24px; }
+      .notes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+      .notes-item { padding: 0 18px; }
+      .notes-item:first-child { padding-left: 0; }
+      .notes-item:last-child { padding-right: 0; }
+      .notes-item + .notes-item { border-left: 1px solid #DCE4DF; }
+    }
+    @media (min-width: 960px) {
+      .counsel { padding: 22px 0 56px; }
+      .cmp-card { padding: 30px 32px; }
+      .cmp-title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="accent-bar"></div>
+
+  <!-- Top Navigation -->
+  <header class="topnav">
+    <div class="topnav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./logo.png" alt="이음 정서발달연구소 로고" />
+        <span class="brand-name">이음 정서발달연구소</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="./index.html">홈</a>
+        <a href="./price.html">이용 안내</a>
+        <a href="./programs.html" class="active">프로그램</a>
+        <a href="./process.html">진행 방법</a>
+        <a href="./resources.html">양육 자료</a>
+        <a href="./expert.html">전문가 소개</a>
+        <a href="./faq.html">자주 묻는 질문</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-qr" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" title="카카오톡 채널 추가 QR" aria-label="카카오톡 채널 추가 QR">
+          <img src="./kakao_qr.png" alt="" width="600" height="600" />
+        </a>
+        <a href="https://pf.kakao.com/_ZkexmX/friend" class="nav-cta" target="_blank" rel="noopener">카카오톡 문의</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hub-badge"><span class="dot" aria-hidden="true"></span>상담 안내</div>
+          <h1>1:1 온라인 부모상담</h1>
+          <p class="hub-sub">검사 없이도 고민부터 편하게 나눌 수 있습니다. 초기상담과 본상담의 진행 내용을 안내합니다.</p>
+          <p class="key-pill">초기·본상담 동일 · 1회 50분 · 60,000원 (VAT 포함)</p>
+          <div class="hero-actions">
+            <a class="hero-btn hero-btn--primary" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
+            <a class="hero-btn hero-btn--ghost" href="./price.html">이용 안내 보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature thread divider (same as index.html) -->
+    <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path fill="#eef4f0" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
+      <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
+      <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
+    </svg>
+
+    <section class="counsel" aria-labelledby="cmp-title">
+      <div class="container">
+        <div class="cmp-head">
+          <div class="cmp-eyebrow">상담 구성</div>
+          <h2 id="cmp-title">초기상담 vs 본상담</h2>
+          <p class="cmp-lead">초기상담은 첫 만남, 본상담은 이어 가는 상담입니다. 두 상담 모두 1회 50분 · 60,000원 (VAT 포함)으로 같습니다.</p>
+        </div>
+
+        <div class="cmp-grid">
+          <!-- 초기상담 -->
+          <article class="cmp-card cmp-card--first" aria-labelledby="first-title">
+            <div class="cmp-top">
+              <span class="cmp-tag">첫 만남</span>
+              <h3 class="cmp-title" id="first-title">초기상담</h3>
+              <p class="cmp-meta">50분 · 60,000원<span class="vat">(VAT 포함)</span></p>
+            </div>
+            <div class="cmp-body">
+              <div class="cmp-block">
+                <h4>무엇을 하나요?</h4>
+                <ul class="cmp-list">
+                  <li>아이의 평소 모습, 생활 리듬, 요즘 가장 마음에 걸리는 순간을 차근히 듣습니다.</li>
+                  <li>문제의 흐름과 반복되는 장면을 함께 정리합니다.</li>
+                  <li>앞으로 필요한 방향(단회 마무리 · 정기 본상담 · 검사 병행 여부)을 함께 정합니다.</li>
+                </ul>
+              </div>
+              <div class="cmp-block cmp-fit">
+                <h4>이런 분께 맞아요</h4>
+                <p>어디서부터 말해야 할지 막막하거나, 검사 없이 우선 이야기 나눠 보고 싶은 부모님</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- 본상담 -->
+          <article class="cmp-card" aria-labelledby="next-title">
+            <div class="cmp-top">
+              <span class="cmp-tag">이어 가는 상담</span>
+              <h3 class="cmp-title" id="next-title">본상담</h3>
+              <p class="cmp-meta">50분 · 60,000원<span class="vat">(VAT 포함)</span></p>
+            </div>
+            <div class="cmp-body">
+              <div class="cmp-block">
+                <h4>무엇을 하나요?</h4>
+                <ul class="cmp-list">
+                  <li>지난 상담 이후 집에서 시도해 본 변화와 어려웠던 장면을 점검합니다.</li>
+                  <li>아이의 반응에 맞는 구체적인 말과 대응 방법을 함께 다듬습니다.</li>
+                  <li>일상에서 바로 써 볼 작은 실천 1~2가지를 정리합니다.</li>
+                </ul>
+              </div>
+              <div class="cmp-block cmp-fit">
+                <h4>이런 분께 맞아요</h4>
+                <p>꾸준히 양육 패턴을 점검하고 실제 변화까지 이어 가고 싶은 부모님</p>
+                <p class="cmp-note">(5회기 285,000원 · 10회기 540,000원 패키지 선택 가능)</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 진행 흐름 & 참고 사항 -->
+        <section class="notes" aria-labelledby="notes-title">
+          <h2 class="notes-title" id="notes-title">진행 흐름 &amp; 참고 사항</h2>
+          <ul class="notes-grid">
+            <li class="notes-item">
+              <strong class="notes-k">1회만 받아도 OK</strong>
+              <p class="notes-d">초기상담 한 번으로 마무리해도 괜찮습니다. 이어서 받고 싶을 때 본상담으로 진행합니다.</p>
+            </li>
+            <li class="notes-item">
+              <strong class="notes-k">비대면 Zoom</strong>
+              <p class="notes-d">모든 상담은 1:1 Zoom 화상으로 진행합니다.</p>
+            </li>
+            <li class="notes-item">
+              <strong class="notes-k">모든 비용 VAT 포함</strong>
+              <p class="notes-d">표시된 금액은 모두 VAT 포함 금액입니다.</p>
+            </li>
+          </ul>
+          <p class="notes-foot">자세한 절차·결제·환불은 이용 안내에서 확인하세요. <a href="./price.html">이용 안내 →</a></p>
+        </section>
+
+        <div class="back-wrap">
+          <a class="back-link" href="./programs.html">← 프로그램 전체 보기</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="biz-footer">
+    <div class="biz-footer-inner">
+      <p class="biz-line"><strong>이음 정서발달연구소</strong><span class="nw"><span class="sep" aria-hidden="true">·</span>사업자등록번호 142-29-01997</span><span class="nw"><span class="sep" aria-hidden="true">·</span>전화 010-2255-4279</span></p>
+      <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<span class="nw"><span class="sep" aria-hidden="true">·</span><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></span></p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Navigation -->
+  <div class="sticky" aria-label="하단 빠른 이동">
+    <nav class="sticky-nav">
+      <a href="./programs.html" class="on">프로그램</a>
+      <a href="./process.html">진행 방법</a>
+      <a href="./price.html">이용 안내</a>
+      <a href="./expert.html">전문가</a>
+      <a href="./faq.html">질문</a>
+    </nav>
+    <a href="https://pf.kakao.com/_ZkexmX/friend" class="sticky-cta" target="_blank" rel="noopener">카카오톡으로 문의 남기기</a>
+  </div>
+
+</body>
+</html>
