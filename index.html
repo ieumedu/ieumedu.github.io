@@ -133,17 +133,14 @@
       padding: 0 20px;
     }
 
-    /* ================= HERO ================= */
+    /* ================= HERO (centered, calm) ================= */
     .hero {
-      padding: 36px 0 38px;
-      position: relative;
-      overflow: hidden;
+      padding: 60px 0 46px;
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: center;
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
     }
     .hero-badge {
       display: inline-flex;
@@ -156,7 +153,7 @@
       font-size: 13px;
       font-weight: 700;
       letter-spacing: -0.01em;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
     .hero-badge .dot {
       width: 7px;
@@ -168,10 +165,10 @@
       font-family: "Noto Serif KR", "Pretendard", serif;
       font-size: 32px;
       font-weight: 600;
-      line-height: 1.36;
+      line-height: 1.42;
       letter-spacing: -0.025em;
       color: var(--ink);
-      margin: 0 0 18px;
+      margin: 0 0 20px;
     }
     .hero h1 .hl {
       position: relative;
@@ -191,17 +188,17 @@
       z-index: -1;
     }
     .hero-lead {
-      font-size: 16px;
+      font-size: 16.5px;
       color: var(--ink-soft);
       line-height: 1.68;
-      margin: 0 0 24px;
+      margin: 0 auto 30px;
       max-width: 520px;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
-      margin-bottom: 18px;
     }
     .btn-primary {
       display: inline-flex;
@@ -213,7 +210,7 @@
       text-decoration: none;
       font-size: 15.5px;
       font-weight: 700;
-      padding: 14px 24px;
+      padding: 15px 26px;
       border-radius: 14px;
       box-shadow: 0 6px 18px rgba(42, 92, 70, 0.18);
       transition: background 0.15s ease, transform 0.15s ease;
@@ -228,456 +225,102 @@
       text-decoration: none;
       font-size: 15px;
       font-weight: 600;
-      padding: 14px 20px;
+      padding: 15px 22px;
       border-radius: 14px;
       border: 1.5px solid var(--green-line);
       transition: background 0.15s ease;
     }
     .btn-secondary:hover { background: var(--green-soft); }
-    .hero-trust {
-      font-size: 13.5px;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      align-items: center;
-    }
-    .hero-trust span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .hero-trust span::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--pink);
-    }
 
-    /* Hero right editorial summary card */
-    .hero-panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 26px 24px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
+    /* ================= PROGRAM 3-CARD ROW ================= */
+    .programs {
+      padding: 6px 0 56px;
     }
-    .hero-panel::before {
-      content: "";
-      position: absolute;
-      right: -54px;
-      bottom: -54px;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      background: var(--pink-soft);
-      opacity: 0.75;
-      pointer-events: none;
-    }
-    .panel-inner { position: relative; z-index: 1; }
-    .panel-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px dashed var(--line);
-    }
-    .panel-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--pink-deep);
-      letter-spacing: 0.01em;
-    }
-    .panel-pill {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--green);
-      background: var(--green-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .price-main {
-      margin-bottom: 14px;
-    }
-    .price-main .caption {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .price-old {
-      font-size: 16px;
-      color: #9AA29D;
-      text-decoration: line-through;
-    }
-    .price-new {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-    .price-meta {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--pink-deep);
-      background: var(--pink-soft);
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-    .price-row .vat {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-      margin-left: 2px;
-    }
-    .panel-list li .v .vat {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-      margin-left: 0;
-      white-space: nowrap;
-    }
-    .vat-global-note {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-      margin: 8px 0 0;
-    }
-    .panel-list {
-      list-style: none;
-      margin: 16px 0 0;
-      padding: 0;
-      display: grid;
-      gap: 10px;
-    }
-    .panel-list li {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 14.5px;
-      background: var(--bg);
-      padding: 10px 13px;
-      border-radius: 12px;
-    }
-    .panel-list li .k { color: var(--muted); font-size: 13.5px; }
-    .panel-list li .v {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-
-    /* ================= SECTION BASE ================= */
-    section {
-      padding: 42px 0;
-    }
-    .sec-alt {
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .sec-head {
-      margin-bottom: 24px;
-    }
-    .sec-eyebrow {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--pink-deep);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .sec-title {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 24px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.38;
-      margin: 0 0 8px;
-    }
-    .sec-desc {
-      font-size: 15px;
-      color: var(--ink-soft);
-      margin: 0;
-    }
-
-    /* ================= CONCERNS (Empathy grid) ================= */
-    .concern-grid {
+    .program-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    .concern-card {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .concern-card:hover {
-      border-color: var(--green-line);
-      transform: translateY(-2px);
-    }
-    .concern-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: var(--pink-soft);
-      color: var(--pink-deep);
-      font-size: 13px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .concern-card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 0 0 4px;
-      letter-spacing: -0.015em;
-    }
-    .concern-card p {
-      font-size: 14px;
-      color: var(--ink-soft);
-      margin: 0;
-      line-height: 1.55;
-    }
-
-    /* ================= STEPS ================= */
-    .step-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 22px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .step-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--green);
-      background: var(--green-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .step-card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      margin: 0 0 8px;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-    }
-    .step-card p {
-      font-size: 14.5px;
-      color: var(--ink-soft);
-      margin: 0;
-      line-height: 1.6;
-    }
-
-    /* ================= EXPERT PROFILE ================= */
-    .expert-box {
-      background: linear-gradient(135deg, #2A5C46 0%, #214B39 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 28px 24px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .expert-box::after {
-      content: "";
-      position: absolute;
-      right: -70px;
-      top: -70px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: rgba(226, 168, 160, 0.16);
-      pointer-events: none;
-    }
-    .expert-brand {
-      display: flex;
-      align-items: center;
       gap: 16px;
-      position: relative;
-      z-index: 1;
     }
-    .expert-brand img {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
-    }
-    .expert-name {
-      font-size: 21px;
-      font-weight: 700;
-      margin: 0 0 4px;
-      letter-spacing: -0.02em;
-    }
-    .expert-role {
-      font-size: 13.5px;
-      color: #F3D1CC;
-      margin: 0;
-      font-weight: 600;
-    }
-    .expert-body {
-      position: relative;
-      z-index: 1;
-    }
-    .expert-body p {
-      font-size: 15px;
-      line-height: 1.72;
-      color: rgba(255, 255, 255, 0.92);
-      margin: 0 0 16px;
-    }
-    .cred-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 18px;
-    }
-    .cred-chip {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #FFFFFF;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(226, 168, 160, 0.45);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-    .expert-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #F7DCD8;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      border-bottom: 1.5px solid rgba(226, 168, 160, 0.65);
-      padding-bottom: 2px;
-    }
-    .expert-link:hover { color: #FFFFFF; border-color: #FFFFFF; }
-
-    /* ================= QUICK MENU HUB ================= */
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
-    }
-    .hub-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 18px 16px;
-      text-decoration: none;
+    .program-card {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-    }
-    .hub-card:hover {
-      border-color: var(--green);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      text-decoration: none;
       box-shadow: var(--shadow-sm);
-      transform: translateY(-2px);
+      transition: border-color 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
     }
-    .hub-card .title {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--green);
-    }
-    .hub-card .sub {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-    .hub-card.wide { grid-column: span 2; }
-    .hub-card.featured {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      padding: 16px;
-      background: linear-gradient(135deg, #FFFFFF 0%, var(--green-soft) 100%);
+    .program-card:hover {
       border-color: var(--green-line);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
     }
-    .hub-thumb {
+    .program-thumb {
       width: 100%;
       aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 12px;
-      display: block;
+      overflow: hidden;
+      background: var(--green-soft);
     }
-    .hub-featured-body { display: flex; flex-direction: column; gap: 6px; }
-    .hub-tag {
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+    .program-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .program-card:hover .program-thumb img { transform: scale(1.03); }
+    .program-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+    }
+    .program-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .program-badge.free {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .program-badge.price {
+      background: var(--pink-soft);
       color: var(--pink-deep);
     }
-    .hub-card.featured .title { font-size: 19px; color: var(--green-deep); letter-spacing: -0.02em; }
-    .hub-card .vat { font-size: 0.68em; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; margin-left: 3px; }
-    .hub-card.featured .sub { font-size: 13.5px; color: var(--ink-soft); }
-    .hub-go {
-      font-size: 13.5px;
+    .program-title {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 18.5px;
+      font-weight: 600;
+      line-height: 1.44;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0;
+    }
+    .program-link {
+      margin-top: auto;
+      padding-top: 4px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--green);
       white-space: nowrap;
     }
-
-    /* ================= CLOSING CTA ================= */
-    .cta-box {
-      background: var(--pink-soft);
-      border-radius: var(--radius-lg);
-      padding: 34px 24px;
+    .vat-footnote {
+      margin: 18px 0 0;
       text-align: center;
-    }
-    .cta-box h2 {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 23px;
-      font-weight: 600;
-      color: var(--ink);
-      margin: 0 0 10px;
-      letter-spacing: -0.02em;
-    }
-    .cta-box p {
-      font-size: 15px;
-      color: var(--ink-soft);
-      margin: 0 auto 22px;
-      max-width: 480px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: -0.01em;
     }
 
     /* ================= FOOTER ================= */
@@ -742,44 +385,6 @@
       border-radius: 12px;
     }
 
-    /* ================= SUBTLE NEWS STRIP (새싹과단비) ================= */
-    .news-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px 16px;
-      padding: 13px 18px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      font-size: 13.5px;
-      color: var(--ink-soft);
-    }
-    .news-strip-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 10px;
-    }
-    .news-pill {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .news-strip a {
-      color: var(--green);
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .news-strip a:hover { text-decoration: underline; }
-
     /* ================= DESKTOP BREAKPOINT ================= */
     @media (min-width: 768px) and (max-width: 1000px) {
       .topnav-inner { padding: 12px 16px; gap: 10px; }
@@ -791,40 +396,14 @@
       body { padding-bottom: 36px; }
       .nav-links { display: flex; }
       .sticky { display: none; }
-      .hero { padding: 62px 0 64px; }
-      .hero-grid {
-        grid-template-columns: 1.18fr 0.82fr;
-        gap: 44px;
-      }
-      .hero h1 { font-size: 42px; }
-      .hero-lead { font-size: 17px; }
-      section { padding: 64px 0; }
-      .sec-title { font-size: 30px; }
-      .concern-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-      .step-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
-      .expert-box {
-        grid-template-columns: 0.72fr 1.28fr;
-        gap: 36px;
-        padding: 38px 36px;
-      }
-      .expert-brand {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .expert-brand img { width: 92px; height: 92px; }
-      .hub-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
-      .hub-card.wide { grid-column: span 2; }
-      .hub-card.featured {
-        grid-template-columns: 240px 1fr auto;
-        align-items: center;
-        gap: 22px;
-        padding: 18px 22px;
-      }
-      .hub-card.featured .title { font-size: 21px; }
-      .cta-box { padding: 48px 32px; }
-      .cta-box h2 { font-size: 28px; }
-      .panel-list li .v { display: block; white-space: normal; }
-      .panel-list li .v .vat { display: inline; font-size: 11.5px; margin-left: 3px; }
+      .hero { padding: 108px 0 76px; }
+      .hero h1 { font-size: 46px; }
+      .hero-lead { font-size: 18px; }
+      .hero-actions { gap: 12px; }
+      .programs { padding: 0 0 84px; }
+      .program-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+      .program-title { font-size: 19.5px; }
+      .vat-footnote { margin-top: 26px; }
     }
   </style>
 </head>
@@ -854,223 +433,58 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="hero-badge"><span class="dot"></span>1:1 화상 양육코칭 · 부모상담</div>
-            <h1>
-              육아책대로 해도<br />
-              <span class="hl">안 통할 때,</span><br />
-              우리 아이 맞춤 코칭
-            </h1>
-            <p class="hero-lead">
-              <strong>변화는 여기서 시작됩니다.</strong><br />
-              센터까지 이동할 필요 없이, 집에서 편하게 전문가와 1:1로 만나 우리 아이에게 꼭 맞는 현실적인 대응 방법을 찾습니다.
-            </p>
-            <div class="hero-actions">
-              <a href="https://pf.kakao.com/_ZkexmX/friend" class="btn-primary" target="_blank" rel="noopener">카카오톡으로 상담 문의하기</a>
-              <a href="./process.html" class="btn-secondary">진행 방법 보기</a>
-            </div>
-            <div class="hero-trust">
-              <span>비대면 Zoom 화상 전용</span>
-              <span>월~토 09:00~20:00</span>
-              <span>개별 맞춤 양육코칭</span>
-            </div>
-          </div>
-
-          <aside class="hero-panel" aria-label="상담 요약 안내">
-            <div class="panel-inner">
-              <div class="panel-top">
-                <span class="panel-label">PARENT COUNSELING</span>
-                <span class="panel-pill">초기·본상담 동일</span>
-              </div>
-              <div class="price-main">
-                <div class="caption">부모상담 (50분) · 1회 정상가</div>
-                <div class="price-row">
-                  <span class="price-new">60,000원<span class="vat">(VAT 포함)</span></span>
-                </div>
-                <p class="vat-global-note">모든 비용은 VAT 포함 금액입니다.</p>
-              </div>
-              <ul class="panel-list">
-                <li><span class="k">상담 방식</span><span class="v">1:1 비대면 화상</span></li>
-                <li><span class="k">운영 시간</span><span class="v">월~토 09:00 ~ 20:00</span></li>
-                <li><span class="k">예약·변경</span><span class="v">상담 하루 전까지 가능</span></li>
-              </ul>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Concerns / Empathy Section -->
-    <section class="sec-alt">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-eyebrow">When you need us</div>
-          <h2 class="sec-title">이런 고민이 반복되고 계신가요?</h2>
-          <p class="sec-desc">아이의 행동 자체보다 그 뒤에 숨은 마음과 기질, 생활 맥락을 함께 살핍니다.</p>
-        </div>
-        <div class="concern-grid">
-          <div class="concern-card">
-            <div class="concern-num">01</div>
-            <div>
-              <h3>떼쓰기와 감정 폭발</h3>
-              <p>마음대로 안 될 때 소리를 지르거나 때리고 물건을 던져, 어디까지 받아줘야 할지 막막할 때</p>
-            </div>
-          </div>
-          <div class="concern-card">
-            <div class="concern-num">02</div>
-            <div>
-              <h3>훈육과 말투의 균형</h3>
-              <p>달래도 보고 화도 내보지만 결국 같은 상황이 반복돼, 지치고 죄책감이 쌓일 때</p>
-            </div>
-          </div>
-          <div class="concern-card">
-            <div class="concern-num">03</div>
-            <div>
-              <h3>등원 거부와 분리 불안</h3>
-              <p>아침마다 떨어지지 않으려 하거나, 새로운 환경·낯선 상황에 유독 긴장하고 위축될 때</p>
-            </div>
-          </div>
-          <div class="concern-card">
-            <div class="concern-num">04</div>
-            <div>
-              <h3>또래 관계와 사회성</h3>
-              <p>친구들과 자꾸 다투거나 혼자 노는 시간이 길어져, 어떻게 도와줘야 할지 궁금할 때</p>
-            </div>
+        <div class="hero-inner">
+          <div class="hero-badge"><span class="dot"></span>1:1 화상 양육코칭 · 부모상담</div>
+          <h1>
+            육아책대로 해도<br />
+            <span class="hl">안 통할 때,</span><br />
+            우리 아이 맞춤 코칭
+          </h1>
+          <p class="hero-lead">변화는 여기서 시작됩니다.</p>
+          <div class="hero-actions">
+            <a href="https://pf.kakao.com/_ZkexmX/friend" class="btn-primary" target="_blank" rel="noopener">카카오톡으로 상담 문의하기</a>
+            <a href="./programs.html" class="btn-secondary">프로그램 보기</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- How It Works -->
-    <section>
+    <!-- Program 3-Card Row -->
+    <section class="programs" aria-label="프로그램">
       <div class="container">
-        <div class="sec-head">
-          <div class="sec-eyebrow">How it works</div>
-          <h2 class="sec-title">부담 없이 시작하는 3단계</h2>
-          <p class="sec-desc">복잡한 절차 없이 카카오톡 문의 한 번으로 일정 조율부터 상담까지 이어집니다.</p>
-        </div>
-        <div class="step-grid">
-          <div class="step-card">
-            <span class="step-tag">STEP 01</span>
-            <h3>카카오톡 문의</h3>
-            <p>성함, 연락처, 자녀 연령·성별, 고민 내용을 편하게 남겨 주세요. 확인 후 순차적으로 답장을 드립니다.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-tag">STEP 02</span>
-            <h3>일정 확정 및 안내</h3>
-            <p>원하시는 시간대를 맞춰 상담 일정을 확정하고, 계좌이체 확인 후 Zoom 화상 접속 링크를 보내 드립니다.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-tag">STEP 03</span>
-            <h3>1:1 화상 양육코칭</h3>
-            <p>부모상담 50분 동안 아이의 정서와 행동을 함께 읽고, 가정에서 바로 적용할 대응법을 정리합니다.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Expert Section -->
-    <section style="padding-top: 8px;">
-      <div class="container">
-        <div class="expert-box">
-          <div class="expert-brand">
-            <img src="./logo.png" alt="이음 정서발달연구소" />
-            <div>
-              <h2 class="expert-name">이지선 대표</h2>
-              <p class="expert-role">이음 정서발달연구소</p>
+        <div class="program-grid">
+          <a class="program-card" href="https://www.xn--vb0b95ij3kspcfxd.org/child/index.do" target="_blank" rel="noopener">
+            <div class="program-thumb">
+              <img src="./saessak_v7.png" alt="영유아 발달지원 플랫폼, 새싹과단비" width="800" height="600" loading="lazy" />
             </div>
-          </div>
-          <div class="expert-body">
-            <p>
-              수많은 아이와 부모님을 현장에서 만나며, 정답처럼 보이는 육아법보다 ‘우리 아이와 부모의 현재에 맞는 방법’이 훨씬 중요하다는 것을 배웠습니다. 따뜻한 이해와 객관적인 시선으로 가정의 하루가 한결 편안해지도록 함께합니다.
-            </p>
-            <div class="cred-chips">
-              <span class="cred-chip">놀이치료사</span>
-              <span class="cred-chip">플로어타임치료사</span>
-              <span class="cred-chip">삼성아동행동전문가</span>
-              <span class="cred-chip">교원4대분야 정서심리강사</span>
+            <div class="program-body">
+              <span class="program-badge free">무료</span>
+              <h2 class="program-title">영유아 발달지원 플랫폼, 새싹과단비</h2>
+              <span class="program-link">새싹과단비 보기 →</span>
             </div>
-            <a href="./expert.html" class="expert-link">전문가 소개 자세히 보기 →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quick Hub Links -->
-    <section style="padding-top: 8px;">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-eyebrow">Information</div>
-          <h2 class="sec-title">필요한 안내만 바로 확인하세요</h2>
-        </div>
-        <div class="hub-grid">
-          <a href="./parenting.html" class="hub-card featured">
-            <img class="hub-thumb" src="./parenting_v4.png" alt="나의 양육 스타일, 나는 어떤 부모일까?" />
-            <span class="hub-featured-body">
-              <span class="hub-tag">PROGRAM · 양육태도검사 + 부모상담</span>
-              <span class="title">나의 양육 스타일, 나는 어떤 부모일까? · 55,000원<span class="vat">(VAT 포함)</span></span>
-              <span class="sub">PAT-2 부모양육태도검사 + 온라인 부모상담 30분 + 결과보고서 · 부부 2인 60분 80,000원 (VAT 포함)</span>
-            </span>
-            <span class="hub-go">자세히 보기 →</span>
           </a>
-          <a href="./temperament.html" class="hub-card featured">
-            <img class="hub-thumb" src="./gunghap_v3.png" alt="‘우리 아이와 나’ 기질 궁합" />
-            <span class="hub-featured-body">
-              <span class="hub-tag">PROGRAM · 기질 + 양육상담</span>
-              <span class="title">‘우리 아이와 나’ 기질 궁합 · 80,000원<span class="vat">(VAT 포함)</span></span>
-              <span class="sub">TCI 기질검사(아이+부모) + 온라인 부모상담 60분 + 해석보고서</span>
-            </span>
-            <span class="hub-go">자세히 보기 →</span>
+          <a class="program-card" href="./parenting.html">
+            <div class="program-thumb">
+              <img src="./parenting_v4.png" alt="나의 양육 스타일, 나는 어떤 부모일까?" width="800" height="600" loading="lazy" />
+            </div>
+            <div class="program-body">
+              <span class="program-badge price">55,000원 (VAT 포함)</span>
+              <h2 class="program-title">나의 양육 스타일, 나는 어떤 부모일까?</h2>
+              <span class="program-link">자세히 보기 →</span>
+            </div>
           </a>
-          <a href="./programs.html" class="hub-card">
-            <span class="title">프로그램</span>
-            <span class="sub">상담·검사+상담·코칭·강의 한눈에 보기</span>
-          </a>
-          <a href="./process.html" class="hub-card">
-            <span class="title">진행 방법</span>
-            <span class="sub">문의부터 화상 상담까지 순서와 준비 안내</span>
-          </a>
-          <a href="./price.html" class="hub-card">
-            <span class="title">시간·비용</span>
-            <span class="sub">부모상담·패키지·환불 기준</span>
-          </a>
-          <a href="./faq.html" class="hub-card">
-            <span class="title">자주 묻는 질문</span>
-            <span class="sub">화상 진행·예약 변경 등 궁금한 점</span>
-          </a>
-          <a href="./expert.html" class="hub-card">
-            <span class="title">전문가 소개</span>
-            <span class="sub">자격·경력과 이음의 상담 철학</span>
-          </a>
-          <a href="./location.html" class="hub-card">
-            <span class="title">위치 안내</span>
-            <span class="sub">송도GTX센트럴빌딩 7층 707호 (상담은 비대면 화상 전용입니다)</span>
+          <a class="program-card" href="./temperament.html">
+            <div class="program-thumb">
+              <img src="./gunghap_v3.png" alt="‘우리 아이와 나’ 기질 궁합" width="800" height="600" loading="lazy" />
+            </div>
+            <div class="program-body">
+              <span class="program-badge price">80,000원 (VAT 포함)</span>
+              <h2 class="program-title">‘우리 아이와 나’ 기질 궁합</h2>
+              <span class="program-link">자세히 보기 →</span>
+            </div>
           </a>
         </div>
-      </div>
-    </section>
-
-    <!-- Closing CTA -->
-    <section style="padding-top: 8px; padding-bottom: 52px;">
-      <div class="container">
-        <div class="cta-box">
-          <h2>혼자 고민하지 않으셔도 괜찮습니다</h2>
-          <p>자녀 연령과 요즘 가장 마음에 걸리는 순간 하나만 적어 보내 주셔도 충분합니다. 편하게 카카오톡으로 남겨 주세요.</p>
-          <a href="https://pf.kakao.com/_ZkexmX/friend" class="btn-primary" target="_blank" rel="noopener">카카오톡 1:1 문의 남기기</a>
-        </div>
-      </div>
-    </section>
-    <!-- Subtle News Strip (bottom) -->
-    <section style="padding-top: 0; padding-bottom: 44px;">
-      <div class="container">
-        <div class="news-strip" aria-label="소식 안내">
-          <div class="news-strip-left">
-            <span class="news-pill">소식</span>
-            <span>삼성복지재단 × 육아정책연구소 무료 영유아 플랫폼 <strong>‘새싹과단비’</strong> (12개월~만 5세)</span>
-          </div>
-          <a href="https://www.xn--vb0b95ij3kspcfxd.org/child/index.do" target="_blank" rel="noopener">구경하기 →</a>
-        </div>
+        <p class="vat-footnote">모든 비용은 VAT 포함 금액입니다.</p>
       </div>
     </section>
   </main>
