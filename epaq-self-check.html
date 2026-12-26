@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex, nofollow" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>부모 양육신념 자기점검 — EPAQ</title>
+<title>EPAQ 부모 양육신념 자기점검 (24문항·3~5분) — 이음 정서발달연구소</title>
+<meta name="description" content="스탠퍼드대 연구진이 공개한 EPAQ(CC BY 4.0)로 내 양육신념을 돌아보세요. 24문항·약 3~5분, 애정과 애착·초기 학습·규칙과 존중 세 영역, 정답·등급 없음. 이음 정서발달연구소." />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,6 +48,8 @@
   }
   body {
     padding: 0 0 calc(72px + env(safe-area-inset-bottom));
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 0; }
   .screen { display: none; }
@@ -337,7 +340,7 @@
   .scale-row {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 6px;
+    gap: 4px;
   }
   .scale-btn {
     appearance: none;
@@ -345,6 +348,7 @@
     background: var(--bg);
     color: var(--ink);
     border-radius: 12px;
+    min-width: 44px;
     min-height: 46px;
     font-size: 15px;
     font-weight: 600;
@@ -362,7 +366,7 @@
   .scale-hint {
     display: flex;
     justify-content: space-between;
-    font-size: 11.5px;
+    font-size: 12px;
     color: var(--muted);
     margin-top: 7px;
     padding: 0 2px;
@@ -445,7 +449,7 @@
   .meter-axis {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 12px;
     color: var(--muted);
     margin-top: 4px;
   }
@@ -602,7 +606,8 @@
     font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
-    padding: 4px 0;
+    padding: 10px 12px;
+    min-height: 44px;
     font-family: inherit;
   }
 
@@ -662,6 +667,15 @@
     .site-footer { background: #131815; border-top-color: #2E3832; color: #A6B2AB; }
     .site-footer .biz-line strong { color: #D8E2DC; }
   }
+  /* ================= 124 audit fix: 결과 화면 하단 문의 버튼 ================= */
+  .cta-wrap { margin: 18px 0 4px; text-align: center; }
+  .cta-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 52px; padding: 14px 20px; border-radius: 14px;
+    background: var(--green); color: #FFFFFF; font-size: 15.5px; font-weight: 700;
+    text-decoration: none; text-align: center;
+  }
+  .cta-btn:hover { background: var(--green-hover); }
 </style>
 <style id="ieum-nav-drop-style">
   /* ==== 프로그램▾ 드롭다운 (전 페이지 공유) ==== */
@@ -707,8 +721,25 @@
     .nav-drop-btn.dark-safe.active, .nav-drop-wrap.open .nav-drop-btn.dark-safe { color: #7FBFA0; }
   }
 </style>
+  <!-- 124 audit fix: 공통 대비 보정 CSS -->
+  <link rel="stylesheet" href="./fix-2026-12.css" />
+  <!-- 2026-12 SEO · 공유 메타 -->
+  <link rel="canonical" href="https://ieumedu.co.kr/epaq-self-check.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="이음 정서발달연구소" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="EPAQ 부모 양육신념 자기점검 (24문항·3~5분) — 이음 정서발달연구소" />
+  <meta property="og:description" content="스탠퍼드대 연구진이 공개한 EPAQ(CC BY 4.0)로 내 양육신념을 돌아보세요. 24문항·약 3~5분, 애정과 애착·초기 학습·규칙과 존중 세 영역, 정답·등급 없음. 이음 정서발달연구소." />
+  <meta property="og:url" content="https://ieumedu.co.kr/epaq-self-check.html" />
+  <meta property="og:image" content="https://ieumedu.co.kr/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
 <div class="site-accent"></div>
 <header class="site-topnav">
   <div class="site-topnav-inner">
@@ -740,7 +771,7 @@
     </div>
   </div>
 </header>
-<div class="wrap">
+<div class="wrap" id="main" tabindex="-1">
   <div class="brand-line">
     <span class="brand-dot" aria-hidden="true"></span>
     <span>이음 정서발달연구소 · 자기점검</span>
@@ -886,6 +917,11 @@
         <button type="button" class="mini-btn" id="reset-no">취소</button>
         <button type="button" class="mini-btn primary" id="reset-yes">다시 하기</button>
       </div>
+    </div>
+
+    <!-- 124 audit fix: 결과 화면 하단 문의 버튼 -->
+    <div class="cta-wrap">
+      <a class="cta-btn" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">결과가 궁금하면 카카오톡으로 문의하기</a>
     </div>
   </section>
 

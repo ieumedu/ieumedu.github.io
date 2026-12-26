@@ -683,8 +683,25 @@
     .nav-drop-btn.dark-safe.active, .nav-drop-wrap.open .nav-drop-btn.dark-safe { color: #7FBFA0; }
   }
 </style>
+  <!-- 124 audit fix: 공통 대비 보정 CSS -->
+  <link rel="stylesheet" href="./fix-2026-12.css" />
+  <!-- 2026-12 SEO · 공유 메타 -->
+  <link rel="canonical" href="https://ieumedu.co.kr/temperament.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="이음 정서발달연구소" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="이음 정서발달연구소 · ‘우리 아이와 나’ 기질 궁합" />
+  <meta property="og:description" content="‘우리 아이와 나’ 기질 궁합 — TCI 기질검사(아이+부모) + 온라인 부모상담 60분 + 해석보고서. 80,000원 (VAT 포함). 이음 정서발달연구소." />
+  <meta property="og:url" content="https://ieumedu.co.kr/temperament.html" />
+  <meta property="og:image" content="https://ieumedu.co.kr/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
   <div class="accent-bar"></div>
 
   <!-- Top Navigation -->
@@ -698,10 +715,10 @@
         <a href="./index.html">홈</a>
         <a href="./price.html">이용 안내</a>
         <div class="nav-drop-wrap">
-          <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="nav-program-menu" aria-haspopup="true">프로그램<span class="nav-caret" aria-hidden="true">▾</span></button>
+          <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="nav-program-menu" aria-haspopup="true" aria-current="true">프로그램<span class="nav-caret" aria-hidden="true">▾</span></button>
           <div class="nav-drop" id="nav-program-menu" aria-label="프로그램">
             <a href="./counseling.html">부모상담</a>
-            <a href="./test-programs.html">검사 및 해석</a>
+            <a href="./test-programs.html" class="active" aria-current="true">검사 및 해석</a>
             <a href="./free-check.html">자가점검</a>
           </div>
         </div>
@@ -719,7 +736,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Hero -->
     <section class="hero">
       <div class="container">
@@ -882,7 +899,7 @@
   <div class="sticky" aria-label="하단 빠른 이동">
     <nav class="sticky-nav">
       <a href="./programs.html" class="on">프로그램</a>
-      <a href="./process.html">진행 방법</a>
+      <a href="./resources.html">양육 자료</a>
       <a href="./price.html">이용 안내</a>
       <a href="./expert.html">전문가</a>
       <a href="./faq.html">질문</a>

@@ -4,8 +4,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>이음 정서발달연구소 · 프로그램</title>
-  <meta name="description" content="이음 정서발달연구소 프로그램 안내 — 01 맞춤형 부모상담(단회기 집중 60,000원 · 3회기 심화 180,000원 · 8회기 부모·아이 상호작용 코칭 준비 중 450,000원), 02 검사 기반 부모상담(‘나는 어떤 부모일까?’ 55,000원, ‘우리 아이와 나’ 기질 궁합 80,000원, 발달에 딱 맞는 양육 방식은? 80,000원), 03 자가점검. 모든 비용 VAT 포함." />
+  <title>프로그램 전체 보기 | 맞춤형·검사 기반 부모상담 — 이음 정서발달연구소</title>
+  <meta name="description" content="이음 정서발달연구소의 모든 프로그램 — 단회기·3회기 부모상담, 8회기 상호작용 코칭(준비 중), PAT-2·TCI·K-CDI 검사 기반 부모상담, 부모 자가점검을 한눈에." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,7 +21,7 @@
       --green-line: #CFE0D7;
       --pink: #E2A8A0;
       --pink-soft: #F8EAE7;
-      --pink-deep: #A65E54;
+      --pink-deep: #8E4A41;
       --ink: #1F2924;
       --ink-soft: #4B5751;
       --muted: #6C7771;
@@ -782,6 +782,11 @@
       .tier-link-title { font-size: 19px; }
       .selfcheck-row { padding: 18px 24px; }
     }
+    /* ================= 124 audit fix: 검사 카드 전체 클릭 · 문단 항목 분리 ================= */
+    .prog-card--link { cursor: pointer; }
+    .prog-card--link:hover .prog-cta { background: var(--green-deep); }
+    .prog-meta { display: block; margin-top: 4px; font-size: 13px; color: #55605A; line-height: 1.55; }
+    .prog-card--link .prog-btn { pointer-events: none; }
   </style>
 <style id="ieum-nav-drop-style">
   /* ==== 프로그램▾ 드롭다운 (전 페이지 공유) ==== */
@@ -827,8 +832,25 @@
     .nav-drop-btn.dark-safe.active, .nav-drop-wrap.open .nav-drop-btn.dark-safe { color: #7FBFA0; }
   }
 </style>
+  <!-- 124 audit fix: 공통 대비 보정 CSS -->
+  <link rel="stylesheet" href="./fix-2026-12.css" />
+  <!-- 2026-12 SEO · 공유 메타 -->
+  <link rel="canonical" href="https://ieumedu.co.kr/programs.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="이음 정서발달연구소" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="프로그램 전체 보기 | 맞춤형·검사 기반 부모상담 — 이음 정서발달연구소" />
+  <meta property="og:description" content="이음 정서발달연구소의 모든 프로그램 — 단회기·3회기 부모상담, 8회기 상호작용 코칭(준비 중), PAT-2·TCI·K-CDI 검사 기반 부모상담, 부모 자가점검을 한눈에." />
+  <meta property="og:url" content="https://ieumedu.co.kr/programs.html" />
+  <meta property="og:image" content="https://ieumedu.co.kr/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
   <div class="accent-bar"></div>
 
   <!-- Top Navigation -->
@@ -842,7 +864,7 @@
         <a href="./index.html">홈</a>
         <a href="./price.html">이용 안내</a>
         <div class="nav-drop-wrap">
-          <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="nav-program-menu" aria-haspopup="true">프로그램<span class="nav-caret" aria-hidden="true">▾</span></button>
+          <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="nav-program-menu" aria-haspopup="true" aria-current="true">프로그램<span class="nav-caret" aria-hidden="true">▾</span></button>
           <div class="nav-drop" id="nav-program-menu" aria-label="프로그램">
             <a href="./counseling.html">부모상담</a>
             <a href="./test-programs.html">검사 및 해석</a>
@@ -863,7 +885,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="page-head">
       <div class="container">
         <div class="sec-eyebrow">Programs</div>
@@ -919,7 +941,7 @@
           <div class="prog-list">
 
             <!-- 2-1. 양육태도검사 + 부모상담 -->
-            <article class="prog-card featured">
+            <a class="prog-card prog-card--link featured" href="./test-programs.html#parenting" aria-label="나의 양육 스타일, 나는 어떤 부모일까? 자세히 보기">
               <div class="prog-media">
                 <img src="./parenting_v4.png" alt="나의 양육 스타일, 나는 어떤 부모일까? — 양육태도검사 + 부모상담 30분" />
               </div>
@@ -931,17 +953,17 @@
                   <span class="vat">(VAT 포함)</span>
                   <span class="note">부부 2인 80,000원</span>
                 </div>
-                <p class="prog-desc">PAT-2 부모양육태도검사 + 온라인 부모상담 30분 + 결과보고서<br />대상: 영유아 · 초등학생 부모 (1인 또는 부부 2인)<br />43문항 · 약 20분</p>
+                <p class="prog-desc">PAT-2 부모양육태도검사 + 온라인 부모상담 30분 + 결과보고서<span class="prog-meta">대상: 영유아 · 초등학생 부모 (1인 또는 부부 2인)</span><span class="prog-meta">43문항 · 약 20분</span></p>
                 <ul class="prog-points">
                   <li>8가지 양육 태도로 나의 말과 행동 습관을 한눈에 봅니다.</li>
                   <li>결과보고서 PDF를 보내 드립니다.</li>
                 </ul>
-                <a href="./test-programs.html#parenting" class="prog-btn">자세히 보기 →</a>
+                <span class="prog-btn prog-cta" aria-hidden="true">자세히 보기 →</span>
               </div>
-            </article>
+            </a>
 
             <!-- 2-2. 기질 궁합 -->
-            <article class="prog-card featured">
+            <a class="prog-card prog-card--link featured" href="./test-programs.html#temperament" aria-label="‘우리 아이와 나’ 기질 궁합 자세히 보기">
               <div class="prog-media">
                 <img src="./gunghap_v3.png" alt="‘우리 아이와 나’ 기질 궁합 — 우리 아이와 나, 기질 궁합은? TCI 검사 + 부모상담 60분" />
               </div>
@@ -952,17 +974,17 @@
                   <span class="now">80,000원</span>
                   <span class="vat">(VAT 포함)</span>
                 </div>
-                <p class="prog-desc">아이를 키우는 게 왜 힘든지 궁금하신가요? 부모에게도, 아이에게도 타고난 기질이 있습니다. 서로를 알면 관계가 달라집니다.<br />대상: 12개월 이상 영유아 · 초등학생과 부모 1인<br />TCI 기질검사(아이+부모) + 온라인 부모상담 60분 + 해석보고서 (만 3세 미만 STS 6요인 기질검사)</p>
+                <p class="prog-desc">아이를 키우는 게 왜 힘든지 궁금하신가요? 부모에게도, 아이에게도 타고난 기질이 있습니다. 서로를 알면 관계가 달라집니다.<span class="prog-meta">대상: 12개월 이상 영유아 · 초등학생과 부모 1인</span><span class="prog-meta">TCI 기질검사(아이+부모) + 온라인 부모상담 60분 + 해석보고서 (만 3세 미만 STS 6요인 기질검사)</span></p>
                 <ul class="prog-points">
                   <li>아이와 부모의 기질을 함께 검사해 궁합을 읽습니다.</li>
                   <li>상담 후 해석보고서 PDF 2부를 보내 드립니다.</li>
                 </ul>
-                <a href="./test-programs.html#temperament" class="prog-btn">자세히 보기 →</a>
+                <span class="prog-btn prog-cta" aria-hidden="true">자세히 보기 →</span>
               </div>
-            </article>
+            </a>
 
             <!-- 2-3. 발달검사 + 양육태도검사 + 부모상담 -->
-            <article class="prog-card featured">
+            <a class="prog-card prog-card--link featured" href="./test-programs.html#development" aria-label="발달에 딱 맞는 양육 방식은? 자세히 보기">
               <div class="prog-media">
                 <img src="./development_v4.png" alt="발달에 딱 맞는 양육 방식은? — 발달검사 + 양육태도검사 + 부모상담 60분" />
               </div>
@@ -973,14 +995,14 @@
                   <span class="now">80,000원</span>
                   <span class="vat">(VAT 포함)</span>
                 </div>
-                <p class="prog-desc">K-CDI 아동발달검사 + PAT-2 부모양육태도검사 2판 + 온라인 부모상담 60분 + 결과보고서 PDF 2부<br />대상: 영유아 (만 15개월 ~ 6세)와 부모 1인<br />K-CDI 아동발달검사(부모용 · 300문항, 약 30~40분) · PAT-2 부모양육태도검사 2판(43문항, 약 20분) · 만 15개월 미만 영아는 K-CDI infant 영아발달검사로 진행 가능</p>
+                <p class="prog-desc">K-CDI 아동발달검사 + PAT-2 부모양육태도검사 2판 + 온라인 부모상담 60분 + 결과보고서 PDF 2부<span class="prog-meta">대상: 영유아 (만 15개월 ~ 6세)와 부모 1인</span><span class="prog-meta">K-CDI 아동발달검사(부모용 · 300문항, 약 30~40분) · PAT-2 부모양육태도검사 2판(43문항, 약 20분) · 만 15개월 미만 영아는 K-CDI infant 영아발달검사로 진행 가능</span></p>
                 <ul class="prog-points">
                   <li>우리 아이의 발달 속도와 그에 맞는 상호작용 방법을, 양육태도 분석으로 맞춤 컨설팅합니다.</li>
                   <li>온라인 검사 코드 2건을 보낸 뒤 1:1 Zoom 온라인 부모상담 60분, 상담 후 결과보고서 PDF 2부를 보내 드립니다.</li>
                 </ul>
-                <a href="./test-programs.html#development" class="prog-btn">자세히 보기 →</a>
+                <span class="prog-btn prog-cta" aria-hidden="true">자세히 보기 →</span>
               </div>
-            </article>
+            </a>
 
           </div>
           <p class="tier-foot"><a href="./test-programs.html">검사 기반 부모상담 전체 보기 →</a></p>
@@ -1028,8 +1050,8 @@
   <!-- Mobile Sticky Bottom Navigation -->
   <div class="sticky" aria-label="하단 빠른 이동">
     <nav class="sticky-nav">
-      <a href="./programs.html" class="on">프로그램</a>
-      <a href="./process.html">진행 방법</a>
+      <a href="./programs.html" class="on" aria-current="page">프로그램</a>
+      <a href="./resources.html">양육 자료</a>
       <a href="./price.html">이용 안내</a>
       <a href="./expert.html">전문가</a>
       <a href="./faq.html">질문</a>

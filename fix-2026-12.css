@@ -1,0 +1,76 @@
+/* ============================================================
+   이음 정서발달연구소 — 2026-12-27 홍보팀 점검 지시서 공통 보정
+   (대비 보정 · 작은 글씨 12px+ · 터치 영역 44px · 본문 바로가기)
+   전 페이지 <head> 끝에서 마지막으로 불러 각 페이지 스타일을 덮어씁니다.
+   ============================================================ */
+:root {
+  --muted-strong: #5B6660;   /* 흰 바탕 5.98:1 · #F5F8F6 5.59:1 · #F7F2E6 5.35:1 */
+  --pink-deep: #8E4A41;      /* '준비 중' 배지 등 4.12:1 → 5.59:1 */
+  --rose: #A04B42;           /* 양육 자료 배지·칼럼 기호 4.22:1 → 5.87:1 */
+}
+
+/* 1) 푸터 (전 페이지) — 4.35:1 → 5.59:1 (counseling 3.09 → 5.67) */
+.biz-footer, .biz-line, .biz-line strong, .biz-line a, .footer-guide { color: var(--muted-strong); }
+.biz-line .sep { color: #93A39B; }
+.site-footer, .site-footer .biz-line, .site-footer .biz-line strong, .site-footer .biz-line a { color: var(--muted-strong); }
+.site-footer .sep { color: #93A39B; }
+
+/* 2) 보조 회색 글씨 (베이지/아이보리 바탕 포함) */
+.hub-footnote, .row-sub, .strip-sub { color: var(--muted-strong); }
+
+/* 3) '준비 중' 배지 · 홈 행 화살표 */
+.row-pill { color: #8E4A41; font-size: 12px; padding: 3px 9px; }
+.row-arrow { color: #6F9382; }
+
+/* 4) 검사 카드 대비 */
+.pcard--rose { --accent: #A04B42; }
+.spec-sub { color: #55605A; }
+.page-note { color: #5B6660; }
+.vat-global-note, .pillar-sub, .selfcheck-row-sub { color: #5B6660; }
+
+/* 5) 이용 안내 · 양육 자료 · 전문가 */
+.day--off { color: #5B6660; }
+.doc-grid { align-items: start; }
+.hub-pill--rose { background: #A04B42; }
+.cred-item, .cert-list li { min-width: 0; padding: 12px 8px; font-size: 13.5px; line-height: 1.35; word-break: keep-all; }
+
+/* 6) 작은 글씨 12px 이상 (장식 ▾ 제외) */
+.sticky-nav a { min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 7px 2px; font-size: 12px; }
+.step-n { width: 18px; height: 18px; font-size: 12px; line-height: 1; }
+.chip-num { font-size: 12px; }
+.flow-badge { font-size: 12px; }
+.chip-tail { font-size: 12px; }
+
+/* 7) 터치 영역 44px */
+.nav-cta, .site-nav-cta { min-height: 44px; }
+.copy-btn { min-height: 44px; }
+@media (max-width: 767px) {
+  .nav-cta, .site-nav-cta { padding: 10px 14px; font-size: 13.5px; }
+  /* 하단 고정바가 44px 터치영역으로 높아진 만큼 본문 아래 여백 확보 */
+  body { padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
+}
+
+/* 8) 본문 바로가기 링크 */
+.skip {
+  position: absolute; left: -9999px; top: 0; z-index: 100000;
+  padding: 10px 16px; background: #234937; color: #FFFFFF;
+  font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 0 0 10px 0;
+}
+.skip:focus { left: 0; }
+#main:focus { outline: none; }
+
+/* 9) 키보드 초점 표시 */
+a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offset: 2px; }
+
+/* 10) 검사 카드 사진 따라오기(데스크톱 900px+) — 사진 아래 빈 공간 완화 */
+@media (min-width: 900px) {
+  .pcard { align-items: start; }
+  .pcard-media { position: sticky; top: 80px; }
+}
+
+/* epaq-self-check.html 다크 모드 규칙 보호 */
+@media (prefers-color-scheme: dark) {
+  .site-footer, .site-footer .biz-line, .site-footer .biz-line a { color: #A6B2AB; }
+  .site-footer .biz-line strong { color: #D8E2DC; }
+  .site-footer .sep { color: #b3c0b9; }
+}

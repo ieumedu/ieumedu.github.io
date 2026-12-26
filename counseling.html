@@ -4,8 +4,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>부모상담 · 이음 정서발달연구소</title>
-  <meta name="description" content="이음 정서발달연구소 부모상담 — 단회기 집중상담(50분, 60,000원), 3회기 심화상담(180,000원), 8회기 상호작용 코칭(450,000원·준비 중). 모든 비용은 VAT 포함 금액입니다." />
+  <title>맞춤형 부모상담 | 단회기·3회기·8회기 양육코칭 — 이음 정서발달연구소</title>
+  <meta name="description" content="떼쓰기·등원 거부처럼 반복되는 양육 고민을 50분 1:1 Zoom 부모상담으로 정리합니다. 단회기 집중 부모상담 60,000원, 3회기 심화 180,000원, 8회기 상호작용 코칭(준비 중). 송도 이음 정서발달연구소." />
   <style>
     @font-face {
       font-family: "NanumSquareRound";
@@ -26,7 +26,7 @@
       --sep: #DFC3C7;
       --ink: #222624;
       --ink-soft: #58605C;
-      --muted: #8A908C;
+      --muted: #5B6660;            /* 3.26:1 → 5.98:1 (124 대비 보정) */
       --green: #234937;
       --green-deep: #1B3A2C;
       --card-line: #E5DADC;
@@ -145,9 +145,9 @@
     }
     .hero h1 {
       margin: 0;
-      font-size: 23px;
+      font-size: clamp(26px, 2.4vw, 32px);   /* 23 → 26~32px (124: 카드 제목 21px의 1.3배 이상) */
       font-weight: 800;
-      line-height: 1.3;
+      line-height: 1.25;
       letter-spacing: -0.02em;
       color: var(--ink);
       white-space: nowrap;
@@ -378,6 +378,18 @@
     @media (max-width: 359px) {
       .brand-name { display: none; }
     }
+    /* ================= 124 audit fix: 본문 하단 문의 버튼 + 모바일 h1 ================= */
+    @media (max-width: 720px) {
+      .hero h1 { font-size: 24px; white-space: normal; }
+    }
+    .cta-wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px 34px; text-align: center; }
+    .cta-note { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--ink-soft); line-height: 1.5; }
+    .cta-btn {
+      display: inline-block; min-width: 320px; padding: 16px 28px; border-radius: 14px;
+      background: #234937; color: #FFFFFF; font-size: 15.5px; font-weight: 800; text-decoration: none;
+    }
+    .cta-btn:hover { background: #1B3A2C; }
+    @media (max-width: 420px) { .cta-btn { display: block; min-width: 0; width: 100%; } }
   </style>
 <style id="ieum-nav-drop-style">
   /* ==== 프로그램▾ 드롭다운 (전 페이지 공유) ==== */
@@ -423,8 +435,25 @@
     .nav-drop-btn.dark-safe.active, .nav-drop-wrap.open .nav-drop-btn.dark-safe { color: #7FBFA0; }
   }
 </style>
+  <!-- 124 audit fix: 공통 대비 보정 CSS -->
+  <link rel="stylesheet" href="./fix-2026-12.css" />
+  <!-- 2026-12 SEO · 공유 메타 -->
+  <link rel="canonical" href="https://ieumedu.co.kr/counseling.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="이음 정서발달연구소" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="맞춤형 부모상담 | 단회기·3회기·8회기 양육코칭 — 이음 정서발달연구소" />
+  <meta property="og:description" content="떼쓰기·등원 거부처럼 반복되는 양육 고민을 50분 1:1 Zoom 부모상담으로 정리합니다. 단회기 집중 부모상담 60,000원, 3회기 심화 180,000원, 8회기 상호작용 코칭(준비 중). 송도 이음 정서발달연구소." />
+  <meta property="og:url" content="https://ieumedu.co.kr/counseling.html" />
+  <meta property="og:image" content="https://ieumedu.co.kr/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
   <header class="topnav">
     <div class="topnav-inner">
       <a href="./index.html" class="brand">
@@ -453,7 +482,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Slim hero (~97px) -->
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-inner">
@@ -563,6 +592,12 @@
 
       </div>
     </section>
+
+    <!-- 124 audit fix: 본문 하단 1:1 문의 버튼 (지시서 3-2 ③) -->
+    <div class="cta-wrap">
+      <p class="cta-note">어떤 상담이 맞을지 고민되시면, 아이 연령과 요즘 마음에 걸리는 순간을 남겨 주세요.</p>
+      <a class="cta-btn" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 1:1 문의 남기기</a>
+    </div>
   </main>
 
   <footer class="biz-footer">
@@ -579,7 +614,7 @@
   <div class="sticky" aria-label="하단 빠른 이동">
     <nav class="sticky-nav">
       <a href="./programs.html" class="on">프로그램</a>
-      <a href="./process.html">진행 방법</a>
+      <a href="./resources.html">양육 자료</a>
       <a href="./price.html">이용 안내</a>
       <a href="./expert.html">전문가</a>
       <a href="./faq.html">질문</a>

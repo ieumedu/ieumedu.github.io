@@ -4,8 +4,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>이음 정서발달연구소 · 1:1 아동 양육코칭·부모상담</title>
-  <meta name="description" content="아이의 행동, 어디서부터 살펴볼까요? 이음 정서발달연구소 — 맞춤형 부모상담과 검사 기반 부모상담, 부모가 직접 해 보는 자가점검. 놀이치료사·플로어타임치료사·삼성아동행동전문가 이지선 대표." />
+  <title>이음 정서발달연구소 | 송도 비대면 부모상담·양육코칭</title>
+  <meta name="description" content="아이의 행동, 어디서부터 살펴볼까요? 인천 송도 이음 정서발달연구소 — 놀이치료사 이지선 대표와 1:1 Zoom 부모상담(60,000원~), PAT-2·TCI·K-CDI 검사 기반 부모상담, 부모 자가점검. 모든 비용 VAT 포함." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -521,7 +521,7 @@
       display: block;
       overflow: hidden;
       aspect-ratio: 16 / 9;
-      background: #2b4437;
+      background: #2E4A3B;
       text-decoration: none;
       color: inherit;
     }
@@ -531,8 +531,10 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      transition: transform 0.35s ease;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.35s ease;
     }
+    .panel-banner img.is-loaded { opacity: 1; }
     .hub-panel:hover .panel-banner img { transform: scale(1.02); }
     .panel-banner::before {
       content: "";
@@ -547,6 +549,7 @@
     .panel-banner--apricot::before {
       background: linear-gradient(90deg, rgba(250, 229, 206, 0.58) 0%, rgba(250, 229, 206, 0.34) 42%, rgba(250, 229, 206, 0) 60%);
     }
+    .panel-banner--apricot { background: #F6E3CE; }  /* 로딩 중에도 #1E4433 글씨 8.7:1 */
     .panel-overlay {
       position: absolute;
       z-index: 2;
@@ -577,7 +580,7 @@
     .panel-banner--apricot .panel-sub { color: #473B31; }
     .panel-sub {
       display: block;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       line-height: 1.45;
       letter-spacing: -0.01em;
@@ -799,8 +802,145 @@
     .nav-drop-btn.dark-safe.active, .nav-drop-wrap.open .nav-drop-btn.dark-safe { color: #7FBFA0; }
   }
 </style>
+  <!-- 124 audit fix: 공통 대비 보정 CSS -->
+  <link rel="stylesheet" href="./fix-2026-12.css" />
+  <!-- 2026-12 SEO · 공유 메타 -->
+  <link rel="canonical" href="https://ieumedu.co.kr/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="이음 정서발달연구소" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="이음 정서발달연구소 | 송도 비대면 부모상담·양육코칭" />
+  <meta property="og:description" content="아이의 행동, 어디서부터 살펴볼까요? 인천 송도 이음 정서발달연구소 — 놀이치료사 이지선 대표와 1:1 Zoom 부모상담(60,000원~), PAT-2·TCI·K-CDI 검사 기반 부모상담, 부모 자가점검. 모든 비용 VAT 포함." />
+  <meta property="og:url" content="https://ieumedu.co.kr/" />
+  <meta property="og:image" content="https://ieumedu.co.kr/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://ieumedu.co.kr/#organization",
+  "name": "이음 정서발달연구소",
+  "url": "https://ieumedu.co.kr/",
+  "logo": "https://ieumedu.co.kr/logo.png",
+  "image": "https://ieumedu.co.kr/hero_custom_green.png",
+  "description": "인천 연수구(송도) 이음 정서발달연구소 — 놀이치료사·플로어타임치료사 이지선 대표가 1:1 비대면(Zoom) 부모상담과 검사 기반 부모상담(PAT-2·TCI·K-CDI)을 진행합니다. 아이의 발달과 기질, 마음을 살피고 가정에서 해 볼 방법을 함께 찾습니다.",
+  "telephone": "+82-10-2255-4279",
+  "founder": {
+    "@type": "Person",
+    "name": "이지선",
+    "jobTitle": "대표",
+    "knowsAbout": [
+      "놀이치료",
+      "플로어타임(FloorTime)",
+      "부모상담",
+      "양육코칭",
+      "아동 발달 평가"
+    ]
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)",
+    "addressLocality": "연수구",
+    "addressRegion": "인천광역시",
+    "addressCountry": "KR"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "대한민국"
+  },
+  "availableLanguage": "ko",
+  "currenciesAccepted": "KRW",
+  "paymentAccepted": "계좌이체",
+  "priceRange": "55,000원~180,000원",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "09:00",
+      "closes": "20:00"
+    }
+  ],
+  "sameAs": [
+    "https://pf.kakao.com/_ZkexmX"
+  ],
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "name": "사업자등록번호",
+      "value": "142-29-01997"
+    }
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "이음 정서발달연구소 프로그램",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": "단회기 집중 부모상담 (50분)",
+        "description": "사전질문지·ABC 행동관찰 → 50분 온라인 부모상담",
+        "price": "60000",
+        "priceCurrency": "KRW",
+        "url": "https://ieumedu.co.kr/counseling.html#single"
+      },
+      {
+        "@type": "Offer",
+        "name": "3회기 심화 부모상담",
+        "description": "아이 기질검사 + 부모 1인 양육태도검사 포함, 3회기",
+        "price": "180000",
+        "priceCurrency": "KRW",
+        "url": "https://ieumedu.co.kr/counseling.html#deep"
+      },
+      {
+        "@type": "Offer",
+        "name": "8회기 부모·아이 상호작용 코칭 (준비 중)",
+        "description": "놀이·상호작용 코칭 8회기 — 오픈 준비 중",
+        "price": "450000",
+        "priceCurrency": "KRW",
+        "url": "https://ieumedu.co.kr/counseling.html#coaching"
+      },
+      {
+        "@type": "Offer",
+        "name": "PAT-2 부모양육태도검사 + 부모상담 (1인 30분)",
+        "description": "나는 어떤 부모일까? — 1인 55,000원 · 부부 2인 80,000원",
+        "price": "55000",
+        "priceCurrency": "KRW",
+        "url": "https://ieumedu.co.kr/test-programs.html#parenting"
+      },
+      {
+        "@type": "Offer",
+        "name": "TCI 기질검사(부모+아이) + 부모상담 60분",
+        "description": "우리 아이와 나 기질 궁합 — 만 3세 미만은 STS 6요인",
+        "price": "80000",
+        "priceCurrency": "KRW",
+        "url": "https://ieumedu.co.kr/test-programs.html#temperament"
+      },
+      {
+        "@type": "Offer",
+        "name": "K-CDI 아동발달검사 + PAT-2 양육태도검사 + 부모상담 60분",
+        "description": "발달에 딱 맞는 양육 방식은? — 만 15개월~6세",
+        "price": "80000",
+        "priceCurrency": "KRW",
+        "url": "https://ieumedu.co.kr/test-programs.html#development"
+      }
+    ]
+  }
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
   <div class="accent-bar"></div>
 
   <!-- Top Navigation -->
@@ -811,7 +951,7 @@
         <span class="brand-name">이음 정서발달연구소</span>
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="./index.html" class="active">홈</a>
+        <a href="./index.html" class="active" aria-current="page">홈</a>
         <a href="./price.html">이용 안내</a>
         <div class="nav-drop-wrap">
           <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-program-menu" aria-haspopup="true">프로그램<span class="nav-caret" aria-hidden="true">▾</span></button>
@@ -835,14 +975,14 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Hero Section (114 compact editorial band) -->
     <section class="hero hero--v114">
       <div class="container">
         <div class="hero-inner">
-          <div class="hero-badge"><span class="dot" aria-hidden="true"></span>이지선 대표와 함께하는 1:1 온라인 부모상담</div>
+          <div class="hero-badge"><span class="dot" aria-hidden="true"></span>영유아 발달·양육상담 전문기관</div>
           <h1>아이의 행동, 어디서부터 살펴볼까요?</h1>
-          <p class="hero-sub">아이의 발달과 기질, 마음을 살피며 우리 집에서 해 볼 방법을 함께 찾습니다.</p>
+          <p class="hero-sub">아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
         </div>
       </div>
     </section>
@@ -854,7 +994,7 @@
           <!-- LEFT Panel — 맞춤형 부모상담 -->
           <article class="hub-panel">
             <a class="panel-banner panel-banner--green" href="./counseling.html" aria-label="맞춤형 부모상담 자세히 보기">
-              <img src="./hero_custom_green.png" alt="나무 미니어처 집과 체크리스트 클립보드, 펜이 놓인 초록 배경" width="1344" height="756" />
+              <img src="./hero_custom_green.webp" alt="나무 미니어처 집과 체크리스트 클립보드, 펜이 놓인 초록 배경" width="1344" height="756" decoding="async" fetchpriority="high" />
               <span class="panel-overlay">
                 <h2 class="panel-title">맞춤형 부모상담</h2>
                 <span class="panel-sub">집에서 반복되는 행동, 어떻게 도울지 고민될 때</span>
@@ -888,7 +1028,7 @@
           <!-- RIGHT Panel — 검사 기반 부모상담 -->
           <article class="hub-panel">
             <a class="panel-banner panel-banner--apricot" href="./test-programs.html" aria-label="검사 기반 부모상담 보기">
-              <img src="./hero_test_apricot.png" alt="안경과 초록 스카프를 한 곰인형과 화분 새싹이 놓인 살구빛 배경" width="1344" height="756" />
+              <img src="./hero_test_apricot.webp" alt="안경과 초록 스카프를 한 곰인형과 화분 새싹이 놓인 살구빛 배경" width="1344" height="756" decoding="async" fetchpriority="high" />
               <span class="panel-overlay">
                 <h2 class="panel-title">검사 기반 부모상담</h2>
                 <span class="panel-sub">아이의 기질과 발달, 나의 양육 태도가 궁금할 때</span>
@@ -948,7 +1088,7 @@
   <div class="sticky" aria-label="하단 빠른 이동">
     <nav class="sticky-nav">
       <a href="./programs.html">프로그램</a>
-      <a href="./process.html">진행 방법</a>
+      <a href="./resources.html">양육 자료</a>
       <a href="./price.html">이용 안내</a>
       <a href="./expert.html">전문가</a>
       <a href="./faq.html">질문</a>
@@ -1028,7 +1168,7 @@
   /* ── 옵션 ─────────────────────────────────────────────── */
   var IEUM_INTRO_CONFIG = {
     src: "ieumedu-intro-v16-airy-thread.mp4", // index.html 과 같은 폴더 기준 (경로가 다르면 여기만 수정)
-    oncePerSession: false,           // 홈을 누를 때마다 인트로를 다시 보여줌
+    oncePerSession: true,            // 세션당 1회만 재생 (124: 매 방문 재생 → 세션 1회)
     fadeMs: 650,                     // 오버레이가 사라지는 시간 (style 의 transition 650ms 와 맞춤)
     showControlsAfterMs: 400,        // "건너뛰기 →" · "음소거" 버튼이 나타나기까지의 시간
     startTimeoutMs: 4000,            // 이 시간 안에 재생이 시작되지 않으면 인트로를 닫음
@@ -1299,6 +1439,17 @@
     if (!e.target.closest || !e.target.closest(".nav-drop-wrap")) closeAll(null);
   });
 })();
+</script>
+<noscript><style>.panel-banner img { opacity: 1 !important; }</style></noscript>
+<script>
+/* 124: 대표 사진 로딩 완료 시 부드럽게 표시 */
+document.querySelectorAll('.panel-banner img').forEach(function (img) {
+  if (img.complete) { img.classList.add('is-loaded'); }
+  else {
+    img.addEventListener('load', function () { img.classList.add('is-loaded'); });
+    img.addEventListener('error', function () { img.classList.add('is-loaded'); });
+  }
+});
 </script>
 </body>
 </html>

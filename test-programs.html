@@ -4,8 +4,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>검사 기반 부모상담 · 이음 정서발달연구소</title>
-  <meta name="description" content="이음 정서발달연구소 검사 기반 부모상담 — ‘나는 어떤 부모일까?’(PAT-2 부모양육태도검사, 1인 30분 / 부부 2인 60분), ‘우리 아이와 나’ 기질 궁합(TCI 기질검사 부모+아이, 만 3세 미만 STS 6요인, 60분), 발달에 딱 맞는 양육 방식은?(K-CDI 아동발달검사 + PAT-2 부모양육태도검사, 60분). 모든 비용은 VAT 포함 금액입니다." />
+  <title>검사 기반 부모상담 | PAT-2·TCI 기질검사·K-CDI 발달검사 — 이음 정서발달연구소</title>
+  <meta name="description" content="송도 비대면 TCI 기질검사, PAT-2 부모양육태도검사, K-CDI 아동발달검사로 아이의 기질·발달과 나의 양육 태도를 살펴봅니다. 1인 55,000원~, 60분 온라인 부모상담과 결과보고서 PDF 포함. VAT 포함." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -178,7 +178,7 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
     .jump-chips a:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .chip-num { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; flex-shrink: 0; }
+    .chip-num { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; flex-shrink: 0; }
     .chip-tail { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--green); white-space: nowrap; flex-shrink: 0; }
 
     /* Signature thread divider (same SVG as index.html) */
@@ -299,19 +299,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 15px;
-      height: 15px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: var(--accent);
       color: #FFFFFF;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       flex-shrink: 0;
     }
 
     .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
     .flow li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 9px; align-items: start; }
-    .flow-badge { display: inline-block; text-align: center; padding: 2px 6px; border-radius: 999px; background: var(--accent); color: #FFFFFF; font-size: 11.5px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+    .flow-badge { display: inline-block; text-align: center; padding: 2px 6px; border-radius: 999px; background: var(--accent); color: #FFFFFF; font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
     .flow-k { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; line-height: 1.45; }
     .flow-d { margin: 1px 0 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
 
@@ -333,7 +333,7 @@
       transition: background 0.15s ease, transform 0.15s ease;
     }
     .pcard-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
-    .pcard--rose { --accent: #BA6258; --accent-deep: #8C3E36; --accent-soft: #FCEEEB; --accent-line: #EBD3CD; --accent-tint: #FDF6F4; border-color: #EBD3CD; }
+    .pcard--rose { --accent: #A04B42; --accent-deep: #8C3E36; --accent-soft: #FCEEEB; --accent-line: #EBD3CD; --accent-tint: #FDF6F4; border-color: #EBD3CD; }
     .pcard--rose .pcard-title { color: var(--ink); }
     .pcard--rose .pcard-cta { background: #FFFFFF; color: #8C3E36; border: 1.5px solid #D99A90; box-shadow: none; }
     .pcard--rose .pcard-cta:hover { background: #FCEEEB; border-color: #BA6258; }
@@ -383,7 +383,7 @@
       .nav-links { display: flex; gap: 10px; font-size: 13px; }
       .nav-cta { padding: 7px 12px; font-size: 13px; }
       .jump-chips a { padding: 7px 10px; font-size: 12px; gap: 5px; }
-      .chip-tail { font-size: 11.5px; }
+      .chip-tail { font-size: 12px; }
     }
     @media (min-width: 768px) {
       body { padding-bottom: 36px; }
@@ -429,7 +429,7 @@
     }
 
     :root {
-      --accent: #A8643D;
+      --accent: #A04B42;
       --accent-deep: #7C4527;
       --accent-soft: #FBF0E4;
       --accent-line: #EFDCC5;
@@ -483,8 +483,25 @@
     .nav-drop-btn.dark-safe.active, .nav-drop-wrap.open .nav-drop-btn.dark-safe { color: #7FBFA0; }
   }
 </style>
+  <!-- 124 audit fix: 공통 대비 보정 CSS -->
+  <link rel="stylesheet" href="./fix-2026-12.css" />
+  <!-- 2026-12 SEO · 공유 메타 -->
+  <link rel="canonical" href="https://ieumedu.co.kr/test-programs.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="이음 정서발달연구소" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="검사 기반 부모상담 | PAT-2·TCI 기질검사·K-CDI 발달검사 — 이음 정서발달연구소" />
+  <meta property="og:description" content="송도 비대면 TCI 기질검사, PAT-2 부모양육태도검사, K-CDI 아동발달검사로 아이의 기질·발달과 나의 양육 태도를 살펴봅니다. 1인 55,000원~, 60분 온라인 부모상담과 결과보고서 PDF 포함. VAT 포함." />
+  <meta property="og:url" content="https://ieumedu.co.kr/test-programs.html" />
+  <meta property="og:image" content="https://ieumedu.co.kr/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
 </head>
 <body>
+<a class="skip" href="#main">본문 바로가기</a>
   <div class="accent-bar"></div>
 
   <header class="topnav">
@@ -518,7 +535,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Compact mint hero (~190px) -->
     <section class="hero hero--compact">
       <div class="container">
@@ -734,7 +751,7 @@
   <div class="sticky" aria-label="하단 빠른 이동">
     <nav class="sticky-nav">
       <a href="./programs.html" class="on">프로그램</a>
-      <a href="./process.html">진행 방법</a>
+      <a href="./resources.html">양육 자료</a>
       <a href="./price.html">이용 안내</a>
       <a href="./expert.html">전문가</a>
       <a href="./faq.html">질문</a>
