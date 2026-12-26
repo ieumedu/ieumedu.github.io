@@ -4,8 +4,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>이음 정서발달연구소 · 상담 시간 및 비용</title>
-  <meta name="description" content="이음 정서발달연구소 상담 시간 및 비용 — 부모상담 50분 60,000원, 양육태도검사+부모상담 55,000원, 기질 궁합 80,000원, 발달검사+양육태도검사+부모상담 60분 80,000원, 패키지 할인. 모든 비용 VAT 포함." />
+  <title>이용 안내 · 이음 정서발달연구소</title>
+  <meta name="description" content="이음 정서발달연구소 이용 안내 — 상담 시간, 전체 비용표(부모상담 50분 60,000원, 5회기 패키지 285,000원, 10회기 패키지 540,000원, 양육태도·기질·발달 프로그램), 이용 절차, 계좌이체, 예약 변경·환불 기준. 모든 비용 VAT 포함." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -204,30 +204,30 @@
       height: 24px;
     }
 
-    /* ================= DOC CARDS ================= */
+    /* ================= INFO BOXES (clean 2×2 + 이용 절차 strip) ================= */
     .doc { padding: 10px 0 20px; }
-    .doc-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .doc-card {
-      display: block;
+    .doc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .box {
+      display: flex;
+      flex-direction: column;
       background: var(--surface);
       border: 1px solid #ECE6D8;
       border-radius: var(--radius-lg);
-      padding: 24px 22px;
-      text-decoration: none;
+      padding: 22px 20px;
       color: inherit;
       box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.05);
     }
-    .doc-card--cream { background: var(--cream-band); border-color: #EDE4D2; }
-    .doc-card--blush { background: var(--blush-band); border-color: #F1DDD8; }
-    .doc-card--soft { background: #F4F6F4; border-color: #E1E7E3; box-shadow: none; }
-    .doc-card--pay { background: var(--cream-band); border-color: #EDE4D2; }
-    .doc-card--pay .doc-title { color: var(--green-deep); }
-    a.doc-card { transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
-    a.doc-card:hover { border-color: var(--green-line); box-shadow: var(--shadow-md); transform: translateY(-2px); }
-    .doc-title {
+    .box--cream { background: var(--cream-band); border-color: #EDE4D2; }
+    .box--fees { background: var(--surface); border-color: #ECE6D8; }
+    .box--pay { background: var(--cream-band); border-color: #EDE4D2; }
+    .box--refund { background: #F4F6F4; border-color: #E1E7E3; box-shadow: none; }
+    .box--steps { background: var(--surface); border-color: #ECE6D8; }
+
+    .box-title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 0 10px;
       font-family: "Noto Serif KR", "Pretendard", serif;
       font-size: 22px;
       font-weight: 600;
@@ -236,7 +236,7 @@
       color: var(--ink);
       margin: 0 0 16px;
     }
-    .doc-title::before {
+    .box-title::before {
       content: "";
       flex-shrink: 0;
       width: 8px;
@@ -244,12 +244,20 @@
       border-radius: 50%;
       background: var(--pink);
     }
-    .doc-card--cream .doc-title { color: var(--green-deep); }
-    .doc-card--blush .doc-title { color: var(--rose-deep); }
-    .doc-card--blush .doc-title::before { background: var(--rose); }
-    .doc-card--soft .doc-title::before { background: #9DB5A8; }
+    .box--cream .box-title, .box--fees .box-title, .box--pay .box-title, .box--steps .box-title { color: var(--green-deep); }
+    .box--refund .box-title::before { background: #9DB5A8; }
+    .box-vat {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
 
-    .doc-main {
+    /* Box 1 — 상담 시간 */
+    .time-body { display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto; }
+    .time-main {
       margin: 0;
       font-size: 22px;
       font-weight: 700;
@@ -257,64 +265,74 @@
       letter-spacing: -0.02em;
       color: var(--green);
     }
-    .price-vat {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-      margin-left: 4px;
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    .time-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px dashed rgba(42, 92, 70, 0.22);
+      display: grid;
+      gap: 6px;
     }
-    .vat-lead {
-      margin: 0 0 16px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-    }
-    .doc-main .go { color: var(--green); font-weight: 700; }
-    .doc-sub { margin: 8px 0 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
-    .doc-meta { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .time-list li { font-size: 15.5px; color: var(--ink-soft); line-height: 1.55; }
 
-    /* steps */
-    .steps { display: grid; }
-    .step { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; }
-    .step:first-child { padding-top: 2px; }
-    .step + .step { border-top: 1px solid rgba(42, 92, 70, 0.12); }
-    .step:last-child { padding-bottom: 0; }
-    .step-num {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
+    /* Box 2 — 전체 비용표 */
+    .fee-table { display: grid; }
+    .fee-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin-top: 1px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      color: inherit;
+      text-decoration: none;
     }
-    .step-body strong { display: block; font-size: 15.5px; font-weight: 700; color: var(--ink); margin-bottom: 2px; letter-spacing: -0.01em; }
-    .step-body span { display: block; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
-
-    /* info rows */
-    .info-rows { display: grid; }
-    .info-row { display: flex; gap: 12px; padding: 12px 0; align-items: baseline; }
-    .info-row:first-child { padding-top: 2px; }
-    .info-row + .info-row { border-top: 1px solid rgba(186, 98, 88, 0.18); }
-    .info-row:last-child { padding-bottom: 0; }
-    .info-key { flex-shrink: 0; width: 78px; font-size: 13px; font-weight: 700; color: var(--rose-deep); letter-spacing: -0.01em; }
-    .info-val { font-size: 15.5px; color: var(--ink); line-height: 1.6; }
+    .fee-row:first-child { padding-top: 0; }
+    .fee-row:last-child { padding-bottom: 0; }
+    .fee-row + .fee-row { border-top: 1px solid #EFEBE0; }
+    .fee-info { display: grid; gap: 2px; min-width: 0; }
+    .fee-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.45;
+    }
+    .fee-sub { font-size: 13px; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; }
+    .fee-go { color: var(--green); font-weight: 700; margin-left: 2px; }
+    .fee-price { flex-shrink: 0; text-align: right; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; }
+    .fee-old { font-size: 13px; color: #8C8280; text-decoration: line-through; }
+    .fee-amount {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .fee-row--link { transition: color 0.15s ease; }
+    .fee-row--link:hover .fee-name { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .fee-row--link:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; border-radius: 6px; }
+    .fee-foot {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid #EFEBE0;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .fee-foot a { color: var(--green); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .fee-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* lists */
-    .tip-list, .rule-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .tip-list li, .rule-list li { font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
+    .rule-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .rule-list li { font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
     .rule-list li strong { color: var(--ink); font-weight: 700; }
 
-    /* payment / bank transfer */
+    /* Box 3 — payment / bank transfer */
     .bank-box {
       background: #FFFFFF;
       border: 1px solid var(--green-line);
@@ -383,75 +401,44 @@
     .copy-btn.copied { background: var(--green-deep); }
     .pay-notes { margin-top: 16px; }
 
-    /* discount rows */
-    .disc-list { display: grid; }
-    .disc-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; }
-    .disc-row:first-child { padding-top: 2px; }
-    .disc-row + .disc-row { border-top: 1px solid rgba(186, 98, 88, 0.18); }
-    .disc-row:last-child { padding-bottom: 0; }
-    .disc-name { font-size: 15.5px; font-weight: 600; color: var(--ink); }
-    .disc-note { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
-    .disc-price { text-align: right; white-space: nowrap; }
-    .disc-old { font-size: 13px; color: #8C8280; text-decoration: line-through; margin-right: 6px; }
-    .disc-new { font-size: 22px; font-weight: 700; color: var(--green); letter-spacing: -0.02em; }
-
-    /* faq */
-    .faq-list { display: grid; }
-    .faq-item { padding: 16px 0; }
-    .faq-item:first-child { padding-top: 2px; }
-    .faq-item + .faq-item { border-top: 1px solid rgba(42, 92, 70, 0.14); }
-    .faq-item:last-child { padding-bottom: 0; }
-    .faq-q { font-size: 15.5px; font-weight: 700; color: var(--green-deep); line-height: 1.55; letter-spacing: -0.01em; margin: 0 0 6px; }
-    .faq-a { font-size: 15.5px; color: var(--ink-soft); line-height: 1.65; margin: 0; }
-    .faq-a a { color: var(--green); font-weight: 700; text-decoration: underline; }
-
-    /* expert */
-    .expert-bio { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.75; }
-    .cred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .cred-item {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(186, 98, 88, 0.16);
-      border-radius: 12px;
-      padding: 12px 10px;
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--ink);
-      text-align: center;
-      line-height: 1.45;
-    }
-
-    /* location */
-    .addr-main { font-size: 22px; font-weight: 700; color: var(--green); letter-spacing: -0.02em; line-height: 1.45; }
-    .addr-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
-    .map-wrap {
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid #ECE6D8;
-      background: #FFFFFF;
-      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.05);
-      max-width: 640px;
-      margin: 0 auto;
-    }
-    .map-wrap img { display: block; width: 100%; height: auto; }
-    .map-link {
+    /* Box 5 — 이용 절차 strip */
+    .proc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
+    .proc-step { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; }
+    .proc-step:first-child { padding-top: 0; }
+    .proc-step:last-child { padding-bottom: 0; }
+    .proc-step + .proc-step { border-top: 1px solid #EFEBE0; }
+    .proc-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      max-width: 320px;
-      margin: 0 auto;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: var(--blush-band);
-      border: 1.5px solid #D99A90;
-      color: var(--rose-deep);
-      text-decoration: none;
+      margin-top: 1px;
+    }
+    .proc-body { min-width: 0; }
+    .proc-head {
+      margin: 0;
       font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      transition: background 0.15s ease;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.45;
     }
-    .map-link:hover { background: #FBEAE6; }
+    .proc-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; }
+    .proc-foot {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid #EFEBE0;
+      text-align: right;
+    }
+    .proc-foot a { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; }
+    .proc-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* CTA */
     .doc-cta { margin-top: 24px; display: flex; justify-content: center; }
@@ -565,10 +552,14 @@
       .hero h1 { font-size: 36px; line-height: 1.34; }
       .thread-divider { height: 28px; }
       .doc { padding: 16px 0 56px; }
-      .doc-stack { gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
-      .doc-card { padding: 30px 32px; }
-      .cred-grid { grid-template-columns: repeat(4, 1fr); }
-      .info-key { width: 96px; }
+      .doc-grid { gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+      .box { padding: 26px 24px; }
+      .box--steps { grid-column: 1 / -1; }
+      .proc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .proc-step { padding: 0 18px; }
+      .proc-step:first-child { padding-left: 0; }
+      .proc-step:last-child { padding-right: 0; }
+      .proc-step + .proc-step { border-top: 0; border-left: 1px solid #EFEBE0; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
@@ -584,6 +575,7 @@
       .hub-badge { margin-bottom: 12px; }
       .hero h1 { font-size: 36px; line-height: 1.32; letter-spacing: -0.03em; }
       .doc { padding: 22px 0 56px; }
+      .box { padding: 30px 32px; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
     @media (min-width: 960px) and (max-width: 1080px) {
@@ -603,9 +595,9 @@
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="./index.html">홈</a>
+        <a href="./price.html" class="active">이용 안내</a>
         <a href="./programs.html">프로그램</a>
         <a href="./process.html">진행 방법</a>
-        <a href="./price.html" class="active">시간·비용</a>
         <a href="./resources.html">양육 자료</a>
         <a href="./expert.html">전문가 소개</a>
         <a href="./faq.html">자주 묻는 질문</a>
@@ -624,8 +616,8 @@
     <section class="hero">
       <div class="container">
         <div class="hero-inner">
-          <div class="hub-badge"><span class="dot" aria-hidden="true"></span>시간·비용</div>
-          <h1>상담 시간 및 비용</h1>
+          <div class="hub-badge"><span class="dot" aria-hidden="true"></span>이용 안내</div>
+          <h1>이용 안내</h1>
           <p class="hub-sub">상담 시간·비용과 계좌이체, 변경·환불 기준을 한눈에 안내합니다.</p>
         </div>
       </div>
@@ -638,62 +630,74 @@
       <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
     </svg>
 
-    <section class="doc" aria-label="시간·비용">
+    <section class="doc" aria-label="이용 안내">
       <div class="container">
-        <p class="vat-lead">모든 비용은 VAT 포함 금액입니다.</p>
-        <div class="doc-stack">
-          <section class="doc-card doc-card--cream">
-            <h2 class="doc-title">상담 시간</h2>
-            <p class="doc-main">월~토 09:00 ~ 20:00 / 1회 50분</p>
-            <p class="doc-meta">일요일 휴무 · 비대면 화상상담</p>
-          </section>
-
-          <section class="doc-card doc-card--cream">
-            <h2 class="doc-title">부모상담 (50분)</h2>
-            <p class="doc-main">60,000원<span class="price-vat">(VAT 포함)</span></p>
-            <p class="doc-meta">초기·본상담 동일 · 1회 정상가</p>
-          </section>
-
-          <a class="doc-card doc-card--cream" href="./parenting.html">
-            <h2 class="doc-title">양육태도검사 + 부모상담</h2>
-            <p class="doc-main">나의 양육 스타일, 나는 어떤 부모일까? · 55,000원<span class="price-vat">(VAT 포함)</span> <span class="go">→</span></p>
-            <p class="doc-sub">PAT-2 부모양육태도검사 + 온라인 부모상담 30분 + 결과보고서 · 부부 2인 60분 80,000원 (VAT 포함)</p>
-          </a>
-
-          <a class="doc-card doc-card--cream" href="./temperament.html">
-            <h2 class="doc-title">기질 + 양육상담</h2>
-            <p class="doc-main">‘우리 아이와 나’ 기질 궁합 · 80,000원<span class="price-vat">(VAT 포함)</span> <span class="go">→</span></p>
-            <p class="doc-sub">TCI 기질검사(아이+부모) + 온라인 부모상담 60분 + 해석보고서 · 대상 12개월 이상 영유아·초등학생과 부모 1인 (만 3세 미만 STS 6요인)</p>
-          </a>
-
-          <a class="doc-card doc-card--cream" href="./development.html">
-            <h2 class="doc-title">발달검사 + 양육태도검사 + 부모상담 60분</h2>
-            <p class="doc-main">발달에 딱 맞는 양육 방식은? · 80,000원<span class="price-vat">(VAT 포함)</span> <span class="go">→</span></p>
-            <p class="doc-sub">K-CDI 아동발달검사 + PAT-2 부모양육태도검사 2판 + 온라인 부모상담 60분 + 결과보고서 PDF 2부 · 대상 영유아 (만 15개월 ~ 6세)와 부모 1인 (만 15개월 미만은 K-CDI infant)</p>
-          </a>
-
-          <section class="doc-card doc-card--blush">
-            <h2 class="doc-title">패키지 할인 안내<span class="price-vat">(VAT 포함)</span></h2>
-            <div class="disc-list">
-              <div class="disc-row">
-                <div class="disc-name">5회기 패키지<span class="disc-note">5% 할인</span></div>
-                <div class="disc-price">
-                  <span class="disc-old">300,000원</span>
-                  <span class="disc-new">285,000원</span>
-                </div>
-              </div>
-              <div class="disc-row">
-                <div class="disc-name">10회기 패키지<span class="disc-note">10% 할인</span></div>
-                <div class="disc-price">
-                  <span class="disc-old">600,000원</span>
-                  <span class="disc-new">540,000원</span>
-                </div>
-              </div>
+        <div class="doc-grid">
+          <!-- Box 1 — 상담 시간 -->
+          <section class="box box--cream" aria-labelledby="time-title">
+            <h2 class="box-title" id="time-title">상담 시간</h2>
+            <div class="time-body">
+              <p class="time-main">월~토 09:00 ~ 20:00</p>
+              <ul class="time-list">
+                <li>1회 50분 (검사+상담은 30분/60분)</li>
+                <li>일요일 휴무 · 비대면 Zoom 화상상담</li>
+              </ul>
             </div>
           </section>
 
-          <section class="doc-card doc-card--pay" aria-labelledby="pay-title">
-            <h2 class="doc-title" id="pay-title">결제 안내 · 계좌이체</h2>
+          <!-- Box 2 — 전체 비용표 (VAT 포함) -->
+          <section class="box box--fees" aria-labelledby="fees-title">
+            <h2 class="box-title" id="fees-title">전체 비용표<span class="box-vat">(VAT 포함)</span></h2>
+            <div class="fee-table">
+              <div class="fee-row">
+                <div class="fee-info">
+                  <span class="fee-name">부모상담</span>
+                  <span class="fee-sub">초기·본상담 동일, 50분</span>
+                </div>
+                <div class="fee-price"><span class="fee-amount">60,000원</span></div>
+              </div>
+              <div class="fee-row">
+                <div class="fee-info">
+                  <span class="fee-name">5회기 패키지</span>
+                  <span class="fee-sub">5% 할인</span>
+                </div>
+                <div class="fee-price"><span class="fee-old">300,000원</span><span class="fee-amount">285,000원</span></div>
+              </div>
+              <div class="fee-row">
+                <div class="fee-info">
+                  <span class="fee-name">10회기 패키지</span>
+                  <span class="fee-sub">10% 할인</span>
+                </div>
+                <div class="fee-price"><span class="fee-old">600,000원</span><span class="fee-amount">540,000원</span></div>
+              </div>
+              <a class="fee-row fee-row--link" href="./parenting.html">
+                <span class="fee-info">
+                  <span class="fee-name">나는 어떤 부모일까? <span class="fee-go" aria-hidden="true">→</span></span>
+                  <span class="fee-sub">양육태도 1인 30분 · 부부 2인 60분 80,000원</span>
+                </span>
+                <span class="fee-price"><span class="fee-amount">55,000원</span></span>
+              </a>
+              <a class="fee-row fee-row--link" href="./temperament.html">
+                <span class="fee-info">
+                  <span class="fee-name">‘우리 아이와 나’ 기질 궁합 <span class="fee-go" aria-hidden="true">→</span></span>
+                  <span class="fee-sub">기질 2건 60분</span>
+                </span>
+                <span class="fee-price"><span class="fee-amount">80,000원</span></span>
+              </a>
+              <a class="fee-row fee-row--link" href="./development.html">
+                <span class="fee-info">
+                  <span class="fee-name">발달에 딱 맞는 양육 방식은? <span class="fee-go" aria-hidden="true">→</span></span>
+                  <span class="fee-sub">발달·양육태도 60분</span>
+                </span>
+                <span class="fee-price"><span class="fee-amount">80,000원</span></span>
+              </a>
+            </div>
+            <p class="fee-foot">모든 비용은 VAT 포함 금액입니다. <a href="./programs.html">프로그램 상세 보기 →</a></p>
+          </section>
+
+          <!-- Box 3 — 결제 안내 · 계좌이체 -->
+          <section class="box box--pay" aria-labelledby="pay-title">
+            <h2 class="box-title" id="pay-title">결제 안내 · 계좌이체</h2>
             <div class="bank-box">
               <span class="bank-name">카카오뱅크</span>
               <span class="bank-holder">예금주 · 이음 정서발달연구소 (사업자 통장)</span>
@@ -710,14 +714,44 @@
             </ul>
           </section>
 
-          <section class="doc-card doc-card--soft">
-            <h2 class="doc-title">예약 변경 및 환불 안내</h2>
+          <!-- Box 4 — 예약 변경 및 환불 안내 -->
+          <section class="box box--refund" aria-labelledby="refund-title">
+            <h2 class="box-title" id="refund-title">예약 변경 및 환불 안내</h2>
             <ul class="rule-list">
               <li><strong>예약 변경</strong> · 상담 하루 전까지 1회 변경 가능합니다 (당일 변경은 어렵습니다)</li>
               <li><strong>예외 변경</strong> · 본인·아이 질병 및 천재지변은 증빙 제출 시 1회 조정해 드립니다</li>
               <li><strong>환불 기준</strong> · 하루 전까지 전액 환불, 당일 취소·불참은 환불이 어렵습니다</li>
               <li><strong>패키지·기간</strong> · 중도 환불 시 진행 회기 정상가(60,000원) 차감 · 유효기간 1년</li>
             </ul>
+          </section>
+
+          <!-- Box 5 — 이용 절차 (full-width strip) -->
+          <section class="box box--steps" aria-labelledby="steps-title">
+            <h2 class="box-title" id="steps-title">이용 절차</h2>
+            <ol class="proc-steps">
+              <li class="proc-step">
+                <span class="proc-num" aria-hidden="true">1</span>
+                <div class="proc-body">
+                  <p class="proc-head">카카오톡 문의</p>
+                  <p class="proc-sub">이름·연락처·아이 연령·고민</p>
+                </div>
+              </li>
+              <li class="proc-step">
+                <span class="proc-num" aria-hidden="true">2</span>
+                <div class="proc-body">
+                  <p class="proc-head">일정 조율·계좌이체</p>
+                  <p class="proc-sub">입금 확인 후 확정</p>
+                </div>
+              </li>
+              <li class="proc-step">
+                <span class="proc-num" aria-hidden="true">3</span>
+                <div class="proc-body">
+                  <p class="proc-head">1:1 Zoom 화상상담</p>
+                  <p class="proc-sub">링크 발송 · 50분, 검사+상담은 30/60분</p>
+                </div>
+              </li>
+            </ol>
+            <p class="proc-foot"><a href="./process.html">자세한 진행 방법 보기 →</a></p>
           </section>
         </div>
 
@@ -740,7 +774,7 @@
     <nav class="sticky-nav">
       <a href="./programs.html">프로그램</a>
       <a href="./process.html">진행 방법</a>
-      <a href="./price.html" class="on">시간·비용</a>
+      <a href="./price.html" class="on">이용 안내</a>
       <a href="./expert.html">전문가</a>
       <a href="./faq.html">질문</a>
     </nav>
