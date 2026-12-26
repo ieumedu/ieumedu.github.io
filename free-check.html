@@ -4,8 +4,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>이음 정서발달연구소 · 무료 자가점검 모음</title>
-  <meta name="description" content="상담 전에 가볍게 살펴보는 무료 자가점검 모음 — 새싹과 단비(육아정책연구소·삼성복지재단)와 EPAQ 양육 신념 자기점검(스탠퍼드대 연구진 공개, CC BY 4.0). 이음 정서발달연구소." />
+  <title>이음 정서발달연구소 · 스스로 해 보는 발달·양육 점검</title>
+  <meta name="description" content="외부 기관과 연구진이 공개한 검사 도구를 부모님이 직접 살펴보세요. 새싹과 단비(삼성복지재단·육아정책연구소)와 EPAQ 양육 신념 점검(스탠퍼드대 연구진 공개, CC BY 4.0). 이음 정서발달연구소." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,24 +13,27 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
   <style>
     :root {
-      --bg: #FBF9F3;
+      --bg: #FBFBF9;
       --surface: #FFFFFF;
       --green: #2A5C46;
       --green-deep: #1E4433;
       --green-soft: #EAF2EE;
       --green-line: #CFE0D7;
+      --pink: #E2A8A0;
+      --pink-soft: #F8EAE7;
+      --pink-deep: #A65E54;
       --cream-band: #F7F2E6;
       --blush-band: #FCEEEB;
       --rose: #BA6258;
       --rose-deep: #8C3E36;
       --rose-text: #9B5C54;
-      --ink: #222A26;
+      --ink: #1F2924;
       --ink-soft: #4B5751;
-      --muted: #5F6A64;
-      --line: #ECE6D8;
+      --muted: #6C7771;
+      --line: #E7E4DD;
       --radius-lg: 22px;
       --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
-      --shadow-md: 0 12px 32px rgba(42, 92, 70, 0.08);
+      --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -54,10 +57,10 @@
     main { flex: 1 0 auto; }
     a { color: inherit; }
 
-    /* Top accent bar */
+    /* Top accent bar (same as index.html) */
     .accent-bar {
       height: 4px;
-      background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--rose) 76%, var(--rose) 100%);
+      background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--pink) 76%, var(--pink) 100%);
     }
 
     /* Sticky Top Navigation (same as index.html) */
@@ -68,7 +71,7 @@
       background: rgba(251, 251, 249, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid #E7E4DD;
+      border-bottom: 1px solid var(--line);
     }
     .topnav-inner {
       max-width: 1080px;
@@ -90,7 +93,7 @@
     .brand-name {
       font-size: 16.5px;
       font-weight: 700;
-      color: #2A5C46;
+      color: var(--green);
       letter-spacing: -0.02em;
     }
     .nav-links {
@@ -99,10 +102,10 @@
       gap: 22px;
       font-size: 14.5px;
       font-weight: 500;
-      color: #4B5751;
+      color: var(--ink-soft);
     }
     .nav-links a { text-decoration: none; padding: 4px 2px; transition: color 0.15s ease; }
-    .nav-links a:hover { color: #2A5C46; font-weight: 700; }
+    .nav-links a:hover { color: var(--green); font-weight: 700; }
     .nav-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .nav-qr {
       display: none;
@@ -116,13 +119,13 @@
       flex-shrink: 0;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .nav-qr:hover { border-color: #CFE0D7; box-shadow: var(--shadow-sm); }
+    .nav-qr:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); }
     .nav-qr img { display: block; width: 100%; height: 100%; border-radius: 2px; object-fit: contain; }
     .nav-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #2A5C46;
+      background: var(--green);
       color: #FFFFFF;
       text-decoration: none;
       font-size: 13.5px;
@@ -132,68 +135,123 @@
       transition: background 0.15s ease, transform 0.15s ease;
       flex-shrink: 0;
     }
-    .nav-cta:hover { background: #1E4433; transform: translateY(-1px); }
+    .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
 
-    /* ================= HUB CONTENT ================= */
-    .hub-wrap {
-      max-width: 720px;
+    /* Container */
+    .container {
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    .hub-hero { padding: 40px 0 26px; }
+    /* ================= HERO (centered, calm — same air as index.html) ================= */
+    .hero {
+      padding: 36px 0 32px;
+      background:
+        radial-gradient(58% 130% at 12% -10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(46% 120% at 88% -5%, rgba(198, 224, 210, 0.55) 0%, rgba(198, 224, 210, 0) 64%),
+        radial-gradient(36% 90% at 84% 110%, rgba(226, 168, 160, 0.10) 0%, rgba(226, 168, 160, 0) 70%),
+        #eef4f0;
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
     .hub-badge {
       display: inline-flex;
       align-items: center;
-      padding: 7px 16px;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: var(--green);
-      color: #FFFFFF;
-      font-size: 13.5px;
+      background: #dcebe2;
+      color: var(--green);
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: -0.01em;
       line-height: 1.25;
-      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
     }
-    .hub-hero h1 {
+    .hub-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink);
+    }
+    .hero h1 {
       font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 31px;
+      font-size: 30px;
       font-weight: 600;
-      line-height: 1.38;
+      line-height: 1.4;
       letter-spacing: -0.025em;
       color: var(--ink);
-      margin: 0 0 14px;
-    }
-    .hub-hero h1 .hl { color: var(--green); }
-    .hub-sub {
       margin: 0;
+    }
+    .hero h1 .hl {
+      position: relative;
+      display: inline-block;
+      color: var(--green-deep);
+      z-index: 1;
+    }
+    .hero h1 .hl::after {
+      content: "";
+      position: absolute;
+      left: -3px;
+      right: -3px;
+      bottom: 2px;
+      height: 11px;
+      background: rgba(226, 168, 160, 0.45);
+      border-radius: 4px;
+      z-index: -1;
+    }
+    .hub-sub {
+      margin: 14px auto 0;
+      max-width: 560px;
       font-size: 15.5px;
-      color: var(--muted);
-      line-height: 1.55;
+      color: var(--ink-soft);
+      line-height: 1.62;
     }
 
-    .hub-list { padding: 4px 0 44px; }
+    /* Signature thread divider (same SVG as index.html) */
+    .thread-divider {
+      display: block;
+      width: 100%;
+      height: 24px;
+    }
 
+    /* ================= CHECK TOOL CARDS ================= */
+    .tools { padding: 8px 0 40px; }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
     .hub-card {
+      display: flex;
+      flex-direction: column;
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid #ECE6D8;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.06);
     }
     .hub-card-head {
-      padding: 22px 22px 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      padding: 20px 20px 18px;
     }
     .hub-card--green .hub-card-head { background: var(--cream-band); }
     .hub-card--rose .hub-card-head { background: var(--blush-band); }
+    .hub-card-headtext { min-width: 0; }
     .hub-pill {
       display: inline-flex;
       align-items: center;
-      padding: 5px 13px;
+      padding: 5px 12px;
       border-radius: 999px;
       color: #FFFFFF;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.3;
@@ -203,46 +261,83 @@
     .hub-pill--rose { background: var(--rose); }
     .hub-card-head h2 {
       font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 600;
-      line-height: 1.38;
+      line-height: 1.4;
       letter-spacing: -0.02em;
       color: var(--ink);
       margin: 0;
     }
-    .hub-card-body { padding: 22px 22px 24px; }
+    .hub-card-art {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .hub-card-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 15%);
+      mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #000 15%);
+    }
+    .hub-card-body {
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
     .hub-name {
-      margin: 0 0 8px;
-      font-size: 17.5px;
+      margin: 0 0 6px;
+      font-size: 15.5px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.01em;
       color: var(--ink);
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .hub-name .hub-by {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--muted);
       letter-spacing: -0.01em;
     }
     .hub-source {
-      margin: -2px 0 10px;
-      font-size: 13.5px;
+      margin: 0 0 10px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--rose-text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
     .hub-desc {
-      margin: 0 0 20px;
-      font-size: 15px;
+      margin: 0 0 16px;
+      font-size: 15.5px;
       color: var(--ink-soft);
       line-height: 1.62;
     }
+    .hub-meta {
+      margin: 0 0 20px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--cream-band);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .hub-card--rose .hub-meta { background: var(--blush-band); }
+    .hub-meta .seg { white-space: nowrap; }
+    .hub-meta .dot { margin-right: 2px; color: #B3A996; font-weight: 700; }
+    .hub-card--rose .hub-meta .dot { color: #C69C93; }
     .hub-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
+      margin-top: auto;
       padding: 15px 18px;
       border-radius: 14px;
       text-decoration: none;
@@ -265,9 +360,9 @@
     .hub-btn--rose:hover { background: var(--blush-band); border-color: var(--rose); }
 
     .hub-note {
-      margin-top: 34px;
-      padding-top: 24px;
-      border-top: 1px solid var(--line);
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid #dbe6e0;
       text-align: center;
       font-size: 13px;
       color: #88837A;
@@ -276,7 +371,7 @@
     .hub-note p { margin: 0; }
     .hub-note p + p { margin-top: 4px; }
     .hub-note a {
-      color: #3D6A56;
+      color: var(--green);
       font-weight: 600;
       text-decoration: none;
     }
@@ -286,7 +381,7 @@
     .biz-footer {
       padding: 16px 20px 18px;
       font-size: 12px;
-      color: #6C7771;
+      color: var(--muted);
       line-height: 1.55;
       background: #f5f8f6;
       border-top: 1px solid #dbe6e0;
@@ -304,14 +399,14 @@
     .biz-line strong {
       font-size: 12.5px;
       font-weight: 700;
-      color: #4B5751;
+      color: var(--ink-soft);
       letter-spacing: -0.01em;
       white-space: nowrap;
     }
     .biz-line .nw { white-space: nowrap; }
     .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 700; }
     .biz-line a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
-    .biz-line a:hover { color: #2A5C46; }
+    .biz-line a:hover { color: var(--green); }
 
     /* ================= MOBILE STICKY BAR ================= */
     .sticky {
@@ -323,7 +418,7 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border-top: 1px solid #E7E4DD;
+      border-top: 1px solid var(--line);
       padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
     }
     .sticky-nav {
@@ -336,7 +431,7 @@
       text-decoration: none;
       font-size: 11.5px;
       font-weight: 600;
-      color: #4B5751;
+      color: var(--ink-soft);
       padding: 6px 2px;
       border-radius: 8px;
       text-align: center;
@@ -356,6 +451,17 @@
       border-radius: 12px;
     }
 
+    /* ================= BREAKPOINTS ================= */
+    @media (min-width: 600px) {
+      .tool-grid { gap: 20px; }
+      .hub-card-head {
+        grid-template-columns: minmax(0, 1fr) clamp(200px, 30%, 300px);
+        gap: 22px;
+        padding: 24px 20px 24px 28px;
+      }
+      .hub-card-art { max-width: none; margin: 0; border-radius: 18px; }
+      .hub-card-body { padding: 24px 28px 26px; }
+    }
     @media (min-width: 768px) and (max-width: 1000px) {
       .topnav-inner { padding: 12px 16px; gap: 10px; }
       .nav-links { gap: 12px; font-size: 13px; }
@@ -366,18 +472,22 @@
       body { padding-bottom: 36px; }
       .nav-links { display: flex; }
       .sticky { display: none; }
-      .hub-hero { padding: 56px 0 30px; }
-      .hub-hero h1 { font-size: 40px; line-height: 1.34; }
-      .hub-sub { font-size: 17px; }
-      .hub-card-head { padding: 28px 30px 26px; }
-      .hub-card-head h2 { font-size: 27px; }
-      .hub-card-body { padding: 28px 30px 30px; }
-      .hub-name { font-size: 19px; }
-      .hub-desc { font-size: 16px; }
-      .hub-btn { padding: 16px 20px; font-size: 16px; }
-      .hub-note { font-size: 13.5px; }
+      .hero { padding: 44px 0 34px; }
+      .hero h1 { font-size: 36px; line-height: 1.34; }
+      .thread-divider { height: 28px; }
+      .tools { padding: 10px 0 46px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
+    }
+    @media (min-width: 1000px) {
+      .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+      .hub-card-head {
+        grid-template-columns: minmax(0, 1fr) 210px;
+        gap: 14px;
+        padding: 22px 14px 22px 22px;
+      }
+      .hub-card-art { border-radius: 14px; }
+      .hub-card-body { padding: 20px 22px 22px; }
     }
     @media (min-width: 960px) {
       body { padding-bottom: 0; }
@@ -387,6 +497,11 @@
       .nav-links { gap: 20px; font-size: 14px; }
       .nav-cta { padding: 7px 14px; font-size: 13px; }
       .nav-qr { display: inline-flex; }
+      .hero { padding: 36px 0 32px; }
+      .hub-badge { margin-bottom: 12px; }
+      .hero h1 { font-size: 36px; line-height: 1.32; letter-spacing: -0.03em; }
+      .hero h1 .hl::after { height: 10px; bottom: 1px; }
+      .tools { padding: 22px 0 48px; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
   </style>
@@ -420,48 +535,72 @@
 
   <main>
     <!-- Hero -->
-    <section class="hub-hero">
-      <div class="hub-wrap">
-        <span class="hub-badge">무료 자가점검 모음</span>
-        <h1>상담 전에,<br /><span class="hl">가볍게 살펴보셔도 좋아요</span></h1>
-        <p class="hub-sub">외부 기관·연구진이 공개한 무료 자료 두 곳이에요.</p>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hub-badge"><span class="dot" aria-hidden="true"></span>발달·양육 자가점검</div>
+          <h1>스스로 해 보는<br /><span class="hl">발달·양육 점검</span></h1>
+          <p class="hub-sub">외부 기관과 연구진이 공개한 검사 도구를 부모님이 직접 살펴보세요.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Two free self-check cards -->
-    <section class="hub-list" aria-label="무료 자가점검 자료">
-      <div class="hub-wrap">
+    <!-- Signature thread divider (same as index.html) -->
+    <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path fill="#eef4f0" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
+      <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
+      <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
+    </svg>
 
-        <!-- Card 1: 새싹과 단비 -->
-        <article class="hub-card hub-card--green">
-          <div class="hub-card-head">
-            <span class="hub-pill hub-pill--green">발달검사 무료체크</span>
-            <h2>우리 아이, 잘 크고 있나요?</h2>
-          </div>
-          <div class="hub-card-body">
-            <p class="hub-name">새싹과 단비 <span class="hub-by">· 삼성복지재단 · 육아정책연구소</span></p>
-            <p class="hub-desc">아이의 발달을 일상 속에서 가볍게 살펴보는<br />무료 영유아 발달지원 플랫폼입니다.</p>
-            <a class="hub-btn hub-btn--green" href="https://www.xn--vb0b95ij3kspcfxd.org/child/index.do" target="_blank" rel="noopener">새싹과 단비 보기 ↗</a>
-          </div>
-        </article>
+    <!-- 검사 도구 카드 -->
+    <section class="tools" aria-label="검사 도구 안내">
+      <div class="container">
+        <div class="tool-grid">
 
-        <!-- Card 2: EPAQ -->
-        <article class="hub-card hub-card--rose">
-          <div class="hub-card-head">
-            <span class="hub-pill hub-pill--rose">양육 생각 참고체크</span>
-            <h2>나는 어떤 걸 중요하게 여길까요?</h2>
-          </div>
-          <div class="hub-card-body">
-            <p class="hub-name">EPAQ 양육 신념 자가점검</p>
-            <p class="hub-source">스탠퍼드대 연구진 공개 (Hembacher &amp; Frank, 2020 · CC-BY 4.0)</p>
-            <p class="hub-desc">애정·학습·규칙 세 영역에서 평소 내 양육 생각을<br />24문항으로 돌아봐요. (임시 번역 · 진단 아님)</p>
-            <a class="hub-btn hub-btn--rose" href="./epaq-self-check.html">EPAQ 자가점검 해 보기 →</a>
-          </div>
-        </article>
+          <!-- Card 1: 새싹과 단비 -->
+          <article class="hub-card hub-card--green">
+            <div class="hub-card-head">
+              <div class="hub-card-headtext">
+                <span class="hub-pill hub-pill--green">아이 발달</span>
+                <h2>우리 아이, 잘 크고 있나요?</h2>
+              </div>
+              <figure class="hub-card-art">
+                <img src="./freecheck_saessak.png" alt="새싹과 단비 카드 삽화 — 빛나는 유리 새싹" width="800" height="600" decoding="async" />
+              </figure>
+            </div>
+            <div class="hub-card-body">
+              <p class="hub-name">새싹과 단비 <span class="hub-by">· 삼성복지재단 · 육아정책연구소</span></p>
+              <p class="hub-desc">삼성복지재단과 육아정책연구소가 함께 만든 영유아 발달지원 플랫폼입니다. 일상에서 보이는 아이의 모습을 체크하며 현재 발달 흐름과 참고할 양육 정보를 확인할 수 있어요.</p>
+              <p class="hub-meta"><span class="seg">대상 영유아 부모</span> <span class="seg"><span class="dot" aria-hidden="true">·</span> 이용 외부 공식 사이트</span></p>
+              <a class="hub-btn hub-btn--green" href="https://www.xn--vb0b95ij3kspcfxd.org/child/index.do" target="_blank" rel="noopener">새싹과 단비 보기 ↗</a>
+            </div>
+          </article>
+
+          <!-- Card 2: EPAQ 양육 신념 -->
+          <article class="hub-card hub-card--rose">
+            <div class="hub-card-head">
+              <div class="hub-card-headtext">
+                <span class="hub-pill hub-pill--rose">내 양육 생각</span>
+                <h2>나는 어떤 걸 중요하게 여길까요?</h2>
+              </div>
+              <figure class="hub-card-art">
+                <img src="./freecheck_epaq.png" alt="EPAQ 양육 신념 점검 카드 삽화 — 거울을 보며 생각하는 새싹 캐릭터" width="800" height="600" loading="lazy" decoding="async" />
+              </figure>
+            </div>
+            <div class="hub-card-body">
+              <p class="hub-name">EPAQ 양육 신념 점검</p>
+              <p class="hub-source">스탠퍼드대 연구진 공개 (Hembacher &amp; Frank, 2020 · CC BY 4.0)</p>
+              <p class="hub-desc">애정·학습·규칙 세 영역에서 평소 내 양육 생각을 24문항으로 돌아봅니다. 문항은 임시 번역본이며, 입력 내용은 외부 서버로 전송되지 않습니다.</p>
+              <p class="hub-meta"><span class="seg">분량 24문항(약 3~5분)</span> <span class="seg"><span class="dot" aria-hidden="true">·</span> 안내 진단용 아님</span> <span class="seg"><span class="dot" aria-hidden="true">·</span> 서버 전송 없음</span></p>
+              <a class="hub-btn hub-btn--rose" href="./epaq-self-check.html">EPAQ 점검 해 보기 →</a>
+            </div>
+          </article>
+
+        </div>
 
         <div class="hub-note">
-          <p>두 자료는 각 기관·연구진이 제작·공개한 외부 무료 자료입니다.</p>
-          <p><a href="./index.html">정식 검사·상담이 궁금하시다면 → 이음 정서발달연구소 홈</a></p>
+          <p>각 기관·연구진이 공개한 외부 자료입니다.</p>
+          <p><a href="./index.html">← 이음 정서발달연구소 홈으로</a></p>
         </div>
 
       </div>
