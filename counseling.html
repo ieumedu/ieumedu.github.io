@@ -4,43 +4,42 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>맞춤형 부모상담 · 이음 정서발달연구소</title>
-  <meta name="description" content="이음 정서발달연구소 맞춤형 부모상담 — 단회기 집중 부모상담(사전질문지·ABC 행동관찰·50분), 3회기 심화 부모상담(아이 기질검사+부모 1인 양육태도검사 포함·3회), 8회기 부모·아이 상호작용 코칭(놀이·상호작용 코칭·8회·준비 중). 모든 비용은 VAT 포함 금액입니다." />
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
+  <title>부모상담 · 이음 정서발달연구소</title>
+  <meta name="description" content="이음 정서발달연구소 부모상담 — 단회기 집중상담(50분, 60,000원), 3회기 심화상담(180,000원), 8회기 상호작용 코칭(450,000원·준비 중). 모든 비용은 VAT 포함 금액입니다." />
   <style>
+    @font-face {
+      font-family: "NanumSquareRound";
+      src: url("./fonts/NanumSquareRoundB.ttf") format("truetype");
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "NanumSquareRound";
+      src: url("./fonts/NanumSquareRoundEB.ttf") format("truetype");
+      font-weight: 800; font-style: normal; font-display: swap;
+    }
+
     :root {
-      --bg: #FBFBF9;
-      --surface: #FFFFFF;
-      --green: #2A5C46;
-      --green-deep: #1E4433;
-      --green-soft: #EAF2EE;
-      --green-line: #CFE0D7;
-      --pink: #E2A8A0;
-      --pink-soft: #F8EAE7;
-      --pink-deep: #A65E54;
-      --cream-band: #F7F2E6;
-      --ink: #1F2924;
-      --ink-soft: #4B5751;
-      --muted: #6C7771;
-      --line: #E7E4DD;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
-      --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
-      --accent: #2A5C46;
-      --accent-deep: #1E4433;
-      --accent-soft: #EAF2EE;
-      --accent-line: #CFE0D7;
-      --accent-tint: #F4F8F5;
+      --bg: #FAF9F5;
+      --hero-bg: #EEF4F0;
+      --hero-line: #E8D2D5;
+      --dot: #E28B96;
+      --sep: #DFC3C7;
+      --ink: #222624;
+      --ink-soft: #58605C;
+      --muted: #8A908C;
+      --green: #234937;
+      --green-deep: #1B3A2C;
+      --card-line: #E5DADC;
+      --box: #FBF1F2;
+      --worry: #9A525C;
+      --result: #234937;
+      --badge-bg: #F8E8EA;
+      --badge-ink: #9A525C;
+      --top-line: #E3E6E2;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; background: #f5f8f6; }
-
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -48,55 +47,48 @@
       flex-direction: column;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      font-size: 15.5px;
-      line-height: 1.62;
+      font-family: "NanumSquareRound", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.5;
       word-break: keep-all;
       padding-bottom: calc(108px + env(safe-area-inset-bottom));
     }
-
     main { flex: 1 0 auto; }
     a { color: inherit; }
 
-    /* Top accent bar */
-    .accent-bar {
-      height: 4px;
-      background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--pink) 76%, var(--pink) 100%);
-    }
-
-    /* Sticky Top Navigation (same as index.html) */
+    /* ================= TOP NAV ================= */
     .topnav {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(251, 251, 249, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--top-line);
     }
     .topnav-inner {
-      max-width: 1080px;
+      max-width: 1120px;
+      height: 60px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
     .brand img { width: 34px; height: 34px; border-radius: 50%; display: block; }
-    .brand-name { font-size: 16.5px; font-weight: 700; color: var(--green); letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-name { font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; white-space: nowrap; }
     .nav-links {
       display: none;
       align-items: center;
-      gap: 20px;
+      gap: 30px;
       font-size: 14px;
-      font-weight: 500;
+      font-weight: 700;
       color: var(--ink-soft);
       white-space: nowrap;
     }
-    .nav-links a { text-decoration: none; padding: 4px 2px; white-space: nowrap; transition: color 0.15s ease; }
-    .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 700; }
+    .nav-links a { text-decoration: none; padding: 4px 0; white-space: nowrap; transition: color 0.15s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 800; }
     .nav-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .nav-qr {
       display: none;
@@ -110,18 +102,18 @@
       flex-shrink: 0;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .nav-qr:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); }
+    .nav-qr:hover { border-color: #CFE0D7; box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04); }
     .nav-qr img { display: block; width: 100%; height: 100%; border-radius: 2px; object-fit: contain; }
     .nav-cta {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
       background: var(--green);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 22px;
       border-radius: 999px;
       transition: background 0.15s ease, transform 0.15s ease;
       flex-shrink: 0;
@@ -129,305 +121,259 @@
     }
     .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
 
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-
-    /* ================= COMPACT MINT HERO (~190px, no big banner) ================= */
-    .hero--compact { padding: 16px 0 13px; background: #eef4f0; }
-    .hero--compact .hero-inner { max-width: none; margin: 0; text-align: center; }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-deep);
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
+    /* ================= SLIM HERO ================= */
+    .hero {
+      background: var(--hero-bg);
+      border-bottom: 2px solid var(--hero-line);
     }
-    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
-    .hero--compact h1 {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 25px;
-      font-weight: 600;
-      line-height: 1.25;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      margin: 0;
-    }
-    .hero--compact .hero-sub { margin: 5px auto 0; max-width: 800px; font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
-    .jump-chips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 10px 0 0; padding: 0; }
-    .jump-chips a {
+    .hero-inner {
+      max-width: 1120px;
+      min-height: 97px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 11px;
-      background: #FFFFFF;
-      border: 1px solid var(--accent-line);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.35;
-      text-align: left;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      flex-wrap: wrap;
     }
-    .jump-chips a:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .chip-num { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; flex-shrink: 0; }
-    .chip-tail { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--green); white-space: nowrap; flex-shrink: 0; }
-
-    /* Signature thread divider (same SVG as index.html) */
-    .thread-divider { display: block; width: 100%; height: 24px; }
-
-    /* ================= SELF-CONTAINED CARDS ================= */
-    .cards { padding: 14px 0 30px; }
-    .card-list { display: grid; gap: 18px; }
-    .pcard {
-      background: var(--surface);
-      border: 1px solid var(--accent-line);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.05);
-      padding: 20px 18px;
-      scroll-margin-top: 72px;
-    }
-    .pcard--cream { background: var(--cream-band); border-color: #EDE4D2; }
-    .pcard--soft { background: #F4F6F4; border-color: #DCE4DF; box-shadow: none; }
-    .pcard-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .pcard-media { margin: 0; border-radius: 16px; overflow: hidden; background: #22392D; aspect-ratio: 4 / 3; }
-    .pcard-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .pcard-body { min-width: 0; }
-    .pcard-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .pcard-num { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); }
-    .pcard-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-deep);
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-    }
-    .pcard-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
-    .pcard-pill-soon {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--pink-soft);
-      color: var(--pink-deep);
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      line-height: 1.35;
-      white-space: nowrap;
-    }
-    .pcard-title {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-      color: var(--green-deep);
-      margin: 8px 0 0;
-    }
-    .pcard-meta { margin: 6px 0 0; font-size: 14px; font-weight: 700; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.5; }
-    .pcard-meta .vat { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-left: 1px; white-space: nowrap; }
-    .brief {
-      margin: 9px 0 0;
-      padding: 8px 12px 9px;
-      border-radius: 12px;
-      background: var(--accent-tint);
-      border: 1px solid var(--accent-line);
-      border-left: 3px solid var(--accent);
-      display: grid;
-      gap: 4px;
-    }
-    .pcard--cream .brief { background: #FFFFFF; }
-    .brief-row { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.52; font-weight: 600; letter-spacing: -0.01em; }
-    .brief-k {
-      display: inline-block;
-      margin-right: 7px;
-      padding: 1px 8px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      border: 1px solid var(--accent-line);
-      color: var(--accent-deep);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      line-height: 1.55;
-      vertical-align: 1px;
-      white-space: nowrap;
-    }
-
-    .spec { margin: 12px 0 0; border-top: 1px solid var(--accent-line); }
-    .spec-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 9px; padding: 8px 0; border-bottom: 1px dashed var(--accent-line); }
-    .spec-row:last-child { border-bottom: 0; padding-bottom: 2px; }
-    .spec dt { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.75; white-space: normal; overflow-wrap: anywhere; }
-    .spec dd { margin: 0; min-width: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.52; }
-    .spec dd strong { color: var(--ink); font-weight: 700; }
-    .spec-sub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.52; }
-    .dot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
-    .dot-list li { position: relative; padding-left: 12px; }
-    .dot-list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.55; }
-
-    .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 6px; }
-    .steps li {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px 2px 5px;
-      border-radius: 8px;
-      background: var(--accent-tint);
-      border: 1px solid var(--accent-line);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.45;
-    }
-    .step-n {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 15px;
-      height: 15px;
+    .hero-dot {
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
-      background: var(--accent);
-      color: #FFFFFF;
-      font-size: 10px;
+      background: var(--dot);
+      flex-shrink: 0;
+      margin-right: 12px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 23px;
       font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .hero-sep {
+      width: 1px;
+      height: 28px;
+      background: var(--sep);
+      margin: 0 22px;
       flex-shrink: 0;
     }
+    .hero-sub {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      color: var(--ink-soft);
+    }
 
-    .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-    .flow li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 9px; align-items: start; }
-    .flow-badge { display: inline-block; text-align: center; padding: 2px 6px; border-radius: 999px; background: var(--accent); color: #FFFFFF; font-size: 11.5px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
-    .flow-k { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; line-height: 1.45; }
-    .flow-d { margin: 1px 0 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
-
-    .pcard-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .pcard-cta {
+    /* ================= CARDS (1 x 3) ================= */
+    .cards { padding: 38px 0 39px; }
+    .card-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid var(--card-line);
+      border-radius: 18px;
+      padding: 16px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      scroll-margin-top: 76px;
+    }
+    .card-media { margin: 0; }
+    .card-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 322 / 258;
+      object-fit: cover;
+      object-position: 50% 76%;
+      border-radius: 12px;
+      background: var(--hero-bg);
+    }
+    .card-media--coaching img { object-position: 50% 62%; }
+    .card-body { padding: 0 10px; display: flex; flex-direction: column; }
+    .card-title {
+      margin: 20px 0 0;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .card-meta {
+      margin: 4px 0 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .badge-soon {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 11px 20px;
-      border-radius: 12px;
-      background: var(--green);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 14.5px;
-      font-weight: 700;
+      height: 21px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
       letter-spacing: -0.01em;
-      box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16);
-      transition: background 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
     }
-    .pcard-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
-    .pcard--rose { --accent: #BA6258; --accent-deep: #8C3E36; --accent-soft: #FCEEEB; --accent-line: #EBD3CD; --accent-tint: #FDF6F4; border-color: #EBD3CD; }
-    .pcard--rose .pcard-title { color: var(--ink); }
-    .pcard--rose .pcard-cta { background: #FFFFFF; color: #8C3E36; border: 1.5px solid #D99A90; box-shadow: none; }
-    .pcard--rose .pcard-cta:hover { background: #FCEEEB; border-color: #BA6258; }
+    .brief {
+      margin-top: 14px;
+      padding: 13px 15px 14px;
+      background: var(--box);
+      border-radius: 12px;
+      display: grid;
+      row-gap: 15px;
+    }
+    .brief-row {
+      display: grid;
+      grid-template-columns: 35px minmax(0, 1fr);
+      align-items: start;
+    }
+    .brief-k {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 21px;
+      letter-spacing: -0.01em;
+    }
+    .brief-k--worry { color: var(--worry); }
+    .brief-k--result { color: var(--result); }
+    .brief-row p {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 21px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .meta-list { margin: 16px 0 0; display: grid; row-gap: 10px; }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      align-items: baseline;
+      margin: 0;
+    }
+    .meta-row dt {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .meta-row dd {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      color: var(--ink-soft);
+    }
+    .meta-row--price dd {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
 
-    /* ================= BOTTOM CTA / NOTE / BACK ================= */
-    .page-cta { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .cta-btn { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 100%; max-width: 320px; padding: 13px 22px; border-radius: 14px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; text-align: center; transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
-    .cta-btn--primary { background: var(--green); color: #FFFFFF; box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16); }
-    .cta-btn--primary:hover { background: var(--green-deep); transform: translateY(-1px); }
-    .cta-btn--ghost { background: #FFFFFF; color: var(--green); border: 1px solid var(--green-line); }
-    .cta-btn--ghost:hover { border-color: var(--green); transform: translateY(-1px); }
-    .page-note { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.6; letter-spacing: -0.01em; }
-    .page-note a { color: var(--green); font-weight: 700; text-decoration: none; }
-    .page-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .back-wrap { margin-top: 16px; text-align: center; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--green-line); background: #FFFFFF; color: var(--green); font-size: 14px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
-    .back-link:hover { border-color: var(--green); transform: translateY(-1px); }
-
-    /* ================= FOOTER (2 editorial lines, same as index.html) ================= */
-    .biz-footer { padding: 16px 20px 18px; font-size: 13px; color: var(--muted); line-height: 1.55; background: #f5f8f6; border-top: 1px solid #dbe6e0; }
-    .biz-footer-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
-    .biz-line { margin: 0; }
-    .biz-line strong { font-size: 13px; font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; white-space: nowrap; }
+    /* ================= FOOTER (2 lines + guide link) ================= */
+    .biz-footer {
+      border-top: 1px solid var(--top-line);
+      background: var(--bg);
+      padding: 19px 0 22px;
+      font-size: 13px;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .biz-footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+    .biz-lines { display: grid; row-gap: 0; }
+    .biz-line { margin: 0; color: var(--muted); }
+    .biz-line strong { font-weight: 800; color: var(--ink-soft); }
     .biz-line .nw { white-space: nowrap; }
-    .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 700; }
-    .biz-line a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
+    .biz-line .sep { display: inline-block; margin: 0 7px; color: #B8BDB9; }
+    .biz-line a { color: inherit; text-decoration: none; white-space: nowrap; }
     .biz-line a:hover { color: var(--green); }
+    .footer-guide {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .footer-guide:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 
     /* ================= MOBILE STICKY BAR ================= */
-    .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+    .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--card-line); padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
     .sticky-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px; }
-    .sticky-nav a { text-decoration: none; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); padding: 6px 2px; border-radius: 8px; text-align: center; white-space: nowrap; }
-    .sticky-nav a:hover, .sticky-nav a.on { background: var(--green-soft); color: var(--green); }
-    .sticky-cta { display: block; width: 100%; background: var(--green); color: #FFFFFF; text-decoration: none; text-align: center; font-size: 15.5px; font-weight: 700; padding: 12px 14px; border-radius: 12px; }
+    .sticky-nav a { text-decoration: none; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); padding: 6px 2px; border-radius: 8px; text-align: center; white-space: nowrap; }
+    .sticky-nav a:hover, .sticky-nav a.on { background: #EAF2EE; color: var(--green); }
+    .sticky-cta { display: block; width: 100%; background: var(--green); color: #FFFFFF; text-decoration: none; text-align: center; font-size: 15.5px; font-weight: 800; padding: 12px 14px; border-radius: 12px; }
+
+    /* nav active color matches v6 green */
+    .topnav .nav-drop-btn.active, .topnav .nav-drop-wrap.open .nav-drop-btn { color: var(--green); }
 
     /* ================= BREAKPOINTS ================= */
-    @media (max-width: 859px) {
-      .pcard-media { max-width: 440px; margin-left: auto; margin-right: auto; }
-    }
-    @media (max-width: 767px) {
-      .spec-row { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 8px 0 9px; }
-      .spec dt { line-height: 1.45; }
+    @media (max-width: 1179px) {
+      .topnav-inner { padding: 0 20px; }
+      .hero-inner { padding-left: 20px; padding-right: 20px; }
+      .cards { padding-left: 20px; padding-right: 20px; }
+      .biz-footer { padding-left: 20px; padding-right: 20px; }
+      .biz-footer-inner { max-width: none; }
+      .nav-links { gap: 16px; font-size: 13.5px; }
     }
     @media (min-width: 768px) and (max-width: 959px) {
-      .topnav-inner { padding: 10px 16px; gap: 10px; }
+      .topnav-inner { gap: 10px; }
       .brand-name { display: none; }
-      .nav-links { display: flex; gap: 10px; font-size: 13px; }
-      .nav-cta { padding: 7px 12px; font-size: 13px; }
-      .jump-chips a { padding: 7px 10px; font-size: 12px; gap: 5px; }
-      .chip-tail { font-size: 11.5px; }
+      .nav-links { display: flex; gap: 10px; font-size: 12.5px; }
+      .nav-cta { padding: 7px 12px; font-size: 12.5px; }
     }
     @media (min-width: 768px) {
       body { padding-bottom: 36px; }
       .nav-links { display: flex; }
       .sticky { display: none; }
-      .hero--compact { padding: 18px 0 14px; }
-      .hero--compact h1 { font-size: 29px; }
-      .hero--compact .hero-sub { font-size: 14px; }
-      .jump-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .jump-chips--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .jump-chips a { padding: 7px 12px; font-size: 13px; }
-      .thread-divider { height: 26px; }
-      .cards { padding: 12px 0 48px; }
-      .pcard { padding: 20px 24px; }
-      .pcard-title { font-size: 24px; }
-      .pcard-meta { font-size: 14px; }
-      .spec { margin-top: 9px; }
-      .spec-row { grid-template-columns: 86px minmax(0, 1fr); gap: 12px; padding: 7px 0; }
-      .spec dt { font-size: 12.5px; }
-      .spec dd { font-size: 14.5px; }
-      .pcard-actions { margin-top: 12px; }
-      .pcard-cta { padding: 10px 22px; font-size: 14.5px; }
-      .cta-btn { flex: 0 0 auto; max-width: none; padding: 14px 30px; }
-      .biz-footer { padding: 13px 20px 14px; }
-      .biz-footer-inner { align-items: flex-start; text-align: left; }
-    }
-    @media (min-width: 860px) {
-      .pcard-grid { grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr); gap: 24px; align-items: start; }
     }
     @media (min-width: 960px) {
       body { padding-bottom: 0; }
-      .topnav-inner { padding: 7px 20px; }
-      .brand img { width: 30px; height: 30px; }
-      .brand-name { font-size: 15.5px; }
-      .nav-links { gap: 20px; font-size: 14px; }
-      .nav-cta { padding: 7px 14px; font-size: 13px; }
       .nav-qr { display: inline-flex; }
-      .hero--compact h1 { font-size: 31px; }
-      .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
     @media (min-width: 960px) and (max-width: 1080px) {
-      .nav-links { gap: 13px; font-size: 13.5px; }
+      .nav-links { gap: 12px; font-size: 13px; }
     }
-
+    @media (max-width: 860px) {
+      .card-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .cards { padding-top: 22px; padding-bottom: 28px; }
+      .hero-inner { min-height: 0; padding-top: 14px; padding-bottom: 14px; row-gap: 2px; }
+      .hero h1 { font-size: 21px; }
+      .hero-sep { display: none; }
+      .hero-sub { flex: 1 1 100%; margin-top: 4px; padding-left: 24px; font-size: 15.5px; }
+      .biz-footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .footer-guide { white-space: normal; }
+    }
   </style>
 <style id="ieum-nav-drop-style">
   /* ==== 프로그램▾ 드롭다운 (전 페이지 공유) ==== */
@@ -475,8 +421,6 @@
 </style>
 </head>
 <body>
-  <div class="accent-bar"></div>
-
   <header class="topnav">
     <div class="topnav-inner">
       <a href="./index.html" class="brand">
@@ -489,9 +433,9 @@
         <div class="nav-drop-wrap">
           <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="nav-program-menu" aria-haspopup="true">프로그램<span class="nav-caret" aria-hidden="true">▾</span></button>
           <div class="nav-drop" id="nav-program-menu" aria-label="프로그램">
-            <a href="./counseling.html" class="active" aria-current="page">맞춤형 부모상담</a>
-            <a href="./test-programs.html">검사 기반 부모상담</a>
-            <a href="./free-check.html">부모 자가점검</a>
+            <a href="./counseling.html" class="active" aria-current="page">부모상담</a>
+            <a href="./test-programs.html">검사 및 해석</a>
+            <a href="./free-check.html">자가점검</a>
           </div>
         </div>
         <a href="./process.html">진행 방법</a>
@@ -509,238 +453,124 @@
   </header>
 
   <main>
-    <!-- Compact mint hero (~190px) -->
-    <section class="hero hero--compact">
-      <div class="container">
-        <div class="hero-inner">
-          <div class="hero-badge"><span class="dot" aria-hidden="true"></span>1:1 온라인 부모상담</div>
-          <h1>맞춤형 부모상담</h1>
-          <p class="hero-sub">사전질문지·ABC 행동관찰부터 기질검사, 놀이 코칭까지 지금 상황에 맞는 회기 수로 함께 살펴봅니다.</p>
-          <nav class="jump-chips" aria-label="바로 가기">
-          <a href="#single"><span class="chip-num">01</span>단회기 집중 부모상담</a>
-          <a href="#deep"><span class="chip-num">02</span>3회기 심화 부모상담</a>
-          <a href="#coaching"><span class="chip-num">03</span>8회기 부모·아이 상호작용 코칭</a>
-          </nav>
-        </div>
+    <!-- Slim hero (~97px) -->
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-inner">
+        <span class="hero-dot" aria-hidden="true"></span>
+        <h1 id="page-title">부모상담</h1>
+        <span class="hero-sep" aria-hidden="true"></span>
+        <p class="hero-sub">일상에서 반복되는 양육의 어려움을 함께 풀어 가고 싶어요.</p>
       </div>
     </section>
 
-    <!-- Signature thread divider (same as index.html) -->
-    <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path fill="#eef4f0" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
-      <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
-      <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
-    </svg>
+    <!-- 3 cards in one row (1 x 3) -->
+    <section class="cards" aria-label="부모상담 프로그램">
+      <div class="card-grid">
 
-    <!-- Self-contained cards (left image + right full details) -->
-    <section class="cards">
-      <div class="container">
-        <div class="card-list">
-          <!-- #single — 단회기 집중 부모상담 -->
-          <article class="pcard" id="single" aria-labelledby="single-title">
-            <div class="pcard-grid">
-              <figure class="pcard-media">
-                <img src="./custom_01_single.png" alt="딥그린 배경 위 나무 클립보드와 체크리스트, 초록 만년필과 노트" width="1152" height="864" decoding="async" />
-              </figure>
-              <div class="pcard-body">
-                <div class="pcard-top">
-                  <span class="pcard-num">01</span>
-                  <span class="pcard-tag">단회기 · 50분</span>
-                </div>
-                <h2 class="pcard-title" id="single-title">단회기 집중 부모상담</h2>
-                <p class="pcard-meta">사전질문지 · ABC 행동관찰 · 50분</p>
-                <div class="brief">
-                  <p class="brief-row"><span class="brief-k">이런 고민일 때</span>자꾸 반복되는 특정 장면(떼쓰기·등원 거부·형제 다툼 등)의 원인을 짚고 싶을 때</p>
-                  <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>그 행동이 왜 반복되는지, 내일 당장 써 볼 대응 1~2가지</p>
-                </div>
-                <dl class="spec">
-                  <div class="spec-row">
-                    <dt>대상</dt>
-                    <dd>
-                      <ul class="dot-list">
-                        <li>한 가지 고민을 깊이 살펴보고, 바로 써 볼 대응법을 찾고 싶은 분</li>
-                        <li>상담 전에 질문을 정리해 핵심부터 이야기하고 싶은 분</li>
-                        <li>검사 없이 지금의 행동 장면부터 짚어 보고 싶은 분</li>
-                      </ul>
-                    </dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>무엇을 하나요?</dt>
-                    <dd>
-                      <ul class="dot-list">
-                        <li>예약 후 <strong>사전질문지</strong>와 <strong>ABC 행동관찰 기록지</strong>를 보내 드립니다. 요즘 가장 마음에 걸리는 장면을 미리 적어 오시면 상담 시간을 더 알차게 쓸 수 있습니다.</li>
-                        <li>보내 주신 기록은 <strong>상담 전에 미리 검토</strong>합니다.</li>
-                        <li>50분 Zoom 상담에서 반복되는 장면과 그 앞뒤 상황을 함께 분석하고, <strong>바로 써 볼 수 있는 구체적인 대응 방법</strong>을 정리해 드립니다.</li>
-                      </ul>
-                    </dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>진행 방식</dt>
-                    <dd>
-                      <ol class="steps">
-                        <li><span class="step-n" aria-hidden="true">1</span>사전질문지·ABC 기록지 발송</li>
-                        <li><span class="step-n" aria-hidden="true">2</span>상담 전 사전 검토</li>
-                        <li><span class="step-n" aria-hidden="true">3</span>50분 Zoom 상담</li>
-                        <li><span class="step-n" aria-hidden="true">4</span>대응 방법 정리</li>
-                      </ol>
-                    </dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>제공 내용</dt>
-                    <dd>사전질문지 · ABC 행동관찰 기록지 · 상담 전 사전 검토 · 50분 1:1 Zoom 상담 · 상담에서 정리한 구체적인 대응 방법</dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>비용</dt>
-                    <dd><strong>60,000원 (VAT 포함)</strong> · 50분 1회</dd>
-                  </div>
-                </dl>
-                <div class="pcard-actions">
-                  <a class="pcard-cta" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
-                </div>
+        <!-- #single — 단회기 집중상담 -->
+        <article class="card" id="single" aria-labelledby="single-title">
+          <figure class="card-media">
+            <img src="./counseling_3d_01_single.png" alt="둥근 안경과 돋보기를 든 젤리 토끼 캐릭터와 아이디어 전구" width="864" height="1152" decoding="async" />
+          </figure>
+          <div class="card-body">
+            <h2 class="card-title" id="single-title">단회기 집중상담</h2>
+            <p class="card-meta">50분</p>
+            <div class="brief">
+              <div class="brief-row">
+                <span class="brief-k brief-k--worry">고민</span>
+                <p>떼쓰기·등원 거부처럼 반복되는 장면의 원인을 짚고 싶을 때</p>
+              </div>
+              <div class="brief-row">
+                <span class="brief-k brief-k--result">결과</span>
+                <p>반복되는 이유와 내일 바로 써 볼 대응 1~2가지</p>
               </div>
             </div>
-          </article>
+            <dl class="meta-list">
+              <div class="meta-row">
+                <dt>진행</dt>
+                <dd>사전질문지·ABC 관찰 → 50분 상담</dd>
+              </div>
+              <div class="meta-row meta-row--price">
+                <dt>비용</dt>
+                <dd>60,000원 (VAT 포함)</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
 
-          <!-- #deep — 3회기 심화 부모상담 -->
-          <article class="pcard pcard--cream" id="deep" aria-labelledby="deep-title">
-            <div class="pcard-grid">
-              <figure class="pcard-media">
-                <img src="./custom_02_deep.png" alt="딥그린 테이블 위에 놓인 세 장의 종이 카드와 나무 블록 세 개, 머그컵" width="1152" height="864" loading="lazy" decoding="async" />
-              </figure>
-              <div class="pcard-body">
-                <div class="pcard-top">
-                  <span class="pcard-num">02</span>
-                  <span class="pcard-tag">3회기 · 각 50분</span>
-                </div>
-                <h2 class="pcard-title" id="deep-title">3회기 심화 부모상담</h2>
-                <p class="pcard-meta">아이 기질검사 + 부모 1인 양육태도검사 포함 · 3회</p>
-                <div class="brief">
-                  <p class="brief-row"><span class="brief-k">이런 고민일 때</span>조언을 들어도 집에서 해 보면 자꾸 막히거나 원래대로 돌아갈 때</p>
-                  <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>아이 기질·내 양육태도를 반영한 맞춤 방법과 실제 적용·조정 결과</p>
-                </div>
-                <dl class="spec">
-                  <div class="spec-row">
-                    <dt>대상</dt>
-                    <dd>
-                      <ul class="dot-list">
-                        <li>검사 결과를 바탕으로 방향을 잡고, 세 번에 걸쳐 실천까지 이어 가고 싶은 분</li>
-                        <li>한 번의 상담으로 끝내기보다 집에서 달라지는 과정을 함께 점검받고 싶은 분</li>
-                      </ul>
-                    </dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>1→2→3회기 흐름</dt>
-                    <dd>
-                      <ol class="flow">
-                        <li>
-                          <span class="flow-badge">1회기</span>
-                          <div>
-                            <p class="flow-k">검사·관찰 기반 방향 설정</p>
-                            <p class="flow-d">아이 기질검사와 부모 1인 양육태도검사 결과, 사전 관찰 내용을 함께 보며 지금 가장 중요한 방향을 정합니다.</p>
-                          </div>
-                        </li>
-                        <li>
-                          <span class="flow-badge">2회기</span>
-                          <div>
-                            <p class="flow-k">가정 내 실천 점검·피드백</p>
-                            <p class="flow-d">1회기 이후 집에서 해 본 방법과 아이의 반응을 점검하고, 말과 대응 방법을 함께 다듬습니다.</p>
-                          </div>
-                        </li>
-                        <li>
-                          <span class="flow-badge">3회기</span>
-                          <div>
-                            <p class="flow-k">패턴 조정·일상 정착</p>
-                            <p class="flow-d">남은 어려움을 조정하고, 우리 집 일상에서 계속 이어 갈 수 있도록 정리합니다.</p>
-                          </div>
-                        </li>
-                      </ol>
-                    </dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>포함 검사</dt>
-                    <dd>아이 기질검사 + 부모 1인 양육태도검사<span class="spec-sub">1회기에서 두 검사 결과와 사전 관찰 내용을 함께 살펴봅니다.</span></dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>비용</dt>
-                    <dd><strong>180,000원 (VAT 포함)</strong> · 3회(각 50분)</dd>
-                  </div>
-                </dl>
-                <div class="pcard-actions">
-                  <a class="pcard-cta" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
-                </div>
+        <!-- #deep — 3회기 심화상담 -->
+        <article class="card" id="deep" aria-labelledby="deep-title">
+          <figure class="card-media">
+            <img src="./counseling_3d_02_deep.png" alt="새싹을 든 아기 여우 캐릭터가 초록 블록 계단을 오르는 모습" width="864" height="1152" loading="lazy" decoding="async" />
+          </figure>
+          <div class="card-body">
+            <h2 class="card-title" id="deep-title">3회기 심화상담</h2>
+            <p class="card-meta">3회 · 아이 기질 + 부모 1인 양육태도 포함</p>
+            <div class="brief">
+              <div class="brief-row">
+                <span class="brief-k brief-k--worry">고민</span>
+                <p>조언을 들어도 집에서 해 보면 자꾸 막히거나 돌아갈 때</p>
+              </div>
+              <div class="brief-row">
+                <span class="brief-k brief-k--result">결과</span>
+                <p>기질·양육태도를 반영한 방법과 실제 적용·조정 결과</p>
               </div>
             </div>
-          </article>
+            <dl class="meta-list">
+              <div class="meta-row">
+                <dt>진행</dt>
+                <dd>검사·방향 → 실천 점검 → 일상 정착</dd>
+              </div>
+              <div class="meta-row meta-row--price">
+                <dt>비용</dt>
+                <dd>180,000원 (VAT 포함)</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
 
-          <!-- #coaching — 8회기 부모·아이 상호작용 코칭 -->
-          <article class="pcard pcard--soft" id="coaching" aria-labelledby="coaching-title">
-            <div class="pcard-grid">
-              <figure class="pcard-media">
-                <img src="./custom_03_coaching.png" alt="햇살 드는 초록 테이블 위 천 위에 놓인 나무 집 두 채와 테라코타 다리 블록" width="1152" height="864" loading="lazy" decoding="async" />
-              </figure>
-              <div class="pcard-body">
-                <div class="pcard-top">
-                  <span class="pcard-num">03</span>
-                  <span class="pcard-tag">8회기</span>
-                  <span class="pcard-pill-soon">준비 중</span>
-                </div>
-                <h2 class="pcard-title" id="coaching-title">8회기 부모·아이 상호작용 코칭</h2>
-                <p class="pcard-meta">놀이·상호작용 코칭 · 8회</p>
-                <div class="brief">
-                  <p class="brief-row"><span class="brief-k">이런 고민일 때</span>말로 이해하는 걸 넘어, 노는 장면에서 주고받기를 직접 바꾸고 싶을 때</p>
-                  <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>아이와 편안하게 연결되는 실제 놀이·반응 습관</p>
-                </div>
-                <dl class="spec">
-                  <div class="spec-row">
-                    <dt>대상</dt>
-                    <dd>
-                      <ul class="dot-list">
-                        <li>놀이 시간마다 어떻게 반응해 줄지 막막한 분</li>
-                        <li>아이와의 상호작용을 꾸준히 연습하며 바꿔 가고 싶은 분</li>
-                      </ul>
-                    </dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>개요</dt>
-                    <dd>
-                      <ul class="dot-list">
-                        <li>부모와 아이가 함께 노는 시간을 통해 상호작용의 주고받음을 연습하는 8회기 코칭입니다.</li>
-                        <li>아이가 먼저 다가오는 방식과 놀이의 흐름을 읽고, 부모가 반응하는 말과 태도를 회기마다 점검합니다.</li>
-                      </ul>
-                    </dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>진행 구성</dt>
-                    <dd>총 8회기 · 놀이 장면에서 아이의 신호와 놀이의 흐름을 읽고, 부모의 반응을 회기마다 점검합니다.<span class="spec-sub">회기별 세부 일정은 오픈하는 대로 안내해 드립니다.</span></dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>비용</dt>
-                    <dd><strong>450,000원 (VAT 포함)</strong> · 8회 · 준비 중</dd>
-                  </div>
-                </dl>
-                <div class="pcard-actions">
-                  <a class="pcard-cta" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 오픈 문의</a>
-                </div>
+        <!-- #coaching — 8회기 상호작용 코칭 -->
+        <article class="card" id="coaching" aria-labelledby="coaching-title">
+          <figure class="card-media card-media--coaching">
+            <img src="./counseling_3d_03_coaching.png" alt="엄마 곰과 아기 곰이 분홍 공을 함께 굴리는 모습" width="1152" height="864" loading="lazy" decoding="async" />
+          </figure>
+          <div class="card-body">
+            <h2 class="card-title" id="coaching-title">8회기 상호작용 코칭</h2>
+            <p class="card-meta">8회 <span class="badge-soon">준비 중</span></p>
+            <div class="brief">
+              <div class="brief-row">
+                <span class="brief-k brief-k--worry">고민</span>
+                <p>노는 장면에서 아이와의 주고받기를 직접 바꾸고 싶을 때</p>
+              </div>
+              <div class="brief-row">
+                <span class="brief-k brief-k--result">결과</span>
+                <p>아이와 편안하게 연결되는 실제 놀이·반응 습관</p>
               </div>
             </div>
-          </article>
-        </div>
-        <div class="page-cta">
-          <a class="cta-btn cta-btn--primary" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
-          <a class="cta-btn cta-btn--ghost" href="./price.html">이용 안내 보기</a>
-        </div>
-        <p class="page-note">모든 상담은 1:1 Zoom 화상으로 진행합니다. 예약·변경·환불 기준은 <a href="./price.html">이용 안내</a>에서 확인하세요. 모든 비용은 VAT 포함 금액입니다.</p>
-        <div class="back-wrap">
-          <a class="back-link" href="./programs.html">← 프로그램 전체 보기</a>
-        </div>
+            <dl class="meta-list">
+              <div class="meta-row">
+                <dt>진행</dt>
+                <dd>놀이·상호작용 중심 (오픈 시 안내)</dd>
+              </div>
+              <div class="meta-row meta-row--price">
+                <dt>비용</dt>
+                <dd>450,000원 (VAT 포함)</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
       </div>
     </section>
   </main>
 
   <footer class="biz-footer">
     <div class="biz-footer-inner">
-      <p class="biz-line"><strong>이음 정서발달연구소</strong><span class="nw"><span class="sep" aria-hidden="true">·</span>사업자등록번호 142-29-01997</span><span class="nw"><span class="sep" aria-hidden="true">·</span>전화 010-2255-4279</span></p>
-      <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<span class="nw"><span class="sep" aria-hidden="true">·</span><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></span></p>
+      <div class="biz-lines">
+        <p class="biz-line"><strong>이음 정서발달연구소</strong><span class="nw"><span class="sep" aria-hidden="true">·</span>사업자등록번호 142-29-01997</span><span class="nw"><span class="sep" aria-hidden="true">·</span>전화 010-2255-4279</span></p>
+        <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<span class="nw"><span class="sep" aria-hidden="true">·</span><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></span></p>
+      </div>
+      <a class="footer-guide" href="./price.html">예약·변경·환불은 이용 안내에서 확인하세요.</a>
     </div>
   </footer>
 
