@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>이음 정서발달연구소 · 1:1 아동 양육코칭·부모상담</title>
-  <meta name="description" content="육아책대로 해도 안 통할 때, 우리 아이에 맞춘 1:1 화상 양육코칭·부모상담. 이음 정서발달연구소(놀이치료사·플로어타임치료사·삼성아동행동전문가)." />
+  <meta name="description" content="아이의 행동, 어디서부터 살펴볼까요? 이음 정서발달연구소 — 맞춤형 부모상담과 검사 기반 부모상담, 부모가 직접 해 보는 자가점검. 놀이치료사·플로어타임치료사·삼성아동행동전문가 이지선 대표." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -469,6 +469,291 @@
       .programs-tint .container { max-width: 1240px; }
       .program-grid { grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin: 0 auto; }
     }
+
+    /* ================= 114 HOME — 2 main panels + 3rd self-check strip ================= */
+    .hero--v114 {
+      padding: 24px 0 20px;
+      background: #eef4f0;
+    }
+    .hero--v114 .hero-inner { max-width: 880px; }
+    .hero--v114 .hero-badge {
+      margin-bottom: 10px;
+      padding: 5px 14px;
+      font-size: 12.5px;
+    }
+    .hero--v114 h1 {
+      font-size: 25px;
+      line-height: 1.38;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .hero--v114 .hero-sub {
+      margin: 8px auto 0;
+      max-width: 620px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.58;
+    }
+
+    .hub { padding: 16px 0 10px; }
+    .hub-container { max-width: 1100px; }
+    .hub-panels {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .hub-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.2s ease;
+    }
+    .hub-panel:hover {
+      border-color: var(--green-line);
+      box-shadow: var(--shadow-md);
+    }
+    .panel-banner {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: #2b4437;
+      text-decoration: none;
+      color: inherit;
+    }
+    .panel-banner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.35s ease;
+    }
+    .hub-panel:hover .panel-banner img { transform: scale(1.02); }
+    .panel-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .panel-banner--green::before {
+      background: linear-gradient(90deg, rgba(14, 38, 28, 0.64) 0%, rgba(14, 38, 28, 0.55) 36%, rgba(14, 38, 28, 0.42) 48%, rgba(14, 38, 28, 0.18) 56%, rgba(14, 38, 28, 0) 63%);
+    }
+    .panel-banner--apricot::before {
+      background: linear-gradient(90deg, rgba(250, 229, 206, 0.58) 0%, rgba(250, 229, 206, 0.34) 42%, rgba(250, 229, 206, 0) 60%);
+    }
+    .panel-overlay {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 58%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 12px 4% 12px 7%;
+      text-align: left;
+    }
+    .panel-title {
+      margin: 0;
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      word-break: keep-all;
+    }
+    .panel-banner--green .panel-title { color: #FFFFFF; }
+    .panel-banner--green .panel-sub { color: #F3EBDC; }
+    .panel-banner--apricot .panel-title { color: var(--green-deep); }
+    .panel-banner--apricot .panel-sub { color: #473B31; }
+    .panel-sub {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+    }
+
+    .panel-rows { display: flex; flex-direction: column; }
+    .panel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s ease;
+    }
+    .panel-row + .panel-row { border-top: 1px solid #EFECE4; }
+    .panel-row:hover { background: #FAFBF9; }
+    .panel-row:hover .row-title { color: var(--green); }
+    .panel-row:hover .row-arrow { transform: translateX(3px); color: var(--green); }
+    .panel-row:focus-visible { outline: 2px solid var(--green-deep); outline-offset: -2px; }
+    .row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .row-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+      transition: color 0.15s ease;
+    }
+    .row-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .row-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+    }
+    .row-arrow {
+      flex-shrink: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: #9DB5A8;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .selfcheck-strip {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: #F7F2E6;
+      border: 1px solid #DCE6DE;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .selfcheck-strip:hover {
+      border-color: var(--green-line);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+    .selfcheck-strip:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 2px; }
+    .strip-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .strip-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .strip-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .strip-title {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+    .strip-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+    }
+    .strip-go {
+      flex-shrink: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .hub-footnote {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 559px) {
+      .selfcheck-strip { align-items: flex-start; }
+      .strip-left { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .strip-go { padding-top: 2px; }
+    }
+    @media (min-width: 600px) {
+      .panel-title { font-size: 24px; }
+      .panel-sub { font-size: 12.5px; }
+    }
+    @media (min-width: 768px) {
+      .hero--v114 { padding: 28px 0 24px; }
+      .hero--v114 h1 { font-size: 32px; }
+      .hero--v114 .hero-sub { font-size: 15.5px; }
+      .hub { padding: 20px 0 12px; }
+      .panel-row { padding: 12px 18px; }
+    }
+    @media (min-width: 860px) {
+      .hub-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .panel-banner { aspect-ratio: 16 / 8; }
+      .panel-title { font-size: 25px; }
+    }
+    @media (min-width: 960px) {
+      .hero--v114 { padding: 22px 0 18px; }
+      .hero--v114 .hero-badge { margin-bottom: 8px; }
+      .hero--v114 h1 { font-size: 34px; line-height: 1.26; letter-spacing: -0.03em; }
+      .hero--v114 .hero-sub { margin-top: 6px; font-size: 15px; }
+      .hub { padding: 16px 0 8px; }
+      .panel-row { padding: 10px 18px; }
+      .row-title { font-size: 15px; }
+      .row-sub { font-size: 12.5px; }
+      .selfcheck-strip { padding: 11px 20px; margin-top: 12px; }
+      .strip-title { font-size: 17px; }
+      .hub-footnote { margin-top: 10px; }
+    }
   </style>
 </head>
 <body>
@@ -500,72 +785,103 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- Hero Section (114 compact editorial band) -->
+    <section class="hero hero--v114">
       <div class="container">
         <div class="hero-inner">
-          <div class="hero-badge"><span class="dot"></span>1:1 화상 양육코칭 · 부모상담</div>
-          <h1>
-            육아책대로 해도<br />
-            <span class="hl">안 통할 때,</span><br />
-            우리 아이 맞춤 코칭
-          </h1>
+          <div class="hero-badge"><span class="dot" aria-hidden="true"></span>이지선 대표와 함께하는 1:1 온라인 부모상담</div>
+          <h1>아이의 행동, 어디서부터 살펴볼까요?</h1>
+          <p class="hero-sub">아이의 발달과 기질, 마음을 살피며 우리 집에서 해 볼 방법을 함께 찾습니다.</p>
         </div>
       </div>
     </section>
 
-    <!-- Program Card Grid (4 cards in a row on desktop) -->
-    <section class="programs" aria-label="프로그램">
-      <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path fill="#eef4f0" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
-        <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
-        <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
-      </svg>
-      <div class="programs-tint">
-      <div class="container">
-        <div class="program-grid">
-          <a class="program-card" href="./free-check.html">
-            <div class="program-thumb">
-              <img src="./selfcheck_v2.png" alt="부모가 직접 해 보는 자가점검" width="800" height="600" loading="lazy" />
+    <!-- 2 Main Panels + 3rd Self-Check Strip -->
+    <section class="hub" aria-label="프로그램">
+      <div class="container hub-container">
+        <div class="hub-panels">
+          <!-- LEFT Panel — 맞춤형 부모상담 -->
+          <article class="hub-panel">
+            <a class="panel-banner panel-banner--green" href="./counseling.html" aria-label="맞춤형 부모상담 자세히 보기">
+              <img src="./hero_custom_green.png" alt="나무 미니어처 집과 체크리스트 클립보드, 펜이 놓인 초록 배경" width="1344" height="756" />
+              <span class="panel-overlay">
+                <h2 class="panel-title">맞춤형 부모상담</h2>
+                <span class="panel-sub">집에서 반복되는 행동, 어떻게 도울지 고민될 때</span>
+              </span>
+            </a>
+            <div class="panel-rows">
+              <a class="panel-row" href="./counseling.html#single">
+                <span class="row-main">
+                  <span class="row-title">단회기 집중 부모상담</span>
+                  <span class="row-sub">사전질문지 · ABC 행동관찰 · 50분 · 60,000원</span>
+                </span>
+                <span class="row-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="panel-row" href="./counseling.html#deep">
+                <span class="row-main">
+                  <span class="row-title">3회기 심화 부모상담</span>
+                  <span class="row-sub">아이 기질검사 + 부모 1인 양육태도검사 포함 · 3회 · 180,000원</span>
+                </span>
+                <span class="row-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="panel-row" href="./counseling.html#coaching">
+                <span class="row-main">
+                  <span class="row-title">8회기 부모·아이 상호작용 코칭 <span class="row-pill">준비 중</span></span>
+                  <span class="row-sub">놀이·상호작용 코칭 · 8회 · 450,000원</span>
+                </span>
+                <span class="row-arrow" aria-hidden="true">→</span>
+              </a>
             </div>
-            <div class="program-body">
-              <span class="program-badge free">자가점검</span>
-              <h2 class="program-title">부모가 직접 해 보는 자가점검</h2>
-              <span class="program-link">자세히 보기 →</span>
+          </article>
+
+          <!-- RIGHT Panel — 검사 기반 부모상담 -->
+          <article class="hub-panel">
+            <a class="panel-banner panel-banner--apricot" href="./programs.html" aria-label="검사 기반 부모상담 프로그램 보기">
+              <img src="./hero_test_apricot.png" alt="안경과 초록 스카프를 한 곰인형과 화분 새싹이 놓인 살구빛 배경" width="1344" height="756" />
+              <span class="panel-overlay">
+                <h2 class="panel-title">검사 기반 부모상담</h2>
+                <span class="panel-sub">아이의 기질과 발달, 나의 양육 태도가 궁금할 때</span>
+              </span>
+            </a>
+            <div class="panel-rows">
+              <a class="panel-row" href="./parenting.html">
+                <span class="row-main">
+                  <span class="row-title">나는 어떤 부모일까?</span>
+                  <span class="row-sub">PAT-2 양육태도검사 · 30분 · 55,000원</span>
+                </span>
+                <span class="row-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="panel-row" href="./temperament.html">
+                <span class="row-main">
+                  <span class="row-title">‘우리 아이와 나’ 기질 궁합</span>
+                  <span class="row-sub">TCI 기질검사(부모+아이) · 60분 · 80,000원</span>
+                </span>
+                <span class="row-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="panel-row" href="./development.html">
+                <span class="row-main">
+                  <span class="row-title">발달에 딱 맞는 양육 방식은?</span>
+                  <span class="row-sub">K-CDI 발달검사 + PAT-2 양육태도검사 · 60분 · 80,000원</span>
+                </span>
+                <span class="row-arrow" aria-hidden="true">→</span>
+              </a>
             </div>
-          </a>
-          <a class="program-card" href="./parenting.html">
-            <div class="program-thumb">
-              <img src="./parenting_v4.png" alt="나는 어떤 부모일까?" width="800" height="600" loading="lazy" />
-            </div>
-            <div class="program-body">
-              <span class="program-badge price">55,000원 (VAT 포함)</span>
-              <h2 class="program-title">나는 어떤 부모일까?</h2>
-              <span class="program-link">자세히 보기 →</span>
-            </div>
-          </a>
-          <a class="program-card" href="./temperament.html">
-            <div class="program-thumb">
-              <img src="./gunghap_v3.png" alt="‘우리 아이와 나’ 기질 궁합" width="800" height="600" loading="lazy" />
-            </div>
-            <div class="program-body">
-              <span class="program-badge price">80,000원 (VAT 포함)</span>
-              <h2 class="program-title">‘우리 아이와 나’ 기질 궁합</h2>
-              <span class="program-link">자세히 보기 →</span>
-            </div>
-          </a>
-          <a class="program-card" href="./development.html">
-            <div class="program-thumb">
-              <img src="./development_v4.png" alt="발달에 딱 맞는 양육 방식은?" width="800" height="600" loading="lazy" />
-            </div>
-            <div class="program-body">
-              <span class="program-badge price">80,000원 (VAT 포함)</span>
-              <h2 class="program-title">발달에 딱 맞는 양육 방식은?</h2>
-              <span class="program-link">자세히 보기 →</span>
-            </div>
-          </a>
+          </article>
         </div>
-      </div>
+
+        <!-- 3rd zone — 자가점검 strip (text only) -->
+        <a class="selfcheck-strip" href="./free-check.html">
+          <span class="strip-left">
+            <span class="strip-pill">자가점검</span>
+            <span class="strip-text">
+              <span class="strip-title">부모가 직접 해 보는 자가점검</span>
+              <span class="strip-sub">외부 기관·연구진이 공개한 발달·양육신념 점검 도구</span>
+            </span>
+          </span>
+          <span class="strip-go">살펴보기 →</span>
+        </a>
+
+        <p class="hub-footnote">모든 비용은 VAT 포함 금액입니다.</p>
       </div>
     </section>
   </main>
