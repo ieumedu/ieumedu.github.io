@@ -38,6 +38,9 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       background: var(--bg);
       color: var(--ink);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -46,6 +49,8 @@
       word-break: keep-all;
       padding-bottom: calc(108px + env(safe-area-inset-bottom));
     }
+
+    main { flex: 1 0 auto; }
 
     a { color: inherit; }
 
@@ -125,6 +130,33 @@
       flex-shrink: 0;
     }
     .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    /* 미니 QR: 모바일은 카카오톡 문의 버튼으로 바로 연결, 데스크톱(>=960px)에서만 노출 */
+    .nav-qr {
+      display: none;
+      width: 34px;
+      height: 34px;
+      padding: 2px;
+      background: #FFFFFF;
+      border: 1px solid #d9e3dd;
+      border-radius: 6px;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-qr:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); }
+    .nav-qr img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 2px;
+      object-fit: contain;
+    }
 
     /* Container */
     .container {
@@ -295,12 +327,12 @@
       background: var(--green);
       color: #FFFFFF;
     }
-    /* ================= FOOTER ================= */
+    /* ================= FOOTER (2 editorial lines) ================= */
     .biz-footer {
-      padding: 30px 20px 24px;
-      font-size: 12.5px;
+      padding: 16px 20px 18px;
+      font-size: 12px;
       color: var(--muted);
-      line-height: 1.8;
+      line-height: 1.55;
       background: #f5f8f6;
       border-top: 1px solid #dbe6e0;
     }
@@ -310,58 +342,30 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      text-align: center;
+      gap: 2px;
     }
-    .biz-info { text-align: center; }
-    .biz-footer strong {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 13.5px;
+    .biz-line { margin: 0; }
+    .biz-line strong {
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--ink-soft);
       letter-spacing: -0.01em;
     }
-    .biz-footer p { margin: 0; }
-    .biz-footer a {
+    .biz-line .sep {
+      display: inline-block;
+      margin: 0 7px;
+      color: #b3c0b9;
+      font-weight: 700;
+    }
+    .biz-line a {
       color: var(--green);
       font-weight: 600;
       text-decoration: none;
     }
-    .biz-footer .biz-loc { margin-top: 8px; }
-    .biz-footer .biz-loc a {
-      display: inline-block;
-      font-size: 12px;
+    .biz-line .biz-loc-link {
       border-bottom: 1px solid var(--green-line);
       padding-bottom: 1px;
-    }
-    .biz-qr {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-      padding: 5px 6px;
-      background: var(--surface);
-      border: 1px solid #d9e3dd;
-      border-radius: 8px;
-      text-decoration: none;
-      flex-shrink: 0;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .biz-qr:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); }
-    .biz-qr img {
-      width: 60px;
-      height: 60px;
-      display: block;
-      border-radius: 4px;
-    }
-    .biz-qr-caption {
-      margin-top: 3px;
-      font-size: 10.5px;
-      font-weight: 600;
-      line-height: 1.2;
-      color: #4c5b53;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
     }
 
     /* ================= MOBILE STICKY BAR ================= */
@@ -428,15 +432,11 @@
       .programs-tint { padding: 8px 0 44px; }
       .program-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; }
       .program-title { font-size: 19.5px; }
-      .biz-footer { padding: 34px 20px 28px; }
+      .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        gap: 32px;
+        align-items: flex-start;
+        text-align: left;
       }
-      .biz-info { text-align: left; }
-      .biz-qr img { width: 60px; height: 60px; }
     }
     /* ================= COMPACT DESKTOP: fits one 1440x900 screen ================= */
     @media (min-width: 960px) {
@@ -458,13 +458,8 @@
       .program-badge { padding: 4px 10px; font-size: 12px; }
       .program-title { font-size: 17px; line-height: 1.36; }
       .program-link { padding: 6px 13px; font-size: 12.5px; }
-      .biz-footer { padding: 6px 20px; font-size: 12px; line-height: 1.45; }
-      .biz-footer-inner { gap: 28px; }
-      .biz-footer strong { margin-bottom: 2px; font-size: 12.5px; line-height: 1.4; }
-      .biz-footer .biz-loc { margin-top: 3px; }
-      .biz-qr { padding: 5px 6px; border-radius: 8px; }
-      .biz-qr img { width: 60px; height: 60px; }
-      .biz-qr-caption { font-size: 10.5px; }
+      .nav-qr { display: inline-flex; }
+      .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
   </style>
 </head>
@@ -486,7 +481,12 @@
         <a href="./expert.html">전문가 소개</a>
         <a href="./faq.html">자주 묻는 질문</a>
       </nav>
-      <a href="https://pf.kakao.com/_ZkexmX/friend" class="nav-cta" target="_blank" rel="noopener">카카오톡 문의</a>
+      <div class="nav-actions">
+        <a class="nav-qr" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" title="카카오톡 채널 추가 QR" aria-label="카카오톡 채널 추가 QR">
+          <img src="./kakao_qr.png" alt="" width="600" height="600" />
+        </a>
+        <a href="https://pf.kakao.com/_ZkexmX/friend" class="nav-cta" target="_blank" rel="noopener">카카오톡 문의</a>
+      </div>
     </div>
   </header>
 
@@ -553,18 +553,8 @@
 
   <footer class="biz-footer">
     <div class="biz-footer-inner">
-      <div class="biz-info">
-        <strong>이음 정서발달연구소</strong>
-        <p>사업자등록번호: 142-29-01997</p>
-        <p>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</p>
-        <p>전화: 010-2255-4279</p>
-        <p>홈페이지: <a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></p>
-        <p class="biz-loc"><a href="./location.html">위치 안내</a></p>
-      </div>
-      <a class="biz-qr" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" aria-label="카메라로 스캔해 카카오톡 채널 추가">
-        <img src="./kakao_qr.png" alt="카카오톡 채널 추가 QR 코드" width="600" height="600" loading="lazy" />
-        <span class="biz-qr-caption">채널 추가</span>
-      </a>
+      <p class="biz-line"><strong>이음 정서발달연구소</strong><span class="sep" aria-hidden="true">·</span>사업자등록번호 142-29-01997<span class="sep" aria-hidden="true">·</span>전화 010-2255-4279</p>
+      <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<span class="sep" aria-hidden="true">·</span><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a><span class="sep" aria-hidden="true">·</span><a class="biz-loc-link" href="./location.html">위치 안내</a></p>
     </div>
   </footer>
 
