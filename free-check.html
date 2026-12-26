@@ -4,7 +4,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>이음 정서발달연구소 · 스스로 해 보는 발달·양육 점검</title>
+  <title>부모 자가점검 · 이음 정서발달연구소</title>
   <meta name="description" content="외부 기관과 연구진이 공개한 검사 도구를 부모님이 직접 살펴보세요. 새싹과 단비(삼성복지재단·육아정책연구소)와 EPAQ 양육 신념 점검(스탠퍼드대 연구진 공개, CC BY 4.0). 이음 정서발달연구소." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -23,21 +23,22 @@
       --pink-soft: #F8EAE7;
       --pink-deep: #A65E54;
       --cream-band: #F7F2E6;
-      --blush-band: #FCEEEB;
-      --rose: #BA6258;
-      --rose-deep: #8C3E36;
-      --rose-text: #9B5C54;
       --ink: #1F2924;
       --ink-soft: #4B5751;
       --muted: #6C7771;
       --line: #E7E4DD;
       --radius-lg: 22px;
+      --radius-md: 16px;
       --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
       --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
+      --accent: #2A5C46;
+      --accent-deep: #1E4433;
+      --accent-soft: #EAF2EE;
+      --accent-line: #CFE0D7;
+      --accent-tint: #F4F8F5;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     html { scroll-behavior: smooth; background: #f5f8f6; }
 
     body {
@@ -57,7 +58,7 @@
     main { flex: 1 0 auto; }
     a { color: inherit; }
 
-    /* Top accent bar (same as index.html) */
+    /* Top accent bar */
     .accent-bar {
       height: 4px;
       background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--pink) 76%, var(--pink) 100%);
@@ -82,20 +83,9 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
     .brand img { width: 34px; height: 34px; border-radius: 50%; display: block; }
-    .brand-name {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--green);
-      letter-spacing: -0.02em;
-    }
+    .brand-name { font-size: 16.5px; font-weight: 700; color: var(--green); letter-spacing: -0.02em; white-space: nowrap; }
     .nav-links {
       display: none;
       align-items: center;
@@ -135,369 +125,257 @@
       border-radius: 999px;
       transition: background 0.15s ease, transform 0.15s ease;
       flex-shrink: 0;
+      white-space: nowrap;
     }
     .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
 
-    /* Container */
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
-    /* ================= HERO (centered, calm — same air as index.html) ================= */
-    .hero {
-      padding: 36px 0 32px;
-      background:
-        radial-gradient(58% 130% at 12% -10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 62%),
-        radial-gradient(46% 120% at 88% -5%, rgba(198, 224, 210, 0.55) 0%, rgba(198, 224, 210, 0) 64%),
-        radial-gradient(36% 90% at 84% 110%, rgba(226, 168, 160, 0.10) 0%, rgba(226, 168, 160, 0) 70%),
-        #eef4f0;
-    }
-    .hero-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .hub-badge {
+    /* ================= COMPACT MINT HERO (~190px, no big banner) ================= */
+    .hero--compact { padding: 18px 0 16px; background: #eef4f0; }
+    .hero--compact .hero-inner { max-width: none; margin: 0; text-align: center; }
+    .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+      gap: 7px;
+      padding: 5px 13px;
       border-radius: 999px;
-      background: #dcebe2;
-      color: var(--green);
-      font-size: 13px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-size: 12.5px;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.3;
       letter-spacing: -0.01em;
-      margin-bottom: 16px;
+      margin-bottom: 8px;
     }
-    .hub-badge .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--pink);
-    }
-    .hero h1 {
+    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
+    .hero--compact h1 {
       font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 30px;
+      font-size: 26px;
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.27;
       letter-spacing: -0.025em;
       color: var(--ink);
       margin: 0;
     }
-    .hero h1 .hl {
-      position: relative;
-      display: inline-block;
-      color: var(--green-deep);
-      z-index: 1;
-    }
-    .hero h1 .hl::after {
-      content: "";
-      position: absolute;
-      left: -3px;
-      right: -3px;
-      bottom: 2px;
-      height: 11px;
-      background: rgba(226, 168, 160, 0.45);
-      border-radius: 4px;
-      z-index: -1;
-    }
-    .hub-sub {
-      margin: 14px auto 0;
-      max-width: 560px;
-      font-size: 15.5px;
-      color: var(--ink-soft);
-      line-height: 1.62;
-    }
-
-    /* Signature thread divider (same SVG as index.html) */
-    .thread-divider {
-      display: block;
-      width: 100%;
-      height: 24px;
-    }
-
-    /* ================= CHECK TOOL CARDS ================= */
-    .tools { padding: 8px 0 40px; }
-    .tool-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-    .hub-card {
+    .hero--compact .hero-sub { margin: 6px auto 0; max-width: 800px; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+    .jump-chips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 12px 0 0; padding: 0; }
+    .jump-chips a {
       display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid #ECE6D8;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.06);
-    }
-    .hub-card-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
       align-items: center;
-      gap: 16px;
-      padding: 20px 20px 18px;
-    }
-    .hub-card--green .hub-card-head { background: var(--cream-band); }
-    .hub-card--rose .hub-card-head { background: var(--blush-band); }
-    .hub-card-headtext { min-width: 0; }
-    .hub-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 12px;
-      border-radius: 999px;
-      color: #FFFFFF;
-      font-size: 13px;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      border: 1px solid var(--accent-line);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: -0.01em;
-      line-height: 1.3;
-      margin-bottom: 12px;
+      line-height: 1.35;
+      text-align: left;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .hub-pill--green { background: var(--green); }
-    .hub-pill--rose { background: var(--rose); }
-    .hub-card-head h2 {
+    .jump-chips a:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .chip-num { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; flex-shrink: 0; }
+    .chip-tail { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--green); white-space: nowrap; flex-shrink: 0; }
+
+    /* Signature thread divider (same SVG as index.html) */
+    .thread-divider { display: block; width: 100%; height: 24px; }
+
+    /* ================= SELF-CONTAINED CARDS ================= */
+    .cards { padding: 14px 0 30px; }
+    .card-list { display: grid; gap: 18px; }
+    .pcard {
+      background: var(--surface);
+      border: 1px solid var(--accent-line);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.05);
+      padding: 20px 18px;
+      scroll-margin-top: 72px;
+    }
+    .pcard--cream { background: var(--cream-band); border-color: #EDE4D2; }
+    .pcard--soft { background: #F4F6F4; border-color: #DCE4DF; box-shadow: none; }
+    .pcard-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .pcard-media { margin: 0; border-radius: 16px; overflow: hidden; background: #22392D; aspect-ratio: 4 / 3; }
+    .pcard-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .pcard-body { min-width: 0; }
+    .pcard-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pcard-num { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); }
+    .pcard-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .pcard-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
+    .pcard-pill-soon {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .pcard-title {
       font-family: "Noto Serif KR", "Pretendard", serif;
       font-size: 22px;
       font-weight: 600;
-      line-height: 1.4;
       letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--green-deep);
+      margin: 8px 0 0;
+    }
+    .pcard-meta { margin: 6px 0 0; font-size: 14px; font-weight: 700; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.5; }
+    .pcard-meta .vat { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-left: 1px; white-space: nowrap; }
+
+    .spec { margin: 12px 0 0; border-top: 1px solid var(--accent-line); }
+    .spec-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 9px; padding: 8px 0; border-bottom: 1px dashed var(--accent-line); }
+    .spec-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .spec dt { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.75; white-space: normal; word-break: normal; }
+    .spec dd { margin: 0; min-width: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.56; }
+    .spec dd strong { color: var(--ink); font-weight: 700; }
+    .spec-sub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.52; }
+    .dot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+    .dot-list li { position: relative; padding-left: 12px; }
+    .dot-list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.55; }
+
+    .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 6px; }
+    .steps li {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px 3px 6px;
+      border-radius: 9px;
+      background: var(--accent-tint);
+      border: 1px solid var(--accent-line);
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--ink);
-      margin: 0;
-    }
-    .hub-card-head h2 .nw { white-space: nowrap; }
-    .hub-card-art {
-      position: relative;
-      width: 100%;
-      max-width: 340px;
-      margin: 0 auto;
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .hub-card-art img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-    }
-    .hub-card-art::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-    }
-    .hub-card--green .hub-card-art::after { box-shadow: inset 0 0 18px 10px var(--cream-band); }
-    .hub-card--rose .hub-card-art::after { box-shadow: inset 0 0 18px 10px var(--blush-band); }
-    .hub-card-body {
-      padding: 20px 20px 22px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .hub-name {
-      margin: 0 0 6px;
-      font-size: 15.5px;
-      font-weight: 700;
       letter-spacing: -0.01em;
-      color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.45;
     }
-    .hub-name .hub-by {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-    }
-    .hub-source {
-      margin: 0 0 10px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--rose-text);
-      line-height: 1.55;
-    }
-    .hub-desc {
-      margin: 0 0 16px;
-      font-size: 15.5px;
-      color: var(--ink-soft);
-      line-height: 1.62;
-    }
-    .hub-meta {
-      margin: 0 0 20px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--cream-band);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--ink-soft);
-      line-height: 1.55;
-    }
-    .hub-card--rose .hub-meta { background: var(--blush-band); }
-    .hub-meta .seg { white-space: nowrap; }
-    .hub-meta .dot { margin-right: 2px; color: #B3A996; font-weight: 700; }
-    .hub-card--rose .hub-meta .dot { color: #C69C93; }
-    .hub-btn {
-      display: flex;
+    .step-n {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      margin-top: auto;
-      padding: 15px 18px;
-      border-radius: 14px;
-      text-decoration: none;
-      font-size: 15.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      text-align: center;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
     }
-    .hub-btn--green {
+
+    .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .flow li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 9px; align-items: start; }
+    .flow-badge { display: inline-block; text-align: center; padding: 2px 6px; border-radius: 999px; background: var(--accent); color: #FFFFFF; font-size: 11.5px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+    .flow-k { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; line-height: 1.45; }
+    .flow-d { margin: 1px 0 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.55; }
+
+    .pcard-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pcard-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 12px;
       background: var(--green);
       color: #FFFFFF;
-    }
-    .hub-btn--green:hover { background: var(--green-deep); transform: translateY(-1px); }
-    .hub-btn--rose {
-      background: #FFFFFF;
-      color: var(--rose-deep);
-      border: 1.5px solid #D99A90;
-    }
-    .hub-btn--rose:hover { background: var(--blush-band); border-color: var(--rose); }
-
-    .hub-note {
-      margin-top: 32px;
-      padding-top: 22px;
-      border-top: 1px solid #dbe6e0;
-      text-align: center;
-      font-size: 13px;
-      color: #88837A;
-      line-height: 1.7;
-    }
-    .hub-note p { margin: 0; }
-    .hub-note p + p { margin-top: 4px; }
-    .hub-note a {
-      color: var(--green);
-      font-weight: 600;
       text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16);
+      transition: background 0.15s ease, transform 0.15s ease;
     }
-    .hub-note a:hover { text-decoration: underline; }
+    .pcard-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .pcard--rose { --accent: #BA6258; --accent-deep: #8C3E36; --accent-soft: #FCEEEB; --accent-line: #EBD3CD; --accent-tint: #FDF6F4; border-color: #EBD3CD; }
+    .pcard--rose .pcard-title { color: var(--ink); }
+    .pcard--rose .pcard-cta { background: #FFFFFF; color: #8C3E36; border: 1.5px solid #D99A90; box-shadow: none; }
+    .pcard--rose .pcard-cta:hover { background: #FCEEEB; border-color: #BA6258; }
+
+    /* ================= BOTTOM CTA / NOTE / BACK ================= */
+    .page-cta { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .cta-btn { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 100%; max-width: 320px; padding: 13px 22px; border-radius: 14px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; text-align: center; transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
+    .cta-btn--primary { background: var(--green); color: #FFFFFF; box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16); }
+    .cta-btn--primary:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .cta-btn--ghost { background: #FFFFFF; color: var(--green); border: 1px solid var(--green-line); }
+    .cta-btn--ghost:hover { border-color: var(--green); transform: translateY(-1px); }
+    .page-note { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.6; letter-spacing: -0.01em; }
+    .page-note a { color: var(--green); font-weight: 700; text-decoration: none; }
+    .page-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .back-wrap { margin-top: 16px; text-align: center; }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--green-line); background: #FFFFFF; color: var(--green); font-size: 14px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
+    .back-link:hover { border-color: var(--green); transform: translateY(-1px); }
 
     /* ================= FOOTER (2 editorial lines, same as index.html) ================= */
-    .biz-footer {
-      padding: 16px 20px 18px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.55;
-      background: #f5f8f6;
-      border-top: 1px solid #dbe6e0;
-    }
-    .biz-footer-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 2px;
-    }
+    .biz-footer { padding: 16px 20px 18px; font-size: 13px; color: var(--muted); line-height: 1.55; background: #f5f8f6; border-top: 1px solid #dbe6e0; }
+    .biz-footer-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
     .biz-line { margin: 0; }
-    .biz-line strong {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
+    .biz-line strong { font-size: 13px; font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; white-space: nowrap; }
     .biz-line .nw { white-space: nowrap; }
     .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 700; }
     .biz-line a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
     .biz-line a:hover { color: var(--green); }
 
     /* ================= MOBILE STICKY BAR ================= */
-    .sticky {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-top: 1px solid var(--line);
-      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
-    }
-    .sticky-nav {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-      margin-bottom: 8px;
-    }
-    .sticky-nav a {
-      text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-soft);
-      padding: 6px 2px;
-      border-radius: 8px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .sticky-nav a:hover { background: var(--green-soft); color: var(--green); }
-    .sticky-cta {
-      display: block;
-      width: 100%;
-      background: var(--green);
-      color: #FFFFFF;
-      text-decoration: none;
-      text-align: center;
-      font-size: 15.5px;
-      font-weight: 700;
-      padding: 12px 14px;
-      border-radius: 12px;
-    }
+    .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+    .sticky-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px; }
+    .sticky-nav a { text-decoration: none; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); padding: 6px 2px; border-radius: 8px; text-align: center; white-space: nowrap; }
+    .sticky-nav a:hover, .sticky-nav a.on { background: var(--green-soft); color: var(--green); }
+    .sticky-cta { display: block; width: 100%; background: var(--green); color: #FFFFFF; text-decoration: none; text-align: center; font-size: 15.5px; font-weight: 700; padding: 12px 14px; border-radius: 12px; }
 
     /* ================= BREAKPOINTS ================= */
-    @media (min-width: 600px) {
-      .tool-grid { gap: 20px; }
-      .hub-card-head {
-        grid-template-columns: minmax(0, 1fr) clamp(200px, 30%, 300px);
-        gap: 22px;
-        padding: 24px 20px 24px 28px;
-      }
-      .hub-card-art { max-width: none; margin: 0; border-radius: 18px; }
-      .hub-card-body { padding: 24px 28px 26px; }
-    }
     @media (min-width: 768px) and (max-width: 959px) {
       .topnav-inner { padding: 10px 16px; gap: 10px; }
-      .nav-links { gap: 10px; font-size: 13px; }
       .brand-name { display: none; }
+      .nav-links { display: flex; gap: 10px; font-size: 13px; }
       .nav-cta { padding: 7px 12px; font-size: 13px; }
+      .jump-chips a { padding: 7px 10px; font-size: 12px; gap: 5px; }
+      .chip-tail { font-size: 11.5px; }
     }
     @media (min-width: 768px) {
       body { padding-bottom: 36px; }
       .nav-links { display: flex; }
       .sticky { display: none; }
-      .hero { padding: 44px 0 34px; }
-      .hero h1 { font-size: 36px; line-height: 1.34; }
+      .hero--compact { padding: 22px 0 18px; }
+      .hero--compact h1 { font-size: 32px; }
+      .hero--compact .hero-sub { font-size: 14.5px; }
+      .jump-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .jump-chips--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .jump-chips a { padding: 8px 12px; font-size: 13px; }
       .thread-divider { height: 28px; }
-      .tools { padding: 10px 0 46px; }
+      .cards { padding: 16px 0 52px; }
+      .pcard { padding: 26px 28px; }
+      .pcard-title { font-size: 25px; }
+      .pcard-meta { font-size: 14.5px; }
+      .spec-row { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 9px 0; }
+      .spec dt { font-size: 13px; }
+      .spec dd { font-size: 15px; }
+      .pcard-cta { padding: 12px 22px; font-size: 15px; }
+      .cta-btn { flex: 0 0 auto; max-width: none; padding: 14px 30px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
-    @media (min-width: 1000px) {
-      .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
-      .hub-card-head {
-        grid-template-columns: minmax(0, 1fr) 210px;
-        gap: 14px;
-        padding: 22px 14px 22px 22px;
-      }
-      .hub-card-art { border-radius: 14px; }
-      .hub-card-body { padding: 20px 22px 22px; }
+    @media (min-width: 860px) {
+      .pcard-grid { grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr); gap: 26px; align-items: start; }
     }
     @media (min-width: 960px) {
       body { padding-bottom: 0; }
@@ -507,22 +385,62 @@
       .nav-links { gap: 20px; font-size: 14px; }
       .nav-cta { padding: 7px 14px; font-size: 13px; }
       .nav-qr { display: inline-flex; }
-      .hero { padding: 36px 0 32px; }
-      .hub-badge { margin-bottom: 12px; }
-      .hero h1 { font-size: 36px; line-height: 1.32; letter-spacing: -0.03em; }
-      .hero h1 .hl::after { height: 10px; bottom: 1px; }
-      .tools { padding: 22px 0 48px; }
+      .hero--compact h1 { font-size: 34px; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
     @media (min-width: 960px) and (max-width: 1080px) {
       .nav-links { gap: 13px; font-size: 13.5px; }
     }
+
   </style>
+<style id="ieum-nav-drop-style">
+  /* ==== 프로그램▾ 드롭다운 (전 페이지 공유) ==== */
+  .nav-drop-wrap { position: relative; display: inline-flex; align-items: center; }
+  .nav-drop-btn {
+    display: inline-flex; align-items: center; gap: 3px;
+    margin: 0; padding: 4px 2px; border: 0; border-radius: 4px; background: none;
+    font: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit;
+    color: inherit; cursor: pointer; white-space: nowrap;
+  }
+  .nav-drop-btn:hover, .nav-drop-btn:focus-visible, .nav-drop-btn.active,
+  .nav-drop-wrap.open .nav-drop-btn { color: #2A5C46; font-weight: 700; }
+  .nav-drop-btn:focus-visible { outline: 2px solid #2A5C46; outline-offset: 3px; }
+  .nav-caret { display: inline-block; font-size: 10px; line-height: 1; }
+  .nav-drop-wrap.open .nav-caret { transform: rotate(180deg); }
+  .nav-drop-wrap::after { content: ""; position: absolute; left: -12px; right: -12px; top: 100%; height: 12px; }
+  .nav-drop {
+    position: absolute; top: calc(100% + 8px); left: 50%;
+    transform: translateX(-50%); min-width: 212px; padding: 6px;
+    background: #FFFFFF; border: 1px solid #CFE0D7; border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(42, 92, 70, 0.16);
+    display: none; flex-direction: column; gap: 2px; z-index: 60;
+  }
+  .nav-drop-wrap.open .nav-drop { display: flex; }
+  @media (hover: hover) {
+    .nav-drop-wrap:hover .nav-drop { display: flex; }
+    .nav-drop-wrap:hover .nav-caret { transform: rotate(180deg); }
+  }
+  .nav-drop a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px; border-radius: 9px;
+    font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4;
+    color: #4B5751; text-decoration: none; white-space: nowrap;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .nav-drop a::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #CFE0D7; flex-shrink: 0; }
+  .nav-drop a:hover, .nav-drop a:focus-visible { background: #EAF2EE; color: #2A5C46; }
+  .nav-drop a:focus-visible { outline: 2px solid #2A5C46; outline-offset: -2px; }
+  .nav-drop a.active, .nav-drop a[aria-current="page"] { background: #EAF2EE; color: #2A5C46; font-weight: 700; }
+  .nav-drop a.active::before, .nav-drop a[aria-current="page"]::before { background: #E2A8A0; }
+  @media (prefers-color-scheme: dark) {
+    .nav-drop-btn.dark-safe:hover, .nav-drop-btn.dark-safe:focus-visible,
+    .nav-drop-btn.dark-safe.active, .nav-drop-wrap.open .nav-drop-btn.dark-safe { color: #7FBFA0; }
+  }
+</style>
 </head>
 <body>
   <div class="accent-bar"></div>
 
-  <!-- Top Navigation -->
   <header class="topnav">
     <div class="topnav-inner">
       <a href="./index.html" class="brand">
@@ -532,9 +450,16 @@
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="./index.html">홈</a>
         <a href="./price.html">이용 안내</a>
-        <a href="./programs.html">프로그램</a>
+        <div class="nav-drop-wrap">
+          <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="nav-program-menu" aria-haspopup="true">프로그램<span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-drop" id="nav-program-menu" aria-label="프로그램">
+            <a href="./counseling.html">맞춤형 부모상담</a>
+            <a href="./test-programs.html">검사 기반 부모상담</a>
+            <a href="./free-check.html" class="active" aria-current="page">부모 자가점검</a>
+          </div>
+        </div>
         <a href="./process.html">진행 방법</a>
-        <a href="./resources.html" class="active">양육 자료</a>
+        <a href="./columns.html">양육 칼럼</a>
         <a href="./expert.html">전문가 소개</a>
         <a href="./faq.html">자주 묻는 질문</a>
       </nav>
@@ -548,13 +473,17 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
+    <!-- Compact mint hero (~190px) -->
+    <section class="hero hero--compact">
       <div class="container">
         <div class="hero-inner">
-          <div class="hub-badge"><span class="dot" aria-hidden="true"></span>발달·양육 자가점검</div>
-          <h1>스스로 해 보는<br /><span class="hl">발달·양육 점검</span></h1>
-          <p class="hub-sub">외부 기관과 연구진이 공개한 검사 도구를 부모님이 직접 살펴보세요.</p>
+          <div class="hero-badge"><span class="dot" aria-hidden="true"></span>부모 자가점검</div>
+          <h1>부모 자가점검</h1>
+          <p class="hero-sub">외부 기관과 연구진이 공개한 검사 도구를 부모님이 직접 살펴보세요.</p>
+          <nav class="jump-chips jump-chips--2" aria-label="바로 가기">
+          <a href="#saessak"><span class="chip-num">01</span>새싹과 단비<span class="chip-tail">12개월~5세</span></a>
+          <a href="#epaq"><span class="chip-num">02</span>EPAQ 양육신념 자기점검<span class="chip-tail">24문항 · 3~5분</span></a>
+          </nav>
         </div>
       </div>
     </section>
@@ -566,57 +495,90 @@
       <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
     </svg>
 
-    <!-- 검사 도구 카드 -->
-    <section class="tools" aria-label="검사 도구 안내">
+    <!-- Self-contained cards (left image + right full details) -->
+    <section class="cards">
       <div class="container">
-        <div class="tool-grid">
-
-          <!-- Card 1: 새싹과 단비 -->
-          <article class="hub-card hub-card--green">
-            <div class="hub-card-head">
-              <div class="hub-card-headtext">
-                <span class="hub-pill hub-pill--green">아이 발달</span>
-                <h2>우리 아이, <span class="nw">잘 크고 있나요?</span></h2>
-              </div>
-              <figure class="hub-card-art">
+        <div class="card-list">
+          <!-- #saessak — 새싹과 단비 -->
+          <article class="pcard" id="saessak" aria-labelledby="saessak-title">
+            <div class="pcard-grid">
+              <figure class="pcard-media">
                 <img src="./freecheck_saessak.png" alt="새싹과 단비 카드 삽화 — 빛나는 유리 새싹" width="800" height="600" decoding="async" />
               </figure>
-            </div>
-            <div class="hub-card-body">
-              <p class="hub-name">새싹과 단비 <span class="hub-by">· 삼성복지재단 · 육아정책연구소</span></p>
-              <p class="hub-desc">삼성복지재단과 육아정책연구소가 함께 만든 영유아 발달지원 플랫폼입니다. 일상에서 보이는 아이의 모습을 체크하며 현재 발달 흐름과 참고할 양육 정보를 확인할 수 있어요.</p>
-              <p class="hub-meta"><span class="seg">대상 영유아 부모</span> <span class="seg"><span class="dot" aria-hidden="true">·</span> 이용 외부 공식 사이트</span></p>
-              <a class="hub-btn hub-btn--green" href="https://www.xn--vb0b95ij3kspcfxd.org/child/index.do" target="_blank" rel="noopener">새싹과 단비 보기 ↗</a>
+              <div class="pcard-body">
+                <div class="pcard-top">
+                  <span class="pcard-num">01</span>
+                  <span class="pcard-tag">아이 발달</span>
+                </div>
+                <h2 class="pcard-title" id="saessak-title">우리 아이, 잘 크고 있나요?</h2>
+                <p class="pcard-meta">새싹과 단비 · 삼성복지재단 · 육아정책연구소</p>
+                <dl class="spec">
+                  <div class="spec-row">
+                    <dt>대상</dt>
+                    <dd>생후 12개월 ~ 만 5세 영유아의 부모 (7개 월령·연령 구간)</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>구성</dt>
+                    <dd>K-SIED 발달체크(부모용) · 시기별 발달안내 · 함께놀이 · 우리동네 지원정보</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>분량·시간</dt>
+                    <dd>온라인 체크 · 기간 제한 없음 (연달아 할 때는 3개월 간격 권장)</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>하는 일 / 아닌 것</dt>
+                    <dd>일상에서 관찰한 아이의 행동으로 발달 흐름을 살펴보고 지원 정보를 연결해 주는 <strong>참고용 기초 도구</strong>입니다. 병원 검사나 판정을 대신하지 않습니다.</dd>
+                  </div>
+                </dl>
+                <div class="pcard-actions">
+                  <a class="pcard-cta" href="https://www.xn--vb0b95ij3kspcfxd.org/child/index.do" target="_blank" rel="noopener">새싹과 단비 이동 ↗</a>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- Card 2: EPAQ 양육 신념 -->
-          <article class="hub-card hub-card--rose">
-            <div class="hub-card-head">
-              <div class="hub-card-headtext">
-                <span class="hub-pill hub-pill--rose">내 양육 생각</span>
-                <h2>나는 어떤 걸 <span class="nw">중요하게 여길까요?</span></h2>
-              </div>
-              <figure class="hub-card-art">
+          <!-- #epaq — EPAQ 양육신념 자기점검 -->
+          <article class="pcard pcard--rose" id="epaq" aria-labelledby="epaq-title">
+            <div class="pcard-grid">
+              <figure class="pcard-media">
                 <img src="./freecheck_epaq.png" alt="EPAQ 양육 신념 점검 카드 삽화 — 거울을 보며 생각하는 새싹 캐릭터" width="800" height="600" loading="lazy" decoding="async" />
               </figure>
-            </div>
-            <div class="hub-card-body">
-              <p class="hub-name">EPAQ 양육 신념 점검</p>
-              <p class="hub-source">스탠퍼드대 연구진 공개 (Hembacher &amp; Frank, 2020 · CC BY 4.0)</p>
-              <p class="hub-desc">애정·학습·규칙 세 영역에서 평소 내 양육 생각을 24문항으로 돌아봅니다. 문항은 임시 번역본이며, 입력 내용은 외부 서버로 전송되지 않습니다.</p>
-              <p class="hub-meta"><span class="seg">분량 24문항(약 3~5분)</span> <span class="seg"><span class="dot" aria-hidden="true">·</span> 안내 진단용 아님</span> <span class="seg"><span class="dot" aria-hidden="true">·</span> 서버 전송 없음</span></p>
-              <a class="hub-btn hub-btn--rose" href="./epaq-self-check.html">EPAQ 점검 해 보기 →</a>
+              <div class="pcard-body">
+                <div class="pcard-top">
+                  <span class="pcard-num">02</span>
+                  <span class="pcard-tag">내 양육 생각</span>
+                </div>
+                <h2 class="pcard-title" id="epaq-title">나는 어떤 걸 중요하게 여길까요?</h2>
+                <p class="pcard-meta">EPAQ 양육신념 자기점검 · 스탠퍼드대 연구진 공개 (Hembacher &amp; Frank, 2020 · CC BY 4.0)</p>
+                <dl class="spec">
+                  <div class="spec-row">
+                    <dt>대상</dt>
+                    <dd>부모를 비롯한 성인 — 영유아의 발달과 양육에 대한 평소 생각을 돌아보고 싶은 분</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>분량·시간</dt>
+                    <dd>총 24문항 · 약 3~5분 · 문항마다 0~6점 선택</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>살펴보는 것</dt>
+                    <dd>애정과 애착 · 초기 학습 · 규칙과 존중 — 세 영역별 점수(각 0~48점), 정답 없음</dd>
+                  </div>
+                  <div class="spec-row">
+                    <dt>하는 일 / 아닌 것</dt>
+                    <dd>내 양육신념을 돌아보는 <strong>참고용 자기점검</strong>입니다. 양육능력이나 아이의 발달 상태를 평가하는 검사가 아니며, 정상범위·등급·유형 분류를 제공하지 않습니다. 문항은 임시 번역본이고, 응답은 이 기기 브라우저에만 저장됩니다.</dd>
+                  </div>
+                </dl>
+                <div class="pcard-actions">
+                  <a class="pcard-cta" href="./epaq-self-check.html">양육신념 자가점검 시작 →</a>
+                </div>
+              </div>
             </div>
           </article>
-
         </div>
-
-        <div class="hub-note">
-          <p>각 기관·연구진이 공개한 외부 자료입니다.</p>
-          <p><a href="./index.html">← 이음 정서발달연구소 홈으로</a></p>
+        <p class="page-note">각 기관·연구진이 공개한 외부 자료입니다.</p>
+        <div class="back-wrap">
+          <a class="back-link" href="./programs.html">← 프로그램 전체 보기</a>
         </div>
-
       </div>
     </section>
   </main>
@@ -631,7 +593,7 @@
   <!-- Mobile Sticky Bottom Navigation -->
   <div class="sticky" aria-label="하단 빠른 이동">
     <nav class="sticky-nav">
-      <a href="./programs.html">프로그램</a>
+      <a href="./programs.html" class="on">프로그램</a>
       <a href="./process.html">진행 방법</a>
       <a href="./price.html">이용 안내</a>
       <a href="./expert.html">전문가</a>
@@ -639,5 +601,72 @@
     </nav>
     <a href="https://pf.kakao.com/_ZkexmX/friend" class="sticky-cta" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
   </div>
+<script id="ieum-nav-drop-script">
+(function () {
+  "use strict";
+  var wraps = Array.prototype.slice.call(document.querySelectorAll(".nav-drop-wrap"));
+  if (!wraps.length) return;
+  var lastPointer = 0;
+  document.addEventListener("pointerdown", function () { lastPointer = Date.now(); }, true);
+  function closeAll(except) {
+    for (var i = 0; i < wraps.length; i++) {
+      if (wraps[i] === except) continue;
+      wraps[i].classList.remove("open");
+      var b = wraps[i].querySelector(".nav-drop-btn");
+      if (b) b.setAttribute("aria-expanded", "false");
+    }
+  }
+  wraps.forEach(function (w) {
+    var btn = w.querySelector(".nav-drop-btn");
+    var menu = w.querySelector(".nav-drop");
+    if (!btn || !menu) return;
+    var skipFocusOpen = false;
+    function setOpen(open) {
+      w.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = !w.classList.contains("open");
+      closeAll(w);
+      setOpen(willOpen);
+    });
+    w.addEventListener("focusin", function () {
+      if (skipFocusOpen) return;
+      if (Date.now() - lastPointer < 500) return;
+      setOpen(true);
+    });
+    w.addEventListener("focusout", function (e) {
+      if (!e.relatedTarget || !w.contains(e.relatedTarget)) setOpen(false);
+    });
+    w.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" || e.key === "Esc") {
+        e.stopPropagation();
+        skipFocusOpen = true;
+        setOpen(false);
+        btn.focus();
+        window.setTimeout(function () { skipFocusOpen = false; }, 50);
+      }
+    });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "Down") {
+        e.preventDefault();
+        setOpen(true);
+        var first = menu.querySelector("a");
+        if (first) first.focus();
+      }
+    });
+    menu.addEventListener("keydown", function (e) {
+      var items = Array.prototype.slice.call(menu.querySelectorAll("a"));
+      var idx = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" || e.key === "Down") { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+      else if (e.key === "ArrowUp" || e.key === "Up") { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".nav-drop-wrap")) closeAll(null);
+  });
+})();
+</script>
 </body>
 </html>
