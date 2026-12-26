@@ -274,6 +274,23 @@
       gap: 6px;
     }
     .time-list li { font-size: 15.5px; color: var(--ink-soft); line-height: 1.55; }
+    .time-days { display: flex; gap: 6px; margin-top: 16px; }
+    .day {
+      flex: 1 1 0;
+      max-width: 34px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid #E6DCC8;
+      color: var(--green-deep);
+    }
+    .day--off { background: transparent; border: 1px dashed #D6CBB6; color: #A9A597; font-weight: 600; }
 
     /* Box 2 — 전체 비용표 */
     .fee-table { display: grid; }
@@ -642,6 +659,9 @@
                 <li>1회 50분 (검사+상담은 30분/60분)</li>
                 <li>일요일 휴무 · 비대면 Zoom 화상상담</li>
               </ul>
+              <div class="time-days" role="img" aria-label="월요일부터 토요일까지 운영, 일요일 휴무">
+                <span class="day">월</span><span class="day">화</span><span class="day">수</span><span class="day">목</span><span class="day">금</span><span class="day">토</span><span class="day day--off">일</span>
+              </div>
             </div>
           </section>
 
