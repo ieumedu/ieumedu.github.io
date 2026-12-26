@@ -92,24 +92,47 @@
       font-weight: 700;
       color: var(--green);
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
     .nav-links {
       display: none;
       align-items: center;
-      gap: 22px;
-      font-size: 14.5px;
+      gap: 20px;
+      font-size: 14px;
       font-weight: 500;
       color: var(--ink-soft);
+      white-space: nowrap;
     }
     .nav-links a {
       text-decoration: none;
       padding: 4px 2px;
+      white-space: nowrap;
       transition: color 0.15s ease;
     }
     .nav-links a:hover, .nav-links a.active {
       color: var(--green);
       font-weight: 700;
     }
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .nav-qr {
+      display: none;
+      width: 34px;
+      height: 34px;
+      padding: 2px;
+      background: #FFFFFF;
+      border: 1px solid #d9e3dd;
+      border-radius: 6px;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nav-qr:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); }
+    .nav-qr img { display: block; width: 100%; height: 100%; border-radius: 2px; object-fit: contain; }
     .nav-cta {
       display: inline-flex;
       align-items: center;
@@ -123,6 +146,7 @@
       border-radius: 999px;
       transition: background 0.15s ease, transform 0.15s ease;
       flex-shrink: 0;
+      white-space: nowrap;
     }
     .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
 
@@ -215,7 +239,7 @@
       background: var(--green-soft);
       border: 1px solid var(--green-line);
       color: var(--green-deep);
-      font-size: 14px;
+      font-size: 15.5px;
       font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.45;
@@ -234,14 +258,14 @@
       color: var(--muted);
     }
     .price-now {
-      font-size: 34px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--green);
       letter-spacing: -0.03em;
       line-height: 1.1;
     }
     .price-vat {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--muted);
       letter-spacing: -0.01em;
@@ -275,7 +299,7 @@
       background: var(--surface);
       color: var(--green);
       text-decoration: none;
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 600;
       padding: 14px 20px;
       border-radius: 14px;
@@ -293,7 +317,7 @@
     }
     .sec-head { margin-bottom: 24px; }
     .sec-eyebrow {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--pink-deep);
       letter-spacing: 0.04em;
@@ -302,7 +326,7 @@
     }
     .sec-title {
       font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 600;
       color: var(--ink);
       letter-spacing: -0.02em;
@@ -310,7 +334,7 @@
       margin: 0 0 8px;
     }
     .sec-desc {
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--ink-soft);
       margin: 0;
     }
@@ -336,7 +360,7 @@
       border-radius: 10px;
       background: var(--pink-soft);
       color: var(--pink-deep);
-      font-size: 14px;
+      font-size: 15.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -369,7 +393,7 @@
     }
     .step-tag {
       display: inline-block;
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--green);
@@ -379,7 +403,7 @@
       margin-bottom: 10px;
     }
     .step-card h3 {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       margin: 0;
       color: var(--ink);
@@ -388,7 +412,7 @@
     }
     .step-card h3 .step-sub {
       display: inline-block;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--muted);
       margin-top: 4px;
@@ -413,7 +437,7 @@
       padding: 14px 16px;
       border-bottom: 1px solid var(--line);
       vertical-align: top;
-      font-size: 14.5px;
+      font-size: 15.5px;
       line-height: 1.55;
     }
     .info-table tr:last-child th,
@@ -427,7 +451,7 @@
     }
     .info-table td { color: var(--ink); font-weight: 500; }
     .info-table tr.cost td strong {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--green);
       letter-spacing: -0.02em;
@@ -453,7 +477,7 @@
     }
     .faq-q .q-mark { color: var(--pink-deep); margin-right: 2px; }
     .faq-a {
-      font-size: 14.5px;
+      font-size: 15.5px;
       color: var(--ink-soft);
       margin: 8px 0 0;
       line-height: 1.62;
@@ -478,34 +502,49 @@
     }
     .cta-box h2 {
       font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 600;
       color: var(--ink);
       margin: 0 0 10px;
       letter-spacing: -0.02em;
     }
     .cta-box p {
-      font-size: 15px;
+      font-size: 15.5px;
       color: var(--ink-soft);
       margin: 0 auto 22px;
       max-width: 480px;
     }
 
-    /* ================= FOOTER ================= */
+    /* ================= FOOTER (2 editorial lines, same as index.html) ================= */
     .biz-footer {
-      padding: 28px 20px 16px;
-      text-align: center;
-      font-size: 12.5px;
+      padding: 16px 20px 18px;
+      font-size: 13px;
       color: var(--muted);
-      line-height: 1.75;
-      border-top: 1px solid var(--line);
+      line-height: 1.55;
+      background: #f5f8f6;
+      border-top: 1px solid #dbe6e0;
     }
-    .biz-footer a {
-      color: var(--green);
-      font-weight: 600;
-      text-decoration: none;
+    .biz-footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
     }
-    .biz-footer strong { color: var(--ink-soft); }
+    .biz-line { margin: 0; }
+    .biz-line strong {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .biz-line .nw { white-space: nowrap; }
+    .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 700; }
+    .biz-line a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
+    .biz-line a:hover { color: var(--green); }
 
     /* ================= MOBILE STICKY BAR ================= */
     .sticky {
@@ -547,14 +586,17 @@
       color: #FFFFFF;
       text-decoration: none;
       text-align: center;
-      font-size: 14.5px;
+      font-size: 15.5px;
       font-weight: 700;
       padding: 12px 14px;
       border-radius: 12px;
     }
 
-    @media (min-width: 768px) and (max-width: 1000px) {
-      .nav-links { gap: 14px; font-size: 13.5px; }
+    @media (min-width: 768px) and (max-width: 959px) {
+      .topnav-inner { padding: 10px 16px; gap: 10px; }
+      .nav-links { gap: 10px; font-size: 13px; }
+      .brand-name { display: none; }
+      .nav-cta { padding: 7px 12px; font-size: 13px; }
     }
 
     @media (min-width: 768px) {
@@ -567,23 +609,34 @@
         gap: 46px;
       }
       .t-hero-media { order: 0; }
-      .hero h1 { font-size: 42px; }
-      .hero-sub { font-size: 16.5px; }
-      .keyline { font-size: 15px; padding: 12px 16px; }
-      .price-now { font-size: 40px; }
+      .hero h1 { font-size: 36px; line-height: 1.34; }
+      .hero-sub { font-size: 15.5px; }
+      .keyline { font-size: 15.5px; padding: 12px 16px; }
+      .price-now { font-size: 22px; }
       section { padding: 60px 0; }
-      .sec-title { font-size: 29px; }
+      .sec-title { font-size: 22px; }
       .rec-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
       .rec-card { flex-direction: column; gap: 12px; padding: 22px; }
-      .rec-card p { font-size: 16px; }
+      .rec-card p { font-size: 15.5px; }
       .step-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
       .step-card { padding: 20px 18px; }
       .info-table th { width: 110px; }
       .info-table th,
-      .info-table td { padding: 18px 22px; font-size: 15px; }
+      .info-table td { padding: 18px 22px; font-size: 15.5px; }
       .faq-item { padding: 22px 24px; }
       .cta-box { padding: 48px 32px; }
-      .cta-box h2 { font-size: 28px; }
+      .cta-box h2 { font-size: 22px; }
+    }
+    @media (min-width: 960px) {
+      .topnav-inner { padding: 9px 20px; }
+      .brand img { width: 30px; height: 30px; }
+      .brand-name { font-size: 15.5px; }
+      .nav-links { gap: 20px; font-size: 14px; }
+      .nav-cta { padding: 7px 14px; font-size: 13px; }
+      .nav-qr { display: inline-flex; }
+    }
+    @media (min-width: 960px) and (max-width: 1080px) {
+      .nav-links { gap: 13px; font-size: 13.5px; }
     }
   </style>
 </head>
@@ -602,10 +655,16 @@
         <a href="./programs.html" class="active">프로그램</a>
         <a href="./process.html">진행 방법</a>
         <a href="./price.html">시간·비용</a>
+        <a href="./resources.html">양육 자료</a>
         <a href="./expert.html">전문가 소개</a>
         <a href="./faq.html">자주 묻는 질문</a>
       </nav>
-      <a href="https://pf.kakao.com/_ZkexmX/friend" class="nav-cta" target="_blank" rel="noopener">카카오톡 문의</a>
+      <div class="nav-actions">
+        <a class="nav-qr" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" title="카카오톡 채널 추가 QR" aria-label="카카오톡 채널 추가 QR">
+          <img src="./kakao_qr.png" alt="" width="600" height="600" />
+        </a>
+        <a href="https://pf.kakao.com/_ZkexmX/friend" class="nav-cta" target="_blank" rel="noopener">카카오톡 문의</a>
+      </div>
     </div>
   </header>
 
@@ -762,9 +821,10 @@
   </main>
 
   <footer class="biz-footer">
-    <strong>이음 정서발달연구소</strong> · 사업자등록번호 142-29-01997<br />
-    인천 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<br />
-    전화 010-2255-4279 · <a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a> · <a href="./location.html">위치 안내</a>
+    <div class="biz-footer-inner">
+      <p class="biz-line"><strong>이음 정서발달연구소</strong><span class="nw"><span class="sep" aria-hidden="true">·</span>사업자등록번호 142-29-01997</span><span class="nw"><span class="sep" aria-hidden="true">·</span>전화 010-2255-4279</span></p>
+      <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<span class="nw"><span class="sep" aria-hidden="true">·</span><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></span></p>
+    </div>
   </footer>
 
   <!-- Mobile Sticky Bottom Navigation -->
