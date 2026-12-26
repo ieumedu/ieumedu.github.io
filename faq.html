@@ -540,6 +540,50 @@
       .nav-links { gap: 13px; font-size: 13.5px; }
     }
   </style>
+<style id="ieum-nav-drop-style">
+  /* ==== 프로그램▾ 드롭다운 (전 페이지 공유) ==== */
+  .nav-drop-wrap { position: relative; display: inline-flex; align-items: center; }
+  .nav-drop-btn {
+    display: inline-flex; align-items: center; gap: 3px;
+    margin: 0; padding: 4px 2px; border: 0; border-radius: 4px; background: none;
+    font: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit;
+    color: inherit; cursor: pointer; white-space: nowrap;
+  }
+  .nav-drop-btn:hover, .nav-drop-btn:focus-visible, .nav-drop-btn.active,
+  .nav-drop-wrap.open .nav-drop-btn { color: #2A5C46; font-weight: 700; }
+  .nav-drop-btn:focus-visible { outline: 2px solid #2A5C46; outline-offset: 3px; }
+  .nav-caret { display: inline-block; font-size: 10px; line-height: 1; }
+  .nav-drop-wrap.open .nav-caret { transform: rotate(180deg); }
+  .nav-drop-wrap::after { content: ""; position: absolute; left: -12px; right: -12px; top: 100%; height: 12px; }
+  .nav-drop {
+    position: absolute; top: calc(100% + 8px); left: 50%;
+    transform: translateX(-50%); min-width: 212px; padding: 6px;
+    background: #FFFFFF; border: 1px solid #CFE0D7; border-radius: 14px;
+    box-shadow: 0 14px 34px rgba(42, 92, 70, 0.16);
+    display: none; flex-direction: column; gap: 2px; z-index: 60;
+  }
+  .nav-drop-wrap.open .nav-drop { display: flex; }
+  @media (hover: hover) {
+    .nav-drop-wrap:hover .nav-drop { display: flex; }
+    .nav-drop-wrap:hover .nav-caret { transform: rotate(180deg); }
+  }
+  .nav-drop a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px; border-radius: 9px;
+    font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4;
+    color: #4B5751; text-decoration: none; white-space: nowrap;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .nav-drop a::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #CFE0D7; flex-shrink: 0; }
+  .nav-drop a:hover, .nav-drop a:focus-visible { background: #EAF2EE; color: #2A5C46; }
+  .nav-drop a:focus-visible { outline: 2px solid #2A5C46; outline-offset: -2px; }
+  .nav-drop a.active, .nav-drop a[aria-current="page"] { background: #EAF2EE; color: #2A5C46; font-weight: 700; }
+  .nav-drop a.active::before, .nav-drop a[aria-current="page"]::before { background: #E2A8A0; }
+  @media (prefers-color-scheme: dark) {
+    .nav-drop-btn.dark-safe:hover, .nav-drop-btn.dark-safe:focus-visible,
+    .nav-drop-btn.dark-safe.active, .nav-drop-wrap.open .nav-drop-btn.dark-safe { color: #7FBFA0; }
+  }
+</style>
 </head>
 <body>
   <div class="accent-bar"></div>
@@ -554,9 +598,16 @@
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="./index.html">홈</a>
         <a href="./price.html">이용 안내</a>
-        <a href="./programs.html">프로그램</a>
+        <div class="nav-drop-wrap">
+          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-program-menu" aria-haspopup="true">프로그램<span class="nav-caret" aria-hidden="true">▾</span></button>
+          <div class="nav-drop" id="nav-program-menu" aria-label="프로그램">
+            <a href="./counseling.html">맞춤형 부모상담</a>
+            <a href="./test-programs.html">검사 기반 부모상담</a>
+            <a href="./free-check.html">부모 자가점검</a>
+          </div>
+        </div>
         <a href="./process.html">진행 방법</a>
-        <a href="./resources.html">양육 자료</a>
+        <a href="./columns.html">양육 칼럼</a>
         <a href="./expert.html">전문가 소개</a>
         <a href="./faq.html" class="active">자주 묻는 질문</a>
       </nav>
@@ -716,5 +767,72 @@
     </nav>
     <a href="https://pf.kakao.com/_ZkexmX/friend" class="sticky-cta" target="_blank" rel="noopener">카카오톡으로 문의 남기기</a>
   </div>
+<script id="ieum-nav-drop-script">
+(function () {
+  "use strict";
+  var wraps = Array.prototype.slice.call(document.querySelectorAll(".nav-drop-wrap"));
+  if (!wraps.length) return;
+  var lastPointer = 0;
+  document.addEventListener("pointerdown", function () { lastPointer = Date.now(); }, true);
+  function closeAll(except) {
+    for (var i = 0; i < wraps.length; i++) {
+      if (wraps[i] === except) continue;
+      wraps[i].classList.remove("open");
+      var b = wraps[i].querySelector(".nav-drop-btn");
+      if (b) b.setAttribute("aria-expanded", "false");
+    }
+  }
+  wraps.forEach(function (w) {
+    var btn = w.querySelector(".nav-drop-btn");
+    var menu = w.querySelector(".nav-drop");
+    if (!btn || !menu) return;
+    var skipFocusOpen = false;
+    function setOpen(open) {
+      w.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = !w.classList.contains("open");
+      closeAll(w);
+      setOpen(willOpen);
+    });
+    w.addEventListener("focusin", function () {
+      if (skipFocusOpen) return;
+      if (Date.now() - lastPointer < 500) return;
+      setOpen(true);
+    });
+    w.addEventListener("focusout", function (e) {
+      if (!e.relatedTarget || !w.contains(e.relatedTarget)) setOpen(false);
+    });
+    w.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" || e.key === "Esc") {
+        e.stopPropagation();
+        skipFocusOpen = true;
+        setOpen(false);
+        btn.focus();
+        window.setTimeout(function () { skipFocusOpen = false; }, 50);
+      }
+    });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "Down") {
+        e.preventDefault();
+        setOpen(true);
+        var first = menu.querySelector("a");
+        if (first) first.focus();
+      }
+    });
+    menu.addEventListener("keydown", function (e) {
+      var items = Array.prototype.slice.call(menu.querySelectorAll("a"));
+      var idx = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" || e.key === "Down") { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+      else if (e.key === "ArrowUp" || e.key === "Up") { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".nav-drop-wrap")) closeAll(null);
+  });
+})();
+</script>
 </body>
 </html>
