@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta name="robots" content="noindex, nofollow" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>부모 양육신념 자기점검 — EPAQ</title>
+<style>
+  :root {
+    --bg: #FBF9F3;
+    --surface: #FFFFFF;
+    --surface-soft: #F3F2EC;
+    --ink: #1F2A25;
+    --muted: #58655E;
+    --line: #E2E0D8;
+    --green: #2A5C46;
+    --green-soft: #E8F0EC;
+    --green-hover: #214B38;
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131815;
+      --surface: #1B221E;
+      --surface-soft: #232B26;
+      --ink: #F1F4F1;
+      --muted: #A6B2AB;
+      --line: #2E3832;
+      --green: #4C8F70;
+      --green-soft: #1E3028;
+      --green-hover: #5CA282;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.6;
+  }
+  body {
+    padding: 20px 16px calc(72px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Brand top line */
+  .brand-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 18px;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+
+  /* Intro Card */
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 28px 22px 26px;
+    margin-bottom: 18px;
+  }
+  .title-ko {
+    font-family: Hahmlet, Pretendard, Georgia, serif;
+    font-size: 27px;
+    line-height: 1.32;
+    margin: 0 0 6px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .title-en {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0 0 22px;
+    font-weight: 500;
+  }
+  .lead-q {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--green);
+    margin: 0 0 14px;
+    line-height: 1.45;
+  }
+  .sub-qs {
+    margin: 0 0 18px;
+    padding: 14px 16px;
+    background: var(--surface-soft);
+    border-radius: 14px;
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.75;
+  }
+  .intro-p {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .meta-pill {
+    display: inline-block;
+    margin: 6px 0 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .intro-note {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0 0 22px;
+    line-height: 1.65;
+  }
+  .intro-note strong { color: var(--ink); font-weight: 600; }
+
+  /* Buttons */
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0 18px;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: #FFFFFF;
+  }
+  .btn-primary:active { transform: scale(0.985); }
+  .btn-secondary {
+    background: var(--surface-soft);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  @media (min-width: 520px) {
+    .btn-row { grid-template-columns: 1fr 1fr; }
+  }
+  .btn-sm {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 14px;
+    min-height: 38px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-sm.on {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* Accordions */
+  .acc-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 16px;
+  }
+  details.acc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  details.acc summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 50px;
+  }
+  details.acc summary::-webkit-details-marker { display: none; }
+  details.acc summary::after {
+    content: "+";
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  details.acc[open] summary::after { content: "−"; }
+  .acc-body {
+    padding: 0 16px 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .acc-body p { margin: 0 0 8px; }
+  .acc-body p:last-child { margin-bottom: 0; }
+  .acc-body ul { margin: 6px 0 8px; padding-left: 18px; }
+  .acc-body li { margin-bottom: 4px; }
+  .acc-body a { color: var(--green); word-break: break-all; }
+  .acc-label {
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 2px;
+  }
+  .acc-label:first-child { margin-top: 0; }
+
+  /* Sticky survey progress */
+  .survey-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    padding: 10px 0 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .survey-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .bar-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--green);
+    transition: width 0.22s ease;
+  }
+  .survey-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Question cards */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 14px 14px;
+    margin-bottom: 12px;
+    scroll-margin-top: 126px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .q-card.done {
+    border-color: color-mix(in srgb, var(--green) 38%, var(--line));
+  }
+  .q-card.highlight {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px var(--green-soft);
+  }
+  .q-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .q-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-soft);
+    border-radius: 8px;
+    padding: 3px 8px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-body { flex: 1; min-width: 0; }
+  .q-text {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .q-en {
+    display: none;
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  body.show-en .q-en { display: block; }
+  .scale-row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .scale-btn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 12px;
+    min-height: 46px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
+    transition: all 0.14s ease;
+  }
+  .scale-btn:active { transform: scale(0.95); }
+  .scale-btn.sel {
+    background: var(--green);
+    border-color: var(--green);
+    color: #FFFFFF;
+  }
+  .scale-hint {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 7px;
+    padding: 0 2px;
+  }
+  .survey-footer {
+    margin-top: 18px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  .missing-msg {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 0 0 12px;
+    text-align: center;
+  }
+
+  /* Result screen */
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 24px 20px;
+    margin-bottom: 16px;
+  }
+  .result-h {
+    font-family: Hahmlet, Pretendard, Georgia, serif;
+    font-size: 24px;
+    margin: 0 0 6px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .result-sub {
+    margin: 0 0 22px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .meter {
+    margin-bottom: 20px;
+  }
+  .meter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .meter-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .meter-en {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-left: 6px;
+  }
+  .meter-score {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--green);
+    flex-shrink: 0;
+  }
+  .meter-track {
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--green);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+  .meter-axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .score-disclaimer {
+    margin-top: 18px;
+    padding: 14px 15px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .score-disclaimer p { margin: 0 0 4px; }
+  .score-disclaimer p:last-child { margin-bottom: 0; }
+
+  /* Common reflection block */
+  .explain-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+  }
+  .explain-h {
+    font-family: Hahmlet, Pretendard, Georgia, serif;
+    font-size: 19px;
+    margin: 0 0 12px;
+    color: var(--green);
+  }
+  .explain-p {
+    font-size: 14.5px;
+    color: var(--ink);
+    margin: 0 0 10px;
+    line-height: 1.65;
+  }
+  .domain-box {
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  .domain-box:first-of-type { margin-top: 8px; }
+  .domain-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0 0 2px;
+  }
+  .domain-en {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .domain-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+  .reflect-box {
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--green-soft);
+  }
+  .reflect-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--green);
+    margin: 0 0 8px;
+  }
+  .reflect-q {
+    font-size: 14.5px;
+    color: var(--ink);
+    margin: 0 0 6px;
+    line-height: 1.6;
+  }
+  .reflect-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 10px 0 0;
+  }
+
+  /* Review screen */
+  .review-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 15px;
+    margin-bottom: 10px;
+  }
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .review-ans {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  /* In-page confirm bar */
+  .confirm-bar {
+    display: none;
+    margin-top: 12px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+  .confirm-bar.open { display: flex; }
+  .confirm-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .mini-btn {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 8px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .mini-btn.primary {
+    background: var(--green);
+    border-color: var(--green);
+    color: #FFFFFF;
+  }
+  .tbl-wrap { overflow-x: auto; margin-top: 8px; }
+  table.tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.tbl th, table.tbl td {
+    border-bottom: 1px solid var(--line);
+    padding: 8px 6px;
+    text-align: left;
+  }
+  table.tbl th { color: var(--muted); font-weight: 600; }
+  .back-link {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 0;
+    font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand-line">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span>이음 정서발달연구소 · 무료 자기점검</span>
+  </div>
+
+  <!-- 1. 첫 화면 -->
+  <section id="screen-intro" class="screen active">
+    <div class="hero-card">
+      <h1 class="title-ko">부모 양육신념 자기점검</h1>
+      <p class="title-en">Early Parenting Attitudes Questionnaire (EPAQ)</p>
+
+      <p class="lead-q">나는 아이를 키울 때 무엇을 중요하게 생각하고 있을까요?</p>
+
+      <div class="sub-qs">
+        아이가 속상할 때 부모는 어떻게 해 주어야 할까요?<br/>
+        아이는 언제부터 주변의 것들을 배우기 시작할까요?<br/>
+        아이에게 규칙을 가르치는 것은 얼마나 중요할까요?
+      </div>
+
+      <p class="intro-p">부모는 저마다 아이의 성장과 발달, 부모의 역할에 대한 생각을 가지고 있습니다.</p>
+      <p class="intro-p">24개의 문항을 통해 평소 자신이 가지고 있는 양육신념을 돌아보세요.</p>
+
+      <span class="meta-pill">총 24문항 · 무료 · 약 3~5분 예상</span>
+
+      <p class="intro-note">
+        정답은 없습니다.<br/>
+        평소 자신의 생각과 가장 가까운 응답을 선택해 주세요.<br/><br/>
+        이 자기점검은 부모의 양육능력이나 아이의 발달 상태를 평가하기 위한 검사가 아닙니다.
+      </p>
+
+      <button type="button" class="btn-primary" id="btn-start">자기점검 시작하기</button>
+    </div>
+
+    <div class="acc-group" id="intro-accordions"></div>
+  </section>
+
+  <!-- 2. 응답 화면 -->
+  <section id="screen-survey" class="screen">
+    <div class="survey-sticky">
+      <div class="survey-top">
+        <button type="button" class="back-link" id="btn-back-intro">← 처음 화면</button>
+        <span id="progress-label">응답 0 / 24문항</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" id="progress-fill"></div></div>
+      <div class="survey-tools">
+        <button type="button" class="btn-sm" id="toggle-en-survey">영어 원문 함께 보기</button>
+        <button type="button" class="btn-sm" id="btn-jump-missing" style="display:none;">미응답 문항으로 이동</button>
+      </div>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="survey-footer">
+      <p class="missing-msg" id="survey-missing-msg">0점(전혀 동의하지 않음) ~ 6점(매우 동의함) 중 하나를 선택해 주세요.</p>
+      <button type="button" class="btn-primary" id="btn-show-result">결과 보기</button>
+    </div>
+  </section>
+
+  <!-- 3. 결과 화면 -->
+  <section id="screen-result" class="screen">
+    <div class="result-card">
+      <h2 class="result-h">나의 양육신념 돌아보기</h2>
+      <p class="result-sub">24개 문항에 대한 나의 응답 결과입니다.</p>
+
+      <div class="meter">
+        <div class="meter-top">
+          <span class="meter-name">애정과 애착<span class="meter-en">Affection &amp; Attachment</span></span>
+          <span class="meter-score" id="score-AA">0 / 48점</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="bar-AA"></div></div>
+        <div class="meter-axis"><span>0</span><span>48점</span></div>
+      </div>
+
+      <div class="meter">
+        <div class="meter-top">
+          <span class="meter-name">초기 학습<span class="meter-en">Early Learning</span></span>
+          <span class="meter-score" id="score-EL">0 / 48점</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="bar-EL"></div></div>
+        <div class="meter-axis"><span>0</span><span>48점</span></div>
+      </div>
+
+      <div class="meter">
+        <div class="meter-top">
+          <span class="meter-name">규칙과 존중<span class="meter-en">Rules &amp; Respect</span></span>
+          <span class="meter-score" id="score-RR">0 / 48점</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="bar-RR"></div></div>
+        <div class="meter-axis"><span>0</span><span>48점</span></div>
+      </div>
+
+      <div class="score-disclaimer">
+        <p>각 영역의 점수는 해당 영역의 양육신념에 대한 응답을 합산한 값입니다.</p>
+        <p>점수가 높을수록 좋은 양육을 의미하지 않습니다.</p>
+        <p>다른 부모와 비교하거나 양육능력을 평가하기 위한 점수도 아닙니다.</p>
+      </div>
+    </div>
+
+    <div class="explain-card">
+      <h3 class="explain-h">나는 부모의 역할을 어떻게 생각하고 있을까요?</h3>
+      <p class="explain-p">부모는 저마다 아이가 어떻게 성장하고 발달하는지, 그 과정에서 부모가 어떤 역할을 해야 하는지에 대한 나름의 생각을 가지고 있습니다.</p>
+      <p class="explain-p">이러한 생각을 양육신념이라고 합니다.</p>
+      <p class="explain-p">EPAQ는 부모가 가진 양육신념을 세 가지 영역에서 살펴보기 위해 개발되었습니다.</p>
+
+      <div class="domain-box">
+        <p class="domain-title">애정과 애착</p>
+        <p class="domain-en">Affection &amp; Attachment</p>
+        <p class="domain-desc">아이와의 정서적 유대, 애정 표현, 위로와 정서적 지원이 아이의 성장에 어떤 의미를 가지는지에 대한 생각입니다.</p>
+      </div>
+
+      <div class="domain-box">
+        <p class="domain-title">초기 학습</p>
+        <p class="domain-en">Early Learning</p>
+        <p class="domain-desc">어린아이가 놀이와 탐색, 일상적인 상호작용을 통해 어떻게 배우며, 부모가 그 과정에서 어떤 역할을 하는지에 대한 생각입니다.</p>
+      </div>
+
+      <div class="domain-box">
+        <p class="domain-title">규칙과 존중</p>
+        <p class="domain-en">Rules &amp; Respect</p>
+        <p class="domain-desc">아이가 규칙을 지키고 어른을 존중하며 지시를 따르는 것과 부모가 이를 지도하는 것에 대한 생각입니다.</p>
+      </div>
+
+      <p class="explain-p" style="margin-top:12px;">연구진은 이러한 양육신념이 부모가 보고한 일상적인 양육행동과 관련이 있음을 확인했습니다.</p>
+
+      <div class="reflect-box">
+        <p class="reflect-title">잠시 생각해 보세요</p>
+        <p class="reflect-q">나는 아이가 성장하는 데 무엇이 중요하다고 생각하고 있을까요?</p>
+        <p class="reflect-q" style="margin-bottom:0;">그 과정에서 부모인 나는 어떤 역할을 해야 한다고 생각하고 있을까요?</p>
+        <p class="reflect-note">※ 위 두 질문은 연구진의 문제의식을 바탕으로 이음 정서발달연구소에서 자기성찰을 위해 재구성한 질문이며, 원저자가 제공한 공식 해석이나 결과 문구가 아닙니다.</p>
+      </div>
+    </div>
+
+    <div class="acc-group" id="result-accordions"></div>
+
+    <div class="btn-row">
+      <button type="button" class="btn-secondary" id="btn-review">내 응답 다시 보기</button>
+      <button type="button" class="btn-primary" id="btn-reset-trigger">처음부터 다시 하기</button>
+    </div>
+
+    <div class="confirm-bar" id="reset-confirm">
+      <span>선택한 24개 응답을 모두 지우고 처음 화면으로 돌아갈까요?</span>
+      <div class="confirm-actions">
+        <button type="button" class="mini-btn" id="reset-no">취소</button>
+        <button type="button" class="mini-btn primary" id="reset-yes">다시 하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 내 응답 다시 보기 화면 -->
+  <section id="screen-review" class="screen">
+    <div class="survey-sticky">
+      <div class="survey-top">
+        <button type="button" class="back-link" id="btn-back-result">← 결과 화면으로</button>
+        <button type="button" class="btn-sm" id="toggle-en-review">영어 원문 함께 보기</button>
+      </div>
+    </div>
+    <div class="result-card" style="padding:18px 18px 14px;">
+      <h2 class="result-h" style="font-size:21px;">내 응답 다시 보기</h2>
+      <p class="result-sub" style="margin-bottom:0;">역채점 변환 전, 직접 선택하신 0~6점 응답값을 그대로 보여 드립니다.</p>
+    </div>
+    <div id="review-container"></div>
+    <div class="btn-row">
+      <button type="button" class="btn-secondary" id="btn-back-result-bottom">결과 화면으로</button>
+      <button type="button" class="btn-primary" id="btn-edit-answers">응답 수정하기</button>
+    </div>
+  </section>
+</div>
+
+<script>
+// Table 1 order from Hembacher & Frank (2020), Collabra: Psychology, 6(1), 16.
+// Scoring uses each item's unique id, never display index.
+const ITEMS = [
+  // Affection & Attachment (AA) — 1~4 normal, 5~8 reverse
+  { id: 1,  sub: 'AA', rev: false, en: 'Children should be comforted when they are scared or unhappy.', text: '아이가 무섭거나 속상할 때는 위로해 주어야 한다.' },
+  { id: 2,  sub: 'AA', rev: false, en: "It's important for parents to help children learn to deal with their emotions.", text: '아이가 자신의 감정을 다루는 법을 배우도록 부모가 돕는 것은 중요하다.' },
+  { id: 3,  sub: 'AA', rev: false, en: 'Parents should pay attention to what their child likes and dislikes.', text: '부모는 아이가 좋아하는 것과 싫어하는 것에 관심을 기울여야 한다.' },
+  { id: 4,  sub: 'AA', rev: false, en: 'A child who has close bonds with his or her parents will have better relationships later on in life.', text: '부모와 가까운 유대를 맺은 아이는 나중에 커서도 더 좋은 인간관계를 맺는다.' },
+  { id: 5,  sub: 'AA', rev: true,  en: 'Children who receive too much attention from their parents become spoiled.', text: '부모에게 관심을 너무 많이 받은 아이는 버릇이 없어진다.' },
+  { id: 6,  sub: 'AA', rev: true,  en: 'Too much affection, such as hugging and kissing, can make a child weak.', text: '안아 주거나 뽀뽀해 주는 등 애정을 너무 많이 주면 아이가 약해질 수 있다.' },
+  { id: 7,  sub: 'AA', rev: true,  en: 'Children and parents do not need to feel emotionally close as long as children are kept safe.', text: '아이를 안전하게만 지켜 준다면, 부모와 아이가 정서적으로 가까울 필요는 없다.' },
+  { id: 8,  sub: 'AA', rev: true,  en: 'Parents should not try to calm a child who is upset, it is better to let children calm themselves.', text: '아이가 속상해할 때 부모가 달래려 하기보다 아이가 스스로 진정하도록 두는 편이 낫다.' },
+  // Early Learning (EL) — 9~12 normal, 13~16 reverse
+  { id: 9,  sub: 'EL', rev: false, en: 'It is good to let children explore and experiment.', text: '아이가 스스로 탐색하고 시도해 보도록 두는 것이 좋다.' },
+  { id: 10, sub: 'EL', rev: false, en: 'Parents can help babies learn language by talking to them.', text: '부모는 아기에게 말을 걸어 주면서 언어 습득을 도울 수 있다.' },
+  { id: 11, sub: 'EL', rev: false, en: 'Parents can prepare young children to succeed in school by teaching them things, such as shapes and numbers.', text: '부모는 모양이나 숫자 같은 것을 알려 주어 어린아이가 학교생활을 잘 준비하도록 도울 수 있다.' },
+  { id: 12, sub: 'EL', rev: false, en: 'Babies can learn a lot just by playing.', text: '아기는 노는 것만으로도 많은 것을 배울 수 있다.' },
+  { id: 13, sub: 'EL', rev: true,  en: "It is not helpful to explain the reasons for rules to young children because they won't understand.", text: '어린아이는 이해하지 못하므로 규칙이 필요한 이유를 설명해 주는 것은 도움이 되지 않는다.' },
+  { id: 14, sub: 'EL', rev: true,  en: "Children don't need to learn about numbers and math until they go to school.", text: '아이는 학교에 들어가기 전에는 숫자나 수학을 배울 필요가 없다.' },
+  { id: 15, sub: 'EL', rev: true,  en: 'Reading books to children is not helpful if they have not yet learned to speak.', text: '아직 말을 배우지 못한 아이에게 책을 읽어 주는 것은 도움이 되지 않는다.' },
+  { id: 16, sub: 'EL', rev: true,  en: "Babies can't learn about the world until they learn to speak.", text: '아기는 말을 배울 때까지 세상에 대해 배울 수 없다.' },
+  // Rules & Respect (RR) — 17~20 normal, 21~24 reverse
+  { id: 17, sub: 'RR', rev: false, en: 'It is very important that children learn to respect adults, such as parents and teachers.', text: '아이가 부모나 선생님 같은 어른을 존중하는 법을 배우는 것은 매우 중요하다.' },
+  { id: 18, sub: 'RR', rev: false, en: 'It is very important for young children to do as they are told, for example, waiting when they are told to wait.', text: '기다리라고 했을 때 기다리는 것처럼, 어린아이가 어른의 지시를 따르는 것은 매우 중요하다.' },
+  { id: 19, sub: 'RR', rev: false, en: 'Children should be grateful to their parents.', text: '아이는 부모에게 감사할 줄 알아야 한다.' },
+  { id: 20, sub: 'RR', rev: false, en: 'It is very important that there are consequences when a child breaks a rule, big or small.', text: '크든 작든 아이가 규칙을 어겼을 때는 그에 따른 결과가 있는 것이 매우 중요하다.' },
+  { id: 21, sub: 'RR', rev: true,  en: 'It is okay if young children boss around their caregivers.', text: '어린아이가 자신을 돌보는 사람에게 이래라저래라 해도 괜찮다.' },
+  { id: 22, sub: 'RR', rev: true,  en: 'It is okay if children see adults as equals rather than viewing them with respect.', text: '아이가 어른을 존중할 대상으로 보기보다 대등한 존재로 여겨도 괜찮다.' },
+  { id: 23, sub: 'RR', rev: true,  en: 'Young children should be allowed to make their own decisions, like what to play with and when to eat.', text: '어린아이도 무엇을 가지고 놀지, 언제 먹을지 같은 결정을 스스로 내리도록 해 주어야 한다.' },
+  { id: 24, sub: 'RR', rev: true,  en: 'Parents do not need to worry if their child misbehaves a lot.', text: '아이가 말썽을 많이 피워도 부모는 걱정할 필요가 없다.' }
+];
+
+const KEY_PREFIX = 'epaq_q_';
+
+function getAns(id) {
+  const v = localStorage.getItem(KEY_PREFIX + id);
+  if (v === null || v === '') return null;
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 0 && n <= 6 ? n : null;
+}
+
+function setAns(id, val) {
+  localStorage.setItem(KEY_PREFIX + id, String(val));
+}
+
+function clearAllAns() {
+  for (const item of ITEMS) localStorage.removeItem(KEY_PREFIX + item.id);
+}
+
+function buildInfoAccordions(includeScoring) {
+  const scoringHtml = includeScoring ? `
+    <details class="acc">
+      <summary>채점 방식 알아보기</summary>
+      <div class="acc-body">
+        <p>원논문(Hembacher &amp; Frank, 2020) 표 1의 문항 배열을 기준으로 각 영역의 8문항을 합산합니다(영역별 0~48점). 세 영역을 합친 전체 총점은 제공하지 않습니다.</p>
+        <p>응답 경향의 치우침을 줄이기 위해 각 영역의 절반(4문항)은 역채점 문항으로 구성되어 있으며, 역채점 공식은 <strong>6 − 응답점수</strong>입니다.</p>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>영역</th><th>일반 문항</th><th>역채점 문항</th><th>범위</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>애정과 애착</td><td>1, 2, 3, 4</td><td>5, 6, 7, 8</td><td>0~48점</td></tr>
+              <tr><td>초기 학습</td><td>9, 10, 11, 12</td><td>13, 14, 15, 16</td><td>0~48점</td></tr>
+              <tr><td>규칙과 존중</td><td>17, 18, 19, 20</td><td>21, 22, 23, 24</td><td>0~48점</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:8px;">※ 임의의 백분위, 등급, 정상범위, 기준점수, 유형 분류는 제공하지 않습니다.</p>
+      </div>
+    </details>
+  ` : '';
+
+  return `
+    ${scoringHtml}
+    <details class="acc">
+      <summary>이 측정도구에 대하여</summary>
+      <div class="acc-body">
+        <p>EPAQ는 부모를 비롯한 성인이 영유아의 발달과 양육에 대해 가지고 있는 신념을 살펴보기 위해 개발된 연구 기반 측정도구입니다.</p>
+        <p>총 24문항으로 구성되어 있으며 애정과 애착, 초기 학습, 규칙과 존중의 세 영역을 포함합니다.</p>
+        <span class="acc-label">이용 시 참고사항</span>
+        <ul>
+          <li>본 자기점검은 자신의 양육신념을 돌아보기 위한 참고용 콘텐츠입니다.</li>
+          <li>실제 양육행동이나 부모의 양육능력을 직접 측정하지 않습니다.</li>
+          <li>부모와 자녀의 애착관계 및 아동의 발달 상태를 진단하지 않습니다.</li>
+          <li>개인별 정상범위나 높고 낮음을 판정하는 기준을 적용하지 않습니다.</li>
+          <li>문화적 배경에 따라 문항의 의미와 측정 특성이 달라질 수 있습니다.</li>
+          <li>본 한국어 문항은 원문을 번역한 것으로 국내 표준화 및 타당화 절차를 거치지 않았습니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>연구 근거 및 한계</summary>
+      <div class="acc-body">
+        <span class="acc-label">원논문에서 확인된 사항</span>
+        <p>Hembacher와 Frank(2020)는 미국 성인·부모 표본을 대상으로 3개 영역(애정과 애착, 초기 학습, 규칙과 존중)으로 구성된 24문항 척도를 개발하고, 양육신념과 부모가 자기보고한 양육행동 사이에 관련이 있음을 보고했습니다.</p>
+        <p>다만 이는 상관관계에 기반한 결과이므로 인과관계가 입증된 것은 아니며, 자기보고 특성상 실제 행동과 차이가 있을 수 있습니다.</p>
+        <span class="acc-label">문화권에 따른 후속 타당성 연구</span>
+        <p>Allegretta 외(2025, <em>Collabra: Psychology</em>, 11(1), 130882)는 노르웨이·영국·러시아의 부모 3,333명을 대상으로 EPAQ의 교차문화 타당성을 검토했습니다. 그 결과 세 나라 모두에서 원래의 3요인 구조가 그대로 재현되지 않았으며, 특히 러시아에서는 크게 다른 구조가 나타나 북미 외 문화권에서 그대로 사용할 때 주의가 필요하다고 보고했습니다.</p>
+        <p><a href="https://doi.org/10.1525/collabra.130882" target="_blank" rel="noopener">https://doi.org/10.1525/collabra.130882</a></p>
+        <span class="acc-label">이음 정서발달연구소의 구분 안내</span>
+        <p>본 페이지의 원문 문항과 채점 구조는 원논문을 따랐으며, 부모의 이해와 자기성찰을 돕는 안내 문구 및 ‘잠시 생각해 보세요’ 질문은 이음 정서발달연구소에서 별도로 작성한 것입니다.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>출처 및 저작권 안내</summary>
+      <div class="acc-body">
+        <span class="acc-label">원저자</span>
+        <p>Emily Hembacher &amp; Michael C. Frank (2020)</p>
+        <span class="acc-label">측정도구</span>
+        <p>Early Parenting Attitudes Questionnaire (EPAQ)</p>
+        <span class="acc-label">원논문</span>
+        <p>The Early Parenting Attitudes Questionnaire: Measuring Intuitive Theories of Parenting and Child Development.<br/>Collabra: Psychology, 6(1), 16.<br/><a href="https://doi.org/10.1525/collabra.190" target="_blank" rel="noopener">https://doi.org/10.1525/collabra.190</a></p>
+        <span class="acc-label">연구진 공식 홈페이지</span>
+        <p><a href="https://langcog.github.io/EPAQ/" target="_blank" rel="noopener">https://langcog.github.io/EPAQ/</a></p>
+        <span class="acc-label">이용 라이선스</span>
+        <p>Creative Commons Attribution 4.0 International (CC BY 4.0)<br/><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">https://creativecommons.org/licenses/by/4.0/</a></p>
+        <span class="acc-label">한국어 번역 및 온라인 구성</span>
+        <p>이음 정서발달연구소</p>
+        <p style="margin-top:8px;">본 콘텐츠는 원저자의 측정도구를 한국어로 번역하고 온라인 자기점검 형식으로 재구성하였습니다. 문항은 원논문 표 1의 순서에 따라 배치하였습니다.</p>
+        <p>번역 문항에도 CC BY 4.0 라이선스를 유지합니다.</p>
+        <p>본 한국어 번역본은 원저자의 공식 인증이나 승인을 받은 한국어판이 아닙니다.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>개인정보 처리 안내</summary>
+      <div class="acc-body">
+        <p>본 자기점검은 회원가입 없이 무료로 이용할 수 있으며, 이름·연락처·이메일·자녀 정보 등 어떠한 개인정보도 수집하지 않습니다.</p>
+        <p>선택하신 응답값은 현재 사용 중인 기기의 브라우저 안에만 임시 저장되며, 외부 서버로 전송되지 않습니다.</p>
+        <p>‘처음부터 다시 하기’를 누르시면 저장된 응답값이 즉시 삭제됩니다.</p>
+      </div>
+    </details>
+  `;
+}
+
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncEnglishToggleButtons() {
+  const on = document.body.classList.contains('show-en');
+  ['toggle-en-survey', 'toggle-en-review'].forEach(id => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.classList.toggle('on', on);
+    btn.textContent = on ? '영어 원문 숨기기' : '영어 원문 함께 보기';
+  });
+}
+
+function toggleEnglish() {
+  document.body.classList.toggle('show-en');
+  syncEnglishToggleButtons();
+}
+
+function renderQuestions() {
+  const box = document.getElementById('questions-container');
+  box.innerHTML = '';
+  for (const item of ITEMS) {
+    const cur = getAns(item.id);
+    const card = document.createElement('article');
+    card.className = 'q-card' + (cur !== null ? ' done' : '');
+    card.id = 'qcard-' + item.id;
+    const btns = [0, 1, 2, 3, 4, 5, 6].map(val =>
+      `<button type="button" class="scale-btn${cur === val ? ' sel' : ''}" data-id="${item.id}" data-val="${val}" aria-label="${item.id}번 ${val}점">${val}</button>`
+    ).join('');
+    card.innerHTML = `
+      <div class="q-top">
+        <span class="q-num">${item.id}</span>
+        <div class="q-body">
+          <p class="q-text">${item.text}</p>
+          <p class="q-en">${item.en}</p>
+        </div>
+      </div>
+      <div class="scale-row">${btns}</div>
+      <div class="scale-hint">
+        <span>0 전혀 동의하지 않음</span>
+        <span>6 매우 동의함</span>
+      </div>
+    `;
+    box.appendChild(card);
+  }
+  updateProgress();
+}
+
+function getFirstMissingId() {
+  for (const item of ITEMS) {
+    if (getAns(item.id) === null) return item.id;
+  }
+  return null;
+}
+
+function updateProgress() {
+  let done = 0;
+  for (const item of ITEMS) {
+    if (getAns(item.id) !== null) done++;
+  }
+  document.getElementById('progress-label').textContent = `응답 ${done} / 24문항`;
+  document.getElementById('progress-fill').style.width = `${Math.round((done / 24) * 100)}%`;
+
+  const missingId = getFirstMissingId();
+  const jumpBtn = document.getElementById('btn-jump-missing');
+  const msg = document.getElementById('survey-missing-msg');
+  if (missingId === null) {
+    jumpBtn.style.display = 'none';
+    msg.textContent = '24문항 응답이 모두 완료되었습니다. 아래 버튼을 눌러 결과를 확인해 보세요.';
+  } else if (done > 0) {
+    jumpBtn.style.display = 'inline-flex';
+    jumpBtn.textContent = `미응답 ${missingId}번으로 이동`;
+    msg.textContent = `아직 응답하지 않은 문항이 ${24 - done}개 있습니다.`;
+  } else {
+    jumpBtn.style.display = 'none';
+    msg.textContent = '0점(전혀 동의하지 않음) ~ 6점(매우 동의함) 중 하나를 선택해 주세요.';
+  }
+}
+
+function jumpToMissing() {
+  const id = getFirstMissingId();
+  if (id === null) return;
+  const el = document.getElementById('qcard-' + id);
+  if (!el) return;
+  document.querySelectorAll('.q-card.highlight').forEach(c => c.classList.remove('highlight'));
+  el.classList.add('highlight');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => el.classList.remove('highlight'), 2000);
+}
+
+function renderResults() {
+  const totals = { AA: 0, EL: 0, RR: 0 };
+  for (const item of ITEMS) {
+    const raw = getAns(item.id);
+    if (raw === null) continue;
+    const scored = item.rev ? (6 - raw) : raw;
+    totals[item.sub] += scored;
+  }
+  for (const key of ['AA', 'EL', 'RR']) {
+    document.getElementById('score-' + key).textContent = `${totals[key]} / 48점`;
+    document.getElementById('bar-' + key).style.width = `${Math.round((totals[key] / 48) * 100)}%`;
+  }
+  document.getElementById('reset-confirm').classList.remove('open');
+}
+
+function renderReview() {
+  const box = document.getElementById('review-container');
+  box.innerHTML = '';
+  for (const item of ITEMS) {
+    const raw = getAns(item.id);
+    const card = document.createElement('article');
+    card.className = 'review-item';
+    card.innerHTML = `
+      <div class="review-top">
+        <span class="q-num">${item.id}</span>
+        <span class="review-ans">${raw === null ? '미응답' : `선택한 응답: ${raw}점`}</span>
+      </div>
+      <p class="q-text">${item.text}</p>
+      <p class="q-en">${item.en}</p>
+    `;
+    box.appendChild(card);
+  }
+}
+
+// Mount accordions
+document.getElementById('intro-accordions').innerHTML = buildInfoAccordions(false);
+document.getElementById('result-accordions').innerHTML = buildInfoAccordions(true);
+
+// Wire events
+document.getElementById('btn-start').addEventListener('click', () => {
+  renderQuestions();
+  showScreen('survey');
+});
+document.getElementById('btn-back-intro').addEventListener('click', () => showScreen('intro'));
+document.getElementById('toggle-en-survey').addEventListener('click', toggleEnglish);
+document.getElementById('toggle-en-review').addEventListener('click', toggleEnglish);
+document.getElementById('btn-jump-missing').addEventListener('click', jumpToMissing);
+
+document.getElementById('questions-container').addEventListener('click', (e) => {
+  const btn = e.target.closest('.scale-btn');
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+  const val = Number(btn.dataset.val);
+  setAns(id, val);
+  const card = document.getElementById('qcard-' + id);
+  card.classList.add('done');
+  card.classList.remove('highlight');
+  card.querySelectorAll('.scale-btn').forEach(b => b.classList.toggle('sel', Number(b.dataset.val) === val));
+  updateProgress();
+});
+
+document.getElementById('btn-show-result').addEventListener('click', () => {
+  const missingId = getFirstMissingId();
+  if (missingId !== null) {
+    jumpToMissing();
+    return;
+  }
+  renderResults();
+  showScreen('result');
+});
+
+document.getElementById('btn-review').addEventListener('click', () => {
+  renderReview();
+  showScreen('review');
+});
+document.getElementById('btn-back-result').addEventListener('click', () => showScreen('result'));
+document.getElementById('btn-back-result-bottom').addEventListener('click', () => showScreen('result'));
+document.getElementById('btn-edit-answers').addEventListener('click', () => {
+  renderQuestions();
+  showScreen('survey');
+});
+
+document.getElementById('btn-reset-trigger').addEventListener('click', () => {
+  document.getElementById('reset-confirm').classList.add('open');
+});
+document.getElementById('reset-no').addEventListener('click', () => {
+  document.getElementById('reset-confirm').classList.remove('open');
+});
+document.getElementById('reset-yes').addEventListener('click', () => {
+  clearAllAns();
+  document.getElementById('reset-confirm').classList.remove('open');
+  renderQuestions();
+  showScreen('intro');
+});
+
+syncEnglishToggleButtons();
+renderQuestions();
+</script>
+</body>
+</html>
