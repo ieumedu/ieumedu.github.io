@@ -481,6 +481,28 @@
       color: var(--ink-soft);
       line-height: 1.58;
     }
+    /* 129: 히어로 아래 진행 방법 링크(44px 터치) + 안심 한 줄 */
+    .hero-link { margin: 4px 0 12px; font-size: 13.5px; line-height: 1.25; }
+    .hero-link a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 6px;
+      color: var(--green); font-weight: 700; letter-spacing: -0.01em;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .hero-link a:hover { color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px; }
+    .hero-reassure {
+      margin: 0 auto; max-width: 660px;
+      font-size: 13px; line-height: 1.5; letter-spacing: -0.01em;
+      color: var(--muted-strong, #4B5751);
+    }
+    .hero-reassure .hero-expert {
+      display: inline-flex; align-items: center;
+      min-height: 44px; margin: -12px 0; padding: 0 2px;
+      color: var(--green); font-weight: 700;
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .hero-reassure .hero-expert:hover { color: var(--green-deep); }
 
     .hub { padding: 16px 0 10px; }
     .hub-container { max-width: 1100px; }
@@ -634,6 +656,16 @@
       color: #9DB5A8;
       transition: transform 0.15s ease, color 0.15s ease;
     }
+    /* 129: 오픈 예정 행 우측 — 화살표 대신 흐린 '오픈 예정' */
+    .row-soon {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-strong, #5B6660);
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
 
     .selfcheck-strip {
       margin-top: 14px;
@@ -732,17 +764,18 @@
       .panel-title { font-size: 25px; }
     }
     @media (min-width: 960px) {
-      .hero--v114 { padding: 22px 0 18px; }
-      .hero--v114 .hero-badge { margin-bottom: 8px; }
+      /* 129: 히어로 2줄(링크·안심) 추가분을 상쇄해 1440×900 1화면 유지 */
+      .hero--v114 { padding: 12px 0 10px; }
+      .hero--v114 .hero-badge { margin-bottom: 6px; }
       .hero--v114 h1 { font-size: 34px; line-height: 1.26; letter-spacing: -0.03em; }
-      .hero--v114 .hero-sub { margin-top: 6px; font-size: 15px; }
-      .hub { padding: 16px 0 8px; }
-      .panel-row { padding: 10px 18px; }
+      .hero--v114 .hero-sub { margin-top: 4px; font-size: 15px; }
+      .hub { padding: 8px 0 8px; }
+      .panel-row { padding: 8px 18px; }
       .row-title { font-size: 15px; }
       .row-sub { font-size: 12.5px; }
-      .selfcheck-strip { padding: 11px 20px; margin-top: 12px; }
+      .selfcheck-strip { padding: 9px 20px; margin-top: 8px; }
       .strip-title { font-size: 17px; }
-      .hub-footnote { margin-top: 10px; }
+      .hub-footnote { margin-top: 6px; }
     }
   </style>
 <style id="ieum-nav-drop-style">
@@ -970,6 +1003,8 @@
           <div class="hero-badge"><span class="dot" aria-hidden="true"></span>영유아 발달·양육상담 전문기관</div>
           <h1>아이의 행동, 어디서부터 살펴볼까요?</h1>
           <p class="hero-sub">아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+          <p class="hero-link"><a href="./process.html">처음이신가요? 상담 진행 방법 3단계 보기 →</a></p>
+          <p class="hero-reassure"><a class="hero-expert" href="./expert.html">이지선 대표</a>와 1:1 · 비대면 Zoom · 병원·보험·학교 기록에 남지 않아요</p>
         </div>
       </div>
     </section>
@@ -998,16 +1033,16 @@
               <a class="panel-row" href="./counseling.html#deep">
                 <span class="row-main">
                   <span class="row-title">3회기 심화 부모상담</span>
-                  <span class="row-sub">아이 기질검사 + 부모 1인 양육태도검사 포함 · 3회 · 180,000원</span>
+                  <span class="row-sub">아이 기질검사 + 부모 1인 양육태도검사 포함 · 3회 · 180,000원(총)</span>
                 </span>
                 <span class="row-arrow" aria-hidden="true">→</span>
               </a>
               <a class="panel-row" href="./counseling.html#coaching">
                 <span class="row-main">
                   <span class="row-title">8회기 부모·아이 상호작용 코칭 <span class="row-pill">준비 중</span></span>
-                  <span class="row-sub">놀이·상호작용 코칭 · 8회 · 450,000원</span>
+                  <span class="row-sub">놀이·상호작용 코칭 · 8회 · 450,000원(총, 오픈 예정)</span>
                 </span>
-                <span class="row-arrow" aria-hidden="true">→</span>
+                <span class="row-soon">오픈 예정</span>
               </a>
             </div>
           </article>
