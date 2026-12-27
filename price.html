@@ -328,6 +328,10 @@
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
     }
+    /* 129: 다회기 총액 표기 · 오픈 예정 행 톤 완화 */
+    .fee-total { font-size: 12.5px; font-weight: 700; color: var(--muted-strong, #5B6660); letter-spacing: -0.01em; }
+    .fee-row--soon .fee-name { color: var(--ink-soft); }
+    .fee-row--soon .fee-go { color: #9DB5A8; }
     .fee-row--link { transition: color 0.15s ease; }
     .fee-row--link:hover .fee-name { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
     .fee-row--link:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; border-radius: 6px; }
@@ -444,14 +448,19 @@
       justify-content: center;
     }
     .proc-head { font-size: 12px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.45; white-space: nowrap; }
-    .proc-link {
+    .proc-links {
       grid-column: 2;
       grid-row: 1;
       justify-self: end;
       display: inline-flex;
       align-items: center;
+      gap: 8px;
+    }
+    .proc-link {
+      display: inline-flex;
+      align-items: center;
       min-height: 44px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--green);
       text-decoration: none;
@@ -529,6 +538,13 @@
     .fee-foot a { display: inline-flex; align-items: center; min-height: 44px; }
     @media (max-width: 767px) {
       .brand { min-height: 44px; display: inline-flex; align-items: center; }
+      /* 129: 모바일 비용표 — 금액 아래에 (총)을 쌓아 프로그램명·구성이 줄바꿈되지 않게 */
+      .fee-row--total .fee-price { flex-direction: column; align-items: flex-end; gap: 0; }
+    }
+    @media (max-width: 389px) {
+      /* 129: 360px대에서도 이용 절차 바 1줄 유지 */
+      .proc-link { font-size: 12px; }
+      .proc-links { gap: 6px; }
     }
 
     /* ================= BREAKPOINTS ================= */
@@ -553,7 +569,8 @@
       .steps-row { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 18px; row-gap: 0; }
       .steps-row .box-title { grid-column: 1; grid-row: 1; }
       .proc-steps { grid-column: 2; grid-row: 1; gap: 4px 8px; }
-      .proc-link { grid-column: 3; grid-row: 1; }
+      .proc-links { grid-column: 3; grid-row: 1; gap: 14px; }
+      .proc-link { font-size: 13px; }
       .proc-head { font-size: 14px; }
       .proc-num { width: 22px; height: 22px; }
       /* 128: 2단 좌우 높이 균형 (결제 카드 내용 여유 + 우측 스택 높이 압축) */
@@ -742,19 +759,19 @@
                 </span>
                 <span class="fee-price"><span class="fee-amount">60,000원</span></span>
               </a>
-              <a class="fee-row fee-row--link" href="./counseling.html#deep">
+              <a class="fee-row fee-row--link fee-row--total" href="./counseling.html#deep">
                 <span class="fee-info">
                   <span class="fee-name">3회기 심화 부모상담 <span class="fee-go" aria-hidden="true">→</span></span>
                   <span class="fee-sub">아이 기질+부모 1인 양육태도 포함, 3회</span>
                 </span>
-                <span class="fee-price"><span class="fee-amount">180,000원</span></span>
+                <span class="fee-price"><span class="fee-amount">180,000원</span><span class="fee-total">(총)</span></span>
               </a>
-              <a class="fee-row fee-row--link" href="./counseling.html#coaching">
+              <a class="fee-row fee-row--link fee-row--soon fee-row--total" href="./counseling.html#coaching">
                 <span class="fee-info">
                   <span class="fee-name">8회기 부모·아이 상호작용 코칭 <span class="fee-go" aria-hidden="true">→</span></span>
-                  <span class="fee-sub">8회 · 준비 중</span>
+                  <span class="fee-sub">8회 · 오픈 예정</span>
                 </span>
-                <span class="fee-price"><span class="fee-amount">450,000원</span></span>
+                <span class="fee-price"><span class="fee-amount">450,000원</span><span class="fee-total">(총)</span></span>
               </a>
               <a class="fee-row fee-row--link" href="./test-programs.html#parenting">
                 <span class="fee-info">
@@ -798,7 +815,7 @@
                 <li><strong>모바일 송금</strong> · 모바일 뱅킹·카카오페이 송금 가능</li>
                 <li><strong>예약 확정</strong> · 입금 확인 후 예약 확정</li>
                 <li><strong>현금영수증</strong> · 현금영수증 발행 가능 (상담 확정 시 말씀해 주세요)</li>
-                <li><strong>결제 수단</strong> · 현재 계좌이체만 운영합니다.</li>
+                <li><strong>결제 수단</strong> · 현재 계좌이체만 운영합니다</li>
               </ul>
             </section>
             <div class="doc-stack">
@@ -838,7 +855,10 @@
                 <li class="proc-step"><span class="proc-num" aria-hidden="true">2</span><span class="proc-head">일정·계좌이체</span></li>
                 <li class="proc-step"><span class="proc-num" aria-hidden="true">3</span><span class="proc-head">Zoom 화상상담</span></li>
               </ol>
-              <a class="proc-link" href="./process.html">자세한 진행 방법 보기 →</a>
+              <div class="proc-links">
+                <a class="proc-link" href="./process.html">자세한 진행 방법 보기 →</a>
+                <a class="proc-link proc-link--faq" href="./faq.html">자주 묻는 질문 →</a>
+              </div>
             </div>
           </section>
         </div>
