@@ -289,3 +289,105 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
   .ieum-ui-card, .ieum-ui-btn, .ieum-ui-accordion > summary, .ieum-ui-accordion > summary::after { transition: none; }
   .ieum-ui-card:hover, .ieum-ui-btn:active { transform: none; }
 }
+
+/* ============================================================
+   149: 3축 점검 합의안 1묶음 — 안전·응급 안내 바 · 푸터 입구 · FAQ 링크 · 하단 탭 라벨 · 앵커 보정
+   ============================================================ */
+
+/* 1) 푸터 위 안전·응급 안내 바 (상담·결제 블록과 분리, 차분한 1~2줄) */
+.safety-bar {
+  margin: 0;
+  padding: 9px 20px;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E7E4;
+  color: #4B5751;
+  font-size: 12.5px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.safety-bar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 14px;
+  text-align: center;
+}
+.safety-bar p { margin: 0; }
+.safety-bar-main strong { color: #1F2924; font-weight: 600; }
+.safety-tel { color: #1E4433; font-weight: 700; white-space: nowrap; }
+.safety-sep { margin: 0 6px; color: #93A39B; }
+.safety-bar-note { color: #5B6660; }
+@media (max-width: 720px) {
+  .safety-bar { padding: 9px 16px; }
+  .safety-bar-inner { gap: 2px 8px; }
+}
+
+/* 2) 푸터 입구 — 상담 전 준비 · 오시는 길 */
+.footer-links {
+  margin: 3px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 2px;
+  color: #4B5751;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.footer-links a:hover, .footer-links a:focus-visible { color: #1E4433; border-bottom-color: #A6C0B3; }
+.footer-links .sep { color: #93A39B; margin: 0 3px; }
+
+/* 3) FAQ 답변 끝 관련 페이지 링크 (1개) */
+.faq-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 2px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1E4433;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.faq-link:hover, .faq-link:focus-visible { color: #2A5C46; border-bottom-color: #A6C0B3; }
+.faq-link:focus-visible { outline: 2px solid #2A5C46; outline-offset: 2px; border-radius: 4px; }
+
+/* 4) 전문가 소개 '이렇게 일합니다' 3줄 블록 (expert.html .steps 재사용) */
+.how-steps { list-style: none; margin: 14px 0 0; padding: 0; }
+
+/* 5) 모바일 하단 탭 라벨을 상단 메뉴와 같은 말로 — 긴 라벨은 두 줄 허용 */
+.sticky-nav a {
+  white-space: normal;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  padding-left: 1px;
+  padding-right: 1px;
+}
+
+/* 6) 앵커로 이동할 때 고정 헤더(63~69px)에 가리지 않게 */
+#steps, #refund-title, #faq-worry, #faq-use, #faq-safe { scroll-margin-top: 84px; }
+
+/* 7) epaq-self-check 다크 모드 안전 바·푸터 입구 색 맞춤 */
+@media (prefers-color-scheme: dark) {
+  .site-footer .footer-links a { color: #A6B2AB; }
+  .site-footer .footer-links a:hover, .site-footer .footer-links a:focus-visible { color: #D8E2DC; border-bottom-color: #4C8F70; }
+  .site-footer .footer-links .sep { color: #5C6B63; }
+  .safety-bar--epaq { background: #131815; border-top-color: #2E3832; color: #A6B2AB; }
+  .safety-bar--epaq .safety-bar-main strong { color: #D8E2DC; }
+  .safety-bar--epaq .safety-tel { color: #7FBFA0; }
+  .safety-bar--epaq .safety-bar-note { color: #A6B2AB; }
+  .safety-bar--epaq .safety-sep { color: #5C6B63; }
+}
