@@ -22,25 +22,27 @@
       --pink: #E2A8A0;
       --pink-soft: #F8EAE7;
       --pink-deep: #A65E54;
-      --cream-band: #F7F2E6;
       --ink: #1F2924;
       --ink-soft: #4B5751;
       --muted: #6C7771;
       --line: #E7E4DD;
+      --top-line: #E3E6E2;
       --radius-lg: 22px;
       --radius-md: 16px;
       --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
       --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
-      --accent: #2A5C46;
-      --accent-deep: #1E4433;
-      --accent-soft: #EAF2EE;
-      --accent-line: #CFE0D7;
-      --accent-tint: #F4F8F5;
+      /* 프로그램 상세 공통 강조색 (보류 유지: #A04B42) */
+      --accent: #A04B42;
+      --accent-deep: #7C4527;
+      --accent-soft: #FBF0E4;
+      --accent-line: #EFDCC5;
+      --accent-tint: #FDF8F1;
+      --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-heading: "Noto Serif KR", "Pretendard", serif;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; background: #f5f8f6; }
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -48,23 +50,22 @@
       flex-direction: column;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-family: var(--font-body);
       font-size: 15.5px;
       line-height: 1.62;
       word-break: keep-all;
       padding-bottom: calc(72px + env(safe-area-inset-bottom));
     }
-
     main { flex: 1 0 auto; }
     a { color: inherit; }
 
-    /* Top accent bar */
+    /* Top accent bar (same as index.html) */
     .accent-bar {
       height: 4px;
       background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--pink) 76%, var(--pink) 100%);
     }
 
-    /* Sticky Top Navigation (same as index.html) */
+    /* Sticky Top Navigation (same as index.html / price.html) */
     .topnav {
       position: sticky;
       top: 0;
@@ -131,61 +132,44 @@
 
     .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
-    /* ================= COMPACT MINT HERO (~190px, no big banner) ================= */
-    .hero--compact { padding: 16px 0 13px; background: #eef4f0; }
-    .hero--compact .hero-inner { max-width: none; margin: 0; text-align: center; }
-    .hero-badge {
+    /* ================= HERO BAND (same as price · process · expert · programs) ================= */
+    .hero {
+      padding: 36px 0 32px;
+      background:
+        radial-gradient(58% 130% at 12% -10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(46% 120% at 88% -5%, rgba(198, 224, 210, 0.55) 0%, rgba(198, 224, 210, 0) 64%),
+        radial-gradient(36% 90% at 84% 110%, rgba(226, 168, 160, 0.10) 0%, rgba(226, 168, 160, 0) 70%),
+        #eef4f0;
+    }
+    .hero-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+    .hub-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 13px;
+      gap: 8px;
+      padding: 6px 14px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-deep);
-      font-size: 12.5px;
+      background: #dcebe2;
+      color: var(--green);
+      font-size: 13px;
       font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-    }
-    .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
-    .hero--compact h1 {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 25px;
-      font-weight: 600;
       line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+    .hub-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.4;
       letter-spacing: -0.025em;
       color: var(--ink);
       margin: 0;
     }
-    .hero--compact .hero-sub { margin: 5px auto 0; max-width: 800px; font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
-    .jump-chips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 10px 0 0; padding: 0; }
-    .jump-chips a {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 11px;
-      background: #FFFFFF;
-      border: 1px solid var(--accent-line);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.35;
-      text-align: left;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .jump-chips a:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .chip-num { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; flex-shrink: 0; }
-    .chip-tail { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--green); white-space: nowrap; flex-shrink: 0; }
-    .jump-note { margin: 7px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; color: var(--ink-soft); text-align: center; }
-
-    /* Signature thread divider (same SVG as index.html) */
+    .hub-sub { margin: 14px auto 0; max-width: 560px; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
     .thread-divider { display: block; width: 100%; height: 24px; }
 
-    /* ================= SELF-CONTAINED CARDS ================= */
+    /* ================= PROGRAM CARDS (가로형 1열 3장) ================= */
     .cards { padding: 14px 0 30px; }
     .card-list { display: grid; gap: 18px; }
     .pcard {
@@ -196,52 +180,44 @@
       padding: 20px 18px;
       scroll-margin-top: 72px;
     }
-    .pcard--cream { background: var(--cream-band); border-color: #EDE4D2; }
-    .pcard--soft { background: #F4F6F4; border-color: #DCE4DF; box-shadow: none; }
     .pcard-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .pcard-media { margin: 0; border-radius: 16px; overflow: hidden; background: #22392D; aspect-ratio: 4 / 3; }
-    .pcard-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .pcard-media {
+      margin: 0 auto;
+      max-width: 440px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--poster-top, #e0e8f3);
+    }
+    .pcard-media img { display: block; width: 100%; height: auto; }
     .pcard-body { min-width: 0; }
-    .pcard-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pcard-top { display: flex; align-items: center; gap: 8px; }
     .pcard-num { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); }
-    .pcard-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-deep);
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-    }
-    .pcard-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
-    .pcard-pill-soon {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--pink-soft);
-      color: var(--pink-deep);
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      line-height: 1.35;
-      white-space: nowrap;
-    }
     .pcard-title {
-      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-family: var(--font-heading);
       font-size: 22px;
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.3;
-      color: var(--green-deep);
+      color: var(--ink);
       margin: 8px 0 0;
     }
     .pcard-meta { margin: 6px 0 0; font-size: 14px; font-weight: 700; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.5; }
-    .pcard-meta .vat { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-left: 1px; white-space: nowrap; }
+    .badge-soon {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 10px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      vertical-align: 1px;
+    }
+
+    /* 이런 고민일 때 / 상담 후 알게 되는 것 박스 */
     .brief {
       margin: 9px 0 0;
       padding: 8px 12px 9px;
@@ -252,7 +228,6 @@
       display: grid;
       gap: 4px;
     }
-    .pcard--cream .brief { background: #FFFFFF; }
     .brief-row { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.52; font-weight: 600; letter-spacing: -0.01em; }
     .brief-list { list-style: none; margin: 5px 0 0; padding: 0; display: grid; gap: 2px; }
     .brief-list li { position: relative; padding-left: 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
@@ -273,16 +248,15 @@
       white-space: nowrap;
     }
 
+    /* 2열 표 (대상 / 검사 구성 / 진행 방식 / 제공 자료 / 비용) */
     .spec { margin: 12px 0 0; border-top: 1px solid var(--accent-line); }
     .spec-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 9px; padding: 8px 0; border-bottom: 1px dashed var(--accent-line); }
     .spec-row:last-child { border-bottom: 0; padding-bottom: 2px; }
     .spec dt { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.75; white-space: normal; overflow-wrap: anywhere; }
     .spec dd { margin: 0; min-width: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.52; }
     .spec dd strong { color: var(--ink); font-weight: 700; }
+    .price-sub { font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; white-space: nowrap; }
     .spec-sub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.52; }
-    .dot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
-    .dot-list li { position: relative; padding-left: 12px; }
-    .dot-list li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.55; }
 
     .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 6px; }
     .steps li {
@@ -313,151 +287,130 @@
       flex-shrink: 0;
     }
 
-    .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-    .flow li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 9px; align-items: start; }
-    .flow-badge { display: inline-block; text-align: center; padding: 2px 6px; border-radius: 999px; background: var(--accent); color: #FFFFFF; font-size: 12px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
-    .flow-k { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; line-height: 1.45; }
-    .flow-d { margin: 1px 0 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; }
-
-    .pcard-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .pcard-cta {
+    /* ================= CARDS FOOT: 내부 링크 1줄 ================= */
+    .cards-foot { margin-top: 18px; display: flex; flex-direction: column; align-items: center; }
+    .page-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      column-gap: 2px;
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--green);
+    }
+    .page-links a {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 11px 20px;
-      border-radius: 12px;
-      background: var(--green);
-      color: #FFFFFF;
+      min-height: 44px;
+      padding: 0 9px;
+      color: var(--green);
       text-decoration: none;
-      font-size: 14.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16);
-      transition: background 0.15s ease, transform 0.15s ease;
+      border-radius: 8px;
+      transition: color 0.15s ease;
     }
-    .pcard-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
-    .pcard--rose { --accent: #A04B42; --accent-deep: #8C3E36; --accent-soft: #FCEEEB; --accent-line: #EBD3CD; --accent-tint: #FDF6F4; border-color: #EBD3CD; }
-    .pcard--rose .pcard-title { color: var(--ink); }
-    .pcard--rose .pcard-cta { background: #FFFFFF; color: #8C3E36; border: 1.5px solid #D99A90; box-shadow: none; }
-    .pcard--rose .pcard-cta:hover { background: #FCEEEB; border-color: #BA6258; }
+    .page-links a:hover { color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px; }
+    .page-links .link-sep { color: #B8BDB9; font-size: 13px; line-height: 1; }
 
-    /* ================= BOTTOM CTA / NOTE / BACK ================= */
-    .page-cta { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .cta-btn { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 100%; max-width: 320px; padding: 13px 22px; border-radius: 14px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; text-align: center; transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
-    .cta-btn--primary { background: var(--green); color: #FFFFFF; box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16); }
-    .cta-btn--primary:hover { background: var(--green-deep); transform: translateY(-1px); }
-    .cta-btn--ghost { background: #FFFFFF; color: var(--green); border: 1px solid var(--green-line); }
-    .cta-btn--ghost:hover { border-color: var(--green); transform: translateY(-1px); }
-    .page-note { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.6; letter-spacing: -0.01em; }
-    .page-note a { color: var(--green); font-weight: 700; text-decoration: none; }
-    .page-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .back-wrap { margin-top: 16px; text-align: center; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--green-line); background: #FFFFFF; color: var(--green); font-size: 14px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
-    .back-link:hover { border-color: var(--green); transform: translateY(-1px); }
-
-    /* ================= FOOTER (2 editorial lines, same as index.html) ================= */
-    .biz-footer { padding: 16px 20px 18px; font-size: 13px; color: var(--muted); line-height: 1.55; background: #f5f8f6; border-top: 1px solid #dbe6e0; }
-    .biz-footer-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
-    .biz-line { margin: 0; }
-    .biz-line strong { font-size: 13px; font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; white-space: nowrap; }
+    /* ================= FOOTER (left aligned, same height/margins on both pages) ================= */
+    .biz-footer {
+      border-top: 1px solid var(--top-line);
+      background: var(--bg);
+      padding: 16px 20px 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .biz-footer-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 0; }
+    .biz-lines { display: grid; row-gap: 0; }
+    .biz-line { margin: 0; color: var(--muted); }
+    .biz-line strong { font-size: 13px; font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; }
     .biz-line .nw { white-space: nowrap; }
     .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 700; }
     .biz-line a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
     .biz-line a:hover { color: var(--green); }
 
-    /* ================= MOBILE STICKY BAR ================= */
-    .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+    /* ================= MOBILE STICKY BAR (5 tabs) ================= */
+    .sticky {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    }
     .sticky-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .sticky-nav a { text-decoration: none; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); padding: 6px 2px; border-radius: 8px; text-align: center; white-space: nowrap; }
     .sticky-nav a:hover, .sticky-nav a.on { background: var(--green-soft); color: var(--green); }
 
+    /* ===== 사진 처리 통일: 원비율 유지 + (데스크톱) 위·아래 가장자리 색 띠 + 마스크 페이드 ===== */
+    .pcard-media--single      { --poster-top: linear-gradient(90deg, #c1cec4 0%, #c6d2c8 25%, #c9d6cc 50%, #cdd9cf 75%, #cedad0 100%); --poster-bottom: linear-gradient(90deg, #d3ddd4 0%, #d3dfd5 25%, #d5dfd7 50%, #d8e2da 75%, #d9e3db 100%); }
+    .pcard-media--deep        { --poster-top: linear-gradient(90deg, #e7e0d0 0%, #ebe4d4 25%, #ede5d8 50%, #efe7da 75%, #f0e8dd 100%); --poster-bottom: linear-gradient(90deg, #f2ece0 0%, #f5ede0 25%, #f3ede1 50%, #f3efe3 75%, #f7f0e6 100%); }
+    .pcard-media--coaching    { --poster-top: linear-gradient(90deg, #c5cfc6 0%, #cad4cb 25%, #ced9d1 50%, #d1dbd2 75%, #ced8d0 100%); --poster-bottom: linear-gradient(90deg, #dae1da 0%, #dee3dd 25%, #e1e6e0 50%, #e5e7e2 75%, #e4e9e2 100%); }
+    .pcard-media--parenting   { --poster-top: #e0e8f3; --poster-bottom: #e0e8f3; }
+    .pcard-media--temperament { --poster-top: linear-gradient(90deg, #1c3a2e 0%, #234336 25%, #2b4d3b 50%, #294a3a 75%, #234334 100%); --poster-bottom: linear-gradient(90deg, #447862 0%, #3f745f 25%, #3f6e5b 50%, #4a6f5d 75%, #3e6856 100%); }
+    .pcard-media--development { --poster-top: linear-gradient(90deg, #dcd6e4 0%, #eae2ea 25%, #faefe9 50%, #efe4e8 75%, #dcd3e4 100%); --poster-bottom: linear-gradient(90deg, #edeaf5 0%, #ece6f2 25%, #ebe5f1 50%, #e8e1ef 75%, #e8e1f0 100%); }
+
     /* ================= BREAKPOINTS ================= */
-    @media (max-width: 859px) {
-      .pcard-media { max-width: 440px; margin-left: auto; margin-right: auto; }
-    }
     @media (max-width: 767px) {
       .spec-row { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 8px 0 9px; }
       .spec dt { line-height: 1.45; }
+      html body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
     }
     @media (min-width: 768px) and (max-width: 959px) {
       .topnav-inner { padding: 10px 16px; gap: 10px; }
       .brand-name { display: none; }
       .nav-links { display: flex; gap: 10px; font-size: 13px; }
       .nav-cta { padding: 7px 12px; font-size: 13px; }
-      .jump-chips a { padding: 7px 10px; font-size: 12px; gap: 5px; }
-      .chip-tail { font-size: 12px; }
     }
     @media (min-width: 768px) {
       body { padding-bottom: 36px; }
       .nav-links { display: flex; }
       .sticky { display: none; }
-      .hero--compact { padding: 18px 0 14px; }
-      .hero--compact h1 { font-size: 29px; }
-      .hero--compact .hero-sub { font-size: 14px; }
-      .jump-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .jump-chips--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .jump-chips a { padding: 7px 12px; font-size: 13px; }
-      .thread-divider { height: 26px; }
+      .hero { padding: 44px 0 34px; }
+      .hero h1 { font-size: 36px; line-height: 1.34; }
+      .thread-divider { height: 28px; }
       .cards { padding: 12px 0 48px; }
       .pcard { padding: 20px 24px; }
       .pcard-title { font-size: 24px; }
-      .pcard-meta { font-size: 14px; }
       .spec { margin-top: 9px; }
       .spec-row { grid-template-columns: 86px minmax(0, 1fr); gap: 12px; padding: 7px 0; }
-      .spec dt { font-size: 12.5px; }
-      .spec dd { font-size: 14.5px; }
-      .pcard-actions { margin-top: 12px; }
-      .pcard-cta { padding: 10px 22px; font-size: 14.5px; }
-      .cta-btn { flex: 0 0 auto; max-width: none; padding: 14px 30px; }
       .biz-footer { padding: 13px 20px 14px; }
-      .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
-    @media (min-width: 860px) {
-      .pcard-grid { grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr); gap: 24px; align-items: start; }
+    @media (min-width: 900px) {
+      .pcard-grid { grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr); gap: 24px; align-items: stretch; }
+      .pcard .pcard-media { position: relative; top: auto; height: 100%; aspect-ratio: auto; min-height: 420px; max-width: none; margin: 0; display: flex; align-items: center; background: transparent; }
+      .pcard-media::before, .pcard-media::after { content: ""; position: absolute; left: 0; right: 0; height: 55%; z-index: 0; background: var(--poster-top, #e0e8f3); }
+      .pcard-media::before { top: 0; }
+      .pcard-media::after { bottom: 0; background: var(--poster-bottom, #e0e8f3); }
+      .pcard-media img {
+        position: relative; z-index: 1; width: 100%; height: auto;
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+        mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+      }
     }
     @media (min-width: 960px) {
       body { padding-bottom: 0; }
-      .topnav-inner { padding: 7px 20px; }
+      .topnav-inner { padding: 9px 20px; }
       .brand img { width: 30px; height: 30px; }
       .brand-name { font-size: 15.5px; }
       .nav-links { gap: 20px; font-size: 14px; }
       .nav-cta { padding: 7px 14px; font-size: 13px; }
       .nav-qr { display: inline-flex; }
-      .hero--compact h1 { font-size: 31px; }
+      .hero { padding: 36px 0 32px; }
+      .hub-badge { margin-bottom: 12px; }
+      .hero h1 { font-size: 36px; line-height: 1.32; letter-spacing: -0.03em; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
     @media (min-width: 960px) and (max-width: 1080px) {
       .nav-links { gap: 13px; font-size: 13.5px; }
     }
-
-    /* ===== 131: 데스크톱(≥900px) 왼쪽 포스터 열 — 빈 공간 해소 =====
-       포스터(4:3)는 글자·캐릭터가 잘리지 않게 그대로 가운데 두고, 남는 위·아래 공간은
-       포스터 가장자리 색과 맞춘 띠(::before/::after)로 채워 카드 높이를 꽉 채운다. */
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    .pcard-media--parenting { --poster-top: #e0e8f3; --poster-bottom: #e0e8f3; }
-    .pcard-media--temperament { --poster-top: linear-gradient(90deg, #1c3a2e 0%, #234336 25%, #2b4d3b 50%, #294a3a 75%, #234334 100%); --poster-bottom: linear-gradient(90deg, #447862 0%, #3f745f 25%, #3f6e5b 50%, #4a6f5d 75%, #3e6856 100%); }
-    .pcard-media--development { --poster-top: linear-gradient(90deg, #dcd6e4 0%, #eae2ea 25%, #faefe9 50%, #efe4e8 75%, #dcd3e4 100%); --poster-bottom: linear-gradient(90deg, #edeaf5 0%, #ece6f2 25%, #ebe5f1 50%, #e8e1ef 75%, #e8e1f0 100%); }
-    @media (min-width: 900px) {
-      .pcard-grid { align-items: stretch; }
-      .pcard-media { position: relative; height: 100%; aspect-ratio: auto; min-height: 420px; display: flex; align-items: center; background: transparent; }
-      .pcard-media::before, .pcard-media::after { content: ""; position: absolute; left: 0; right: 0; height: 55%; z-index: 0; background: var(--poster-top, #e0e8f3); }
-      .pcard-media::before { top: 0; }
-      .pcard-media::after { bottom: 0; background: var(--poster-bottom, #e0e8f3); }
-      .pcard-media img { position: relative; z-index: 1; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%); }
-      .pcard-tag { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    }
-
-    :root {
-      --accent: #A04B42;
-      --accent-deep: #7C4527;
-      --accent-soft: #FBF0E4;
-      --accent-line: #EFDCC5;
-      --accent-tint: #FDF8F1;
-    }
-    .hero-badge { background: #F6E7D7; color: #8A4E2C; }
-    .pcard--cream { background: #FDF8F2; border-color: #F0E1CC; }
-
   </style>
 <style id="ieum-nav-drop-style">
   /* ==== 프로그램▾ 드롭다운 (전 페이지 공유) ==== */
@@ -524,7 +477,7 @@
 <a class="skip" href="#main">본문 바로가기</a>
   <div class="accent-bar"></div>
 
-  <header class="topnav">
+<header class="topnav">
     <div class="topnav-inner">
       <a href="./index.html" class="brand">
         <img src="./logo.png" alt="이음 정서발달연구소 로고" />
@@ -556,19 +509,13 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Compact mint hero (~190px) -->
-    <section class="hero hero--compact">
+    <!-- Hero band (site common: 배지 → h1 → 중앙 부제) -->
+    <section class="hero" aria-labelledby="page-title">
       <div class="container">
         <div class="hero-inner">
-          <div class="hero-badge"><span class="dot" aria-hidden="true"></span>검사 기반 부모상담</div>
-          <h1>검사 기반 부모상담</h1>
-          <p class="hero-sub">아이의 기질과 발달, 나의 양육 태도를 검사로 살펴보고 1:1 상담으로 이어 갑니다.</p>
-          <nav class="jump-chips" aria-label="바로 가기">
-          <a href="#parenting"><span class="chip-num">01</span>나는 어떤 부모일까?</a>
-          <a href="#temperament"><span class="chip-num">02</span>‘우리 아이와 나’ 기질 궁합</a>
-          <a href="#development"><span class="chip-num">03</span>발달에 딱 맞는 양육 방식은?</a>
-          </nav>
-          <p class="jump-note">신청·문의는 오른쪽 위 '카카오톡 문의' 버튼으로</p>
+          <div class="hub-badge"><span class="dot" aria-hidden="true"></span>프로그램 · 검사 기반 부모상담</div>
+          <h1 id="page-title">검사 기반 부모상담</h1>
+          <p class="hub-sub">아이의 기질과 발달, 나의 양육 태도를 검사로 살펴보고 1:1 상담으로 이어 갑니다.</p>
         </div>
       </div>
     </section>
@@ -580,11 +527,10 @@
       <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
     </svg>
 
-    <!-- Self-contained cards (left image + right full details) -->
-    <section class="cards">
+    <section class="cards" aria-label="검사 기반 부모상담 프로그램">
       <div class="container">
         <div class="card-list">
-          <!-- #parenting — 나는 어떤 부모일까? -->
+<!-- #parenting — 나는 어떤 부모일까? -->
           <article class="pcard" id="parenting" aria-labelledby="parenting-title">
             <div class="pcard-grid">
               <figure class="pcard-media pcard-media--parenting">
@@ -593,7 +539,6 @@
               <div class="pcard-body">
                 <div class="pcard-top">
                   <span class="pcard-num">01</span>
-                  <span class="pcard-tag">양육태도검사 + 부모상담</span>
                 </div>
                 <h2 class="pcard-title" id="parenting-title">나는 어떤 부모일까?</h2>
                 <p class="pcard-meta">PAT-2(부모 양육태도 검사 2판) · 1인 30분 / 부부 2인 60분</p>
@@ -634,7 +579,7 @@
                   </div>
                   <div class="spec-row">
                     <dt>비용</dt>
-                    <dd><strong>1인 55,000원 (VAT 포함)</strong> · 부부 2인 80,000원 (VAT 포함)</dd>
+                    <dd><strong>1인 55,000원</strong> <span class="price-sub">(VAT 포함)</span> · <strong>부부 2인 80,000원</strong> <span class="price-sub">(VAT 포함)</span></dd>
                   </div>
                 </dl>
               </div>
@@ -642,7 +587,7 @@
           </article>
 
           <!-- #temperament — ‘우리 아이와 나’ 기질 궁합 -->
-          <article class="pcard pcard--cream" id="temperament" aria-labelledby="temperament-title">
+          <article class="pcard" id="temperament" aria-labelledby="temperament-title">
             <div class="pcard-grid">
               <figure class="pcard-media pcard-media--temperament">
                 <img src="./gunghap_v3.png" alt="‘우리 아이와 나’ 기질 궁합 — 우리 아이와 나, 기질 궁합은? TCI 검사 + 부모상담 60분" width="800" height="600" loading="lazy" decoding="async" />
@@ -650,7 +595,6 @@
               <div class="pcard-body">
                 <div class="pcard-top">
                   <span class="pcard-num">02</span>
-                  <span class="pcard-tag">TCI(기질 검사) 부모+아이</span>
                 </div>
                 <h2 class="pcard-title" id="temperament-title">‘우리 아이와 나’ 기질 궁합</h2>
                 <p class="pcard-meta">TCI(기질 검사) 부모+아이 · 60분 · 만 3세 미만은 STS 6요인(만 3세 미만용 짧은 기질검사)</p>
@@ -691,7 +635,7 @@
                   </div>
                   <div class="spec-row">
                     <dt>비용</dt>
-                    <dd><strong>80,000원 (VAT 포함)</strong></dd>
+                    <dd><strong>80,000원</strong> <span class="price-sub">(VAT 포함)</span></dd>
                   </div>
                 </dl>
               </div>
@@ -707,7 +651,6 @@
               <div class="pcard-body">
                 <div class="pcard-top">
                   <span class="pcard-num">03</span>
-                  <span class="pcard-tag">발달검사 + 양육태도검사 + 부모상담 60분</span>
                 </div>
                 <h2 class="pcard-title" id="development-title">발달에 딱 맞는 양육 방식은?</h2>
                 <p class="pcard-meta">K-CDI(아동발달 검사) + PAT-2(부모 양육태도 검사 2판) · 60분</p>
@@ -748,28 +691,33 @@
                   </div>
                   <div class="spec-row">
                     <dt>비용</dt>
-                    <dd><strong>80,000원 (VAT 포함)</strong></dd>
+                    <dd><strong>80,000원</strong> <span class="price-sub">(VAT 포함)</span></dd>
                   </div>
                 </dl>
               </div>
             </div>
           </article>
+
         </div>
-        <div class="page-cta">
-          <a class="cta-btn cta-btn--ghost" href="./price.html">이용 안내 보기</a>
-        </div>
-        <p class="page-note">온라인 검사 코드 발송 → 온라인 부모상담 → 결과보고서 PDF 순서로 진행합니다. 예약·변경·환불 기준은 <a href="./price.html">이용 안내</a>에서 확인하세요. 모든 비용은 VAT 포함 금액입니다.</p>
-        <div class="back-wrap">
-          <a class="back-link" href="./programs.html">← 프로그램 전체 보기</a>
-        </div>
+      <div class="cards-foot">
+        <nav class="page-links" aria-label="관련 안내">
+          <a href="./process.html">진행 방법</a>
+          <span class="link-sep" aria-hidden="true">·</span>
+          <a href="./price.html">비용·환불 기준</a>
+          <span class="link-sep" aria-hidden="true">·</span>
+          <a href="./faq.html">자주 묻는 질문</a>
+        </nav>
+      </div>
       </div>
     </section>
   </main>
 
   <footer class="biz-footer">
     <div class="biz-footer-inner">
-      <p class="biz-line"><strong>이음 정서발달연구소</strong><span class="nw"><span class="sep" aria-hidden="true">·</span>사업자등록번호 142-29-01997</span><span class="nw"><span class="sep" aria-hidden="true">·</span>전화 010-2255-4279</span></p>
-      <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<span class="nw"><span class="sep" aria-hidden="true">·</span><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></span></p>
+      <div class="biz-lines">
+        <p class="biz-line"><strong>이음 정서발달연구소</strong><span class="nw"><span class="sep" aria-hidden="true">·</span>사업자등록번호 142-29-01997</span><span class="nw"><span class="sep" aria-hidden="true">·</span>전화 010-2255-4279</span></p>
+        <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<span class="nw"><span class="sep" aria-hidden="true">·</span><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></span></p>
+      </div>
     </div>
   </footer>
 
