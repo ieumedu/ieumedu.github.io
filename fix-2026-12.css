@@ -26,13 +26,14 @@
 .pcard--rose { --accent: #A04B42; }
 .spec-sub { color: #55605A; }
 .page-note { color: #5B6660; }
-.vat-global-note, .pillar-sub, .selfcheck-row-sub { color: #5B6660; }
+.vat-global-note, .page-head .vat-global-note, .pillar-sub, .selfcheck-row-sub { color: #5B6660; }
 
 /* 5) 이용 안내 · 양육 자료 · 전문가 */
 .day--off { color: #5B6660; }
 .doc-grid { align-items: start; }
 .hub-pill--rose { background: #A04B42; }
-.cred-item, .cert-list li { min-width: 0; padding: 12px 8px; font-size: 13.5px; line-height: 1.35; word-break: keep-all; }
+.cred-grid { gap: 6px; }
+.cred-item, .cert-list li { min-width: 0; padding: 12px 4px; font-size: 13px; line-height: 1.35; letter-spacing: -0.02em; word-break: keep-all; }
 
 /* 6) 작은 글씨 12px 이상 (장식 ▾ 제외) */
 .sticky-nav a { min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 7px 2px; font-size: 12px; }
@@ -44,6 +45,7 @@
 /* 7) 터치 영역 44px */
 .nav-cta, .site-nav-cta { min-height: 44px; }
 .copy-btn { min-height: 44px; }
+.back-link { min-height: 44px; }
 @media (max-width: 767px) {
   .nav-cta, .site-nav-cta { padding: 10px 14px; font-size: 13.5px; }
   /* 하단 고정바가 44px 터치영역으로 높아진 만큼 본문 아래 여백 확보 */
