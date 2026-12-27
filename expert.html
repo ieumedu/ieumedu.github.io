@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>전문가 소개 | 이지선 대표 — 놀이치료사·플로어타임치료사 — 이음 정서발달연구소</title>
-  <meta name="description" content="이음 정서발달연구소 이지선 대표. 놀이치료사·플로어타임치료사·삼성아동행동전문가·교원4대분야 정서심리강사가 1:1 온라인 양육코칭을 직접 진행합니다." />
+  <meta name="description" content="이음 정서발달연구소 이지선 대표. 놀이치료사·플로어타임치료사·삼성아동행동전문가·교원4대분야 정서심리강사가 1:1 온라인 부모상담을 직접 진행합니다." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -306,6 +306,30 @@
     .info-row:last-child { padding-bottom: 0; }
     .info-key { flex-shrink: 0; width: 78px; font-size: 13px; font-weight: 700; color: var(--rose-deep); letter-spacing: -0.01em; }
     .info-val { font-size: 15.5px; color: var(--ink); line-height: 1.6; }
+    .doc-card--soft .info-key { color: var(--green); }
+    .doc-card--soft .info-row + .info-row { border-top-color: rgba(42, 92, 70, 0.14); }
+
+    /* 3단 — 보조 링크 (이용 안내 / 프로그램) */
+    .doc-more {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0 10px;
+    }
+    .doc-more-link, .doc-more-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 44px;
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+    .doc-more-link { font-size: 13px; font-weight: 700; color: var(--green); }
+    .doc-more-sub { font-size: 12px; font-weight: 600; color: #5B6660; }
+    .doc-more-link:hover, .doc-more-sub:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* lists */
     .tip-list, .rule-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -335,7 +359,29 @@
     .faq-a a { color: var(--green); font-weight: 700; text-decoration: underline; }
 
     /* expert */
-    .expert-bio { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.75; }
+    .expert-layout { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .expert-text { flex: 1 1 auto; min-width: 0; width: 100%; }
+    /* 대표 사진(.expert-photo)을 .expert-layout 첫 자식으로 1장 넣으면 좌 사진·우 소개로 바로 전환 */
+    .expert-photo {
+      flex: 0 0 auto;
+      display: block;
+      width: 128px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid #E6DCC8;
+      background: #FFFFFF;
+    }
+    .expert-bio { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.75; word-break: keep-all; }
+    .expert-bio .nw { white-space: nowrap; }
+    .expert-partner {
+      margin: 14px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(42, 92, 70, 0.12);
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      line-height: 1.62;
+    }
     .cred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .cred-item {
       background: rgba(255, 255, 255, 0.78);
@@ -368,7 +414,8 @@
       justify-content: center;
       width: 100%;
       max-width: 320px;
-      margin: 0 auto;
+      min-height: 44px;
+      margin: 18px auto 0;
       padding: 14px 18px;
       border-radius: 14px;
       background: var(--blush-band);
@@ -483,8 +530,13 @@
       .doc { padding: 16px 0 56px; }
       .doc-stack { gap: 18px; }
       .doc-card { padding: 30px 32px; }
+      .expert-layout { flex-direction: row; align-items: center; gap: 24px; }
+      .expert-text { width: auto; }
+      .expert-photo { width: 180px; }
       .cred-grid { grid-template-columns: repeat(4, 1fr); }
       .info-key { width: 96px; }
+      .doc-more { gap: 0 16px; }
+      .doc-more-link { font-size: 13.5px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
@@ -558,7 +610,7 @@
   <meta property="og:site_name" content="이음 정서발달연구소" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="전문가 소개 | 이지선 대표 — 놀이치료사·플로어타임치료사 — 이음 정서발달연구소" />
-  <meta property="og:description" content="이음 정서발달연구소 이지선 대표. 놀이치료사·플로어타임치료사·삼성아동행동전문가·교원4대분야 정서심리강사가 1:1 온라인 양육코칭을 직접 진행합니다." />
+  <meta property="og:description" content="이음 정서발달연구소 이지선 대표. 놀이치료사·플로어타임치료사·삼성아동행동전문가·교원4대분야 정서심리강사가 1:1 온라인 부모상담을 직접 진행합니다." />
   <meta property="og:url" content="https://ieumedu.co.kr/expert.html" />
   <meta property="og:image" content="https://ieumedu.co.kr/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -623,18 +675,19 @@
     <section class="doc" aria-label="전문가 소개">
       <div class="container">
         <div class="doc-stack">
-          <section class="doc-card doc-card--cream">
-            <h2 class="doc-title">이지선 대표</h2>
-            <p class="expert-bio">
-              아이의 행동이 이해되지 않아 혼자 고민되실 때,<br />
-              그 뒤에 담긴 정서와 발달의 흐름을 차분히 짚어 갑니다.<br />
-              아이의 행동·놀이·정서 상호작용을 살피는<br />
-              영유아 발달·양육상담 전문기관입니다.
-            </p>
+          <section class="doc-card doc-card--cream" aria-labelledby="expert-name">
+            <h2 class="doc-title" id="expert-name">이지선 대표</h2>
+            <div class="expert-layout">
+              <!-- 대표 사진을 추가할 때는 이 자리에 <img class="expert-photo" src="..." alt="이지선 대표" /> 1장만 넣으면 좌 사진·우 소개로 바로 전환됩니다. -->
+              <div class="expert-text">
+                <p class="expert-bio">아이의 행동이 이해되지 않아 혼자 고민되실 때, 그 뒤에 담긴 정서와 발달의 흐름을 차분히 짚어 갑니다. 아이의 <span class="nw">행동·놀이·정서</span> 상호작용을 살피며 부모님과 함께 양육의 방향을 찾아갑니다.</p>
+                <p class="expert-partner">처음 문의부터 화상 상담, 마무리까지 이지선 대표가 직접 1:1로 함께합니다.</p>
+              </div>
+            </div>
           </section>
 
-          <section class="doc-card doc-card--blush">
-            <h2 class="doc-title">주요 자격 및 활동</h2>
+          <section class="doc-card doc-card--blush" aria-labelledby="cred-title">
+            <h2 class="doc-title" id="cred-title">주요 자격 및 활동</h2>
             <div class="cred-grid">
               <div class="cred-item">놀이치료사</div>
               <div class="cred-item">플로어타임치료사</div>
@@ -643,10 +696,30 @@
             </div>
           </section>
 
-          <section class="doc-card doc-card--soft">
-            <h2 class="doc-title">함께하는 방식</h2>
-            <p class="doc-sub" style="margin-top:0;">처음 문의부터 화상 상담, 마무리까지 이지선 대표가 직접 1:1로 함께합니다.</p>
+          <section class="doc-card doc-card--soft" aria-labelledby="visit-title">
+            <h2 class="doc-title" id="visit-title">오시는 길 · 연락처</h2>
+            <div class="info-rows">
+              <div class="info-row">
+                <span class="info-key">운영 형태</span>
+                <span class="info-val">비대면 Zoom 화상 전용 (방문 상담 미진행)</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">사업장 주소</span>
+                <span class="info-val">인천 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">대표 전화</span>
+                <span class="info-val">010-2255-4279</span>
+              </div>
+            </div>
+            <a class="map-link" href="./location.html">약도 · 길찾기 보기 <span aria-hidden="true">→</span></a>
           </section>
+
+          <!-- 3단 — 보조 링크 (이용 안내 / 프로그램) -->
+          <p class="doc-more">
+            <a class="doc-more-link" href="./price.html">이용 안내(절차·계좌·환불) <span aria-hidden="true">→</span></a>
+            <a class="doc-more-sub" href="./programs.html">프로그램 보러 가기 <span aria-hidden="true">→</span></a>
+          </p>
         </div>
 
       </div>
