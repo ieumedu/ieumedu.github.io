@@ -8,29 +8,26 @@
   <meta name="description" content="발달·양육 자가점검 도구(새싹과 단비, EPAQ)와 양육 칼럼을 한곳에 모았습니다. 이음 정서발달연구소." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
   <style>
     :root {
-      --bg: #FBFBF9;
+      --bg: #FAFBF8;
       --surface: #FFFFFF;
       --green: #2A5C46;
       --green-deep: #1E4433;
-      --green-soft: #EAF2EE;
-      --green-line: #CFE0D7;
-      --pink: #E2A8A0;
-      --pink-soft: #F8EAE7;
-      --pink-deep: #A65E54;
-      --cream-band: #F7F2E6;
-      --blush-band: #FCEEEB;
+      --green-soft: #E8F1EC;
+      --green-line: #D6E4DC;
+      --pink: #C98C86;
+      --pink-soft: #F7E9E6;
+      --pink-deep: #8E4A41;
+      --cream-band: #FBF9F4;
+      --blush-band: #F7E9E6;
       --rose: #BA6258;
       --rose-deep: #8C3E36;
       --rose-text: #9B5C54;
       --ink: #1F2924;
       --ink-soft: #4B5751;
       --muted: #6C7771;
-      --line: #E7E4DD;
+      --line: #ECE8DF;
       --radius-lg: 22px;
       --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
       --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
@@ -38,7 +35,7 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    html { scroll-behavior: smooth; background: #f5f8f6; }
+    html { scroll-behavior: smooth; background: #FAFBF8; }
 
     body {
       margin: 0;
@@ -59,8 +56,8 @@
 
     /* Top accent bar (same as index.html) */
     .accent-bar {
-      height: 4px;
-      background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--pink) 76%, var(--pink) 100%);
+      height: 3px;
+      background: linear-gradient(90deg, #2A5C46 0%, #7FA694 34%, #E8F1EC 58%, #F7E9E6 78%, #C98C86 100%);
     }
 
     /* Sticky Top Navigation (same as index.html / free-check.html) */
@@ -68,7 +65,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(251, 251, 249, 0.92);
+      background: rgba(250, 251, 248, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
@@ -91,8 +88,8 @@
     }
     .brand img { width: 34px; height: 34px; border-radius: 50%; display: block; }
     .brand-name {
-      font-size: 16.5px;
-      font-weight: 700;
+      font-size: 15.5px;
+      font-weight: 600;
       color: var(--green);
       letter-spacing: -0.02em;
       white-space: nowrap;
@@ -101,7 +98,7 @@
       display: none;
       align-items: center;
       gap: 20px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--ink-soft);
       white-space: nowrap;
@@ -109,20 +106,6 @@
     .nav-links a { text-decoration: none; padding: 4px 2px; white-space: nowrap; transition: color 0.15s ease; }
     .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 700; }
     .nav-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .nav-qr {
-      display: none;
-      width: 34px;
-      height: 34px;
-      padding: 2px;
-      background: #FFFFFF;
-      border: 1px solid #d9e3dd;
-      border-radius: 6px;
-      text-decoration: none;
-      flex-shrink: 0;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .nav-qr:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); }
-    .nav-qr img { display: block; width: 100%; height: 100%; border-radius: 2px; object-fit: contain; }
     .nav-cta {
       display: inline-flex;
       align-items: center;
@@ -130,8 +113,8 @@
       background: var(--green);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       padding: 9px 16px;
       border-radius: 999px;
       transition: background 0.15s ease, transform 0.15s ease;
@@ -152,9 +135,9 @@
       padding: 36px 0 32px;
       background:
         radial-gradient(58% 130% at 12% -10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 62%),
-        radial-gradient(46% 120% at 88% -5%, rgba(198, 224, 210, 0.55) 0%, rgba(198, 224, 210, 0) 64%),
-        radial-gradient(36% 90% at 84% 110%, rgba(226, 168, 160, 0.10) 0%, rgba(226, 168, 160, 0) 70%),
-        #eef4f0;
+        radial-gradient(46% 120% at 88% -5%, rgba(232, 241, 236, 0.85) 0%, rgba(232, 241, 236, 0) 72%),
+        radial-gradient(36% 90% at 84% 110%, rgba(247, 233, 230, 0.5) 0%, rgba(247, 233, 230, 0) 72%),
+        #FAFBF8;
     }
     .hero-inner {
       max-width: 720px;
@@ -167,10 +150,10 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: #dcebe2;
+      background: #E8F1EC;
       color: var(--green);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.25;
       letter-spacing: -0.01em;
       margin-bottom: 16px;
@@ -182,9 +165,9 @@
       background: var(--pink);
     }
     .hero h1 {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 30px;
-      font-weight: 600;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
       line-height: 1.4;
       letter-spacing: -0.025em;
       color: var(--ink);
@@ -216,7 +199,7 @@
       display: flex;
       flex-direction: column;
       background: var(--surface);
-      border: 1px solid #ECE6D8;
+      border: 1px solid #ECE8DF;
       border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.06);
@@ -233,7 +216,7 @@
       border-radius: 999px;
       color: #FFFFFF;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: -0.01em;
       line-height: 1.3;
       margin-bottom: 12px;
@@ -241,9 +224,9 @@
     .hub-pill--green { background: var(--green); }
     .hub-pill--rose { background: var(--rose); }
     .hub-card-head h2 {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 22px;
-      font-weight: 600;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
       line-height: 1.4;
       letter-spacing: -0.02em;
       color: var(--ink);
@@ -271,7 +254,7 @@
       border-radius: 14px;
       text-decoration: none;
       font-size: 15.5px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: -0.01em;
       text-align: center;
       transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
@@ -284,14 +267,14 @@
     .hub-btn--rose {
       background: #FFFFFF;
       color: var(--rose-deep);
-      border: 1.5px solid #D99A90;
+      border: 1.5px solid #C98C86;
     }
     .hub-btn--rose:hover { background: var(--blush-band); border-color: var(--rose); }
 
     .hub-note {
       margin-top: 32px;
       padding-top: 22px;
-      border-top: 1px solid #dbe6e0;
+      border-top: 1px solid #ECE8DF;
       text-align: center;
       font-size: 13px;
       color: #88837A;
@@ -311,8 +294,8 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.55;
-      background: #f5f8f6;
-      border-top: 1px solid #dbe6e0;
+      background: #FBF9F4;
+      border-top: 1px solid #ECE8DF;
     }
     .biz-footer-inner {
       max-width: 1040px;
@@ -326,7 +309,7 @@
     .biz-line { margin: 0; }
     .biz-line strong {
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--ink-soft);
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -343,7 +326,7 @@
       right: 0;
       bottom: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(250, 251, 248, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--line);
@@ -356,7 +339,7 @@
     }
     .sticky-nav a {
       text-decoration: none;
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink-soft);
       padding: 6px 2px;
@@ -382,7 +365,7 @@
       body { padding-bottom: 36px; }
       .sticky { display: none; }
       .hero { padding: 44px 0 34px; }
-      .hero h1 { font-size: 36px; line-height: 1.34; }
+      .hero h1 { font-size: 32px; line-height: 1.34; }
       .thread-divider { height: 28px; }
       .tools { padding: 10px 0 46px; }
       .biz-footer { padding: 13px 20px 14px; }
@@ -396,17 +379,16 @@
       .topnav-inner { padding: 9px 20px; }
       .brand img { width: 30px; height: 30px; }
       .brand-name { font-size: 15.5px; }
-      .nav-links { display: flex; gap: 20px; font-size: 14px; }
+      .nav-links { display: flex; gap: 20px; font-size: 13px; }
       .nav-cta { padding: 7px 14px; font-size: 13px; }
-      .nav-qr { display: inline-flex; }
       .hero { padding: 36px 0 32px; }
       .hub-badge { margin-bottom: 12px; }
-      .hero h1 { font-size: 36px; line-height: 1.32; letter-spacing: -0.03em; }
+      .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.03em; }
       .tools { padding: 22px 0 48px; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
     @media (min-width: 960px) and (max-width: 1080px) {
-      .nav-links { gap: 13px; font-size: 13.5px; }
+      .nav-links { gap: 13px; font-size: 13px; }
     }
   </style>
   <!-- 124 audit fix: 공통 대비 보정 CSS -->
@@ -448,9 +430,6 @@
         <span class="nav-disabled" aria-disabled="true" title="준비 중">양육 칼럼</span>
       </nav>
       <div class="nav-actions">
-        <a class="nav-qr" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" title="카카오톡 채널 추가 QR" aria-label="카카오톡 채널 추가 QR">
-          <img src="./kakao_qr.png" alt="" width="600" height="600" />
-        </a>
         <a href="https://pf.kakao.com/_ZkexmX/friend" class="nav-cta" target="_blank" rel="noopener" aria-label="카카오톡 문의"><span class="cta-full">카카오톡 문의</span><span class="cta-short" aria-hidden="true">카톡 문의</span></a>
       </div>
     </div>
@@ -469,7 +448,7 @@
 
     <!-- Signature thread divider (same as index.html) -->
     <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path fill="#eef4f0" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
+      <path fill="#FAFBF8" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
       <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
       <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
     </svg>

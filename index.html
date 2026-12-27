@@ -8,776 +8,457 @@
   <meta name="description" content="아이의 행동, 어디서부터 살펴볼까요? 인천 송도 이음 정서발달연구소 — 놀이치료사 이지선 대표와 1:1 Zoom 부모상담(60,000원~), PAT-2·TCI·K-CDI 검사 및 해석상담, 부모 자가점검. 모든 비용 VAT 포함." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
-  <style>
-    :root {
-      --bg: #FBFBF9;
-      --surface: #FFFFFF;
-      --green: #2A5C46;
-      --green-deep: #1E4433;
-      --green-soft: #EAF2EE;
-      --green-line: #CFE0D7;
-      --pink: #E2A8A0;
-      --pink-soft: #F8EAE7;
-      --pink-deep: #A65E54;
-      --ink: #1F2924;
-      --ink-soft: #4B5751;
-      --muted: #6C7771;
-      --line: #E7E4DD;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
-      --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
-    }
+<style>
+  /* ============================================================
+     이음 index 리뉴얼 v2 — 밝은 팔레트 · Pretendard 1종 · 4단계 타이포
+     화이트/아이보리 여백 70%+ · 딥그린은 로고·핵심 포인트에만 절제
+     ============================================================ */
+  :root {
+    /* 밝은 기본 바탕 */
+    --white: #FFFFFF;
+    --ivory: #FAFBF8;
+    --ivory-warm: #FBF9F4;
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    /* 딥그린 — 로고·핵심 텍스트·포인트에만 */
+    --green: #2A5C46;
+    --green-deep: #1E4433;
 
-    html { scroll-behavior: smooth; background: #f5f8f6; }
+    /* 밝은 세이지·블러시 — 20~30% 이내 은은하게 */
+    --sage: #E8F1EC;
+    --sage-line: #D6E4DC;
+    --blush: #F7E9E6;
+    --blush-mid: #C98C86;
+    --blush-ink: #8E4A41;
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      font-size: 15.5px;
-      line-height: 1.62;
-      word-break: keep-all;
-      padding-bottom: calc(72px + env(safe-area-inset-bottom));
-    }
+    /* 텍스트·헤어라인 */
+    --ink: #1F2924;
+    --ink-soft: #4B5751;
+    --muted: #6C7771;
+    --line: #ECE8DF;
+    --line-soft: #F1EEE7;
 
-    main { flex: 1 0 auto; }
+    /* 타이포 4단계 (Pretendard 단일) */
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    --fs-h1: 32px;
+    --fs-h2: 20px;
+    --fs-body: 15.5px;
+    --fs-sm: 13px;
 
-    a { color: inherit; }
+    --radius-xl: 32px;
+    --radius-lg: 24px;
+    --radius-md: 18px;
+    --shadow-card: 0 1px 2px rgba(31, 41, 36, 0.03), 0 14px 36px rgba(30, 68, 51, 0.055);
+    --shadow-hover: 0 2px 4px rgba(31, 41, 36, 0.04), 0 20px 44px rgba(30, 68, 51, 0.09);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-    /* Top accent bar */
-    .accent-bar {
-      height: 4px;
-      background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--pink) 76%, var(--pink) 100%);
-    }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; background: var(--ivory); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: var(--fs-body);
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: -0.012em;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; }
 
-    /* Sticky Top Navigation (Desktop & Tablet) */
-    .topnav {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(251, 251, 249, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .topnav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: block;
-    }
-    .brand-name {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--green);
-      letter-spacing: -0.02em;
-    }
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 20px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--ink-soft);
-      white-space: nowrap;
-    }
-    .nav-links a {
-      text-decoration: none;
-      padding: 4px 2px;
-      white-space: nowrap;
-      transition: color 0.15s ease;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      color: var(--green);
-      font-weight: 700;
-    }
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--green);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 999px;
-      transition: background 0.15s ease, transform 0.15s ease;
-      flex-shrink: 0;
-    }
-    .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
-    .nav-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    /* 미니 QR: 모바일은 카카오톡 문의 버튼으로 바로 연결, 데스크톱(>=960px)에서만 노출 */
-    .nav-qr {
-      display: none;
-      width: 34px;
-      height: 34px;
-      padding: 2px;
-      background: #FFFFFF;
-      border: 1px solid #d9e3dd;
-      border-radius: 6px;
-      text-decoration: none;
-      flex-shrink: 0;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .nav-qr:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); }
-    .nav-qr img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border-radius: 2px;
-      object-fit: contain;
-    }
+  /* 접근성: 본문 바로가기 */
+  .skip {
+    position: absolute; left: -999px; top: 0; z-index: 100;
+    padding: 10px 16px; background: var(--green-deep); color: #fff;
+    font-size: var(--fs-sm); font-weight: 600; text-decoration: none;
+    border-radius: 0 0 12px 0;
+  }
+  .skip:focus { left: 0; }
 
-    /* Container */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+  /* 상단 실 한 줄 — 브랜드 포인트(3px) */
+  .thread-line {
+    height: 3px;
+    background: linear-gradient(90deg, var(--green) 0%, #7FA694 34%, var(--sage) 58%, var(--blush) 78%, var(--blush-mid) 100%);
+  }
 
-    /* ================= HERO (centered, calm) ================= */
-    .hero {
-      padding: 36px 0 32px;
-      background:
-        radial-gradient(58% 130% at 12% -10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 62%),
-        radial-gradient(46% 120% at 88% -5%, rgba(198, 224, 210, 0.55) 0%, rgba(198, 224, 210, 0) 64%),
-        radial-gradient(36% 90% at 84% 110%, rgba(226, 168, 160, 0.10) 0%, rgba(226, 168, 160, 0) 70%),
-        #eef4f0;
-    }
-    .hero-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: #dcebe2;
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-      margin-bottom: 16px;
-    }
-    .hero-badge .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--pink);
-    }
-    .hero h1 {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 30px;
-      font-weight: 600;
-      line-height: 1.4;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      margin: 0;
-    }
-    .hero h1 .hl {
-      position: relative;
-      display: inline-block;
-      color: var(--green-deep);
-      z-index: 1;
-    }
-    .hero h1 .hl::after {
-      content: "";
-      position: absolute;
-      left: -3px;
-      right: -3px;
-      bottom: 2px;
-      height: 11px;
-      background: rgba(226, 168, 160, 0.45);
-      border-radius: 4px;
-      z-index: -1;
-    }
-    /* ================= PROGRAM CARD GRID (모바일 1열 · 태블릿 2×2 · 1100px+ 4카드 1렬) ================= */
-    .programs {
-      padding: 0;
-    }
-    .thread-divider {
-      display: block;
-      width: 100%;
-      height: 24px;
-    }
-    .programs-tint {
-      background: transparent;
-      padding: 6px 0 56px;
-    }
-    .program-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    .program-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      text-decoration: none;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
-    }
-    .program-card:hover {
-      border-color: var(--green-line);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-3px);
-    }
-    .program-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: var(--green-soft);
-    }
-    .program-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .program-card:hover .program-thumb img { transform: scale(1.03); }
-    .program-body {
-      padding: 20px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      flex: 1;
-    }
-    .program-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-    .program-badge.free {
-      background: var(--green-soft);
-      color: var(--green);
-    }
-    .program-badge.price {
-      background: var(--pink-soft);
-      color: var(--pink-deep);
-    }
-    .program-title {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 18.5px;
-      font-weight: 600;
-      line-height: 1.44;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin: 0;
-    }
-    .program-link {
-      margin-top: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .program-card:hover .program-link {
-      background: var(--green);
-      color: #FFFFFF;
-    }
-    /* ================= FOOTER (2 editorial lines) ================= */
-    .biz-footer {
-      padding: 16px 20px 18px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.55;
-      background: #f5f8f6;
-      border-top: 1px solid #dbe6e0;
-    }
-    .biz-footer-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 2px;
-    }
-    .biz-line { margin: 0; }
-    .biz-line strong {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-    .biz-line .nw { white-space: nowrap; }
-    .biz-line .sep {
-      display: inline-block;
-      margin: 0 7px;
-      color: #b3c0b9;
-      font-weight: 700;
-    }
-    .biz-line a {
-      color: inherit;
-      font-weight: 400;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .biz-line a:hover { color: var(--green); }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 
-    /* ================= MOBILE STICKY BAR ================= */
+  /* ---------- 타이포 4단계 ---------- */
+  .t-h1 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; margin: 0; color: var(--ink); }
+  .t-h2 { font-size: var(--fs-h2); font-weight: 700; line-height: 1.42; letter-spacing: -0.022em; margin: 0; color: var(--ink); }
+  .t-body { font-size: var(--fs-body); font-weight: 400; line-height: 1.66; letter-spacing: -0.012em; margin: 0; color: var(--ink-soft); }
+  .t-sm { font-size: var(--fs-sm); font-weight: 400; line-height: 1.5; letter-spacing: -0.008em; margin: 0; color: var(--muted); }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: var(--fs-sm); font-weight: 600; line-height: 1.4;
+    letter-spacing: 0.02em; color: var(--green);
+  }
+  .eyebrow::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blush-mid); flex-shrink: 0;
+  }
+
+  /* ============================================================
+     HEADER — 8메뉴 유지 · QR 없음 · 카카오톡 문의 버튼 1곳
+     ============================================================ */
+  .topnav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(250, 251, 248, 0.92);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .topnav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 28px;
+    height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+  .brand img { width: 32px; height: 32px; border-radius: 50%; display: block; }
+  .brand-name {
+    font-size: var(--fs-body); font-weight: 600; line-height: 1.2;
+    letter-spacing: -0.02em; color: var(--green); white-space: nowrap;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 22px;
+    font-size: var(--fs-sm); font-weight: 500; color: var(--ink-soft); white-space: nowrap;
+  }
+  .nav-links a {
+    text-decoration: none; padding: 6px 1px; min-height: 44px;
+    display: inline-flex; align-items: center;
+    transition: color 0.16s var(--ease);
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-links a.active { color: var(--green); font-weight: 600; }
+  .nav-disabled { display: inline-flex; align-items: center; min-height: 44px; color: #A9B3AE; cursor: default; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 0 18px; border-radius: 999px;
+    background: var(--green); color: #FFFFFF; text-decoration: none;
+    font-size: var(--fs-sm); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+    transition: background 0.16s var(--ease), transform 0.16s var(--ease);
+    flex-shrink: 0;
+  }
+  .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
+  .nav-cta:focus-visible, .nav-links a:focus-visible, .brand:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; border-radius: 8px; }
+  .nav-cta .cta-short { display: none; }
+
+  /* ============================================================
+     HERO — 1초점 여백 + 3D 오브젝트(무광 A안)
+     ============================================================ */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(46% 70% at 82% 26%, rgba(232, 241, 236, 0.85) 0%, rgba(232, 241, 236, 0) 72%),
+      radial-gradient(34% 55% at 8% 4%, rgba(251, 249, 244, 0.95) 0%, rgba(251, 249, 244, 0) 75%),
+      radial-gradient(26% 44% at 66% 96%, rgba(247, 233, 230, 0.5) 0%, rgba(247, 233, 230, 0) 72%),
+      var(--ivory);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) 430px;
+    gap: 56px; align-items: center;
+    padding-top: 42px; padding-bottom: 26px;
+  }
+  .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+  .hero-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 999px;
+    background: var(--sage); color: var(--green);
+    font-size: var(--fs-sm); font-weight: 600; line-height: 1.3; letter-spacing: -0.005em;
+    margin-bottom: 20px;
+  }
+  .hero-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blush-mid); }
+  .hero h1 { margin: 0; }
+  .hero h1 .hl {
+    display: inline-block; position: relative; z-index: 1; color: var(--green-deep);
+  }
+  .hero h1 .hl::after {
+    content: ""; position: absolute; left: -4px; right: -4px; bottom: 3px; height: 10px;
+    background: var(--blush); border-radius: 6px; z-index: -1;
+  }
+  .hero-sub { margin: 18px 0 0; max-width: 480px; color: var(--ink-soft); }
+  .hero-meta { margin: 14px 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; }
+  .hero-meta .hero-expert {
+    color: var(--green); font-weight: 600; text-decoration: underline;
+    text-underline-offset: 3px; text-decoration-color: var(--sage-line);
+  }
+  .hero-meta .sep { display: inline-block; margin: 0 8px; color: #B9C4BE; }
+
+  .hero-visual { position: relative; }
+  .hero-object {
+    margin: 0; width: 100%; aspect-ratio: 1 / 1;
+    border-radius: var(--radius-xl); overflow: hidden;
+    background: #F6F7F1;
+    border: 1px solid rgba(42, 92, 70, 0.06);
+    box-shadow: 0 24px 60px rgba(30, 68, 51, 0.07);
+  }
+  .hero-object img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+
+
+  /* ============================================================
+     GATES — 2갈래 입구 카드 (양육상담 · 검사 및 해석상담)
+     가격·세부 리스트 없음
+     ============================================================ */
+  .gates { background: var(--ivory); padding: 8px 0 44px; }
+  .gate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .gate {
+    position: relative;
+    display: flex; flex-direction: column; gap: 20px;
+    padding: 28px 30px 26px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.2s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
+    overflow: hidden;
+  }
+  .gate::after {
+    content: ""; position: absolute; right: -70px; top: -70px;
+    width: 190px; height: 190px; border-radius: 50%;
+    opacity: 0.5; pointer-events: none;
+  }
+  .gate--counseling::after { background: radial-gradient(circle, rgba(232, 241, 236, 0.95) 0%, rgba(232, 241, 236, 0) 70%); }
+  .gate--test::after { background: radial-gradient(circle, rgba(247, 233, 230, 0.95) 0%, rgba(247, 233, 230, 0) 70%); }
+  .gate:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--sage-line); }
+  .gate:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; }
+  .gate-head { display: flex; align-items: center; gap: 16px; }
+  .gate-icon {
+    width: 58px; height: 58px; border-radius: 19px; flex-shrink: 0;
+    display: grid; place-items: center;
+    border: 1px solid rgba(42, 92, 70, 0.06);
+  }
+  .gate--counseling .gate-icon { background: var(--sage); }
+  .gate--test .gate-icon { background: var(--blush); }
+  .gate-icon svg { display: block; }
+  .gate-eyebrow {
+    display: block; margin-bottom: 2px;
+    font-size: var(--fs-sm); font-weight: 600; line-height: 1.4; letter-spacing: 0.02em;
+  }
+  .gate--counseling .gate-eyebrow { color: var(--green); }
+  .gate--test .gate-eyebrow { color: var(--blush-ink); }
+  .gate-desc { margin: 0; max-width: 440px; color: var(--ink-soft); }
+  .gate-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .gate-go {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: var(--fs-sm); font-weight: 600; line-height: 1.3; color: var(--green);
+  }
+  .gate-go .arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--sage); color: var(--green);
+    transition: transform 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .gate--test .gate-go { color: var(--blush-ink); }
+  .gate--test .gate-go .arrow { background: var(--blush); color: var(--blush-ink); }
+  .gate:hover .gate-go .arrow { transform: translateX(3px); }
+  .gate:hover .gate--counseling .gate-go .arrow { background: var(--green); color: #fff; }
+  .gate--counseling:hover .gate-go .arrow { background: var(--green); color: #FFFFFF; }
+  .gate--test:hover .gate-go .arrow { background: var(--blush-mid); color: #FFFFFF; }
+
+  /* ============================================================
+     SECTION 공통 — 여백 넉넉 · 짧은 제목·설명
+     ============================================================ */
+  .section { padding: 84px 0; }
+  .section--white { background: var(--white); }
+  .section--ivory { background: var(--ivory-warm); }
+  .sec-head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 40px; }
+  .sec-head.center { align-items: center; text-align: center; }
+  .sec-head .t-h2 { max-width: 640px; }
+
+  /* ---------- 개념 3장 ---------- */
+  .concept-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .concept { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 4px 0; }
+  .concept-icon {
+    width: 72px; height: 72px; border-radius: 24px;
+    display: grid; place-items: center;
+    border: 1px solid rgba(42, 92, 70, 0.06);
+    box-shadow: 0 10px 24px rgba(30, 68, 51, 0.06);
+  }
+  .concept-icon svg { display: block; }
+  .concept:nth-child(1) .concept-icon { background: var(--sage); }
+  .concept:nth-child(2) .concept-icon { background: var(--ivory-warm); border-color: var(--line); }
+  .concept:nth-child(3) .concept-icon { background: var(--blush); }
+  .concept .t-h2 { margin: 0; }
+  .concept p { margin: 0; max-width: 320px; color: var(--ink-soft); }
+
+  /* ---------- 대상별 도움 2갈래 ---------- */
+  .branch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .branch {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+    padding: 32px 32px 28px; border-radius: var(--radius-lg);
+    background: var(--white); border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+  }
+  .branch-eyebrow { color: var(--green); }
+  .branch--test .branch-eyebrow { color: var(--blush-ink); }
+  .branch p { margin: 0; color: var(--ink-soft); }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .tag {
+    display: inline-flex; align-items: center;
+    padding: 5px 12px; border-radius: 999px;
+    background: var(--ivory); border: 1px solid var(--line);
+    font-size: var(--fs-sm); font-weight: 500; line-height: 1.4; color: var(--ink-soft);
+  }
+  .branch--counseling .tag { background: var(--ivory); }
+  .branch--test .tag { background: var(--ivory-warm); }
+  .branch-link {
+    margin-top: auto; padding-top: 4px; min-height: 44px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: var(--fs-sm); font-weight: 600; color: var(--green); text-decoration: none;
+  }
+  .branch--test .branch-link { color: var(--blush-ink); }
+  .branch-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .branch-link:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; border-radius: 6px; }
+
+  /* ---------- 진행 흐름 3단계 ---------- */
+  .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .flow-step { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 0 36px 0 0; }
+  .flow-step + .flow-step { padding-left: 36px; }
+  .flow-step + .flow-step::before {
+    content: ""; position: absolute; left: 0; top: 15px; bottom: 8px; width: 1px; background: var(--line);
+  }
+  .flow-num {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: var(--fs-sm); font-weight: 600; color: var(--green); line-height: 1.3;
+  }
+  .flow-num .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--sage); color: var(--green);
+    font-size: var(--fs-sm); font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .flow-step:nth-child(2) .flow-num .num { background: var(--ivory-warm); border: 1px solid var(--line); color: var(--ink-soft); }
+  .flow-step:nth-child(3) .flow-num .num { background: var(--blush); color: var(--blush-ink); }
+  .flow-step .t-h2 { margin: 0; }
+  .flow-step p { margin: 0; color: var(--ink-soft); max-width: 280px; }
+
+  /* ---------- 닫는 CTA ---------- */
+  .closing { background: var(--ivory); padding: 20px 0 84px; }
+  .closing-card {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between; gap: 40px;
+    padding: 44px 48px; border-radius: var(--radius-xl);
+    background: var(--sage); border: 1px solid var(--sage-line);
+  }
+  .closing-card::after {
+    content: ""; position: absolute; right: 180px; top: -110px;
+    width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 70%);
+    pointer-events: none;
+  }
+  .closing-copy { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .closing-copy .eyebrow { color: var(--green); }
+  .closing-copy p { margin: 0; color: var(--ink-soft); }
+  .btn-primary {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 48px; padding: 0 24px; border-radius: 999px;
+    background: var(--green); color: #FFFFFF; text-decoration: none;
+    font-size: var(--fs-sm); font-weight: 600; white-space: nowrap;
+    box-shadow: 0 10px 24px rgba(30, 68, 51, 0.16);
+    transition: background 0.16s var(--ease), transform 0.16s var(--ease);
+  }
+  .btn-primary:hover { background: var(--green-deep); transform: translateY(-1px); }
+  .btn-primary:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; }
+
+  /* ============================================================
+     FOOTER — 차분한 2행 (.footer-links 없음)
+     ============================================================ */
+  .site-footer { background: var(--ivory-warm); border-top: 1px solid var(--line); padding: 26px 28px 30px; }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; flex-direction: column; gap: 6px;
+    font-size: var(--fs-sm); line-height: 1.6; color: var(--muted);
+  }
+  .footer-row { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+  .footer-row strong { font-weight: 600; color: var(--ink-soft); }
+  .footer-row .sep { color: #BCC6C1; }
+  .footer-row a { color: inherit; text-decoration: none; }
+  .footer-row a:hover { color: var(--green); }
+
+  /* ============================================================
+     MOBILE STICKY NAV — 기존 5탭 유지 (모바일만)
+     ============================================================ */
+  .sticky { display: none; }
+  .sticky-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .sticky-nav a {
+    text-decoration: none; text-align: center; padding: 12px 2px; border-radius: 10px;
+    font-size: var(--fs-sm); font-weight: 600; color: var(--ink-soft); white-space: nowrap;
+  }
+  .sticky-nav a.on { background: var(--sage); color: var(--green); }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 1099px) {
+    .nav-links { gap: 14px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; }
+  }
+  @media (max-width: 959px) {
+    .brand-name { display: none; }
+    .nav-links { gap: 10px; }
+    .hero-grid { gap: 28px; grid-template-columns: minmax(0, 1fr) 330px; }
+    .container { padding: 0 22px; }
+  }
+  @media (max-width: 767px) {
+    body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+    .container { padding: 0 20px; }
+    .topnav-inner { height: 52px; padding: 0 14px; gap: 8px; }
+    .brand img { width: 30px; height: 30px; }
+    .brand-name { display: inline; }
+    .nav-links { display: none; }
+    .nav-cta { padding: 0 14px; }
+    .nav-cta .cta-full { display: none; }
+    .nav-cta .cta-short { display: inline; }
+
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 22px; padding-bottom: 14px; }
+    .hero-copy { align-items: center; text-align: center; }
+    .hero h1 { font-size: 32px; line-height: 1.32; }
+    .hero-pill { margin-bottom: 14px; }
+    .hero-sub { margin-top: 12px; max-width: 320px; }
+    .hero-meta { justify-content: center; margin-top: 10px; text-align: center; }
+    .hero-visual { max-width: 300px; width: 100%; margin: 0 auto; }
+    .hero-object { aspect-ratio: 4 / 3; border-radius: 26px; }
+    .hero-object img { object-position: 50% 62%; }
+
+    .gates { padding: 4px 0 36px; }
+    .gate-grid { grid-template-columns: 1fr; gap: 14px; }
+    .gate { padding: 20px 22px 18px; gap: 14px; }
+    .gate-icon { width: 52px; height: 52px; border-radius: 17px; }
+    .section { padding: 56px 0; }
+    .sec-head { margin-bottom: 28px; gap: 10px; }
+    .concept-grid { grid-template-columns: 1fr; gap: 28px; }
+    .concept { flex-direction: row; align-items: flex-start; gap: 16px; }
+    .concept-icon { width: 60px; height: 60px; border-radius: 20px; flex-shrink: 0; }
+    .concept-text { display: flex; flex-direction: column; gap: 6px; }
+    .branch-grid { grid-template-columns: 1fr; gap: 14px; }
+    .branch { padding: 24px 22px 22px; }
+    .flow { grid-template-columns: 1fr; gap: 24px; }
+    .flow-step, .flow-step + .flow-step { padding: 0; }
+    .flow-step + .flow-step::before { display: none; }
+    .closing { padding: 12px 0 56px; }
+    .closing-card { flex-direction: column; align-items: flex-start; gap: 22px; padding: 30px 24px; }
+    .site-footer { padding: 22px 20px 26px; }
+    .footer-inner { gap: 4px; }
+
     .sticky {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(250, 251, 248, 0.96);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
       border-top: 1px solid var(--line);
-      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
     }
-    .sticky-nav {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-    }
-    .sticky-nav a {
-      text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-soft);
-      padding: 6px 2px;
-      border-radius: 8px;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .sticky-nav a:hover, .sticky-nav a.on {
-      background: var(--green-soft);
-      color: var(--green);
-    }
-
-    /* ================= DESKTOP BREAKPOINT ================= */
-    @media (min-width: 768px) and (max-width: 959px) {
-      .topnav-inner { padding: 10px 16px; gap: 10px; }
-      .nav-links { gap: 10px; font-size: 13px; }
-      .brand-name { display: none; }
-      .nav-cta { padding: 7px 12px; font-size: 13px; }
-    }
-    @media (min-width: 768px) {
-      body { padding-bottom: 36px; }
-      .nav-links { display: flex; }
-      .sticky { display: none; }
-      .hero { padding: 44px 0 34px; }
-      .hero-badge { margin-bottom: 16px; }
-      .hero h1 { font-size: 42px; line-height: 1.36; }
-      .thread-divider { height: 28px; }
-      .programs-tint { padding: 8px 0 44px; }
-      .program-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
-      .program-title { font-size: 19.5px; }
-      .biz-footer { padding: 13px 20px 14px; }
-      .biz-footer-inner {
-        align-items: flex-start;
-        text-align: left;
-      }
-    }
-    /* ================= COMPACT DESKTOP: fits one 1440x900 screen ================= */
-    @media (min-width: 960px) {
-      body { padding-bottom: 0; }
-      .topnav-inner { padding: 9px 20px; }
-      .brand img { width: 30px; height: 30px; }
-      .brand-name { font-size: 15.5px; }
-      .nav-links { gap: 20px; font-size: 14px; }
-      .nav-cta { padding: 7px 14px; font-size: 13px; }
-      .hero { padding: 36px 0 32px; }
-      .hero-badge { margin-bottom: 12px; padding: 6px 14px; font-size: 13.5px; }
-      .hero h1 { font-size: 36px; line-height: 1.3; letter-spacing: -0.03em; }
-      .hero h1 .hl::after { height: 10px; bottom: 1px; }
-      .thread-divider { height: 28px; }
-      .programs-tint { padding: 25px 0; }
-      .program-body { padding: 12px 16px; gap: 6px; }
-      .program-badge { padding: 4px 10px; font-size: 12px; }
-      .program-title { font-size: 17px; line-height: 1.36; }
-      .program-link { padding: 6px 13px; font-size: 12.5px; }
-      .nav-qr { display: inline-flex; }
-      .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
-    }
-    @media (min-width: 960px) and (max-width: 1080px) {
-      .nav-links { gap: 13px; font-size: 13.5px; }
-    }
-    /* ================= 4-CARD SINGLE ROW (>=1100px) ================= */
-    @media (min-width: 1100px) {
-      .programs-tint .container { max-width: 1240px; }
-      .program-grid { grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin: 0 auto; }
-    }
-
-    /* ================= 114 HOME — 2 main panels + 3rd self-check strip ================= */
-    .hero--v114 {
-      padding: 24px 0 20px;
-      background: #eef4f0;
-    }
-    .hero--v114 .hero-inner { max-width: 880px; }
-    .hero--v114 .hero-badge {
-      margin-bottom: 10px;
-      padding: 5px 14px;
-      font-size: 12.5px;
-    }
-    .hero--v114 h1 {
-      font-size: 25px;
-      line-height: 1.38;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-    }
-    .hero--v114 .hero-sub {
-      margin: 8px auto 0;
-      max-width: 620px;
-      font-size: 14.5px;
-      color: var(--ink-soft);
-      line-height: 1.58;
-    }
-    /* 129: 히어로 아래 진행 방법 링크(44px 터치) + 안심 한 줄 */
-    .hero-link { margin: 4px 0 12px; font-size: 13.5px; line-height: 1.25; }
-    .hero-link a {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 44px; padding: 0 6px;
-      color: var(--green); font-weight: 700; letter-spacing: -0.01em;
-      text-decoration: none;
-      transition: color 0.15s ease;
-    }
-    .hero-link a:hover { color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px; }
-    .hero-reassure {
-      margin: 0 auto; max-width: 660px;
-      font-size: 13px; line-height: 1.5; letter-spacing: -0.01em;
-      color: var(--muted-strong, #4B5751);
-    }
-    .hero-reassure .hero-expert {
-      display: inline-flex; align-items: center;
-      min-height: 44px; margin: -12px 0; padding: 0;
-      color: var(--green); font-weight: 700;
-      text-decoration: underline; text-underline-offset: 3px;
-    }
-    .hero-reassure .hero-expert:hover { color: var(--green-deep); }
-
-    .hub { padding: 16px 0 10px; }
-    .hub-container { max-width: 1100px; }
-    .hub-panels {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
-    }
-    .hub-panel {
-      display: flex;
-      flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease, box-shadow 0.2s ease;
-    }
-    .hub-panel:hover {
-      border-color: var(--green-line);
-      box-shadow: var(--shadow-md);
-    }
-    .panel-banner {
-      position: relative;
-      display: block;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      background: #2E4A3B;
-      text-decoration: none;
-      color: inherit;
-    }
-    .panel-banner img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      opacity: 0;
-      transition: opacity 0.25s ease, transform 0.35s ease;
-    }
-    .panel-banner img.is-loaded { opacity: 1; }
-    .hub-panel:hover .panel-banner img { transform: scale(1.02); }
-    .panel-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-    }
-    .panel-banner--green::before {
-      background: linear-gradient(90deg, rgba(14, 38, 28, 0.64) 0%, rgba(14, 38, 28, 0.55) 36%, rgba(14, 38, 28, 0.42) 48%, rgba(14, 38, 28, 0.18) 56%, rgba(14, 38, 28, 0) 63%);
-    }
-    .panel-banner--apricot::before {
-      background: linear-gradient(90deg, rgba(250, 229, 206, 0.58) 0%, rgba(250, 229, 206, 0.34) 42%, rgba(250, 229, 206, 0) 60%);
-    }
-    .panel-banner--apricot { background: #F6E3CE; }  /* 로딩 중에도 #1E4433 글씨 8.7:1 */
-    .panel-overlay {
-      position: absolute;
-      z-index: 2;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 58%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 5px;
-      padding: 12px 4% 12px 7%;
-      text-align: left;
-    }
-    .panel-title {
-      margin: 0;
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 21px;
-      font-weight: 700;
-      line-height: 1.28;
-      letter-spacing: -0.025em;
-      word-break: keep-all;
-    }
-    .panel-banner--green .panel-title { color: #FFFFFF; }
-    .panel-banner--green .panel-sub { color: #F3EBDC; }
-    .panel-banner--apricot .panel-title { color: var(--green-deep); }
-    .panel-banner--apricot .panel-sub { color: #473B31; }
-    .panel-sub {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.45;
-      letter-spacing: -0.01em;
-      word-break: keep-all;
-    }
-
-    .panel-rows { display: flex; flex-direction: column; }
-    .panel-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.15s ease;
-    }
-    .panel-row + .panel-row { border-top: 1px solid #EFECE4; }
-    .panel-row:hover { background: #FAFBF9; }
-    .panel-row:hover .row-title { color: var(--green); }
-    .panel-row:hover .row-arrow { transform: translateX(3px); color: var(--green); }
-    .panel-row:focus-visible { outline: 2px solid var(--green-deep); outline-offset: -2px; }
-    .row-main {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-    .row-title {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.4;
-      transition: color 0.15s ease;
-    }
-    .row-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--pink-soft);
-      color: var(--pink-deep);
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.4;
-      white-space: nowrap;
-    }
-    .row-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-      letter-spacing: -0.01em;
-    }
-    .row-arrow {
-      flex-shrink: 0;
-      font-size: 17px;
-      font-weight: 700;
-      color: #9DB5A8;
-      transition: transform 0.15s ease, color 0.15s ease;
-    }
-    /* 129: 오픈 예정 행 우측 — 화살표 대신 흐린 '오픈 예정' */
-    .row-soon {
-      flex-shrink: 0;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted-strong, #5B6660);
-      letter-spacing: -0.01em;
-      line-height: 1.4;
-      white-space: nowrap;
-    }
-
-    .selfcheck-strip {
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 18px;
-      border-radius: 18px;
-      background: #F7F2E6;
-      border: 1px solid #DCE6DE;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.2s ease, transform 0.2s ease;
-    }
-    .selfcheck-strip:hover {
-      border-color: var(--green-line);
-      box-shadow: var(--shadow-sm);
-      transform: translateY(-1px);
-    }
-    .selfcheck-strip:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 2px; }
-    .strip-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .strip-pill {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-    }
-    .strip-text {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      min-width: 0;
-    }
-    .strip-title {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.38;
-      color: var(--ink);
-    }
-    .strip-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
-      letter-spacing: -0.01em;
-    }
-    .strip-go {
-      flex-shrink: 0;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--green);
-      white-space: nowrap;
-    }
-    .hub-footnote {
-      margin: 12px 0 0;
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-      line-height: 1.5;
-    }
-
-    @media (max-width: 559px) {
-      .selfcheck-strip { align-items: flex-start; }
-      .strip-left { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .strip-go { padding-top: 2px; }
-    }
-    @media (min-width: 600px) {
-      .panel-title { font-size: 24px; }
-      .panel-sub { font-size: 12.5px; }
-    }
-    @media (min-width: 768px) {
-      .hero--v114 { padding: 28px 0 24px; }
-      .hero--v114 h1 { font-size: 32px; }
-      .hero--v114 .hero-sub { font-size: 15.5px; }
-      .hub { padding: 20px 0 12px; }
-      .panel-row { padding: 12px 18px; }
-    }
-    @media (min-width: 860px) {
-      .hub-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-      .panel-banner { aspect-ratio: 16 / 8; }
-      .panel-title { font-size: 25px; }
-    }
-    @media (min-width: 960px) {
-      /* 129: 히어로 2줄(링크·안심) 추가분을 상쇄해 1440×900 1화면 유지 */
-      .hero--v114 { padding: 12px 0 10px; }
-      .hero--v114 .hero-badge { margin-bottom: 6px; }
-      .hero--v114 h1 { font-size: 34px; line-height: 1.26; letter-spacing: -0.03em; }
-      .hero--v114 .hero-sub { margin-top: 4px; font-size: 15px; }
-      .hub { padding: 8px 0 8px; }
-      .panel-row { padding: 8px 18px; }
-      .row-title { font-size: 15px; }
-      .row-sub { font-size: 12.5px; }
-      .selfcheck-strip { padding: 9px 20px; margin-top: 8px; }
-      .strip-title { font-size: 17px; }
-      .hub-footnote { margin-top: 6px; }
-    }
-  </style>
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
   <!-- 124 audit fix: 공통 대비 보정 CSS -->
   <link rel="stylesheet" href="./fix-2026-12.css" />
   <!-- 2026-12 SEO · 공유 메타 -->
@@ -915,161 +596,261 @@
 }
 </script>
 </head>
-<body>
+<body class="v157-index">
 <a class="skip" href="#main">본문 바로가기</a>
-  <div class="accent-bar"></div>
+<div class="thread-line" aria-hidden="true"></div>
 
-  <!-- Top Navigation -->
-  <header class="topnav">
-    <div class="topnav-inner">
-      <a href="./index.html" class="brand">
-        <img src="./logo.png" alt="이음 정서발달연구소 로고" />
-        <span class="brand-name">이음 정서발달연구소</span>
-      </a>
-      <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="./index.html" class="active" aria-current="page">홈</a>
-        <a href="./price.html">이용 안내</a>
-        <a href="./counseling.html">양육상담</a>
-        <a href="./test-programs.html">검사 및 해석</a>
-        <a href="./free-check.html">자가점검</a>
-        <a href="./expert.html">전문가 소개</a>
-        <a href="./faq.html">자주 묻는 질문</a>
-        <span class="nav-disabled" aria-disabled="true" title="준비 중">양육 칼럼</span>
-      </nav>
-      <div class="nav-actions">
-        <a class="nav-qr" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" title="카카오톡 채널 추가 QR" aria-label="카카오톡 채널 추가 QR">
-          <img src="./kakao_qr.png" alt="" width="600" height="600" />
-        </a>
-        <a href="https://pf.kakao.com/_ZkexmX/friend" class="nav-cta" target="_blank" rel="noopener" aria-label="카카오톡 문의"><span class="cta-full">카카오톡 문의</span><span class="cta-short" aria-hidden="true">카톡 문의</span></a>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <!-- Hero Section (114 compact editorial band) -->
-    <section class="hero hero--v114">
-      <div class="container">
-        <div class="hero-inner">
-          <div class="hero-badge"><span class="dot" aria-hidden="true"></span>영유아 발달·양육상담 전문기관</div>
-          <h1>아이의 행동, 어디서부터 살펴볼까요?</h1>
-          <p class="hero-sub">아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
-          <p class="hero-link"><a href="./price.html#steps">처음이신가요? 상담 진행 방법 3단계 보기 →</a></p>
-          <p class="hero-reassure"><a class="hero-expert" href="./expert.html">이지선 대표</a>와 1:1 · 비대면 Zoom · 상담 내용은 녹화하지 않습니다</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2 Main Panels + 3rd Self-Check Strip -->
-    <section class="hub" aria-label="프로그램">
-      <div class="container hub-container">
-        <div class="hub-panels">
-          <!-- LEFT Panel — 양육상담 -->
-          <article class="hub-panel">
-            <a class="panel-banner panel-banner--green" href="./counseling.html" aria-label="양육상담 자세히 보기">
-              <img src="./hero_custom_green.webp" alt="나무 미니어처 집과 체크리스트 클립보드, 펜이 놓인 초록 배경" width="1344" height="756" decoding="async" fetchpriority="high" />
-              <span class="panel-overlay">
-                <h2 class="panel-title">양육상담</h2>
-                <span class="panel-sub">집에서 반복되는 행동, 어떻게 도울지 고민될 때</span>
-              </span>
-            </a>
-            <div class="panel-rows">
-              <a class="panel-row" href="./counseling.html#single">
-                <span class="row-main">
-                  <span class="row-title">단회기 양육상담</span>
-                  <span class="row-sub">사전질문지 · 상황·행동·결과(A·B·C) 기록 · 50분 · 60,000원</span>
-                </span>
-                <span class="row-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="panel-row" href="./counseling.html#deep">
-                <span class="row-main">
-                  <span class="row-title">3회기 심화 양육상담</span>
-                  <span class="row-sub">아이 기질검사 + 부모 1인 양육태도검사 포함 · 3회 · 180,000원(총)</span>
-                </span>
-                <span class="row-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="panel-row" href="./counseling.html#coaching">
-                <span class="row-main">
-                  <span class="row-title">8회기 상호작용 코칭 <span class="row-pill">준비 중</span></span>
-                  <span class="row-sub">놀이·상호작용 코칭 · 8회 · 450,000원(총)</span>
-                </span>
-                <span class="row-arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- RIGHT Panel — 검사 및 해석상담 -->
-          <article class="hub-panel">
-            <a class="panel-banner panel-banner--apricot" href="./test-programs.html" aria-label="검사 및 해석상담 보기">
-              <img src="./hero_test_apricot.webp" alt="안경과 초록 스카프를 한 곰인형과 화분 새싹이 놓인 살구빛 배경" width="1344" height="756" decoding="async" fetchpriority="high" />
-              <span class="panel-overlay">
-                <h2 class="panel-title">검사 및 해석상담</h2>
-                <span class="panel-sub">아이의 기질과 발달, 나의 양육 태도가 궁금할 때</span>
-              </span>
-            </a>
-            <div class="panel-rows">
-              <a class="panel-row" href="./test-programs.html#parenting">
-                <span class="row-main">
-                  <span class="row-title">나는 어떤 부모일까?</span>
-                  <span class="row-sub">PAT-2 양육태도검사 · 30분 · 55,000원</span>
-                </span>
-                <span class="row-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="panel-row" href="./test-programs.html#temperament">
-                <span class="row-main">
-                  <span class="row-title">‘우리 아이와 나’ 기질 궁합</span>
-                  <span class="row-sub">부모 TCI + 아이 STS·JTCI · 60분 · 80,000원</span>
-                </span>
-                <span class="row-arrow" aria-hidden="true">→</span>
-              </a>
-              <a class="panel-row" href="./test-programs.html#development">
-                <span class="row-main">
-                  <span class="row-title">발달에 딱 맞는 양육 방식은?</span>
-                  <span class="row-sub">K-CDI 발달검사 + PAT-2 양육태도검사 · 60분 · 80,000원</span>
-                </span>
-                <span class="row-arrow" aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <!-- 3rd zone — 자가점검 strip (text only) -->
-        <a class="selfcheck-strip" href="./free-check.html">
-          <span class="strip-left">
-            <span class="strip-pill">자가점검</span>
-            <span class="strip-text">
-              <span class="strip-title">부모가 직접 해 보는 자가점검</span>
-              <span class="strip-sub">외부 기관·연구진이 공개한 발달·양육신념 점검 도구</span>
-            </span>
-          </span>
-          <span class="strip-go">살펴보기 →</span>
-        </a>
-
-        <p class="hub-footnote">모든 비용은 VAT 포함 금액입니다.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="biz-footer">
-    <div class="biz-footer-inner">
-      <p class="biz-name"><strong>이음 정서발달연구소</strong></p>
-      <div class="biz-info">
-        <p class="biz-row"><span class="biz-item">사업자등록번호 142-29-01997</span><span class="sep" aria-hidden="true">·</span><span class="biz-item">전화 010-2255-4279</span></p>
-        <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</p>
-        <p class="biz-line"><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Mobile Sticky Bottom Navigation -->
-  <div class="sticky" aria-label="하단 빠른 이동">
-    <nav class="sticky-nav">
-      <a href="./index.html" class="on" aria-current="page">홈</a>
-      <a href="./programs.html">프로그램</a>
+<!-- ===== HEADER (8메뉴 유지 · QR 제거 · 카카오톡 문의 1곳) ===== -->
+<header class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="./index.html" aria-label="이음 정서발달연구소 홈">
+      <img src="./logo.png" alt="이음 정서발달연구소 로고" width="32" height="32" />
+      <span class="brand-name">이음 정서발달연구소</span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="./index.html" class="active" aria-current="page">홈</a>
       <a href="./price.html">이용 안내</a>
+      <a href="./counseling.html">양육상담</a>
+      <a href="./test-programs.html">검사 및 해석</a>
+      <a href="./free-check.html">자가점검</a>
       <a href="./expert.html">전문가 소개</a>
       <a href="./faq.html">자주 묻는 질문</a>
+      <span class="nav-disabled" aria-disabled="true" title="준비 중">양육 칼럼</span>
     </nav>
+    <a class="nav-cta" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" aria-label="카카오톡 문의">
+      <span class="cta-full">카카오톡 문의</span><span class="cta-short" aria-hidden="true">카톡 문의</span>
+    </a>
   </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ===== HERO — 1초점 여백 ===== -->
+  <section class="hero" aria-label="이음 정서발달연구소">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-pill"><span class="dot" aria-hidden="true"></span>영유아 발달·양육상담 전문기관</span>
+        <h1 class="t-h1">아이의 행동,<br /><span class="hl">어디서부터</span> 살펴볼까요?</h1>
+        <p class="hero-sub t-body">아이의 발달과 정서, 행동을 함께 살피며<br />우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+        <p class="hero-meta t-sm"><a class="hero-expert" href="./expert.html">이지선 대표</a>와 1:1<span class="sep" aria-hidden="true">·</span>비대면 Zoom<span class="sep" aria-hidden="true">·</span>상담 내용은 녹화하지 않습니다</p>
+      </div>
+      <div class="hero-visual">
+        <figure class="hero-object">
+          <img src="./assets/obj-matte-home.webp" alt="연한 세이지빛 둥근 아치와 블러시 핑크 구슬이 원목 고리로 이어진 무광 3D 오브젝트" width="880" height="880" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2갈래 입구 카드 — 양육상담 · 검사 및 해석상담 ===== -->
+  <section class="gates" aria-label="상담 입구">
+    <div class="container">
+      <div class="gate-grid">
+
+        <a class="gate gate--counseling" href="./counseling.html" aria-label="양육상담 자세히 보기">
+          <div class="gate-head">
+            <span class="gate-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                <path d="M7 15.5A6.5 6.5 0 0 1 13.5 9h8.2a6.5 6.5 0 0 1 6.5 6.5v2.6a6.5 6.5 0 0 1-6.5 6.5h-4.4l-4.6 3.7c-.6.5-1.5 0-1.5-.8v-3.1A6.5 6.5 0 0 1 7 18.1v-2.6Z" fill="#FFFFFF" stroke="#2A5C46" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M25.5 21.5a5.5 5.5 0 0 1 5.5-5.5h6.5a5.5 5.5 0 0 1 5.5 5.5v2a5.5 5.5 0 0 1-5.5 5.5h-1v3.4c0 .8-.9 1.2-1.5.8L30.9 30h-.4a5.5 5.5 0 0 1-5.5-5.5v-3Z" fill="#FFFFFF" stroke="#8E4A41" stroke-width="2.6" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div>
+              <span class="gate-eyebrow">01</span>
+              <h2 class="t-h2">양육상담</h2>
+            </div>
+          </div>
+          <p class="gate-desc t-body">집에서 반복되는 행동, 어떻게 도울지 고민될 때<br />이지선 대표와 1:1 Zoom으로 함께 이야기합니다.</p>
+          <span class="gate-foot">
+            <span class="gate-go">양육상담 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+
+        <a class="gate gate--test" href="./test-programs.html" aria-label="검사 및 해석상담 자세히 보기">
+          <div class="gate-head">
+            <span class="gate-icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+                <path d="M24 38V21" stroke="#2A5C46" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M24 25c-6.5 0-10-4.2-10-10 6.5 0 10 4.2 10 10Z" fill="#FFFFFF" stroke="#8E4A41" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M24 29c5.6 0 8.8-3.6 8.8-8.8-5.6 0-8.8 3.6-8.8 8.8Z" fill="#FFFFFF" stroke="#2A5C46" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M16 38h16" stroke="#2A5C46" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div>
+              <span class="gate-eyebrow">02</span>
+              <h2 class="t-h2">검사 및 해석상담</h2>
+            </div>
+          </div>
+          <p class="gate-desc t-body">아이의 기질과 발달, 나의 양육 태도가 궁금할 때<br />검사 결과를 부모님의 언어로 풀어 드립니다.</p>
+          <span class="gate-foot">
+            <span class="gate-go">검사 및 해석상담 보기 <span class="arrow" aria-hidden="true">→</span></span>
+          </span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 핵심 개념 3장 ===== -->
+  <section class="section section--white" aria-labelledby="sec-concept">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">이음의 시선</span>
+        <h2 class="t-h2" id="sec-concept">아이의 행동 너머를 함께 봅니다</h2>
+      </div>
+      <div class="concept-grid">
+
+        <article class="concept">
+          <span class="concept-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+              <circle cx="19" cy="24" r="11.5" fill="#FFFFFF" stroke="#2A5C46" stroke-width="2.6"/>
+              <circle cx="30.5" cy="27.5" r="7.5" fill="#F7E9E6" stroke="#C98C86" stroke-width="2.4"/>
+            </svg>
+          </span>
+          <div class="concept-text">
+            <h3 class="t-h2">함께 봅니다</h3>
+            <p class="t-body">행동 하나만 보지 않고, 아이의 발달 단계와 기질, 그날의 환경을 함께 살펴봅니다.</p>
+          </div>
+        </article>
+
+        <article class="concept">
+          <span class="concept-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+              <circle cx="14.5" cy="33.5" r="3.6" fill="#2A5C46"/>
+              <path d="M14.5 23.5a10 10 0 0 1 10 10" stroke="#2A5C46" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M14.5 15a18.5 18.5 0 0 1 18.5 18.5" stroke="#C98C86" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div class="concept-text">
+            <h3 class="t-h2">신호를 읽습니다</h3>
+            <p class="t-body">부모와 아이 사이에 오가는 작은 신호를 읽고, 그 의미를 함께 풀어 봅니다.</p>
+          </div>
+        </article>
+
+        <article class="concept">
+          <span class="concept-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+              <path d="M9.5 33.5c1-9.5 7-15.5 15.5-15.5 7.2 0 12.4 5.2 13.5 13.5" stroke="#2A5C46" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="24" cy="33.5" r="5.6" fill="#FFFFFF" stroke="#C98C86" stroke-width="2.4"/>
+            </svg>
+          </span>
+          <div class="concept-text">
+            <h3 class="t-h2">이어 줍니다</h3>
+            <p class="t-body">집에서 바로 해 볼 수 있는 작은 방법으로, 오늘의 고민과 내일의 변화를 잇습니다.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 대상별 도움 2갈래 ===== -->
+  <section class="section section--ivory" aria-labelledby="sec-branch">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">누구를 위한 도움인가요</span>
+        <h2 class="t-h2" id="sec-branch">지금 마음에 걸리는 곳에서 시작하면 됩니다</h2>
+      </div>
+      <div class="branch-grid">
+
+        <article class="branch branch--counseling">
+          <span class="eyebrow branch-eyebrow">양육상담</span>
+          <h3 class="t-h2">반복되는 행동, 어떻게 도울지 막막할 때</h3>
+          <p class="t-body">아이의 행동에는 발달 단계와 기질, 그날의 환경이 함께 얽혀 있습니다. 최근의 구체적인 상황을 중심으로 함께 살펴봅니다.</p>
+          <div class="tag-row">
+            <span class="tag">떼쓰기·울음</span>
+            <span class="tag">말이 늦어질 때</span>
+            <span class="tag">또래 관계</span>
+            <span class="tag">훈육이 힘들 때</span>
+          </div>
+          <a class="branch-link" href="./counseling.html">양육상담 자세히 보기 <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="branch branch--test">
+          <span class="eyebrow branch-eyebrow">검사 및 해석상담</span>
+          <h3 class="t-h2">아이와 나를 더 알고 싶을 때</h3>
+          <p class="t-body">아이의 기질과 발달, 부모의 양육 태도를 검사로 살펴보고, 결과를 일상의 언어로 함께 해석합니다.</p>
+          <div class="tag-row">
+            <span class="tag">PAT-2 양육태도</span>
+            <span class="tag">TCI · STS 기질</span>
+            <span class="tag">K-CDI 발달</span>
+          </div>
+          <a class="branch-link" href="./test-programs.html">검사 및 해석상담 보기 <span aria-hidden="true">→</span></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 진행 흐름 3단계 ===== -->
+  <section class="section section--white" aria-labelledby="sec-flow">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">이용 흐름</span>
+        <h2 class="t-h2" id="sec-flow">상담은 이렇게 진행됩니다</h2>
+      </div>
+      <ol class="flow" style="list-style:none; margin:0; padding:0;">
+        <li class="flow-step">
+          <span class="flow-num"><span class="num">1</span>문의</span>
+          <h3 class="t-h2">카톡 문의</h3>
+          <p class="t-body">카카오톡 채널로 간단히 상황을 남겨 주세요.</p>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num"><span class="num">2</span>예약</span>
+          <h3 class="t-h2">일정·입금</h3>
+          <p class="t-body">상담 일정을 정하고, 안내드린 계좌로 입금해 주시면 예약이 확정됩니다.</p>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num"><span class="num">3</span>상담</span>
+          <h3 class="t-h2">Zoom 화상상담</h3>
+          <p class="t-body">약속된 시간에 Zoom으로 1:1 상담을 진행합니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 닫는 CTA ===== -->
+  <section class="closing" aria-labelledby="sec-cta">
+    <div class="container">
+      <div class="closing-card">
+        <div class="closing-copy">
+          <span class="eyebrow">카카오톡 문의</span>
+          <h2 class="t-h2" id="sec-cta">어디서부터 시작할지 모르겠다면, 편하게 물어보세요</h2>
+          <p class="t-body">상황을 간단히 남겨 주시면, 필요한 상담이나 검사를 함께 정해 드립니다.</p>
+        </div>
+        <a class="btn-primary" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡 문의 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER — 차분한 2행 (.footer-links 없음) ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-row">
+      <strong>이음 정서발달연구소</strong>
+      <span class="sep" aria-hidden="true">·</span><span>사업자등록번호 142-29-01997</span>
+      <span class="sep" aria-hidden="true">·</span><span>전화 010-2255-4279</span>
+    </p>
+    <p class="footer-row">
+      <span>인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</span>
+      <span class="sep" aria-hidden="true">·</span><a href="https://ieumedu.co.kr">ieumedu.co.kr</a>
+    </p>
+  </div>
+</footer>
+
+<!-- ===== MOBILE STICKY NAV — 기존 5탭 유지 ===== -->
+<div class="sticky" aria-label="하단 빠른 이동">
+  <nav class="sticky-nav">
+    <a href="./index.html" class="on" aria-current="page">홈</a>
+    <a href="./programs.html">프로그램</a>
+    <a href="./price.html">이용 안내</a>
+    <a href="./expert.html">전문가 소개</a>
+    <a href="./faq.html">자주 묻는 질문</a>
+  </nav>
+</div>
+
 <!-- 이음 인트로: 시작 -->
 <style id="ieum-intro-style">
   html.ieum-intro-seen #ieum-intro { display: none !important; }
@@ -1347,17 +1128,5 @@
 })();
 </script>
 <!-- 이음 인트로: 끝 -->
-
-<noscript><style>.panel-banner img { opacity: 1 !important; }</style></noscript>
-<script>
-/* 124: 대표 사진 로딩 완료 시 부드럽게 표시 */
-document.querySelectorAll('.panel-banner img').forEach(function (img) {
-  if (img.complete) { img.classList.add('is-loaded'); }
-  else {
-    img.addEventListener('load', function () { img.classList.add('is-loaded'); });
-    img.addEventListener('error', function () { img.classList.add('is-loaded'); });
-  }
-});
-</script>
 </body>
 </html>

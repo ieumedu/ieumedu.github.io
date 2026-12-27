@@ -8,24 +8,21 @@
   <meta name="description" content="송도 비대면 부모 TCI·아이 STS·JTCI 기질검사, PAT-2 부모양육태도검사, K-CDI 아동발달검사로 아이의 기질·발달과 나의 양육 태도를 살펴봅니다. 1인 55,000원(30분)부터 · 검사+상담 60분 80,000원 · 결과보고서 PDF 포함. VAT 포함." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
   <style>
     :root {
-      --bg: #FBFBF9;
+      --bg: #FAFBF8;
       --surface: #FFFFFF;
       --green: #2A5C46;
       --green-deep: #1E4433;
-      --green-soft: #EAF2EE;
-      --green-line: #CFE0D7;
-      --pink: #E2A8A0;
-      --pink-soft: #F8EAE7;
-      --pink-deep: #A65E54;
+      --green-soft: #E8F1EC;
+      --green-line: #D6E4DC;
+      --pink: #C98C86;
+      --pink-soft: #F7E9E6;
+      --pink-deep: #8E4A41;
       --ink: #1F2924;
       --ink-soft: #4B5751;
       --muted: #6C7771;
-      --line: #E7E4DD;
+      --line: #ECE8DF;
       --top-line: #E3E6E2;
       --radius-lg: 22px;
       --radius-md: 16px;
@@ -34,15 +31,15 @@
       /* 프로그램 상세 공통 강조색 (보류 유지: #A04B42) */
       --accent: #A04B42;
       --accent-deep: #7C4527;
-      --accent-soft: #FBF0E4;
+      --accent-soft: #F7E9E6;
       --accent-line: #EFDCC5;
-      --accent-tint: #FDF8F1;
+      --accent-tint: #FBF9F4;
       --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      --font-heading: "Noto Serif KR", "Pretendard", serif;
+      --font-heading: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; background: #f5f8f6; }
+    html { scroll-behavior: smooth; background: #FAFBF8; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -61,8 +58,8 @@
 
     /* Top accent bar (same as index.html) */
     .accent-bar {
-      height: 4px;
-      background: linear-gradient(90deg, var(--green) 0%, var(--green) 76%, var(--pink) 76%, var(--pink) 100%);
+      height: 3px;
+      background: linear-gradient(90deg, #2A5C46 0%, #7FA694 34%, #E8F1EC 58%, #F7E9E6 78%, #C98C86 100%);
     }
 
     /* Sticky Top Navigation (same as index.html / price.html) */
@@ -70,7 +67,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(251, 251, 249, 0.92);
+      background: rgba(250, 251, 248, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
@@ -86,12 +83,12 @@
     }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
     .brand img { width: 34px; height: 34px; border-radius: 50%; display: block; }
-    .brand-name { font-size: 16.5px; font-weight: 700; color: var(--green); letter-spacing: -0.02em; white-space: nowrap; }
+    .brand-name { font-size: 15.5px; font-weight: 600; color: var(--green); letter-spacing: -0.02em; white-space: nowrap; }
     .nav-links {
       display: none;
       align-items: center;
       gap: 20px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
       color: var(--ink-soft);
       white-space: nowrap;
@@ -99,20 +96,6 @@
     .nav-links a { text-decoration: none; padding: 4px 2px; white-space: nowrap; transition: color 0.15s ease; }
     .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 700; }
     .nav-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .nav-qr {
-      display: none;
-      width: 34px;
-      height: 34px;
-      padding: 2px;
-      background: #FFFFFF;
-      border: 1px solid #d9e3dd;
-      border-radius: 6px;
-      text-decoration: none;
-      flex-shrink: 0;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .nav-qr:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); }
-    .nav-qr img { display: block; width: 100%; height: 100%; border-radius: 2px; object-fit: contain; }
     .nav-cta {
       display: inline-flex;
       align-items: center;
@@ -120,8 +103,8 @@
       background: var(--green);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       padding: 9px 16px;
       border-radius: 999px;
       transition: background 0.15s ease, transform 0.15s ease;
@@ -137,9 +120,9 @@
       padding: 36px 0 32px;
       background:
         radial-gradient(58% 130% at 12% -10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 62%),
-        radial-gradient(46% 120% at 88% -5%, rgba(198, 224, 210, 0.55) 0%, rgba(198, 224, 210, 0) 64%),
-        radial-gradient(36% 90% at 84% 110%, rgba(226, 168, 160, 0.10) 0%, rgba(226, 168, 160, 0) 70%),
-        #eef4f0;
+        radial-gradient(46% 120% at 88% -5%, rgba(232, 241, 236, 0.85) 0%, rgba(232, 241, 236, 0) 72%),
+        radial-gradient(36% 90% at 84% 110%, rgba(247, 233, 230, 0.5) 0%, rgba(247, 233, 230, 0) 72%),
+        #FAFBF8;
     }
     .hero-inner { max-width: 720px; margin: 0 auto; text-align: center; }
     .hub-badge {
@@ -148,10 +131,10 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: #dcebe2;
+      background: #E8F1EC;
       color: var(--green);
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.25;
       letter-spacing: -0.01em;
       margin-bottom: 16px;
@@ -159,8 +142,8 @@
     .hub-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
     .hero h1 {
       font-family: var(--font-heading);
-      font-size: 30px;
-      font-weight: 600;
+      font-size: 32px;
+      font-weight: 700;
       line-height: 1.4;
       letter-spacing: -0.025em;
       color: var(--ink);
@@ -191,17 +174,17 @@
     .pcard-media img { display: block; width: 100%; height: auto; }
     .pcard-body { min-width: 0; }
     .pcard-top { display: flex; align-items: center; gap: 8px; }
-    .pcard-num { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--accent); }
+    .pcard-num { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); }
     .pcard-title {
       font-family: var(--font-heading);
-      font-size: 22px;
-      font-weight: 600;
+      font-size: 20px;
+      font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.3;
       color: var(--ink);
       margin: 8px 0 0;
     }
-    .pcard-meta { margin: 6px 0 0; font-size: 14px; font-weight: 700; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.5; }
+    .pcard-meta { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.5; }
     .badge-soon {
       display: inline-flex;
       align-items: center;
@@ -209,8 +192,8 @@
       border-radius: 999px;
       background: var(--pink-soft);
       color: var(--pink-deep);
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 600;
       line-height: 1.5;
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -228,7 +211,7 @@
       display: grid;
       gap: 4px;
     }
-    .brief-row { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.52; font-weight: 600; letter-spacing: -0.01em; }
+    .brief-row { margin: 0; font-size: 13px; color: var(--ink); line-height: 1.52; font-weight: 600; letter-spacing: -0.01em; }
     .brief-k {
       display: inline-block;
       margin-right: 7px;
@@ -237,8 +220,8 @@
       background: #FFFFFF;
       border: 1px solid var(--accent-line);
       color: var(--accent-deep);
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 600;
       letter-spacing: -0.01em;
       line-height: 1.55;
       vertical-align: 1px;
@@ -249,10 +232,10 @@
     .spec { margin: 12px 0 0; border-top: 1px solid var(--accent-line); }
     .spec-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 9px; padding: 8px 0; border-bottom: 1px dashed var(--accent-line); }
     .spec-row:last-child { border-bottom: 0; padding-bottom: 2px; }
-    .spec dt { margin: 0; font-size: 12.5px; font-weight: 800; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.75; white-space: normal; overflow-wrap: anywhere; }
-    .spec dd { margin: 0; min-width: 0; font-size: 14.5px; color: var(--ink-soft); line-height: 1.52; }
+    .spec dt { margin: 0; font-size: 13px; font-weight: 600; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.75; white-space: normal; overflow-wrap: anywhere; }
+    .spec dd { margin: 0; min-width: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.52; }
     .spec dd strong { color: var(--ink); font-weight: 700; }
-    .price-sub { font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; white-space: nowrap; }
+    .price-sub { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; white-space: nowrap; }
     .spec-sub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.52; }
     .pcard-note { margin: 10px 0 0; font-size: 13px; color: var(--muted); line-height: 1.52; letter-spacing: -0.01em; }
     .cards-note { margin: 18px auto 0; max-width: 720px; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.55; letter-spacing: -0.01em; }
@@ -266,7 +249,7 @@
       border-radius: 8px;
       background: var(--accent-tint);
       border: 1px solid var(--accent-line);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
       letter-spacing: -0.01em;
@@ -281,8 +264,8 @@
       border-radius: 50%;
       background: var(--accent);
       color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 600;
       flex-shrink: 0;
     }
 
@@ -305,14 +288,14 @@
       white-space: nowrap;
       letter-spacing: -0.01em;
     }
-    .doc-more-link { font-size: 13px; font-weight: 700; color: var(--green); }
-    .doc-more-sub { font-size: 12px; font-weight: 600; color: #5B6660; }
+    .doc-more-link { font-size: 13px; font-weight: 600; color: var(--green); }
+    .doc-more-sub { font-size: 13px; font-weight: 600; color: #5B6660; }
     .doc-more-link:hover, .doc-more-sub:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* ================= FOOTER (left aligned, same height/margins on both pages) ================= */
     .biz-footer {
-      border-top: 1px solid #dbe6e0;
-      background: #f5f8f6;
+      border-top: 1px solid #ECE8DF;
+      background: #FBF9F4;
       padding: 16px 20px 18px;
       font-size: 13px;
       line-height: 1.55;
@@ -322,7 +305,7 @@
     .biz-footer-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; }
     .biz-lines { display: grid; row-gap: 0; }
     .biz-line { margin: 0; color: var(--muted); }
-    .biz-line strong { font-size: 13px; font-weight: 700; color: var(--ink-soft); letter-spacing: -0.01em; }
+    .biz-line strong { font-size: 13px; font-weight: 600; color: var(--ink-soft); letter-spacing: -0.01em; }
     .biz-line .nw { white-space: nowrap; }
     .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 700; }
     .biz-line a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
@@ -333,14 +316,14 @@
       position: fixed;
       left: 0; right: 0; bottom: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(250, 251, 248, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--line);
       padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
     }
     .sticky-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-    .sticky-nav a { text-decoration: none; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); padding: 6px 2px; border-radius: 8px; text-align: center; white-space: nowrap; }
+    .sticky-nav a { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--ink-soft); padding: 6px 2px; border-radius: 8px; text-align: center; white-space: nowrap; }
     .sticky-nav a:hover, .sticky-nav a.on { background: var(--green-soft); color: var(--green); }
 
     /* ===== 사진 처리 통일: 원비율 유지 + (데스크톱) 위·아래 가장자리 색 띠 + 마스크 페이드 ===== */
@@ -348,7 +331,7 @@
     .pcard-media--deep        { --poster-top: linear-gradient(90deg, #e7e0d0 0%, #ebe4d4 25%, #ede5d8 50%, #efe7da 75%, #f0e8dd 100%); --poster-bottom: linear-gradient(90deg, #f2ece0 0%, #f5ede0 25%, #f3ede1 50%, #f3efe3 75%, #f7f0e6 100%); }
     .pcard-media--coaching    { --poster-top: linear-gradient(90deg, #c5cfc6 0%, #cad4cb 25%, #ced9d1 50%, #d1dbd2 75%, #ced8d0 100%); --poster-bottom: linear-gradient(90deg, #dae1da 0%, #dee3dd 25%, #e1e6e0 50%, #e5e7e2 75%, #e4e9e2 100%); }
     .pcard-media--parenting   { --poster-top: #e0e8f3; --poster-bottom: #e0e8f3; }
-    .pcard-media--temperament { --poster-top: linear-gradient(90deg, #1c3a2e 0%, #234336 25%, #2b4d3b 50%, #294a3a 75%, #234334 100%); --poster-bottom: linear-gradient(90deg, #447862 0%, #3f745f 25%, #3f6e5b 50%, #4a6f5d 75%, #3e6856 100%); }
+    .pcard-media--temperament { --poster-top: linear-gradient(90deg, #E8F1EC 0%, #DCEAE2 25%, #D6E4DC 50%, #DCEAE2 75%, #E8F1EC 100%); --poster-bottom: linear-gradient(90deg, #F7E9E6 0%, #F1DDD8 25%, #EBDAD6 50%, #F1DDD8 75%, #F7E9E6 100%); }
     .pcard-media--development { --poster-top: linear-gradient(90deg, #dcd6e4 0%, #eae2ea 25%, #faefe9 50%, #efe4e8 75%, #dcd3e4 100%); --poster-bottom: linear-gradient(90deg, #edeaf5 0%, #ece6f2 25%, #ebe5f1 50%, #e8e1ef 75%, #e8e1f0 100%); }
 
     /* ================= BREAKPOINTS ================= */
@@ -368,15 +351,15 @@
       .nav-links { display: flex; }
       .sticky { display: none; }
       .hero { padding: 44px 0 34px; }
-      .hero h1 { font-size: 36px; line-height: 1.34; }
+      .hero h1 { font-size: 32px; line-height: 1.34; }
       .thread-divider { height: 28px; }
       .cards { padding: 12px 0 48px; }
       .pcard { padding: 20px 24px; }
-      .pcard-title { font-size: 24px; }
+      .pcard-title { font-size: 20px; }
       .spec { margin-top: 9px; }
       .spec-row { grid-template-columns: 86px minmax(0, 1fr); gap: 12px; padding: 7px 0; }
       .doc-more { gap: 0 16px; }
-      .doc-more-link { font-size: 13.5px; }
+      .doc-more-link { font-size: 13px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
@@ -397,16 +380,15 @@
       .topnav-inner { padding: 9px 20px; }
       .brand img { width: 30px; height: 30px; }
       .brand-name { font-size: 15.5px; }
-      .nav-links { gap: 20px; font-size: 14px; }
+      .nav-links { gap: 20px; font-size: 13px; }
       .nav-cta { padding: 7px 14px; font-size: 13px; }
-      .nav-qr { display: inline-flex; }
       .hero { padding: 36px 0 32px; }
       .hub-badge { margin-bottom: 12px; }
-      .hero h1 { font-size: 36px; line-height: 1.32; letter-spacing: -0.03em; }
+      .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.03em; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
     @media (min-width: 960px) and (max-width: 1080px) {
-      .nav-links { gap: 13px; font-size: 13.5px; }
+      .nav-links { gap: 13px; font-size: 13px; }
     }
     @media (max-width: 359px) {
       .brand-name { display: none; }
@@ -450,9 +432,6 @@
         <span class="nav-disabled" aria-disabled="true" title="준비 중">양육 칼럼</span>
       </nav>
       <div class="nav-actions">
-        <a class="nav-qr" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" title="카카오톡 채널 추가 QR" aria-label="카카오톡 채널 추가 QR">
-          <img src="./kakao_qr.png" alt="" width="600" height="600" />
-        </a>
         <a href="https://pf.kakao.com/_ZkexmX/friend" class="nav-cta" target="_blank" rel="noopener" aria-label="카카오톡 문의"><span class="cta-full">카카오톡 문의</span><span class="cta-short" aria-hidden="true">카톡 문의</span></a>
       </div>
     </div>
@@ -471,7 +450,7 @@
 
     <!-- Signature thread divider (same as index.html) -->
     <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path fill="#eef4f0" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
+      <path fill="#FAFBF8" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
       <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
       <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
     </svg>
