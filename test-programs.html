@@ -180,6 +180,7 @@
     .jump-chips a:hover { border-color: var(--accent); transform: translateY(-1px); }
     .chip-num { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; flex-shrink: 0; }
     .chip-tail { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--green); white-space: nowrap; flex-shrink: 0; }
+    .jump-note { margin: 7px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em; color: var(--ink-soft); text-align: center; }
 
     /* Signature thread divider (same SVG as index.html) */
     .thread-divider { display: block; width: 100%; height: 24px; }
@@ -253,6 +254,9 @@
     }
     .pcard--cream .brief { background: #FFFFFF; }
     .brief-row { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.52; font-weight: 600; letter-spacing: -0.01em; }
+    .brief-list { list-style: none; margin: 5px 0 0; padding: 0; display: grid; gap: 2px; }
+    .brief-list li { position: relative; padding-left: 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
+    .brief-list li::before { content: ""; position: absolute; left: 1px; top: 0.68em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
     .brief-k {
       display: inline-block;
       margin-right: 7px;
@@ -427,6 +431,23 @@
       .nav-links { gap: 13px; font-size: 13.5px; }
     }
 
+    /* ===== 131: 데스크톱(≥900px) 왼쪽 포스터 열 — 빈 공간 해소 =====
+       포스터(4:3)는 글자·캐릭터가 잘리지 않게 그대로 가운데 두고, 남는 위·아래 공간은
+       포스터 가장자리 색과 맞춘 띠(::before/::after)로 채워 카드 높이를 꽉 채운다. */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .pcard-media--parenting { --poster-top: #e0e8f3; --poster-bottom: #e0e8f3; }
+    .pcard-media--temperament { --poster-top: linear-gradient(90deg, #1c3a2e 0%, #234336 25%, #2b4d3b 50%, #294a3a 75%, #234334 100%); --poster-bottom: linear-gradient(90deg, #447862 0%, #3f745f 25%, #3f6e5b 50%, #4a6f5d 75%, #3e6856 100%); }
+    .pcard-media--development { --poster-top: linear-gradient(90deg, #dcd6e4 0%, #eae2ea 25%, #faefe9 50%, #efe4e8 75%, #dcd3e4 100%); --poster-bottom: linear-gradient(90deg, #edeaf5 0%, #ece6f2 25%, #ebe5f1 50%, #e8e1ef 75%, #e8e1f0 100%); }
+    @media (min-width: 900px) {
+      .pcard-grid { align-items: stretch; }
+      .pcard-media { position: relative; height: 100%; aspect-ratio: auto; min-height: 420px; display: flex; align-items: center; background: transparent; }
+      .pcard-media::before, .pcard-media::after { content: ""; position: absolute; left: 0; right: 0; height: 55%; z-index: 0; background: var(--poster-top, #e0e8f3); }
+      .pcard-media::before { top: 0; }
+      .pcard-media::after { bottom: 0; background: var(--poster-bottom, #e0e8f3); }
+      .pcard-media img { position: relative; z-index: 1; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%); }
+      .pcard-tag { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    }
+
     :root {
       --accent: #A04B42;
       --accent-deep: #7C4527;
@@ -547,6 +568,7 @@
           <a href="#temperament"><span class="chip-num">02</span>‘우리 아이와 나’ 기질 궁합</a>
           <a href="#development"><span class="chip-num">03</span>발달에 딱 맞는 양육 방식은?</a>
           </nav>
+          <p class="jump-note">신청·문의는 오른쪽 위 '카카오톡 문의' 버튼으로</p>
         </div>
       </div>
     </section>
@@ -565,7 +587,7 @@
           <!-- #parenting — 나는 어떤 부모일까? -->
           <article class="pcard" id="parenting" aria-labelledby="parenting-title">
             <div class="pcard-grid">
-              <figure class="pcard-media">
+              <figure class="pcard-media pcard-media--parenting">
                 <img src="./parenting_v4.png" alt="나의 양육 스타일, 나는 어떤 부모일까? — 양육태도검사 + 부모상담 30분" width="800" height="600" decoding="async" />
               </figure>
               <div class="pcard-body">
@@ -574,21 +596,26 @@
                   <span class="pcard-tag">양육태도검사 + 부모상담</span>
                 </div>
                 <h2 class="pcard-title" id="parenting-title">나는 어떤 부모일까?</h2>
-                <p class="pcard-meta">PAT-2 부모양육태도검사 · 1인 30분 / 부부 2인 60분</p>
+                <p class="pcard-meta">PAT-2(부모 양육태도 검사 2판) · 1인 30분 / 부부 2인 60분</p>
                 <div class="brief">
-                  <p class="brief-row"><span class="brief-k">이런 고민일 때</span>내가 너무 엄한지, 너무 무른지, 지금처럼 키워도 괜찮은지 궁금할 때</p>
+                  <div class="brief-block">
+                    <p class="brief-row"><span class="brief-k">이런 고민일 때</span>내가 너무 엄한지, 너무 무른지, 지금처럼 키워도 괜찮은지 궁금할 때</p>
+                    <ul class="brief-list">
+                      <li>내가 너무 엄하거나 무른 건 아닐지 궁금한 분</li>
+                      <li>화내지 않으려 참다가 한 번에 터지는 분</li>
+                      <li>지금 내 양육 방식이 아이에게 잘 맞는지 객관적으로 보고 싶은 분</li>
+                    </ul>
+                  </div>
                   <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>8가지 양육 태도로 보는 나의 강점과 흔들리기 쉬운 순간</p>
                 </div>
                 <dl class="spec">
                   <div class="spec-row">
                     <dt>대상</dt>
-                    <dd>영유아 · 초등학생 부모 (1인 또는 부부 2인)
-                      <span class="spec-sub">이런 분께 — 내가 너무 엄하거나 무른 건 아닐지 궁금한 분 · 화내지 않으려 참다가 한 번에 터지는 분 · 지금 내 양육 방식이 아이에게 잘 맞는지 객관적으로 보고 싶은 분</span>
-                    </dd>
+                    <dd>영유아 · 초등학생 부모 (1인 또는 부부 2인)</dd>
                   </div>
                   <div class="spec-row">
                     <dt>검사 구성</dt>
-                    <dd>PAT-2 부모양육태도검사 2판 — 8요인(지지표현 · 합리적 설명 · 성취압력 · 간섭 · 처벌 · 감독 · 과잉기대 · 비일관성) · 43문항 · 약 20분</dd>
+                    <dd>PAT-2(부모 양육태도 검사 2판) — 8요인(지지표현 · 합리적 설명 · 성취압력 · 간섭 · 처벌 · 감독 · 과잉기대 · 비일관성) · 43문항 · 약 20분</dd>
                   </div>
                   <div class="spec-row">
                     <dt>진행 방식</dt>
@@ -603,7 +630,7 @@
                   </div>
                   <div class="spec-row">
                     <dt>제공 자료</dt>
-                    <dd>결과보고서 PDF (8가지 양육 태도 결과) · 온라인 부모상담</dd>
+                    <dd>결과보고서 PDF (8가지 양육 태도 결과)</dd>
                   </div>
                   <div class="spec-row">
                     <dt>비용</dt>
@@ -617,30 +644,35 @@
           <!-- #temperament — ‘우리 아이와 나’ 기질 궁합 -->
           <article class="pcard pcard--cream" id="temperament" aria-labelledby="temperament-title">
             <div class="pcard-grid">
-              <figure class="pcard-media">
+              <figure class="pcard-media pcard-media--temperament">
                 <img src="./gunghap_v3.png" alt="‘우리 아이와 나’ 기질 궁합 — 우리 아이와 나, 기질 궁합은? TCI 검사 + 부모상담 60분" width="800" height="600" loading="lazy" decoding="async" />
               </figure>
               <div class="pcard-body">
                 <div class="pcard-top">
                   <span class="pcard-num">02</span>
-                  <span class="pcard-tag">TCI 기질검사 부모+아이</span>
+                  <span class="pcard-tag">TCI(기질 검사) 부모+아이</span>
                 </div>
                 <h2 class="pcard-title" id="temperament-title">‘우리 아이와 나’ 기질 궁합</h2>
-                <p class="pcard-meta">TCI 기질검사 부모+아이 · 만 3세 미만 STS 6요인 · 60분</p>
+                <p class="pcard-meta">TCI(기질 검사) 부모+아이 · 60분 · 만 3세 미만은 STS 6요인(만 3세 미만용 짧은 기질검사)</p>
                 <div class="brief">
-                  <p class="brief-row"><span class="brief-k">이런 고민일 때</span>분명 아이를 사랑하는데 유독 나랑 자꾸 부딪히는 이유가 궁금할 때</p>
+                  <div class="brief-block">
+                    <p class="brief-row"><span class="brief-k">이런 고민일 때</span>분명 아이를 사랑하는데 유독 나랑 자꾸 부딪히는 이유가 궁금할 때</p>
+                    <ul class="brief-list">
+                      <li>유독 특정 상황에서 아이랑 자꾸 부딪히는 분</li>
+                      <li>우리 아이가 원래 이런 기질일까 궁금한 분</li>
+                      <li>육아책대로 해도 우리 집엔 잘 안 맞는 분</li>
+                    </ul>
+                  </div>
                   <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>두 사람의 타고난 기질 차이와 덜 부딪히며 대하는 기준</p>
                 </div>
                 <dl class="spec">
                   <div class="spec-row">
                     <dt>대상</dt>
-                    <dd>12개월 이상 영유아 · 초등학생과 부모 1인
-                      <span class="spec-sub">이런 분께 — 유독 특정 상황에서 아이랑 자꾸 부딪히는 분 · 우리 아이가 원래 이런 기질일까 궁금한 분 · 육아책대로 해도 우리 집엔 잘 안 맞는 분</span>
-                    </dd>
+                    <dd>12개월 이상 영유아 · 초등학생과 부모 1인</dd>
                   </div>
                   <div class="spec-row">
                     <dt>검사 구성</dt>
-                    <dd>TCI 기질검사(아이 + 부모 1인) · 약 10~15분 · 만 3세 미만은 STS 6요인 기질검사로 진행<span class="spec-sub">기본은 부모 1인 기준이며, 추가 검사는 카톡으로 문의해 주세요.</span></dd>
+                    <dd>TCI(기질 검사) — 아이 + 부모 1인 · 약 10~15분 · 만 3세 미만은 STS 6요인(만 3세 미만용 짧은 기질검사)으로 진행<span class="spec-sub">기본은 부모 1인 기준이며, 추가 검사는 카톡으로 문의해 주세요.</span></dd>
                   </div>
                   <div class="spec-row">
                     <dt>진행 방식</dt>
@@ -655,7 +687,7 @@
                   </div>
                   <div class="spec-row">
                     <dt>제공 자료</dt>
-                    <dd>해석보고서 PDF 2부 · 온라인 부모상담 60분</dd>
+                    <dd>해석보고서 PDF 2부</dd>
                   </div>
                   <div class="spec-row">
                     <dt>비용</dt>
@@ -669,7 +701,7 @@
           <!-- #development — 발달에 딱 맞는 양육 방식은? -->
           <article class="pcard" id="development" aria-labelledby="development-title">
             <div class="pcard-grid">
-              <figure class="pcard-media">
+              <figure class="pcard-media pcard-media--development">
                 <img src="./development_v4.png" alt="발달에 딱 맞는 양육 방식은? — 발달검사 + 양육태도검사 + 부모상담 60분" width="800" height="600" loading="lazy" decoding="async" />
               </figure>
               <div class="pcard-body">
@@ -678,21 +710,26 @@
                   <span class="pcard-tag">발달검사 + 양육태도검사 + 부모상담 60분</span>
                 </div>
                 <h2 class="pcard-title" id="development-title">발달에 딱 맞는 양육 방식은?</h2>
-                <p class="pcard-meta">K-CDI 아동발달검사 + PAT-2 부모양육태도검사 · 60분</p>
+                <p class="pcard-meta">K-CDI(아동발달 검사) + PAT-2(부모 양육태도 검사 2판) · 60분</p>
                 <div class="brief">
-                  <p class="brief-row"><span class="brief-k">이런 고민일 때</span>지금 하는 훈육과 놀이가 아이 발달 속도에 맞는지 헷갈릴 때</p>
+                  <div class="brief-block">
+                    <p class="brief-row"><span class="brief-k">이런 고민일 때</span>지금 하는 훈육과 놀이가 아이 발달 속도에 맞는지 헷갈릴 때</p>
+                    <ul class="brief-list">
+                      <li>우리 아이 발달이 또래에 맞게 잘 크고 있는지 궁금한 분</li>
+                      <li>아이의 발달 속도에 맞는 상호작용 방법을 알고 싶은 분</li>
+                      <li>내 양육 태도가 아이에게 어떤 영향을 주는지 돌아보고 싶은 분</li>
+                    </ul>
+                  </div>
                   <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>현재 발달 단계에 맞는 상호작용 방법</p>
                 </div>
                 <dl class="spec">
                   <div class="spec-row">
                     <dt>대상</dt>
-                    <dd>영유아 (만 15개월 ~ 6세)와 부모 1인 · 만 15개월 미만 영아는 K-CDI infant 영아발달검사로 진행 가능
-                      <span class="spec-sub">이런 분께 — 우리 아이 발달이 또래에 맞게 잘 크고 있는지 궁금한 분 · 아이의 발달 속도에 맞는 상호작용 방법을 알고 싶은 분 · 내 양육 태도가 아이에게 어떤 영향을 주는지 돌아보고 싶은 분</span>
-                    </dd>
+                    <dd>영유아 (만 15개월 ~ 6세)와 부모 1인</dd>
                   </div>
                   <div class="spec-row">
                     <dt>검사 구성</dt>
-                    <dd>K-CDI 아동발달검사(부모용 · 300문항, 약 30~40분) + PAT-2 부모양육태도검사 2판(43문항, 약 20분)</dd>
+                    <dd>K-CDI(아동발달 검사) — 부모용 · 300문항, 약 30~40분 + PAT-2(부모 양육태도 검사 2판) — 43문항, 약 20분<span class="spec-sub">만 15개월 미만 영아는 K-CDI infant(만 15개월 미만 영아용 발달검사)로 진행합니다.</span></dd>
                   </div>
                   <div class="spec-row">
                     <dt>진행 방식</dt>
@@ -707,7 +744,7 @@
                   </div>
                   <div class="spec-row">
                     <dt>제공 자료</dt>
-                    <dd>결과보고서 PDF 2부 · 1:1 Zoom 온라인 부모상담 60분</dd>
+                    <dd>결과보고서 PDF 2부</dd>
                   </div>
                   <div class="spec-row">
                     <dt>비용</dt>
