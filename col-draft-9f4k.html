@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>양육 칼럼 검토실 (19편) | 내부 검토 전용 — 이음 정서발달연구소</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
+  <style>
+    :root {
+      --bg: #EEF4F0;
+      --surface: #FFFFFF;
+      --green: #2A5C46;
+      --green-deep: #1E4433;
+      --green-soft: #EAF2EE;
+      --green-line: #CFE0D7;
+      --cream: #F7F2E6;
+      --cream-line: #E3D5B8;
+      --brown: #7A5524;
+      --pink: #E2A8A0;
+      --ink: #1F2924;
+      --ink-soft: #43504A;
+      --muted: #5E6A64;
+      --line: #DAE4DE;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(42, 92, 70, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    a { color: var(--green); }
+    .topbar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--green) 0%, var(--green) 78%, var(--pink) 78%, var(--pink) 100%);
+    }
+    .page-head { padding: 30px 20px 22px; }
+    .head-inner { max-width: 1080px; margin: 0 auto; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--green-line);
+      color: var(--green);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .badge::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      flex: 0 0 auto;
+    }
+    h1.page-title {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-weight: 700;
+      font-size: clamp(27px, 4.8vw, 42px);
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: var(--green-deep);
+      margin: 16px 0 12px;
+    }
+    h1.page-title .count { color: var(--green); font-weight: 600; }
+    .lead { margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); max-width: 780px; }
+    .lead + .lead { margin-top: 4px; }
+    main { padding: 0 20px 48px; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .list-cap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      margin: 2px 2px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .col-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    a.col-row {
+      display: flex;
+      align-items: center;
+      gap: 6px 14px;
+      width: 100%;
+      min-height: 64px;
+      padding: 13px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    a.col-row:hover { background: #F7FBF9; border-color: var(--green); }
+    a.col-row .num {
+      flex: 0 0 auto;
+      width: 40px;
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--green);
+      letter-spacing: 0;
+    }
+    a.col-row .row-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    a.col-row .row-title { font-size: 16px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+    a.col-row .row-meta { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+    a.col-row .go { flex: 0 0 auto; font-size: 17px; font-weight: 700; color: var(--green); }
+
+    /* ---- article reader ---- */
+    .col-view { padding-top: 8px; }
+    .col-view[hidden] { display: none; }
+    .col-inner { max-width: 840px; margin: 0 auto; }
+    .col-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .back {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--green-line);
+      color: var(--green);
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .back:hover { border-color: var(--green); }
+    .pos { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .col-head { margin: 18px 0 16px; }
+    .col-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 10px; }
+    .num-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 2px 11px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .kicker-text { font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+    h2.col-title {
+      margin: 0 0 8px;
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-weight: 700;
+      font-size: clamp(22px, 3.8vw, 34px);
+      line-height: 1.36;
+      letter-spacing: -0.02em;
+      color: var(--green-deep);
+    }
+    .col-sub { margin: 0; font-size: 13.5px; color: var(--muted); font-weight: 500; }
+
+    .pane {
+      background: var(--surface);
+      border: 1px solid var(--green-line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .pane-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 10px;
+      padding: 11px 16px;
+      background: var(--green-soft);
+      border-bottom: 1px solid var(--green-line);
+    }
+    .pane-tag { font-size: 14.5px; font-weight: 800; color: var(--green); letter-spacing: -0.01em; }
+    .pane-note { font-size: 13px; font-weight: 500; color: var(--muted); }
+    .pane-body { padding: 22px 24px 28px; font-size: 16px; line-height: 1.85; color: #26312C; }
+    .pane-body p { margin: 0 0 15px; }
+    .pane-body p:last-child { margin-bottom: 0; }
+    .pane-body strong { font-weight: 700; color: var(--green-deep); }
+    .pane-body a { color: var(--green); word-break: break-all; overflow-wrap: anywhere; }
+    .doc-h2 {
+      margin: 28px 0 10px;
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--green-deep);
+    }
+    .doc-h3 { margin: 20px 0 8px; font-family: "Noto Serif KR", "Pretendard", serif; font-size: 18px; font-weight: 600; color: var(--green-deep); }
+    .pane-body > .doc-h2:first-child { margin-top: 0; }
+    .pane-body ul, .pane-body ol { margin: 0 0 16px; padding-left: 22px; }
+    .pane-body li { margin: 7px 0; padding-left: 2px; }
+    .pane-body li::marker { color: var(--green); font-weight: 700; }
+    .pane-body .li-cont { display: block; margin-top: 2px; }
+    .pane-body hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
+
+    .pane-original { margin-top: 16px; border-color: var(--cream-line); }
+    .pane-original .pane-head { background: var(--cream); border-bottom-color: var(--cream-line); }
+    .pane-original .pane-tag { color: var(--brown); }
+    .pane-original .pane-body { background: #FBF8EF; padding: 16px 18px 18px; font-size: 14.5px; line-height: 1.7; }
+    .pane-original .lock-title { font-size: 15px; font-weight: 700; color: var(--brown); margin-bottom: 6px; }
+    .pane-original p { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 8px; }
+    .pane-original code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13.5px; background: #F1E7CF; padding: 1px 5px; border-radius: 5px; word-break: break-all; }
+    .meta-dl { margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed var(--cream-line); }
+    .meta-dl > div { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 8px; margin: 4px 0; }
+    .meta-dl dt { font-size: 13px; font-weight: 700; color: var(--brown); line-height: 1.6; padding-top: 11px; }
+    .meta-dl dd { margin: 0; font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+    .meta-dl dd.link-dd a { display: inline-flex; align-items: center; min-height: 44px; word-break: break-all; overflow-wrap: anywhere; color: var(--green); text-underline-offset: 2px; }
+
+    .copyright-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--cream);
+      border: 1px solid var(--cream-line);
+      color: #6B5128;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .pager { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; margin-top: 16px; }
+    .pager a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--green-line);
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+    .pager a:hover { border-color: var(--green); }
+    .pager a.spacer { visibility: hidden; }
+    .pager a.to-list { margin-left: auto; }
+    footer.page-foot {
+      padding: 18px 20px 26px;
+      border-top: 1px solid var(--green-line);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.6;
+    }
+    footer.page-foot .foot-url { word-break: break-all; }
+
+    @media (max-width: 520px) {
+      .page-head { padding: 24px 16px 16px; }
+      main { padding: 0 16px 40px; }
+      a.col-row { padding: 13px 13px; gap: 4px 10px; align-items: flex-start; }
+      a.col-row .num { width: 36px; padding-top: 1px; }
+      a.col-row .row-title { font-size: 15.5px; }
+      a.col-row .go { padding-top: 2px; }
+      .pane-body { padding: 17px 15px 22px; font-size: 15.5px; }
+      .pane-head { padding: 11px 14px; }
+      .pane-original .pane-body { padding: 14px 14px 16px; }
+      .meta-dl > div { grid-template-columns: 62px minmax(0, 1fr); }
+      .pager a { flex: 1 1 100%; justify-content: center; }
+      .pager a.spacer { display: none; }
+      .pager a.to-list { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" aria-hidden="true"></div>
+
+  <header class="page-head">
+    <div class="head-inner">
+      <span class="badge">내부 검토 전용 · 숨김 주소</span>
+      <h1 class="page-title">양육 칼럼 검토실 <span class="count">(19편)</span></h1>
+      <p class="lead">검색 노출·메뉴 연결이 없는 내부 검토 페이지입니다. 원문 완역은 저작권 보호를 위해 웹에 올리지 않고 로컬 백업에만 보관합니다.</p>
+      <p class="lead">이 페이지에는 이음홍보팀이 새로 쓴 재작성 초안 19편이 모두 올라가 있습니다.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <section id="list-view" aria-label="칼럼 목록">
+        <div class="list-cap">
+          <span>전체 19편 · 최신순 (#19 → #01)</span>
+          <span>이음 재작성 초안 19편 · 원본 완역 웹 비공개</span>
+        </div>
+        <ol class="col-list">
+        <li>
+          <a class="col-row" href="#c19" aria-label="#19 아이가 유독 크게 떼를 쓸 때, 정말 ‘버릇’의 문제일까요? — 초안 읽기">
+            <span class="num">#19</span>
+            <span class="row-main">
+              <span class="row-title">아이가 유독 크게 떼를 쓸 때, 정말 ‘버릇’의 문제일까요?</span>
+              <span class="row-meta">유아 떼쓰기 101: 떼쓰기를 이해하고 다루는 법 · 사라 옥웰-스미스 (Sarah Ockwell-Smith) · 2026-12-27</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c18" aria-label="#18 고집이 센 아이, “나 안 화났어!” 하고 소리칠 때 어떻게 해야 할까요? — 초안 읽기">
+            <span class="num">#18</span>
+            <span class="row-main">
+              <span class="row-title">고집이 센 아이, “나 안 화났어!” 하고 소리칠 때 어떻게 해야 할까요?</span>
+              <span class="row-meta">고집이 센 아이에 대해 알아야 할 6가지 · 자넷 랜스베리 (Janet Lansbury) · 2026-12-26</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c17" aria-label="#17 사소한 일에도 크게 무너지는 아이, ‘유난’일까요? — 초안 읽기">
+            <span class="num">#17</span>
+            <span class="row-main">
+              <span class="row-title">사소한 일에도 크게 무너지는 아이, ‘유난’일까요?</span>
+              <span class="row-meta">깊게 느끼는 아이란 무엇인가?: 부모를 위한 가이드 · 베키 케네디 박사 (Good Inside) · 2026-12-25</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c16" aria-label="#16 공감해 줬는데 아이가 더 서럽게 운다면, 무엇이 달라야 할까요? — 초안 읽기">
+            <span class="num">#16</span>
+            <span class="row-main">
+              <span class="row-title">공감해 줬는데 아이가 더 서럽게 운다면, 무엇이 달라야 할까요?</span>
+              <span class="row-meta">공감이 통하지 않을 때 · 자넷 랜스베리 (Janet Lansbury) · 2026-12-24</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c15" aria-label="#15 아이가 나를 때릴 때, ‘버릇’보다 먼저 볼 것이 있습니다 — 초안 읽기">
+            <span class="num">#15</span>
+            <span class="row-main">
+              <span class="row-title">아이가 나를 때릴 때, ‘버릇’보다 먼저 볼 것이 있습니다</span>
+              <span class="row-meta">아이가 당신을 때릴 때: 새로운 관점 · 로라 포드워스키 (Hand in Hand Parenting) · 2026-12-23</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c14" aria-label="#14 만 2세, 감정이 터지기 직전에 어떻게 이끌어 줄까요? — 초안 읽기">
+            <span class="num">#14</span>
+            <span class="row-main">
+              <span class="row-title">만 2세, 감정이 터지기 직전에 어떻게 이끌어 줄까요?</span>
+              <span class="row-meta">만 2세 아이의 주의를 돌리는 법 · 그웬 드와 박사 (Parenting Science) · 2026-12-22</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c13" aria-label="#13 매달리는 아이, 혼자 놀 줄 아는 힘은 어디서 올까요? — 초안 읽기">
+            <span class="num">#13</span>
+            <span class="row-main">
+              <span class="row-title">매달리는 아이, 혼자 놀 줄 아는 힘은 어디서 올까요?</span>
+              <span class="row-meta">매달리는 아이가 혼자 놀 수 있도록 돕는 법 · 카렌 울프 (Hand in Hand Parenting) · 2026-12-21</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c12" aria-label="#12 아이의 불안, 아이만이 아니라 부모와 함께 살펴도 될까요? — 초안 읽기">
+            <span class="num">#12</span>
+            <span class="row-main">
+              <span class="row-title">아이의 불안, 아이만이 아니라 부모와 함께 살펴도 될까요?</span>
+              <span class="row-meta">부모와의 작업으로 아이의 불안 치료하기 · 캐롤라인 밀러 / 치우위안 류 박사 (Child Mind Institute) · 2026-12-20</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c11" aria-label="#11 아이에게 소리를 지르고 나서 마음이 무거울 때, 어떻게 해야 할까요? — 초안 읽기">
+            <span class="num">#11</span>
+            <span class="row-main">
+              <span class="row-title">아이에게 소리를 지르고 나서 마음이 무거울 때, 어떻게 해야 할까요?</span>
+              <span class="row-meta">아이에게 소리 지르지 않는 법 · 베키 케네디 박사 (Good Inside) · 2026-12-19</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c10" aria-label="#10 온화하게 대하면서도 아이의 중심을 잡아 줄 수 있을까요? — 초안 읽기">
+            <span class="num">#10</span>
+            <span class="row-main">
+              <span class="row-title">온화하게 대하면서도 아이의 중심을 잡아 줄 수 있을까요?</span>
+              <span class="row-meta">아이에게 필요한 온화한 리더가 되는 법 · 자넷 랜스베리 (Janet Lansbury) · 2026-12-18</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c09" aria-label="#09 아이가 울 때, 얼른 달래 주는 것만이 답일까요? — 초안 읽기">
+            <span class="num">#09</span>
+            <span class="row-main">
+              <span class="row-title">아이가 울 때, 얼른 달래 주는 것만이 답일까요?</span>
+              <span class="row-meta">충분히 우는 것이 어떻게 안정 애착을 키우는가 · 패티 위플러 (Hand in Hand Parenting) · 2026-12-17</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c08" aria-label="#08 아이의 감정 조절, 어떻게 가르쳐 줄 수 있을까요? — 초안 읽기">
+            <span class="num">#08</span>
+            <span class="row-main">
+              <span class="row-title">아이의 감정 조절, 어떻게 가르쳐 줄 수 있을까요?</span>
+              <span class="row-meta">아이의 자기조절을 돕는 방법 · 매튜 라우즈 박사 외 (Child Mind Institute) · 2026-12-16</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c07" aria-label="#07 아이가 칭얼거릴 때, 그 소리 속에 무엇이 들어 있을까요? — 초안 읽기">
+            <span class="num">#07</span>
+            <span class="row-main">
+              <span class="row-title">아이가 칭얼거릴 때, 그 소리 속에 무엇이 들어 있을까요?</span>
+              <span class="row-meta">아이의 칭얼거림, 어떻게 다룰까? · 베키 케네디 박사 (Good Inside) · 2026-12-15</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c06" aria-label="#06 아이에게 선택을 많이 줄수록 떼가 심해진다면, 어디서 멈춰야 할까요? — 초안 읽기">
+            <span class="num">#06</span>
+            <span class="row-main">
+              <span class="row-title">아이에게 선택을 많이 줄수록 떼가 심해진다면, 어디서 멈춰야 할까요?</span>
+              <span class="row-meta">유아에게 한계 설정하기: 아이가 스스로 내릴 수 없는 선택들 · 자넷 랜스베리 (Janet Lansbury) · 2026-12-14</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c05" aria-label="#05 아이가 떼를 쓸 때, 터지기 전에 해 둘 수 있는 것이 있습니다 — 초안 읽기">
+            <span class="num">#05</span>
+            <span class="row-main">
+              <span class="row-title">아이가 떼를 쓸 때, 터지기 전에 해 둘 수 있는 것이 있습니다</span>
+              <span class="row-meta">유아의 떼쓰기 다루기: 분노 발작을 가라앉히는 방법 · 로라 마컴 박사 (Aha! Parenting / Psychology Today) · 2026-12-13</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c04" aria-label="#04 아이가 인형을 아기처럼 돌볼 때, 그 놀이 속에서 무엇이 자랄까요? — 초안 읽기">
+            <span class="num">#04</span>
+            <span class="row-main">
+              <span class="row-title">아이가 인형을 아기처럼 돌볼 때, 그 놀이 속에서 무엇이 자랄까요?</span>
+              <span class="row-meta">아이에게 가상놀이가 가진 힘 · 캐스린 L. 키오 박사 (Child Mind Institute) · 2026-12-12</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c03" aria-label="#03 아침마다 토스트 모양으로 실랑이한다면, 빵 문제가 아닐 수 있어요 — 초안 읽기">
+            <span class="num">#03</span>
+            <span class="row-main">
+              <span class="row-title">아침마다 토스트 모양으로 실랑이한다면, 빵 문제가 아닐 수 있어요</span>
+              <span class="row-meta">&quot;힘든 시간을 보내고 있구나&quot;: 왜 연결(Connection)은 &#x27;나쁜 행동&#x27;에 보상을 주는 것이 아닌가 · 캐시 고든 (Hand in Hand Parenting) · 2026-12-11</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c02" aria-label="#02 아이가 감정을 주체하지 못할 때, 무엇부터 도와줘야 할까요? — 초안 읽기">
+            <span class="num">#02</span>
+            <span class="row-main">
+              <span class="row-title">아이가 감정을 주체하지 못할 때, 무엇부터 도와줘야 할까요?</span>
+              <span class="row-meta">아이가 감정을 조절하도록 돕는 방법 · 베키 케네디 박사 (Good Inside) · 2026-12-10</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="col-row" href="#c01" aria-label="#01 아이와 놀아 줄 때, “뭘 해 줘야 하지” 막막하다면 — 초안 읽기">
+            <span class="num">#01</span>
+            <span class="row-main">
+              <span class="row-title">아이와 놀아 줄 때, “뭘 해 줘야 하지” 막막하다면</span>
+              <span class="row-meta">놀이가 기술을 키우고 우리를 연결한다 · 자넷 랜스베리 × 티나 페인 브라이슨 박사 · 2026-12-10</span>
+            </span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+        </ol>
+      </section>
+
+      <article id="c19" class="col-view" data-col="19" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#19 · 19편 중 1번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#19</span>
+              <span class="kicker-text">유아 떼쓰기 101: 떼쓰기를 이해하고 다루는 법 · 원문 저자 사라 옥웰-스미스 (Sarah Ockwell-Smith)</span>
+            </div>
+            <h2 class="col-title">아이가 유독 크게 떼를 쓸 때, 정말 ‘버릇’의 문제일까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-27 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#19 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>상담실이나 일상에서 가장 자주 듣는 고민 가운데 하나가 아이의 떼쓰기입니다. 바닥에 드러눕거나, 울면서 소리를 지르거나, 막무가내로 고집을 부리는 모습을 보면 부모는 먼저 스스로를 돌아보게 됩니다. “내가 너무 받아줘서 그런 걸까?” “여기서 그냥 넘어가면 버릇이 나빠지지 않을까?”</p>
+            <p>하지만 유아기의 떼쓰기는 대개 의도된 고집이라기보다, <strong>큰 감정을 감당하기엔 아직 덜 자란 뇌의 신호</strong>에 가깝습니다. 감정을 조절하고, 충동을 잠시 멈추고, 기다리는 일을 맡은 영역은 오랜 시간에 걸쳐 천천히 자랍니다. 배고픔이나 피곤함, 하고 싶던 것이 막힌 좌절감, 낯선 환경의 긴장, 혹은 부모가 먼저 지쳐 예민해져 있던 공기까지— 이런 작은 계기가 겹치면 아이 안의 조절력이 한계를 넘으면서 행동으로 터져 나옵니다.</p>
+            <h2 class="doc-h2">‘두 살이라서’보다, 그 아이에게 무엇이 버거웠는지 볼 때</h2>
+            <p>흔히 말하는 ‘무서운 두 살’이라는 표현은 아이의 행동을 미리 문제로 바라보게 만들기 쉽습니다. 실은 두 돌 무렵뿐 아니라, 감당할 수 있는 크기를 넘는 감정이 밀려오는 시기에는 어느 나이의 아이도—때로는 어른도—흔들릴 수 있습니다. 아이가 떼를 쓸 때 멈추게 하려 애쓰기보다 먼저 살펴볼 질문은 두 가지입니다.</p>
+            <ul><li><strong>지금 어떤 계기가 겹쳤을까?</strong> (피로, 배고픔, 예상 못한 전환, 좌절, 불안 등)</li><li><strong>반복해서 무너지는 장면이 따로 있을까?</strong> (장보기, 외출 마무리, 씻기 전 등)</li></ul>
+            <h2 class="doc-h2">떼가 한창일 때와, 가라앉은 뒤는 다르게 접근해 보세요</h2>
+            <p>감정이 크게 터져 있는 동안에는 긴 설명이나 훈계가 아이에게 잘 닿지 않습니다. 어른도 화가 꼭대기까지 올라와 있을 때 “진정해”라는 말을 들으면 오히려 더 답답해지듯, 아이도 마찬가지입니다.</p>
+            <ol><li><strong>먼저 안전을 지킵니다.</strong><span class="li-cont">주변의 위험한 물건을 치우고, 아이가 때리거나 밀 때는 손을 차분히 붙잡아 “때리는 건 안 돼”라고 짧고 분명하게 멈춥니다.</span></li><li><strong>감정이 지나가기를 잠시 기다립니다.</strong><span class="li-cont">소리 지르며 맞서기보다, 부모가 먼저 숨을 고르고 아이 곁을 지키는 편이 진정에 도움이 됩니다.</span></li><li><strong>가라앉은 뒤에 마음을 말로 이어 줍니다.</strong><span class="li-cont">숨이 고르게 돌아왔을 때 “장난감을 두고 나와서 많이 속상했구나”처럼 짧은 문장으로 감정에 이름을 붙여 줍니다.</span></li><li><strong>받아주는 것과 다 들어주는 것은 다릅니다.</strong><span class="li-cont">떼쓰는 아이 곁에서 마음을 살펴 주는 건 ‘굴복’이 아닙니다. 안 되는 것은 그대로 두되, 아이의 속상함은 함께 견뎌 주는 것입니다.</span></li></ol>
+            <h2 class="doc-h2">아이의 떼쓰기 앞에서 유독 내 마음이 크게 흔들린다면</h2>
+            <p>같은 장면도 어떤 날은 담담히 넘어가는데, 어떤 날은 유난히 화가 치밀고 지칩니다. 그럴 때는 아이의 행동뿐 아니라 <strong>부모 자신의 하루와 기억</strong>을 함께 살펴볼 필요가 있습니다. 일상의 피로가 이미 가득 쌓여 있거나, 어린 시절 내가 울고 힘들어할 때 들었던 말과 장면이 무의식중에 올라오는 경우도 적지 않기 때문입니다. “왜 또 이럴까” 대신 “아, 오늘 나도 많이 버거웠구나” 하고 한 번 알아차리는 것만으로도, 그다음 한마디가 달라집니다.</p>
+            <hr />
+            <p>우리 아이가 최근에 가장 크게 떼를 썼던 장면은 언제였나요? 그날 아이와 부모에게 어떤 하루가 쌓여 있었는지 한 번 떠올려 보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Sarah Ockwell-Smith의 〈Toddler Tantrum 101 – How to Understand and Manage Tantrums〉(2021-02-06 발행, 2023-05-24 업데이트)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://sarahockwell-smith.com/2021/02/06/toddler-tantrum-101-how-to-understand-and-manage-tantrums/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#19 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>유아 떼쓰기 101: 떼쓰기를 이해하고 다루는 법</dd></div>
+                <div><dt>원문 저자</dt><dd>사라 옥웰-스미스 (Sarah Ockwell-Smith)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-27</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://sarahockwell-smith.com/2021/02/06/toddler-tantrum-101-how-to-understand-and-manage-tantrums/" target="_blank" rel="noopener">https://sarahockwell-smith.com/2021/02/06/toddler-tantrum-101-how-to-understand-and-manage-tantrums/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c18">← 이전 편 #18 · 고집이 센 아이, “나 안 화났어!” 하고 소리칠 때 어떻게 해야 할까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next spacer" href="#list" tabindex="-1" aria-hidden="true">→</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c18" class="col-view" data-col="18" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#18 · 19편 중 2번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#18</span>
+              <span class="kicker-text">고집이 센 아이에 대해 알아야 할 6가지 · 원문 저자 자넷 랜스베리 (Janet Lansbury)</span>
+            </div>
+            <h2 class="col-title">고집이 센 아이, “나 안 화났어!” 하고 소리칠 때 어떻게 해야 할까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-26 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#18 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>화가 나면 발작처럼 울고, “나 안 화났어!” 하고 더 크게 소리를 지르고, “내가 맞고 엄마가 틀렸어!”라고 말하는 다섯 살 아이. 부모는 차분하게 “속상하구나” 하고 마음을 짚어 주고 곁에 있어 주려고 애쓰지만, 아이는 그럴수록 더 거세게 밀어냅니다. “대체 어떻게 해 줘야 하는 걸까?” 하는 막막함이 밀려옵니다.</p>
+            <p>감정이 강렬하고 고집이 센 아이는 어른에게 참 버거운 존재입니다. 하지만 아이의 “나 안 화났어!”는 고집이 아니라, <strong>아직 감정이 끝나지 않았는데 어른이 서둘러 덮으려 한다</strong>는 신호일 수 있습니다.</p>
+            <h2 class="doc-h2">‘나 안 화났어!’는 감정이 아직 끝나지 않았다는 뜻입니다</h2>
+            <p>감정이 세고 고집이 센 아이는 더 많은 감정을, 더 자주, 더 크게 표현합니다. 우리는 그 폭발이 얼른 끝나기를 바라지만, 아이에게는 그 감정이 있는 그대로 받아들여지는 경험이 필요합니다.</p>
+            <p>감정에 이름을 붙여 주거나(“속상하구나”), “잠깐 쉬어 볼까?” 하고 진정할 틈을 제안하거나, 감정을 다루는 법을 차분히 가르치려는 말은 아이에게 “빨리 끝내라”는 압박처럼 들릴 수 있습니다. 그래서 “나 안 화났어!” 하고 더 크게 외치게 됩니다. 아이의 진짜 마음은 이렇습니다. “이름 붙이고 고치려 들지 말고, 그냥 느끼게 놔둬.”</p>
+            <p>아이가 “나 안 화났어!”라고 말하면, “알겠어!” 하고 담담히 받아 주는 것만으로도 충분합니다.</p>
+            <h2 class="doc-h2">인정은 말이 아니라 태도로 전해집니다</h2>
+            <p>감정을 인정해 주는 일은 말 한마디가 아니라, 눈맞춤과 열린 마음, “네가 보이고 들려”라는 태도로 전해집니다. 그런데 인정의 속뜻이 “알았으니 이제 그만 울어”에 가깝다면, 아이는 그 조급함을 금세 알아차리고 더 좌절합니다.</p>
+            <ul><li>감정을 단정하기보다 여지를 두고 말해 보세요. “많이 속상해 보이네.”</li><li>확실히 아는 사실만 전해도 좋습니다. “아이스크림 안 된다고 한 게 싫었구나.”</li><li>만 4~5세쯤부터는 말을 아끼는 편이 낫습니다. 고개만 살짝 끄덕이거나, 아무 말 없이 곁에 있어 주세요.</li></ul>
+            <p>그럴 때 속으로 “이 감정은 내 것이 아니라 아이의 것이다.” 하고 되뇌어 보세요. 아이가 감정을 쏟아내는 동안 꼼짝없이 붙잡혀 있을 필요는 없습니다. 진심으로 인정해 준 뒤 할 일이 있으면 자리를 조금 옮겨도 괜찮습니다. 중요한 것은 흔들리지 않고 판단하지 않는 태도입니다.</p>
+            <h2 class="doc-h2">고집이 센 아이를 이해하는 여섯 가지</h2>
+            <ol><li>이 아이들은 강한 감정을 정기적으로 털어낼 필요가 있습니다.</li><li>사소한 실망에도 크게 반응하는 것은 당연합니다. 어른 눈에는 위기 같아도 아이에게는 건강한 분출입니다.</li><li>폭발과 울음은 벌하거나 가라앉히거나 고칠 일이 아니라, 허용하고 자연스럽게 받아 주어야 합니다.</li><li>스스로 감정을 통제하라고 지시하기보다, 부모의 수용과 인내를 지켜보며 뇌가 자라는 동안 조절을 배워 갑니다.</li><li>이 아이들에게는 말싸움에 말려들지 않고, 아이의 감정 소용돌이에 함께 휩쓸리지 않으며, 폭발을 나에 대한 공격으로 받지 않는 <strong>다정하지만 단단한 어른</strong>이 필요합니다.</li><li>이 기질의 뒤편에는 추진력과 리더십, 자기 확신이 함께 있습니다. 지금 조금씩 보이는 그 힘이 앞으로 훨씬 큰 자산이 됩니다.</li></ol>
+            <hr />
+            <p>우리 아이가 유독 “나 안 화났어!” 하고 소리쳤던 순간은 언제였나요? 그때 아이가 정말로 들어 줬으면 하는 말은 무엇이었을지 한번 생각해 보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 자넷 랜스베리(Janet Lansbury)의 〈6 Things to Know About Your Strong-Willed Child〉(2016-06-03 발행)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.janetlansbury.com/2016/06/6-things-to-know-about-your-strong-willed-child/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#18 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>고집이 센 아이에 대해 알아야 할 6가지</dd></div>
+                <div><dt>원문 저자</dt><dd>자넷 랜스베리 (Janet Lansbury)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-26</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.janetlansbury.com/2016/06/6-things-to-know-about-your-strong-willed-child/" target="_blank" rel="noopener">https://www.janetlansbury.com/2016/06/6-things-to-know-about-your-strong-willed-child/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c17">← 이전 편 #17 · 사소한 일에도 크게 무너지는 아이, ‘유난’일까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c19">다음 편 #19 · 아이가 유독 크게 떼를 쓸 때, 정말 ‘버릇’의 문제일까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c17" class="col-view" data-col="17" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#17 · 19편 중 3번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#17</span>
+              <span class="kicker-text">깊게 느끼는 아이란 무엇인가?: 부모를 위한 가이드 · 원문 저자 베키 케네디 박사 (Good Inside)</span>
+            </div>
+            <h2 class="col-title">사소한 일에도 크게 무너지는 아이, ‘유난’일까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-25 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#17 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>작은 일에도 소리 지르고 울고, 한 번 화가 나면 몇 시간이 지나도 가라앉지 않습니다. 정작 아이가 가장 힘들어 보이는 순간에는 “저리 가!” 하며 부모를 밀어내고, 감정에 대한 이야기를 꺼내면 말문을 닫아 버립니다. 그럴 때마다 “이 아이는 왜 이렇게 유난할까, 내가 어떻게 해 줘야 하지” 하는 마음이 무겁게 내려앉습니다.</p>
+            <p>이런 아이를 이해하는 데 도움이 되는 말이 있습니다. 바로 <strong>‘깊게 느끼는 아이’</strong>입니다. 이것은 진단명이 아니라, 세상을 유난히 강하게 경험하는 아이를 바라보는 하나의 렌즈입니다. 이 렌즈로 보면, 아이도 부모도 ‘무언가 잘못된 것’이 아니라는 사실이 조금 선명해집니다.</p>
+            <h2 class="doc-h2">깊게 느끼는 아이의 흔한 모습</h2>
+            <ul><li>사소해 보이는 일에도 크게 반응해 “유난하다”, “힘든 아이다”라는 말을 듣습니다.</li><li>화가 나면 진정하는 데 오래 걸리고, 소리를 지르거나 때리고 발로 차기도 합니다.</li><li>가장 도움이 필요한 순간에 오히려 부모를 밀어냅니다.</li><li>감정이나 기분에 관한 대화를 닫아 버리고, 자기 잘못이 아닌 일도 부모 탓으로 돌리곤 합니다.</li><li>세부적인 것에 깊이 주의를 기울이고, 변화에 적응하는 것을 어려워하며, 자기 주장이 강합니다.</li></ul>
+            <p>아이마다 정도와 모습은 다르며, 이 가운데 몇 가지만 보일 수도 있습니다. 중요한 것은 이런 모습이 ‘나쁜 아이’의 표시가 아니라, 아이가 세상을 얼마나 진하게 받아들이고 있는지를 보여 주는 신호라는 점입니다.</p>
+            <h2 class="doc-h2">감정은 크게 느끼지만, 다루는 기술은 아직 배우는 중입니다</h2>
+            <p>아이는 온갖 감정을 가지고 태어나지만, 그 감정을 다루는 방법은 하나도 가지고 태어나지 않습니다. 조절이 안 되는 것처럼 행동할 때 아이는 무례하고 싶어서가 아니라, <strong>스스로 감당이 안 되는 느낌</strong> 때문에 힘든 것입니다. 깊게 느끼는 아이는 감정을 다루는 기술을 익히는 데 더 많은 시간과 지지가 필요합니다.</p>
+            <p>그래서 부모의 역할은 아이의 ‘정서 조절 코치’가 되어 주는 것입니다. 감정을 알아차리고, 자기 마음을 표현하고, 힘든 순간을 견디는 법을 곁에서 함께 익혀 가는 것이지요. 아이는 배울 수 있고, 결국 배웁니다.</p>
+            <h2 class="doc-h2">왜 가장 힘든 순간에 부모를 밀어낼까요</h2>
+            <p>어린 아이에게 부모와의 애착은 생존과 맞닿아 있는 가장 근본적인 안전망입니다. 그런데 깊게 느끼는 아이에게는 <strong>강렬한 감정 자체가 위협</strong>처럼 다가옵니다. 몸으로는 정말 생존이 위험한 것처럼 느껴질 만큼 크게 밀려오는 감정 앞에서, 아이는 두 가지를 동시에 두려워합니다.</p>
+            <p>하나는 이 감정에 자기가 삼켜질까 봐, 그리고 다른 하나는 <strong>그 감정이 자신을 지켜 줄 부모마저 삼켜 버릴까 봐</strong> 두려워하는 것입니다. 그래서 “저리 가! 엄마 미워!”라고 소리칩니다. 그건 정말로 멀어지고 싶다는 말이 아니라, “내 감정이 너무 큰데, 엄마 아빠도 이걸 감당하지 못하면 어떡하지?” 하는 두려움의 언어인 셈입니다.</p>
+            <h2 class="doc-h2">가까이, 그러나 조금 떨어져서 곁에 있어 주세요</h2>
+            <p>아이가 조절이 안 되는 순간, 가장 강력한 도구는 <strong>차분하고 사랑이 담긴 부모의 존재</strong>입니다. 바로 옆이든 방문 밖이든, 그 자리를 지키는 것만으로 아이에게는 이런 메시지가 전해집니다. “네 안의 그 크고 무서운 감정들, 나는 무섭지 않아.”</p>
+            <p>아이가 계속 밀어내더라도 그 말에 시험 들지 마세요. 힘든 순간은 반드시 지나갑니다. 부모가 스스로의 감정을 가라앉히고 그 자리에 머물러 주는 모습이, 아이에게 ‘이 감정도 견딜 수 있고 지나간다’는 것을 가르치는 첫걸음입니다.</p>
+            <hr />
+            <p>우리 아이가 가장 크게 무너졌던 순간, 그 안에 어떤 두려움이 있었을까요? 그리고 그때 저는 아이가 어떤 모습으로 돌아오기를 기다리고 있었는지 한번 떠올려 보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 베키 케네디 박사(Dr. Becky Kennedy)가 Good Inside에 기고한 〈What Is a Deeply Feeling Kid?: A Guide for Parents〉(2025년 5월 15일 발행)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.goodinside.com/blog/understanding-your-deeply-feeling-kid/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#17 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>깊게 느끼는 아이란 무엇인가?: 부모를 위한 가이드</dd></div>
+                <div><dt>원문 저자</dt><dd>베키 케네디 박사 (Good Inside)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-25</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.goodinside.com/blog/understanding-your-deeply-feeling-kid/" target="_blank" rel="noopener">https://www.goodinside.com/blog/understanding-your-deeply-feeling-kid/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c16">← 이전 편 #16 · 공감해 줬는데 아이가 더 서럽게 운다면, 무엇이 달라야 할까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c18">다음 편 #18 · 고집이 센 아이, “나 안 화났어!” 하고 소리칠 때 어떻게 해야 할까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c16" class="col-view" data-col="16" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#16 · 19편 중 4번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#16</span>
+              <span class="kicker-text">공감이 통하지 않을 때 · 원문 저자 자넷 랜스베리 (Janet Lansbury)</span>
+            </div>
+            <h2 class="col-title">공감해 줬는데 아이가 더 서럽게 운다면, 무엇이 달라야 할까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-24 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#16 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>장난감을 빼앗겨 울기 시작한 아이에게 “속상하구나” 하고 마음을 짚어 주었습니다. 그런데 아이는 멈추기는커녕 더 서럽게 울고, “언제까지 저렇게 울려야 하죠?” 하는 물음이 남습니다. “우리 아이는 공감이 안 통하나 봐요” 하는 마음이 드실 수 있습니다.</p>
+            <p>하지만 그 순간은 공감이 실패한 것이 아닐 수 있습니다. 오히려 아이가 마음을 열고, 쌓여 있던 감정을 흘려보내기 시작한 순간일 수 있습니다.</p>
+            <h2 class="doc-h2">공감의 목적은 울음을 멈추게 하는 게 아닙니다</h2>
+            <p>공감은 울음을 그치게 하는 ‘기술’이 아닙니다. “이렇게 말해 주면 아이가 빨리 진정될 거야” 하는 마음으로 건네면, 그 속뜻을 아이는 놀랄 만큼 잘 알아차립니다. “이제 이해해 줬으니 그만 울어”라는 뜻이 조금이라도 섞이면, 아이는 서운함을 하나 더 얹어 더 크게 울기 쉽습니다.</p>
+            <p>공감은 감정을 정리해 주는 말이 아니라, 지금 일어나고 있는 감정을 그대로 받아들이고 허용하고, 그 곁에 머무는 태도입니다. 울음이 길어지는 것은 공감이 빗나가서가 아니라, 억눌려 있던 감정이 마침내 흘러나올 자리를 얻었기 때문일 수 있습니다.</p>
+            <h2 class="doc-h2">‘다 안다’고 말하기보다, 본 것을 그대로 전해 주세요</h2>
+            <p>우리는 아이의 속마음을 다 알지 못합니다. ‘개가 짖어서 무서웠구나’처럼 감정을 단정하면, 그저 놀랐을 뿐인 아이에게 더 큰 감정을 심어 줄 수 있습니다. 대신 눈으로 본 사실을 담백하게 전해 주세요.</p>
+            <ul><li>“양탄자에 걸려 넘어졌네. 엄마도 봤어.”</li><li>“장난감을 빼앗겨서 속상한 모양이야.”</li><li>“그런 일이 생기면 정말 속상할 수 있지.”</li></ul>
+            <p>그다음에는 아이 표정을 살피며 기다려 주면 됩니다. 아이가 스스로 자기 마음을 알려 줄 때가 오기 때문입니다.</p>
+            <h2 class="doc-h2">바로 해 볼 수 있는 세 가지</h2>
+            <ol><li><strong>말을 줄이고 지켜봅니다.</strong><span class="li-cont">길게 설명하기보다 고개를 살짝 끄덕이거나, 눈을 맞추고, 짧은 한 문장만 건네 보세요. 말이 적을수록 아이는 자기 감정에 더 집중할 수 있습니다.</span></li><li><strong>울음에 시간 제한을 두지 않습니다.</strong><span class="li-cont">“몇 분만 울게 할까”를 미리 정해 두지 마세요. 기다리고, 듣고, 받아들이며 아이가 마음을 다 꺼낼 때까지 곁을 지켜 줍니다.</span></li><li><strong>다가가기보다 기다려 줍니다.</strong><span class="li-cont">다급하게 안아 올리기보다, 아이가 원할 때 언제든 기대고 안길 수 있도록 조용히 옆에 있어 주세요. 먼저 안으려는 마음은 공감이 아니라 조급함일 때가 있습니다.</span></li></ol>
+            <p>공감은 인내심 있게, 그 자리에 온전히 함께하며, 차분하고 열린 마음으로 건넬 때 아이에게 가장 깊이 닿습니다. 그리고 진정으로 “내 마음을 알아주는구나” 하고 느끼는 경험은, 시간이 조금 걸리더라도 아이 안의 아픔을 서서히 누그러뜨립니다.</p>
+            <hr />
+            <p>공감해 준 뒤 아이가 오히려 더 서럽게 울었던 기억이 있으신가요? 그때 울음을 멈추게 하고 싶은 마음과, 그냥 곁에 있어 주고 싶은 마음 중 어느 쪽이 더 컸는지 한번 들여다보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 자넷 랜스베리(Janet Lansbury)의 〈When Empathy Doesn’t Work〉(2014년 11월 27일 발행)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.janetlansbury.com/2014/11/when-empathy-doesnt-work/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#16 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>공감이 통하지 않을 때</dd></div>
+                <div><dt>원문 저자</dt><dd>자넷 랜스베리 (Janet Lansbury)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-24</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.janetlansbury.com/2014/11/when-empathy-doesnt-work/" target="_blank" rel="noopener">https://www.janetlansbury.com/2014/11/when-empathy-doesnt-work/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c15">← 이전 편 #15 · 아이가 나를 때릴 때, ‘버릇’보다 먼저 볼 것이 있습니다</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c17">다음 편 #17 · 사소한 일에도 크게 무너지는 아이, ‘유난’일까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c15" class="col-view" data-col="15" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#15 · 19편 중 5번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#15</span>
+              <span class="kicker-text">아이가 당신을 때릴 때: 새로운 관점 · 원문 저자 로라 포드워스키 (Hand in Hand Parenting)</span>
+            </div>
+            <h2 class="col-title">아이가 나를 때릴 때, ‘버릇’보다 먼저 볼 것이 있습니다</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-23 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#15 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>방금까지 웃으며 놀다가 갑자기 팔을 치켜들어 툭, 어린이집에서는 친구를 밀치고, 집에서는 형제를 때리고. 그 작은 손이 나에게 닿을 때마다 “내가 애를 잘못 키우고 있나?” 하는 자책이 밀려옵니다.</p>
+            <p>하지만 아이가 때리는 것은 부모가 양육에 실패했다는 표시가 아닙니다. 아이는 누군가를 다치게 하고 싶어서, 혹은 ‘나쁜 아이’로 남고 싶어서 손을 드는 게 아닙니다. 그 손끝에는 대개 말로 다 꺼내지 못한 <strong>두려움</strong>이 숨어 있습니다.</p>
+            <h2 class="doc-h2">때리는 손끝에 있는 것은 대개 두려움입니다</h2>
+            <p>아이가 때리는 순간 그 안에서는 감정의 힘이 작동합니다. 무표정하게 때리든, 때리면서 웃든, 그 에너지는 감정에 밀려 나온 것입니다. 우는 대신, 매달리는 대신, 아이가 감당하기 버거운 긴장이 몸 밖으로 손을 통해 나오는 것이지요. 웃음이 함께 나오는 것도 긴장을 풀려는 몸의 반응일 때가 있습니다.</p>
+            <p>그래서 벌이나 ‘생각하는 의자’ 같은 시간은 해결책이 되기 어렵습니다. 그런 반응은 아이가 “기분이 안 좋을 때는 이렇게 하는 거구나”를 배우게 하고, 두려움을 더 안쪽으로 밀어 넣어 때리는 행동이 오히려 잦아지게 만들 수 있습니다.</p>
+            <h2 class="doc-h2">한두 번의 때리기는 실험처럼 지나갑니다</h2>
+            <p>유아는 세상을 온몸으로 실험하는 작은 탐구자입니다. 때리는 것도 거의 모든 아이가 한 번쯤 시도해 보는 실험입니다. 부모가 크게 흥분하거나 과하게 반응하지 않으면, 새로움은 금세 시들해지고 아이는 달리기나 공 던지기 같은 다른 놀이로 옮겨 갑니다.</p>
+            <p>물론 손이 다른 사람에게 닿지 않도록 부드럽게 막아 주고, “그렇게 하는 건 안 돼”라고 짧고 따뜻하게 알려 주는 것은 필요합니다. 다만 그 이상의 긴 훈계나 훈육은 필요하지 않습니다.</p>
+            <h2 class="doc-h2">친절한 안전지킴이가 되어 보세요</h2>
+            <p>반복적으로 때리는 아이에게 필요한 것은 혼내는 어른이 아니라, <strong>차분하게 안전을 지켜 주는 어른</strong>입니다.</p>
+            <ol><li><strong>미리 가까이 다가갑니다.</strong><span class="li-cont">“어라, 또 때리려나?” 하는 생각이 스치는 순간이 신호입니다. 그때 아이 곁으로 한 걸음 먼저 가 있으면, 즉흥적으로 화를 내는 대신 차분하게 대응할 수 있습니다.</span></li><li><strong>뻗는 팔을 부드럽게 막고, 짧게 말합니다.</strong><span class="li-cont">아이의 손이 닿기 전에 부모의 손이나 팔로 조용히 막으며 “그렇게 하는 건 안 돼”라고 말합니다. 눈을 맞추고, 그 자리에 머물러 주세요. 꾸짖거나 설명을 덧붙이지 않아도 됩니다.</span></li><li><strong>울어도 곁을 지켜 줍니다.</strong><span class="li-cont">손이 막히면 아이는 울거나 몸을 떨거나 바닥에 엎드려 떼를 쓰기도 합니다. 이는 막혀 있던 감정이 마침내 밖으로 나오는 시간입니다. “내가 여기 있어. 너를 안전하게 지켜 줄게”처럼 짧은 말을 가끔 건네며, 차분하게 곁에 있어 주세요.</span></li></ol>
+            <p>울음이 잦아들고 나면 아이는 한결 맑고 차분해지며, 원래 알고 있던 “친구와 잘 지내는 법”을 다시 꺼내 듭니다. 아이에게 잘 대하는 법을 아직 모르는 게 아니라는 것, 잠시 감정에 가려져 있었을 뿐이라는 것을 믿어 주세요.</p>
+            <h2 class="doc-h2">부모의 화도 함께 돌봐 주세요</h2>
+            <p>아이가 때리면 부모의 마음에도 화가 올라옵니다. 그 감정을 느끼지 말라는 것이 아니라, 한 박자 멈추고 알아차려 보세요. “지금 내 안에 화가 올라오고 있구나.” 그리고 아이가 보는 앞에서 사람을 때리는 장면이 일상에 없도록 살펴보는 것도, 아이가 손 대신 말로 감정을 풀어 갈 수 있는 바탕이 됩니다.</p>
+            <hr />
+            <p>아이의 때리기 앞에서 유독 마음이 힘들었던 순간은 언제였나요? 그때 아이 안에 어떤 두려움이 있었을지, 그리고 내 마음에는 무엇이 있었을지 한번 들여다보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Hand in Hand Parenting에 실린 로라 포드워스키(Laura Podwoski)의 〈When Your Toddler Hits You: A New Perspective〉(2014-02-05 발행)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.handinhandparenting.org/2014/02/toddler-hits-you/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#15 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>아이가 당신을 때릴 때: 새로운 관점</dd></div>
+                <div><dt>원문 저자</dt><dd>로라 포드워스키 (Hand in Hand Parenting)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-23</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.handinhandparenting.org/2014/02/toddler-hits-you/" target="_blank" rel="noopener">https://www.handinhandparenting.org/2014/02/toddler-hits-you/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c14">← 이전 편 #14 · 만 2세, 감정이 터지기 직전에 어떻게 이끌어 줄까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c16">다음 편 #16 · 공감해 줬는데 아이가 더 서럽게 운다면, 무엇이 달라야 할까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c14" class="col-view" data-col="14" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#14 · 19편 중 6번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#14</span>
+              <span class="kicker-text">만 2세 아이의 주의를 돌리는 법 · 원문 저자 그웬 드와 박사 (Parenting Science)</span>
+            </div>
+            <h2 class="col-title">만 2세, 감정이 터지기 직전에 어떻게 이끌어 줄까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-22 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#14 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>계산대 앞에서 “잠깐만 기다려”라고 말하는 순간 바닥에 드러눕고, 형이 가진 장난감을 뺏으려다 울음이 터지는 만 2세. 급할 때는 스마트폰 화면이나 간식을 얼른 꺼내게 되지만, 문득 이런 생각이 들곤 합니다. “이렇게 달래 주는 게 맞는 걸까? 나중에 스스로 참는 힘은 어떻게 길러 주지?”</p>
+            <p>기다리지 못하는 두 돌의 모습은 버릇이 아니라 발달의 정상적인 한 장면입니다. 그리고 그 순간에 어른이 어떻게 곁을 지켜 주느냐가, 아이가 감정을 다루는 방식을 조금씩 바꿔 놓습니다.</p>
+            <h2 class="doc-h2">두 돌이 ‘기다리지 못하는 것’은 당연합니다</h2>
+            <p>연구자들이 생후 22개월 무렵 아이들에게 흥미로운 선물을 보여 주고, 손이 닿지 않는 곳에 올려 둔 뒤 3분 동안 기다리게 한 적이 있습니다. 약속대로 끝에는 선물을 받았지만, 대부분의 아이는 기다리는 동안 울고 칭얼대고 소리 지르며 감정이 빠르게 무너졌습니다. 아직 기다림의 답답함을 스스로 가라앉힐 뇌의 힘이 자라는 중이기 때문입니다.</p>
+            <p>그런데 같은 또래 가운데도 기다림을 비교적 잘 견디는 아이들이 있었습니다. 그 아이들은 옆에 있는 장난감에 마음을 옮겨 놀이에 몰입하며 시간을 보냈습니다. 연구자들은 여기에 주목했습니다. 이 능력을 아이에게 가르칠 수 있다면 어떨까 하고요.</p>
+            <h2 class="doc-h2">어른이 먼저 보여 주는 ‘놀이로 마음 돌리기’</h2>
+            <p>연구자들은 아이 앞에서 한 가지 짧은 연극을 펼쳤습니다. 먼저 자신도 그 장난감을 정말 갖고 싶지만 지금은 기다려야 한다고 솔직하게 말하고, 곁에 있는 다른 장난감을 가지고 놀기 시작합니다. 그러면서 “기다리는 건 싫은데, 노니까 괜찮네”처럼 자기 마음을 소리 내어 몇 번 말해 주었습니다.</p>
+            <p>이 장면을 지켜본 아이들은 다음번 기다림에서 <strong>놀이로 스스로 마음을 돌리는 시간이 늘었고</strong>, 짜증이나 울음을 보이는 빈도는 줄었습니다. 만 2세도 말로 가르치기 전에 어른이 직접 하는 모습을 보고 배운다는 뜻입니다.</p>
+            <h2 class="doc-h2">집에서 바로 해 볼 수 있는 세 가지</h2>
+            <ol><li><strong>기다림의 크기를 줄여 줍니다.</strong><span class="li-cont">“조금만”이 아이에게는 끝없이 길 수 있습니다. 짧은 노래 한 곡이 끝날 때까지, 작은 모래시계가 다 떨어질 때까지처럼 끝이 보이는 기다림을 만들어 주세요.</span></li><li><strong>부모가 먼저 시범을 보입니다.</strong><span class="li-cont">“엄마도 지금 이거 참고 싶은데, 이 장난감 먼저 만져 봐야지” 하며 손을 움직여 보여 주세요. 아이에게 참으라고 말하기보다, 곁에서 참는 방법을 몸으로 보여 주는 편이 훨씬 잘 닿습니다.</span></li><li><strong>기다림이 필요한 자리에 놀이감을 미리 둡니다.</strong><span class="li-cont">계산대 앞, 식당 의자, 버스 안처럼 기다리는 자리마다 아이가 손에 잡을 수 있는 작은 놀이감을 하나씩 챙겨 두면 아이가 스스로 마음을 돌릴 거리가 생깁니다.</span></li></ol>
+            <p>화면이나 간식은 그 순간의 울음을 빨리 잠재워 줍니다. 다만 이 방법에 자주 기대면 아이가 스스로 감정을 가라앉히는 연습을 할 기회가 줄어들 수 있습니다. 지금의 편안함과 오래 남을 힘을 구분해 두면, 선택이 조금 쉬워집니다.</p>
+            <hr />
+            <p>우리 아이가 유독 기다리기 힘들어하는 순간은 언제인가요? 그때 아이 곁에 어떤 놀이를 하나 미리 놓아 둘 수 있을까요?</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 그웬 드와 박사(Gwen Dewar, Ph.D.)가 Parenting Science에 게시한 〈How to distract a 2-year-old (to avoid an emotional meltdown)〉(2021-12 최종 수정)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://parentingscience.com/how-to-distract-a-2-year-old-to-avoid-an-emotional-meltdown/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#14 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>만 2세 아이의 주의를 돌리는 법</dd></div>
+                <div><dt>원문 저자</dt><dd>그웬 드와 박사 (Parenting Science)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-22</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://parentingscience.com/how-to-distract-a-2-year-old-to-avoid-an-emotional-meltdown/" target="_blank" rel="noopener">https://parentingscience.com/how-to-distract-a-2-year-old-to-avoid-an-emotional-meltdown/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c13">← 이전 편 #13 · 매달리는 아이, 혼자 놀 줄 아는 힘은 어디서 올까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c15">다음 편 #15 · 아이가 나를 때릴 때, ‘버릇’보다 먼저 볼 것이 있습니다 →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c13" class="col-view" data-col="13" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#13 · 19편 중 7번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#13</span>
+              <span class="kicker-text">매달리는 아이가 혼자 놀 수 있도록 돕는 법 · 원문 저자 카렌 울프 (Hand in Hand Parenting)</span>
+            </div>
+            <h2 class="col-title">매달리는 아이, 혼자 놀 줄 아는 힘은 어디서 올까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-21 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#13 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>부엌에 잠깐 들어가기만 해도 다리를 붙잡고 따라오고, 장난감을 쥐여 주어도 “같이 해 줘”를 반복하는 아이. 하루 종일 곁에 붙어 있어도 “더 안아 줘”가 끝나지 않을 때면, 부모의 마음에는 “내가 뭘 잘못하고 있는 걸까?” 하는 의문과 함께 “잠깐만이라도 숨 좀 돌리고 싶다”는 솔직한 바람이 올라옵니다.</p>
+            <p>아이가 원하는 관심의 크기는 어른의 체력보다 자주 큽니다. 부모가 지치지 않고 아이 곁을 지키려면 아이에게만 쏟지 않는 시간도 필요합니다. 혼자 노는 힘은 타고나는 것만이 아니라, 아이가 충분히 연결되었다고 느낄 때 조금씩 자라납니다.</p>
+            <h2 class="doc-h2">혼자 노는 시간, 나이와 그날의 컨디션에 따라 다릅니다</h2>
+            <p>만 2~4세 아이는 한 가지 놀이에 보통 20~30분 정도 집중하고, 만 5~7세는 그보다 길게, 혼자서 한 시간 넘게 몰입하기도 합니다. 기질에 따라 차이가 크고, 피곤하거나 배고프거나 낯선 일이 있었던 날에는 훨씬 짧아집니다. 아이 안에 힘든 감정이 쌓여 있을수록, 놀이보다 부모의 품이 급해지기 때문입니다. 그러니 “몇 분 앉아 있었나”보다 <strong>“요즘 이 아이의 마음 배터리는 어느 정도인가”</strong>를 먼저 살펴보는 편이 낫습니다.</p>
+            <h2 class="doc-h2">온전한 관심을 담은 ‘특별한 시간’ 한 자락</h2>
+            <p>연결을 채워 주는 가장 단순한 방법은 <strong>특별한 시간</strong>입니다. 하루 중 짧게라도 타이머를 맞추고(2분이든 20분이든 괜찮습니다), 그 시간만큼은 휴대폰도 집안일 걱정도 가르치려는 마음도 잠시 내려놓고 아이가 이끄는 대로 놀아 주는 것입니다. “지금은 특별한 시간이야. 네가 하고 싶은 놀이, 뭐든 같이 할게.” 이 한마디로 시작해 보세요.</p>
+            <p>이 시간의 목적은 놀이의 내용이 아니라 <strong>둘 사이의 연결</strong>입니다. 아이가 처음엔 시큰둥하거나 일부러 심심한 놀이만 해 보여도 괜찮습니다. 실망하지 않으려고 마음을 살짝 감춘 것일 뿐, 부모의 관심은 분명히 아이 마음을 데웁니다.</p>
+            <h2 class="doc-h2">“놀아 줘”가 끝나지 않을 때, 따뜻하게 선 긋기</h2>
+            <p>특별한 시간이 끝난 뒤 아이가 더 매달리는 일이 많습니다. 그 좋았던 관심이 끝나기 아쉬워서, 때로는 그동안 미뤄 둔 서운함까지 함께 올라와서 그렇습니다. 이때 필요한 건 <strong>공감을 곁들인 담백한 한계</strong>입니다.</p>
+            <ul><li>“같이 놀고 싶은 마음 알아. 나도 너랑 노는 거 좋아해. 그런데 지금은 안 돼. 이따 다시 놀자.”</li><li>아이가 울고 떼를 써도 곁을 지키며 “지금 정말 같이 놀고 싶구나” 하고 마음을 짚어 주고, 한계는 조용히 한 번 더 말해 줍니다.</li><li>눈을 맞추고, 따뜻한 목소리로 곁에 머무르는 것만으로도 충분합니다.</li></ul>
+            <p>안 되는 것은 그대로 두면서 아이의 속상함은 함께 견뎌 주는 경험—그 경험이 아이에게 “관심이 잠시 멀어져도 괜찮다”는 믿음을 심어 줍니다. 울음이 잦아든 뒤 아이는 의외로 한결 편안하게 혼자 놀이를 이어 가곤 합니다.</p>
+            <h2 class="doc-h2">웃음으로 아이에게 힘을 실어 주기</h2>
+            <p>아이가 유독 매달리는 날에는 장난스러운 <strong>역할 바꾸기</strong>도 큰 도움이 됩니다. 부모가 먼저 약한 역할을 맡아 주고, 아이를 더 힘 세고 유능한 역할에 올려놓는 놀이입니다.</p>
+            <ol><li>아이가 놀러 가려 할 때, 부모가 아이 다리에 매달리며 “나 혼자 남으면 무서워!” 하고 놀아 보기</li><li>신발을 일부러 어설프게 신느라 낑낑대며, 아이가 가르쳐 줄 때까지 기다려 보기</li><li>베개 산을 쌓을 때 마지막 베개는 꼭 아이가 올리게 하기</li></ol>
+            <p>어른 앞에서 늘 작고 느린 존재인 아이는 이런 놀이에서 “내가 더 세고 더 잘하는 사람”이 되어 봅니다. 배를 잡고 웃는 사이, 아이 안에 쌓여 있던 답답함도 함께 풀려 내려갑니다.</p>
+            <hr />
+            <p>우리 아이가 유독 부모에게 매달렸던 날은 언제였나요? 그날 아이에게 어떤 하루가 쌓여 있었는지 한 번 떠올려 보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 카렌 울프(Karen Wolfe)가 Hand in Hand Parenting에 기고한 〈How to Help a Clingy Child Play Independently | Tips from a Play Therapist〉의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.handinhandparenting.org/2020/01/help-clingy-child-play-independently/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#13 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>매달리는 아이가 혼자 놀 수 있도록 돕는 법</dd></div>
+                <div><dt>원문 저자</dt><dd>카렌 울프 (Hand in Hand Parenting)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-21</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.handinhandparenting.org/2020/01/help-clingy-child-play-independently/" target="_blank" rel="noopener">https://www.handinhandparenting.org/2020/01/help-clingy-child-play-independently/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c12">← 이전 편 #12 · 아이의 불안, 아이만이 아니라 부모와 함께 살펴도 될까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c14">다음 편 #14 · 만 2세, 감정이 터지기 직전에 어떻게 이끌어 줄까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c12" class="col-view" data-col="12" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#12 · 19편 중 8번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#12</span>
+              <span class="kicker-text">부모와의 작업으로 아이의 불안 치료하기 · 원문 저자 캐롤라인 밀러 / 치우위안 류 박사 (Child Mind Institute)</span>
+            </div>
+            <h2 class="col-title">아이의 불안, 아이만이 아니라 부모와 함께 살펴도 될까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-20 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#12 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>아이가 개를 무서워하면 “저쪽 길로 가자”, 어두운 방이 무서워하면 밤마다 곁에 누워 주고, 새 학기마다 힘들어하면 “오늘은 쉬자” 하고 말합니다. 아이가 안심하는 모습을 보면 부모의 마음도 놓입니다.</p>
+            <p>그런데 아이의 불안을 다루는 임상 연구에서는 <strong>그 순간 부모가 어떻게 반응하는지</strong>가 아이의 불안에 큰 영향을 준다고 봅니다. 예일대 아동연구센터의 심리학자 엘리 레보위츠(Eli Lebowitz) 박사가 개발한 SPACE(Supportive Parenting for Anxious Childhood Emotions, 아동기 불안 정서를 위한 지지적 양육)는 치료사가 아이가 아닌 부모와 함께 작업하며 변화를 돕는 접근입니다. 여러 연구에서 아이와 직접 상담하는 치료만큼 도움이 된다고 합니다.</p>
+            <h2 class="doc-h2">아이가 불안할 때 해 주는 ‘도움’이 불안을 키울 수도 있어요</h2>
+            <p>부모가 아이를 불편함에서 구해 주려고 해 주는 행동을 <strong>‘수용(accommodation)’</strong>이라고 부릅니다. 잠들 때까지 곁에 있어 주기, 무서운 장소를 피하기, 불안해하는 행사에 가지 않기, 같은 질문에 반복해 안심시켜 주기 등이 여기에 해당합니다. 당장은 아이도 부모도 마음이 놓입니다. 하지만 반복되면 아이는 “나 혼자서는 이 감정을 감당할 수 없고, 어른이 꼭 필요해” 하고 배우게 됩니다. 부모는 아이의 거울과 같아서, “불안 앞에서 어쩔 수 없는 아이”라고 비추면 아이도 그렇게 느끼고 스스로 맞서 볼 기회를 잃습니다.</p>
+            <h2 class="doc-h2">구해 주기 전에, ‘네가 견딜 수 있다고 믿어’를 건네 보세요</h2>
+            <p>SPACE에서는 부모가 아이의 ‘구원자’에서 <strong>‘곁을 지켜 주는 사람’</strong>으로 조금씩 자리를 옮겨 갑니다. 핵심은 불안을 없애 주는 것이 아니라, “불편하긴 하겠지만 너는 이 감정을 충분히 견딜 수 있다”는 믿음을 전하는 것입니다. 해 주던 일도 한 번에 멈추지 않고, 아이도 부모도 부담이 적은 것부터 조금씩 줄여 나갑니다.</p>
+            <ul><li><strong>이유를 아이에게 설명해 줍니다.</strong> 방과 후 바로 거는 전화를 5분 늦게 받기로 했다면, “엄마가 너를 싫어해서도, 벌을 주려는 것도 아니야. 엄마 없이 5분을 견디는 연습을 해 보자. 엄마는 네가 해낼 수 있다고 믿어”라고 설명해 줍니다.</li><li><strong>아이의 저항을 예상하고 곁을 지킵니다.</strong> 아이는 처음에 더 불안해하거나 “엄마는 나를 사랑하지 않아서 그래”라며 화를 낼 수 있습니다. 그 말에 맞서지 않고 “많이 무섭고 화가 나는 거구나” 하고 곁을 지켜 주세요.</li><li><strong>작은 진전을 알아봐 줍니다.</strong> 조금이라도 해 보였을 때 그 노력을 분명히 짚어 주고 칭찬해 주세요.</li></ul>
+            <p>차일드 마인드 연구소의 임상사회복지사 치우위안 류(Qiuyuan Liu, LCSW, DSW) 박사는 이렇게 묻곤 합니다. “지금 이 대응이 아이가 두려움에 맞서게 돕는지, 아니면 피하게 돕는지.”</p>
+            <h2 class="doc-h2">부모가 같은 방향을 바라보고, 필요하면 전문가와 함께해요</h2>
+            <p>그래서 두 부모가 같은 방향을 바라보는 것이 중요합니다. “엄마한테 가든 아빠한테 가든 똑같이 반응하자” 하고 말을 맞춰 보세요.</p>
+            <p>불안이 일상생활을 어렵게 할 만큼 크다면 부모 작업만으로는 부족할 수 있습니다. 약물치료가 함께 필요할 때도 있고, 우울감이나 자해·자살 사고가 보인다면 무엇보다 안전이 먼저입니다. 혼자 판단하지 말고 아동청소년 정신건강 전문가와 상담해 주세요. 불안은 아이만의 문제가 아니라, 가족이 함께 연습하며 지나갈 수 있는 길입니다. 상담실에서도 아이만 보기보다 부모님과 함께 이야기할 때 변화가 더 오래 남곤 합니다.</p>
+            <hr />
+            <p>우리 아이가 유독 불안해하는 상황은 무엇인가요? 그때 내가 해 주고 있는 ‘도움’ 가운데, 조금씩 줄여 볼 수 있는 작은 하나는 무엇일까요?</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Caroline Miller(Child Mind Institute, 임상 자문: Qiuyuan Liu, LCSW, DSW)의 〈Treating Anxiety in Kids by Working With Parents〉(부제: In SPACE, children make gains as the therapist works with their parents, 자료 기준일 2026-12-20)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://childmind.org/article/treating-anxiety-in-kids-by-working-with-parents/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#12 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>부모와의 작업으로 아이의 불안 치료하기</dd></div>
+                <div><dt>원문 저자</dt><dd>캐롤라인 밀러 / 치우위안 류 박사 (Child Mind Institute)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-20</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://childmind.org/article/treating-anxiety-in-kids-by-working-with-parents/" target="_blank" rel="noopener">https://childmind.org/article/treating-anxiety-in-kids-by-working-with-parents/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c11">← 이전 편 #11 · 아이에게 소리를 지르고 나서 마음이 무거울 때, 어떻게 해야 할까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c13">다음 편 #13 · 매달리는 아이, 혼자 놀 줄 아는 힘은 어디서 올까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c11" class="col-view" data-col="11" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#11 · 19편 중 9번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#11</span>
+              <span class="kicker-text">아이에게 소리 지르지 않는 법 · 원문 저자 베키 케네디 박사 (Good Inside)</span>
+            </div>
+            <h2 class="col-title">아이에게 소리를 지르고 나서 마음이 무거울 때, 어떻게 해야 할까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-19 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#11 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>아침 7시 40분, 등원 시간은 다가오고 아이는 양말 신을 생각이 없습니다. 커피는 이미 바닥났고, 결국 “양말! 당장!” 하고 소리를 지릅니다. 그리고 아이를 보내고 돌아서자마자 밀려오는 마음. “왜 참지 못했을까? 내가 아이를 망친 건 아닐까?”</p>
+            <p>이런 날이 있다고 나쁜 부모인 것은 아닙니다. 그저 한계까지 채워졌던 좋은 부모일 뿐입니다. 상담실에서도 부모님들은 소리를 지른 날 스스로를 가장 많이 탓하십니다. 중요한 것은 소리를 지르지 않는 완벽한 부모가 되는 것이 아니라, <strong>지르고 난 뒤에 어떻게 돌아갈지</strong>, 그리고 그 전에 나를 어떻게 돌볼지 연습하는 것입니다.</p>
+            <h2 class="doc-h2">소리가 나오는 순간, 내 안에서 일어나는 세 가지</h2>
+            <p>부모가 아이에게 소리를 지르는 순간을 들여다보면 대개 세 가지가 겹쳐 있습니다.</p>
+            <ul><li><strong>채워지지 않은 욕구</strong>: 잠, 밥, 쉼, 혼자만의 시간 같은 기본적인 필요가 뒤로 밀린 상태입니다. 욕구는 참는다고 사라지지 않고 차곡차곡 쌓여, 작은 일에도 마음의 여유를 앗아갑니다.</li><li><strong>신경계의 과부하</strong>: 울음, 울리는 휴대폰, 붐비는 장소, 계속 이어지는 신체 접촉…. 자극이 한계를 넘으면 몸과 마음이 ‘싸우거나 도망가는’ 상태로 바뀝니다.</li><li><strong>단절</strong>: 아이 옆에 있으면서도 머릿속은 할 일과 걱정으로 가득한 상태입니다. 연결감이 끊기면 아이의 사소한 행동도 힘겨루기처럼 느껴집니다.</li></ul>
+            <p>그래서 어떤 날엔 잘 넘기는 물컵 엎지르기도, 지쳐 있는 날엔 폭발의 계기가 됩니다. 아이를 탓할 일도, 나를 탓할 일도 아니고, “지금 내 안에 연료가 얼마나 남았나”를 살펴볼 일입니다.</p>
+            <h2 class="doc-h2">화가 올라오기 전에 ‘잠깐’을 연습해요</h2>
+            <p>화는 나쁜 감정이 아닙니다. 자동차 계기판의 경고등처럼, “무언가 돌봐 줘야 할 필요가 있다”고 알려 주는 신호입니다. 화를 참아 삼키기보다 일찍 알아차릴수록 대응할 선택지가 넓어집니다.</p>
+            <ol><li><strong>몸의 신호를 먼저 알아차립니다.</strong> 턱에 힘이 들어가고, 숨이 짧아지고, 목소리가 높아지려 할 때가 그 순간입니다.</li><li><strong>한 박자 멈춥니다.</strong> 깊게 숨 한 번, 또는 “엄마 잠깐 화가 나서 숨 좀 쉬고 올게” 하고 자리를 잠시 비워 보세요. 아이에게도 어른이 스스로를 가라앉히는 법을 보여 주는 일이 됩니다.</li><li><strong>오늘의 연료를 먼저 채워 봅니다.</strong> 물 한 잔, 잠깐 창문 열기, 누군가에게 도움을 청하기—작은 것도 괜찮습니다.</li></ol>
+            <h2 class="doc-h2">소리를 질렀다면, 돌아가 ‘수리’해요</h2>
+            <p>이미 소리를 질렀다면 그 자리에서 넘기지 말고 아이에게 돌아가 볼 수 있습니다. 방법은 세 가지입니다.</p>
+            <ol><li><strong>무슨 일이 있었는지 짧게 짚어 줍니다.</strong> “아까 양말 신기 전에 엄마가 소리를 질렀지.”</li><li><strong>내 행동에 대해 책임집니다.</strong> “그건 엄마가 크게 화를 낸 거야. 미안해.”</li><li><strong>다음엔 어떻게 하고 싶은지 말해 줍니다.</strong> “속상하고 급할 때도 더 차분한 목소리로 말해 보려고.”</li></ol>
+            <p>변명이나 얼버무림이 아니라 진솔하게 사과하고 다시 연결되면, 아이는 “관계는 힘든 순간이 지나가도 다시 이어질 수 있구나” 하고 배웁니다. 부모도 실수하고 다시 해 볼 수 있다는 것을 몸으로 보여 주는 것입니다. “아까 엄마가 소리 질렀어. 그건 좋지 않은 행동이었고 미안해. 다음에는 더 차분하게 말해 볼게.” 이렇게 한 문장이면 충분합니다.</p>
+            <hr />
+            <p>우리 아이에게 소리를 지르게 되는 순간은 주로 언제인가요? 그때 나는 잠, 밥, 쉼 중 무엇이 가장 모자랐는지 한 번 살펴보면 어떨까요?</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Dr. Becky Kennedy(Good Inside)의 〈How to Stop Yelling at Your Kids〉(자료 기준일 2026-12-19)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.goodinside.com/blog/how-to-stop-yelling-at-your-kids/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#11 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>아이에게 소리 지르지 않는 법</dd></div>
+                <div><dt>원문 저자</dt><dd>베키 케네디 박사 (Good Inside)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-19</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.goodinside.com/blog/how-to-stop-yelling-at-your-kids/" target="_blank" rel="noopener">https://www.goodinside.com/blog/how-to-stop-yelling-at-your-kids/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c10">← 이전 편 #10 · 온화하게 대하면서도 아이의 중심을 잡아 줄 수 있을까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c12">다음 편 #12 · 아이의 불안, 아이만이 아니라 부모와 함께 살펴도 될까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c10" class="col-view" data-col="10" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#10 · 19편 중 10번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#10</span>
+              <span class="kicker-text">아이에게 필요한 온화한 리더가 되는 법 · 원문 저자 자넷 랜스베리 (Janet Lansbury)</span>
+            </div>
+            <h2 class="col-title">온화하게 대하면서도 아이의 중심을 잡아 줄 수 있을까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-18 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#10 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>세 살 무렵 아이를 키우는 부모의 이야기를 상담실에서 자주 듣습니다. “소리를 지르고, 때리고, 사사건건 싫다고 해요. 온화하게 대하고 싶은데 어느 순간 제가 벌을 주고 있더라고요.” 그리고 꼭 덧붙입니다. “제가 너무 받아줘서 이렇게 된 걸까요?”</p>
+            <p>부모가 아이 곁에서 중심을 잡아 주는 것과 아이를 사랑으로 대하는 것은 서로 반대되는 일이 아닙니다. 오히려 아이가 가장 편안해하는 어른은, <strong>다정하지만 흔들리지 않는 어른</strong>인 경우가 많습니다.</p>
+            <h2 class="doc-h2">아이가 ‘내가 엄마를 움직여야 해’라고 느낄 때</h2>
+            <p>아이가 “엄마는 나부터 돌봐야 해”라고 말하거나, 뜻대로 되지 않으면 크게 화를 내는 모습이 보일 수 있습니다. 어른에게는 욕심처럼 보이지만, 아이 마음속에는 ‘이 집의 질서를 내가 챙겨야 한다’는 부담이 깔려 있을 때가 있습니다. 그 자리는 작은 아이가 누려야 할 자리가 아닙니다. 그 무게를 혼자 지려고 하니 더 불안해지고, 그 불안이 소리 지르기와 때리기로 흘러나옵니다.</p>
+            <p>문제는 그 순간 부모도 함께 흔들린다는 것입니다. 아이보다 목소리가 커지고, 체벌이나 타임아웃으로 분위기를 수습하려 하면 아이는 더 반항하고, 부모는 점점 자신을 실패한 어른처럼 느끼게 됩니다. 훈육의 문제가 아니라, <strong>누가 어른이고 누구에게 안전하게 기댈 수 있는지</strong>가 흐려진 것입니다.</p>
+            <h2 class="doc-h2">한계는 ‘일찍, 차분하게’ 전할 때 아이가 편안해요</h2>
+            <p>좋은 한계는 아이가 소리를 지르거나 물건을 던진 뒤가 아니라, 그전에 미리 차분히 말해 주는 것입니다. 예를 들어 둘째를 돌봐야 하는 시간이라면 이렇게 말해 볼 수 있습니다.</p>
+            <p>“엄마는 지금부터 30분 동안 아기에게 밥을 주고 재울 거야. 그동안 필요한 게 있으면 지금 챙겨 줄게.” 그리고 아이에게 두 가지 선택을 줍니다. “조용히 옆에 앉아 있기, 아니면 네 방에서 책 보며 놀기.” 만약 아이가 옆에 있겠다고 했다가 힘들어하면, “기다리기 힘든 거 알아. 하지만 엄마는 지금 아기가 필요해. 끝나면 네 시간을 꼭 가질게” 하고 차분히 반복합니다. 때리려 하면 손을 잡고 “엄마를 때리도록 내버려 둘 수는 없어. 화가 난 건 알겠어. 방에서 베개를 때리는 건 괜찮아”처럼 짧고 분명하게 멈춥니다.</p>
+            <p>한계를 세우면 아이가 울고 떼쓰는 일이 생길 수 있습니다. 그것은 한계를 잘못 세운 신호가 아니라, 아이가 받아들이기까지 시간이 필요하다는 뜻입니다. 이때 부모가 미리 정해 둔 계획을 지키고 차분하게 곁을 지키면, 아이는 “내가 막을 수 없는 일은 받아들이면 되는구나” 하고 배우게 됩니다.</p>
+            <h2 class="doc-h2">아이의 불편한 마음은 듣되, 결정은 어른이 해요</h2>
+            <p>아이가 “엄마는 나부터 돌봐야 해!”라고 말할 때, “아니야” 하고 맞서거나 조건을 협상하기보다는 짧게 인정해 주세요. “그렇게 말해 줘서 고마워. 네 마음은 알겠어. 그래도 계획은 이래.” 하고 돌아오는 것입니다. 여유가 있을 때는 “동생이 생긴 뒤로 엄마 시간을 나눠 써야 해서 서운했겠구나” 하고 그 아래의 마음을 알아주어도 좋습니다. 중요한 것은 <strong>아이의 감정은 충분히 듣되, 누구의 시간을 언제 줄지는 어른이 정한다</strong>는 점입니다. 동정이나 미안함으로 한계를 흐리면 아이는 오히려 더 불안해집니다.</p>
+            <p>가능할 때마다 “아기 기저귀 가져와 줄래?” 하고 아이에게 도움을 청해 보세요. 아이의 유능감과 참여 욕구를 채우는 일이기도 합니다. 그리고 하루 중 아이와 단둘이 보내는 시간을 정해 두고, 아이가 잘 지켜 주었을 때는 “네가 기다려 줘서 정말 고마웠어” 하고 분명히 말해 주세요.</p>
+            <hr />
+            <p>우리 집에서 아이와 힘겨루기가 가장 자주 생기는 순간은 언제인가요? 그 순간을 아이가 받아들이기 쉽도록, 미리 차분히 말해 둘 수 있는 한계는 무엇일까요?</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Janet Lansbury의 〈How To Be The Gentle Leader Your Child Needs〉(자료 기준일 2026-12-18)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.janetlansbury.com/2011/06/how-to-be-the-gentle-leader-your-child-needs/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#10 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>아이에게 필요한 온화한 리더가 되는 법</dd></div>
+                <div><dt>원문 저자</dt><dd>자넷 랜스베리 (Janet Lansbury)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-18</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.janetlansbury.com/2011/06/how-to-be-the-gentle-leader-your-child-needs/" target="_blank" rel="noopener">https://www.janetlansbury.com/2011/06/how-to-be-the-gentle-leader-your-child-needs/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c09">← 이전 편 #09 · 아이가 울 때, 얼른 달래 주는 것만이 답일까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c11">다음 편 #11 · 아이에게 소리를 지르고 나서 마음이 무거울 때, 어떻게 해야 할까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c09" class="col-view" data-col="09" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#09 · 19편 중 11번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#09</span>
+              <span class="kicker-text">충분히 우는 것이 어떻게 안정 애착을 키우는가 · 원문 저자 패티 위플러 (Hand in Hand Parenting)</span>
+            </div>
+            <h2 class="col-title">아이가 울 때, 얼른 달래 주는 것만이 답일까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-17 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#09 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>아이가 아끼던 인형이 망가졌거나 좋아하는 장난감을 잃어버려 울기 시작하면 부모는 대개 그 자리로 달려갑니다. 안아 주고, 괜찮다고 말해 주고, “이거 다시 해 줄게” 하고 얼른 다른 것으로 주의를 돌립니다. 아이를 울음에서 빨리 꺼내 주고 싶은 그 마음은 사랑입니다.</p>
+            <p>그런데 안아서 울음을 그치게 했는데도 아이가 한참 멍하니 있거나, 이내 사소한 일에 또 엉엉 울 때가 있습니다. 상담실에서도 부모님들은 아이가 울음을 멈추지 않을 때 가장 막막해하십니다. 그럴 때는 한 번쯤 이렇게 물어볼 수 있습니다. <strong>아이는 정말 다 울어 냈을까요?</strong></p>
+            <h2 class="doc-h2">빨리 달래는 만큼 마음에는 남는 것이 있어요</h2>
+            <p>아이는 속상해지면 ‘지금 엄마 아빠와 연결이 끊긴 것 같다’는 느낌이 들기 쉽습니다. 어른이 안아 주고 주의를 돌려 울음을 멈추게 해도, 아이 마음속에는 망가진 인형이나 사라진 장난감이 계속 남아 있습니다. 게다가 작은 일 하나가 예전에 쌓여 있던 서운함을 건드리기도 합니다. 동생이 태어난 뒤로 참아 왔던 마음이 동생이 그림을 찢었을 때 한꺼번에 올라오는 식입니다.</p>
+            <p>그래서 달래 준 뒤에도 놀이에 잘 들어가지 못하고, 유난히 까다로워지거나 부쩍 안아 달라고 하는 아이가 있습니다. 겉으로는 조용해졌지만, 마음속 감정은 아직 다 빠져나가지 못한 것입니다.</p>
+            <h2 class="doc-h2">울고, 떼쓰고, 몸을 움직이는 것은 마음을 비우는 과정이에요</h2>
+            <p>아이에게는 감정을 밖으로 내보내는 자연스러운 통로가 있습니다. 우는 것, 떼쓰는 것, 몸을 뒤척이며 땀을 흘리는 것, 그리고 배를 잡고 웃는 것입니다. 이 흐름을 중간에 멈춰 버리면 감정은 사라지지 않고 아이 안에 가라앉아 있다가, 이따금 짜증이나 두려움, 까다로움으로 고개를 듭니다.</p>
+            <p>그렇다고 늘 울게 두어야 한다는 뜻은 아닙니다. 안아 달라고 하면 충분히 안아 주어도 됩니다. 다만 아이가 원하지 않는 포옹으로 울음을 막기보다는, 아이의 속도를 기다려 주는 것이 중요합니다.</p>
+            <h2 class="doc-h2">상황을 고쳐 주기보다, 곁을 지켜 주세요</h2>
+            <p>아이가 속상해할 때 부모가 가장 해 주고 싶은 일은 문제를 해결하는 것입니다. 인형을 새로 사 주거나 다른 간식을 내미는 것이지요. 하지만 지금 아이에게 필요한 것은 눈앞의 문제를 해결하는 것보다, <strong>그 속상함을 곁에서 함께 견뎌 주는 경험</strong>입니다.</p>
+            <ul><li>다정한 눈빛과 차분한 목소리로 곁에 있어 주세요. 아이가 몸을 자유롭게 움직이길 원하면 조금 거리를 두어도 괜찮습니다.</li><li>이따금 짧게 “엄마는 여기 있어”, “많이 속상했겠다” 하고 곁을 알려 주세요. 말이 잦으면 감정을 풀어내는 흐름을 방해할 수 있습니다.</li><li>“동생이 그림을 찢었구나”, “인형이 망가져서 속상하겠다”처럼 무슨 일이 있었는지 차분히 짚어 주세요. “내가 미리 막았어야 했는데” 하는 부모의 속상함까지 얹지 않도록 조심합니다.</li></ul>
+            <p>울음을 충분히 지나고 나면 아이는 한결 가벼워져 다시 놀이로 돌아갑니다. 큰 상처일수록 이런 울음이 여러 번 필요할 수 있고, 한 번의 울음을 지날 때마다 아이는 “힘든 마음도 지나갈 수 있다”는 것을 조금씩 배웁니다.</p>
+            <h2 class="doc-h2">부모의 마음도 누군가 들어 주어야 해요</h2>
+            <p>아이가 우는 모습을 보며 부모 역시 가슴이 먹먹해지고, 어린 시절의 기억이 올라오기도 합니다. 그 마음을 아이 앞에 그대로 얹지 않으려면 다른 어른에게 이야기하고 정리하는 시간이 꼭 필요합니다. 믿을 만한 사람이나 부모 모임에서 내 이야기를 들어 주는 시간을 가져 보세요. 부모의 마음이 먼저 편안해질 때, 아이의 울음도 조금 더 너그럽게 바라볼 수 있습니다.</p>
+            <hr />
+            <p>우리 아이가 최근에 유독 오래 울었던 순간은 언제였나요? 그때 아이는 무엇을 털어내고 있었을지, 그리고 나는 어떤 마음으로 곁에 있었는지 한 번 돌아보시면 어떨까요?</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Patty Wipfler(Hand in Hand Parenting)의 〈A Good Cry Can Promote Secure Attachment〉(자료 기준일 2026-12-17)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.handinhandparenting.org/2014/06/good-cry-can-promote-secure-attachment/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#09 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>충분히 우는 것이 어떻게 안정 애착을 키우는가</dd></div>
+                <div><dt>원문 저자</dt><dd>패티 위플러 (Hand in Hand Parenting)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-17</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.handinhandparenting.org/2014/06/good-cry-can-promote-secure-attachment/" target="_blank" rel="noopener">https://www.handinhandparenting.org/2014/06/good-cry-can-promote-secure-attachment/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c08">← 이전 편 #08 · 아이의 감정 조절, 어떻게 가르쳐 줄 수 있을까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c10">다음 편 #10 · 온화하게 대하면서도 아이의 중심을 잡아 줄 수 있을까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c08" class="col-view" data-col="08" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#08 · 19편 중 12번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#08</span>
+              <span class="kicker-text">아이의 자기조절을 돕는 방법 · 원문 저자 매튜 라우즈 박사 외 (Child Mind Institute)</span>
+            </div>
+            <h2 class="col-title">아이의 감정 조절, 어떻게 가르쳐 줄 수 있을까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-16 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#08 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>“우리 아이만 유독 화를 많이 터뜨리는 걸까요?” 두 돌 무렵의 떼쓰기는 지나가는 시기로 보아도 괜찮습니다. 하지만 그 시기를 지나고도 감정 폭발이 잦다면, 한 번쯤 그 의미를 살펴보게 됩니다.</p>
+            <p>자기조절은 타고나는 힘이 아니라 성장하면서 배워 가는 힘입니다. 좌절을 견디고, 기대대로 되지 않을 때 마음을 추슬러 행동을 고를 수 있게 되는 일—그것이 자기조절이고, 이 힘은 기질 위에 <strong>어른과의 연습</strong>이 쌓이며 자랍니다.</p>
+            <h2 class="doc-h2">먼저, 아이가 평소 어떻게 ‘터지는지’ 지켜보세요</h2>
+            <p>자기조절이 어려운 모습은 아이마다 다르게 나타납니다. 어떤 아이는 조금만 불편해도 순간적으로 크게 반응합니다. 브레이크가 걸리기 전에 몸이 먼저 움직이는 경우입니다. 또 어떤 아이는 속상함을 한참 눌러 두다가 한계에 부딪히면 갑자기 폭발합니다.</p>
+            <p>기질도 영향을 줍니다. 옷 입기나 목욕처럼 불편한 자극을 유난히 힘들어했던 아이는 감정 조절에 더 많은 시간과 도움이 필요할 수 있습니다. ADHD나 불안을 겪는 아이들은 더 세심한 지원이 필요할 때가 많고요. 만 5세가 지나도 감정 폭발이 아주 잦다면, ‘버릇’으로만 보기보다 아이가 어떤 도움을 필요로 하는지 살펴보는 것이 좋습니다.</p>
+            <h2 class="doc-h2">부모가 매번 달래 주면 아이가 연습할 기회를 놓쳐요</h2>
+            <p>아이의 속상함을 그때그때 가라앉혀 주는 것은 사랑입니다. 그런데 힘들 때마다 어른이 먼저 나서서 해결해 주면, 아이는 “엄마 아빠가 내 감정을 대신 조절해 주는구나” 하고 배웁니다. 어른이 사실상 아이의 <strong>바깥 조절 장치</strong>가 되어 버리는 것이지요.</p>
+            <p>부모님을 탓할 일은 아닙니다. 아이가 무너질 때 그냥 두고 보기 어려운 마음은 당연하니까요. 놀이치료실에서도 아이가 스스로를 가라앉힐 힘을 기를 때까지는 어른의 곁이 잠시 빌려주는 발판이 되어 줍니다. 다만 아이가 스스로 해 볼 수 있는 만큼은 남겨 두세요. 아이의 기질과 지금의 힘을 살펴보면 어디까지 기다려 줄 수 있을지 조금씩 감이 옵니다.</p>
+            <h2 class="doc-h2">작게 쪼개고, 해낼 수 있는 것부터 연습해요</h2>
+            <p>자기조절은 학업이나 사회성 기술처럼 <strong>떼어 내어 연습할 수 있는 기술</strong>입니다. 임상에서는 ‘비계 세우기’라고 부르기도 합니다. 아이가 오를 수 있는 곳에는 발판을 조금만 놓아 주고, 해 낸 뒤에는 하나씩 거두는 방식입니다.</p>
+            <ul><li><strong>게임 그만두기</strong>: 가장 좋아하는 게임보다 2~3분만 해 보고 어른에게 건네는 연습부터 합니다. 해낼 때마다 좋아하는 점수나 칭찬으로 이어지게 해 보세요.</li><li><strong>장보기</strong>: 꼭 살 게 없는 날 짧게 가게에 들러 “오늘은 한 가지만 고르기” 같은 작은 규칙을 정해 연습합니다.</li><li><strong>양치질·아침 준비</strong>: “오늘은 치약 짜기까지”, “오늘은 7시 15분까지 옷 입기까지”처럼 한 단계씩 목표로 삼습니다.</li></ul>
+            <p>잘 안 된다고 낙담하지 않으셔도 됩니다. 단계를 더 작게 나누고, 해낸 노력에는 분명히 반응해 주세요.</p>
+            <h2 class="doc-h2">가라앉은 뒤에는 판단 없이 함께 돌아봐요</h2>
+            <p>폭발한 뒤에는 길게 설교하기보다, 마음이 가라앉은 다음 차분히 이야기해 보세요. “아까 뭐가 그렇게 속상했을까?”, “다음에는 어떻게 해 볼까?” 하고 묻는 것입니다. 차분한 환경에서 “무슨 일이 있었고, 왜 그랬고, 다음엔 어떻게 할지”를 이야기할 때 아이는 스스로를 돌아보는 힘을 키웁니다. 어른이 먼저 속도를 늦추는 것이 가장 좋은 본보기입니다.</p>
+            <hr />
+            <p>우리 아이는 어떤 상황에서 감정이 크게 올라오나요? 그 순간을 한 단계씩 나누어 본다면, 가장 먼저 연습해 볼 수 있는 작은 단계는 무엇일까요?</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Child Mind Institute(임상 자문: Matthew H. Rouse, PhD · Alnardo Martinez, LMHC, 2026-12-04 검토·업데이트)의 〈How Can We Help Kids With Self-Regulation?〉(자료 기준일 2026-12-16)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://childmind.org/article/can-help-kids-self-regulation/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#08 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>아이의 자기조절을 돕는 방법</dd></div>
+                <div><dt>원문 저자</dt><dd>매튜 라우즈 박사 외 (Child Mind Institute)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-16</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://childmind.org/article/can-help-kids-self-regulation/" target="_blank" rel="noopener">https://childmind.org/article/can-help-kids-self-regulation/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c07">← 이전 편 #07 · 아이가 칭얼거릴 때, 그 소리 속에 무엇이 들어 있을까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c09">다음 편 #09 · 아이가 울 때, 얼른 달래 주는 것만이 답일까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c07" class="col-view" data-col="07" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#07 · 19편 중 13번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#07</span>
+              <span class="kicker-text">아이의 칭얼거림, 어떻게 다룰까? · 원문 저자 베키 케네디 박사 (Good Inside)</span>
+            </div>
+            <h2 class="col-title">아이가 칭얼거릴 때, 그 소리 속에 무엇이 들어 있을까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-15 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#07 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>아이의 칭얼거림은 유독 힘을 빼는 소리입니다. “왜 그렇게 말해요?” 하고 몇 번은 참아도, 결국 “제대로 말해!” 하고 목소리가 올라가고 맙니다. 그리고 그런 날은 아이보다 내 마음이 먼저 지쳐 있다는 것을 알게 됩니다.</p>
+            <p>하지만 칭얼거림은 아이가 어른을 괴롭히려는 수단이 아니라, <strong>바라는 마음과 어쩌지 못하는 마음이 뒤섞여 나오는 신호</strong>일 때가 많습니다. 상담실에서도 아이의 칭얼거림 자체보다, 그 아래 깔린 무력감을 함께 들여다보고 나면 부모님의 표정이 한결 편해지곤 합니다.</p>
+            <h2 class="doc-h2">칭얼거림 아래에는 ‘바람’과 ‘막막함’이 함께 있어요</h2>
+            <p>어린 아이는 겪는 일을 말로 풀어내는 힘도, 좌절을 견디는 힘도 아직 자라는 중입니다. ‘갖고 싶다’는 마음과 ‘내가 어떻게 할 수 없다’는 느낌이 한꺼번에 밀려오면, 그 복잡한 마음이 꼬인 목소리로 나옵니다. 하루가 유난히 길고 힘들었을 때 가장 안전한 어른 곁에서 감정을 풀어내는 아이도 많습니다. 피곤한 저녁, 배고픈 시간, 낯선 곳에 온 직후처럼 아이의 여력이 모자란 순간에 유독 심해지기도 합니다. 그러니 그 소리는 ‘아이가 나를 힘들게 한다’기보다 ‘아이가 지금 버겁다’에 가깝습니다. 물론 어른도 배고프고 피곤할 때는 말투가 달라지지요. 칭얼거림은 버릇없음이라기보다, 아이가 지금 ‘나 좀 힘들어요’를 자기 나름대로 전하는 방식일 수 있습니다.</p>
+            <h2 class="doc-h2">말투 너머의 바람을 먼저 들어 주세요</h2>
+            <p>칭얼거리는 말에 바로 반응하기보다, 아이가 정말 원하는 것이 무엇인지 한 번 말로 꺼내 주세요.</p>
+            <ul><li>“이거 더 달아아!” → “더 갖고 싶은 마음이 컸구나.”</li><li>“친구는 매일 게임하게 해 주는데에!” → “너도 매일 게임을 하면 좋겠다는 뜻이겠다.”</li></ul>
+            <p>이렇게 바람을 말로 되돌려 주면 아이는 ‘내 마음을 들었구나’ 하고 느낍니다. 그다음에 “오늘은 여기까지야” 하고 어른의 경계도 그대로 전할 수 있습니다.</p>
+            <h2 class="doc-h2">흔들리지 않되, 아이 편에 서 주세요</h2>
+            <p>아이가 칭얼댈 때 양보하지 않는 것은 이겨야 하는 싸움이 아니라, 아이가 기댈 수 있는 어른으로 서는 일입니다. 규칙을 정하는 것과 아이의 속상함을 알아주는 것은 동시에 할 수 있습니다. “영상은 한 편까지야. 더 보고 싶어서 속상한 거 알아.” 같은 문장이면 충분합니다. 미리 써 볼 말을 준비해 두면 흔들릴 때 큰 힘이 됩니다. 또 아이의 칭얼거림을 줄이는 데 가장 큰 힘이 되는 것은 다름 아닌 <strong>관계</strong>입니다. “엄마 여기 있어”, “네가 중요한 이야기가 있다는 거 알아” 하고 곁에 있어 주는 것만으로도 아이는 조금 진정됩니다. 어른이 아이의 적이 아니라 같은 편이라는 느낌을 줄 때, 아이는 굳이 칭얼대지 않아도 된다는 것을 조금씩 배웁니다. 어른이 힘들 때 목소리를 가다듬고 다시 말을 꺼내는 모습을 보여 주는 것도 좋습니다. “아휴, 나도 화가 났는데 숨 한 번 고르고 다시 말해 볼게.”</p>
+            <hr />
+            <p>우리 아이가 최근에 가장 많이 칭얼댔던 순간은 언제였나요? 그때 아이에게는 어떤 바람과 어떤 막막함이 함께 있었을지 한 번 떠올려 보시면 어떨까요?</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Dr. Becky Kennedy(Good Inside)의 〈How to Stop Your Child’s Whining〉(자료 기준일 2026-12-15)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.goodinside.com/blog/how-to-stop-your-childs-whining/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#07 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>아이의 칭얼거림, 어떻게 다룰까?</dd></div>
+                <div><dt>원문 저자</dt><dd>베키 케네디 박사 (Good Inside)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-15</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.goodinside.com/blog/how-to-stop-your-childs-whining/" target="_blank" rel="noopener">https://www.goodinside.com/blog/how-to-stop-your-childs-whining/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c06">← 이전 편 #06 · 아이에게 선택을 많이 줄수록 떼가 심해진다면, 어디서 멈춰야 할까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c08">다음 편 #08 · 아이의 감정 조절, 어떻게 가르쳐 줄 수 있을까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c06" class="col-view" data-col="06" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#06 · 19편 중 14번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#06</span>
+              <span class="kicker-text">유아에게 한계 설정하기: 아이가 스스로 내릴 수 없는 선택들 · 원문 저자 자넷 랜스베리 (Janet Lansbury)</span>
+            </div>
+            <h2 class="col-title">아이에게 선택을 많이 줄수록 떼가 심해진다면, 어디서 멈춰야 할까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-14 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#06 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>아이를 존중하고 싶어 “지금 갈래, 조금 있다 갈래?” “이거 입을래, 저거 입을래?” 하고 자주 물어봅니다. 그런데 고를 것이 많아질수록 아이는 더 버티고, 떼는 오히려 늘어납니다. “존중해 준 일이 잘못이었나?” 하는 의문이 들기도 합니다.</p>
+            <h2 class="doc-h2">아이는 ‘내가 끝을 정하는 사람이 아닐 때’ 마음을 놓습니다</h2>
+            <p>아이에게는 스스로 고르고 자율성을 경험할 자리가 넉넉히 필요합니다. 동시에, 이 일의 마무리를 쥔 사람이 자신이 아니라는 사실에서 오는 안정감도 필요합니다. 그래서 부모의 부드럽지만 분명한 태도가 빼놓을 수 없는 것입니다. 돌 무렵의 아이는 고집을 세우려는 것이 아니라, 안에서 큰 혼란을 겪고 있습니다. 겉보기에는 주도권을 쥐려는 것 같지만, 그 권한은 아이에게 너무 무겁고 불안한 짐이 됩니다.</p>
+            <p>아이는 ‘이렇게 많은 걸 내가 다 정해야 해?’라는 두려움을 말 대신 몸짓으로 보여 줍니다. 더 세게 떼를 쓰고, 매달리고, 거스르고, 어른이 선을 그어 줄 때까지 경계를 찔러 봅니다. 그리고 아이가 버거워하는 선택은 대개 ‘상황이 바뀌는 지점’에서 생깁니다. 하루가 다르게 자라는 유아에게는 방을 옮기거나 밖으로 나서는 것만으로도 적잖은 기운이 듭니다.</p>
+            <h2 class="doc-h2">‘두 가지 중 하나’만 건네고, 한 걸음 더 나아가기</h2>
+            <p>친구 집 파티에 간 두 살 아이가 대문 앞에서 “안 가!” 하고 멈춰 선다고 해 보겠습니다. 부모는 아이 마음을 상하게 하지 않으려고 마당을 오가며 달래지만, 시간이 지날수록 인내심이 바닥나고 짜증이 밀려옵니다. 이때는 이렇게 해 보세요. 들어갈 때가 되었음을 알리고, “바로 들어갈래, 잠깐 있다 들어갈래?” “걸어서 갈래, 안아서 갈래?”처럼 고를 거리를 두 개만 주고, 아이가 무엇을 고르든 차분히 안으로 들어갑니다. 안에 들어간 다음에는 무릎에 앉혀 마음을 가라앉히도록 곁을 지켜 주세요. 어른이 흔들리지 않을 때 아이도 서운함을 빠르게 내려놓고 새 자리에 적응합니다.</p>
+            <p>아이를 서운하게 하거나 화나게 하는 게 걱정되면 부모의 눈이 흐려집니다. 마음이 여리고 섬세한 부모일수록 아이의 감정에 깊이 잠겨 결정을 미루기 쉽습니다. 유아 전문가 막다 거버는 어른의 주저와 죄책감이 아이에게 빠르게 옮는다고 말했습니다. 어른이 흔들리는 만큼 아이는 더 오래 매달리게 됩니다.</p>
+            <h2 class="doc-h2">어른이 정해야 할 다섯 가지</h2>
+            <ul><li><strong>다치게 하는 행동</strong>: 때리거나 물면 곧바로 멈춥니다. 대신 방바닥을 구르거나 쿠션을 치는 식으로 화를 안전하게 풀 길은 열어 둡니다.</li><li><strong>장난감을 자꾸 빼앗을 때</strong>: “도와줘”라는 신호로 여기고, 곁에서 부드럽게 끼어들어 멈춥니다.</li><li><strong>카시트</strong>: 타느냐 마느냐는 아이 몫이 아닙니다. “혼자 탈래, 안겨서 탈래?” 이 둘만 고르게 합니다.</li><li><strong>계절과 자리에 맞지 않는 옷차림</strong>: 그대로 두는 것은 아이를 존중하는 게 아니라 돌보지 않는 쪽에 가깝습니다.</li><li><strong>헤어지는 순간</strong>: 아쉬운 마음은 읽어 주되, 다시 만난다는 약속을 전하고 담담하게 발길을 돌립니다. 뒤돌아서기를 미루는 시간이 길수록 아이도 더 불안해집니다.</li></ul>
+            <h2 class="doc-h2">한계는 아이를 가두는 벽이 아니라 안전지대입니다</h2>
+            <p>부모의 결정에 거스르고 속상함을 쏟아내는 것은 아이에게 자연스러운 일입니다. 그 마음을 마음껏 흘려보낼 수 있는 울타리가 있어야 비로소 아이는 자유로워집니다. 매일의 일상에서 경계가 또렷한 아이는 다른 곳에서도 덜 불안해하고, 떼를 덜 씁니다. 한계는 아이를 누르는 훈육이 아니라, 부모가 건넬 수 있는 가장 든든한 사랑의 자리입니다.</p>
+            <hr />
+            <p>우리 아이에게 최근에 고를 거리를 너무 많이 건넸던 순간은 언제였을까요? 오늘은 두 가지 중 하나만 고르게 하고, 차분하게 다음으로 넘어가 보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Janet Lansbury(자넷 랜스베리)의 〈Setting Limits With Toddlers – The Choices They Can’t Make〉(자료 기준일 2026-12-14)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.janetlansbury.com/2012/05/setting-limits-with-toddlers-the-choices-they-cant-make/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#06 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>유아에게 한계 설정하기: 아이가 스스로 내릴 수 없는 선택들</dd></div>
+                <div><dt>원문 저자</dt><dd>자넷 랜스베리 (Janet Lansbury)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-14</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.janetlansbury.com/2012/05/setting-limits-with-toddlers-the-choices-they-cant-make/" target="_blank" rel="noopener">https://www.janetlansbury.com/2012/05/setting-limits-with-toddlers-the-choices-they-cant-make/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c05">← 이전 편 #05 · 아이가 떼를 쓸 때, 터지기 전에 해 둘 수 있는 것이 있습니다</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c07">다음 편 #07 · 아이가 칭얼거릴 때, 그 소리 속에 무엇이 들어 있을까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c05" class="col-view" data-col="05" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#05 · 19편 중 15번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#05</span>
+              <span class="kicker-text">유아의 떼쓰기 다루기: 분노 발작을 가라앉히는 방법 · 원문 저자 로라 마컴 박사 (Aha! Parenting / Psychology Today)</span>
+            </div>
+            <h2 class="col-title">아이가 떼를 쓸 때, 터지기 전에 해 둘 수 있는 것이 있습니다</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-13 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#05 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>장을 보다가, 밥상 앞에서, 잠들기 전에 아이가 갑자기 드러눕거나 소리를 지르는 날이 있습니다. “왜 이렇게까지 하나” 싶어 지치고, 한편으로는 “내가 뭘 잘못한 걸까” 싶어 마음이 무거워집니다. 하지만 유아기의 떼쓰기는 흔한 발달 과정이며, 상당 부분은 <strong>미리 줄여 줄 수 있다</strong>는 이야기를 함께 나눠 보고 싶습니다.</p>
+            <h2 class="doc-h2">떼쓰기의 바닥에는 ‘무력감’이 깔려 있는 경우가 많습니다</h2>
+            <p>유아는 모든 것에 뜨겁고 강렬하게 반응하지만, 속이 끓어오를 때 스스로를 가라앉힐 힘은 아직 자라는 중입니다. 그래서 떼쓰기의 상당 부분은 “내가 여기서 아무것도 정할 수 없다”는 무력감에서 시작됩니다. 반대로 자기 삶에서 어느 정도 선택하고 있다고 느끼는 아이는 떼를 덜 씁니다. 또 배고프고 피곤한 아이는 좌절을 견딜 에너지조차 남아 있지 않습니다. 그런 날의 떼쓰기는 ‘버릇’이 아니라 ‘자원이 바닥났다’는 신호로 읽을 수 있습니다.</p>
+            <h2 class="doc-h2">터지기 전에 채워 주는 일이 예방이 됩니다</h2>
+            <ul><li><strong>먹고, 자고, 쉬게 해 주세요.</strong> 규칙적인 식사와 낮잠, 일정한 잠자리 시간, 아늑하게 기대는 시간, 자극을 조금 덜어 낸 조용한 시간이 아이의 빈 곳을 채워 줍니다.</li><li><strong>부모가 먼저 ‘오늘은 여기까지’를 말해 보세요.</strong> 오늘 꼭 안 해도 될 일 하나는 내일로 미뤄 보세요. 배고프고 지친 아이와 오래 장 보는 일은 다음으로 넘겨도 괜찮습니다. “오늘은 우유랑 빵만 사서 집에 가자.” 이 한마디가 하루를 지켜 줍니다.</li><li><strong>함께 노는 시간으로 마음의 저수지를 채워 주세요.</strong> 하루 종일 떨어져 있었다면 저녁 준비 전에, 가벼운 몸놀이나 웃음 나누기로 먼저 연결해 보세요.</li></ul>
+            <p>특히 오후 늦게, 잠이 모자란 날에는 원래 하려던 일을 하나쯤 덜어 내는 편이 낫습니다.</p>
+            <h2 class="doc-h2">터졌을 때, 그리고 가라앉은 뒤에는</h2>
+            <p>무엇보다 먼저 부모가 차분해지고, 아이와 다시 연결을 시도합니다. 아이가 스스로를 진정시키려면, 옆에 차분한 어른이 있어야 하기 때문입니다. 한계를 말하기 전에 아이가 바라는 마음을 먼저 알아봐 주세요. “주스 더 마시고 싶구나, 정말 좋아하지.” 그다음에 짧게 선을 긋습니다. “주스는 이따가 더 줄게. 대신 달걀도 한입 먹자.” 화를 내면 “주스를 더 못 마셔서 정말 서운하겠다.”처럼 두세 마디면 충분합니다.</p>
+            <p>온몸으로 화를 쏟아내는 동안에는 논리로 설득하려 하지 말고, 안전한 자리를 지키며 곁에 머물러 주세요. 힘겨루기를 피하고, 안전이 걸린 일이 아니라면 아이가 “싫어”라고 말할 여지도 남겨 주세요. 화가 난 뒤에 숨은 서운함이나 슬픔, 두려움을 함께 알아봐 줄 때 화는 조금씩 풀립니다. 그리고 떼가 가라앉은 뒤에는 아늑한 시간으로 다시 연결해 주세요. 방금 일어난 일을 “놀이터에 더 있고 싶었구나. 갈 시간이 돼서 아쉽고 슬펐지.”처럼 짧은 이야기로 들려주면, 아이는 그 장면을 돌아볼 힘을 얻습니다. 아이가 서툰 말로 “화나!”라고 표현해 줄 때는 그 한마디를 반갑게 받아 주세요. 말로 풀어내는 연습이 쌓일수록 몸으로 터지는 일이 줄어듭니다.</p>
+            <p>미리 채워 두는 작은 준비 한 가지가, 터진 뒤에 달래느라 지치는 시간보다 훨씬 수월합니다. 오늘 저녁 아이의 컨디션을 살펴보고, 내일 일정은 조금 가볍게 잡아 보시면 어떨까요.</p>
+            <hr />
+            <p>우리 아이가 가장 자주 떼를 쓰는 시간대는 언제인가요? 그 전에 아이에게 어떤 것이 부족했을지, 한 번 살펴보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Laura Markham(로라 마컴) 박사의 〈Managing Your Toddler’s Tantrums〉(자료 기준일 2026-12-13)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.psychologytoday.com/us/blog/peaceful-parents-happy-kids/202110/managing-your-toddlers-tantrums</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#05 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>유아의 떼쓰기 다루기: 분노 발작을 가라앉히는 방법</dd></div>
+                <div><dt>원문 저자</dt><dd>로라 마컴 박사 (Aha! Parenting / Psychology Today)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-13</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.psychologytoday.com/us/blog/peaceful-parents-happy-kids/202110/managing-your-toddlers-tantrums" target="_blank" rel="noopener">https://www.psychologytoday.com/us/blog/peaceful-parents-happy-kids/202110/managing-your-toddlers-tantrums</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c04">← 이전 편 #04 · 아이가 인형을 아기처럼 돌볼 때, 그 놀이 속에서 무엇이 자랄까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c06">다음 편 #06 · 아이에게 선택을 많이 줄수록 떼가 심해진다면, 어디서 멈춰야 할까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c04" class="col-view" data-col="04" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#04 · 19편 중 16번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#04</span>
+              <span class="kicker-text">아이에게 가상놀이가 가진 힘 · 원문 저자 캐스린 L. 키오 박사 (Child Mind Institute)</span>
+            </div>
+            <h2 class="col-title">아이가 인형을 아기처럼 돌볼 때, 그 놀이 속에서 무엇이 자랄까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-12 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#04 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>두 돌 무렵부터 아이는 인형이나 동물 친구에게 물을 먹이고 재워 주며, 어른이 하던 일을 흉내 내기 시작합니다. 상자를 침대라고 우기며 인형을 눕히고, 블록으로 만든 고양이가 “야옹” 하고 울게 합니다. “이런 놀이, 그냥 귀엽게 넘어가도 되는 걸까요?” “함께해 줘야 한다면 어떻게 해야 할까요?”</p>
+            <h2 class="doc-h2">놀이는 나이에 따라 조금씩 모습을 바꾸며 자랍니다</h2>
+            <p>두 살 무렵에는 사실적인 인형과 소품을 써서 익숙한 일상을 연출합니다. 강아지 인형이 걸어가 물을 마시는 식입니다. 세 살 무렵에는 한 사물을 다른 것으로 대신 삼는 상징놀이가 나타납니다. 상자가 인형의 침대가 되고, 빈 그릇이 가득 찼다고 상상하는 놀이입니다. 그 뒤로는 눈에 보이지 않는 물건까지 이야기에 끌어들이고, 또래와 역할을 나누며 긴 이야기를 만들어 갑니다. 세 살에서 다섯 살은 상상놀이가 가장 무성해지는 시기이고, 그 힘은 학령기까지 이어집니다.</p>
+            <h2 class="doc-h2">그 놀이 속에서 함께 자라는 것들</h2>
+            <p>연구에 따르면, 가상놀이를 즐기는 아이는 여러 영역에서 더 단단한 힘을 보입니다.</p>
+            <ul><li><strong>창의성</strong>: 결말이 정해져 있지 않으니, 아이가 만들 수 있는 이야기에는 끝이 없습니다. 물건을 새로운 용도로 써 보는 경험이 문제를 푸는 힘으로 이어집니다.</li><li><strong>감정 다루기</strong>: 우는 인형을 달래 보거나, 화난 괴물 역할을 해 보며 아이는 감정을 안전하게 탐색합니다. 자기 감정과 다른 감정을 연기해 보는 것도 이 시기의 몫입니다.</li><li><strong>관계 맺기</strong>: 역할을 나누고, 같은 이야기를 함께 만들고, 부딪히면 풀어 가는 사이에서 사회성과 ‘다른 사람은 나와 다른 마음을 가질 수 있다’는 이해가 자랍니다.</li><li><strong>생각을 이끄는 힘</strong>: 가상과 현실을 구분하며 놀이를 유지하는 동안 기억력과 유연한 사고, 목표를 이어 가는 힘이 함께 쓰입니다.</li><li><strong>말과 이야기</strong>: 정교한 상상 세계를 놀이로 풀어 내는 아이는 어휘와 이야기 꾸리기에서도 앞서갑니다.</li></ul>
+            <h2 class="doc-h2">오늘 아이의 놀이에 5분만 들어가 보세요</h2>
+            <p>두 살 무렵에는 인형, 소꿉, 놀이 세트처럼 모습이 또렷한 장난감이 놀이에 빠져드는 데 도움이 됩니다. 세 살이 지나면 다양한 옷과 꾸미개, 커다란 소품을 곁들여 주면 역할놀이가 더 풍성해집니다. 천 조각이나 빈 상자, 주방 도구처럼 모양이 정해지지 않은 재료도 아이의 상상을 한껏 키워 줍니다. 그리고 가장 중요한 것은 함께 놀아 주는 일입니다. 다만 어른이 늘 붙어 앉아 있어야 하는 것은 아닙니다. 혼자 몰두하는 시간과 또래와 부대끼는 시간도 아이에게 똑같이 소중합니다. 하루 5분만이라도 아이가 펼쳐 놓은 이야기 속으로 어른이 한 발짝 들어가 보세요. 아이가 시키는 배역을 맡거나 물건을 엉뚱하게 써 보이는 것만으로도 놀이는 한층 넓어집니다. “아이고, 아기가 울고 있네. 어떻게 해 줄까?”처럼 장면에 말을 붙여 주면 아이의 이야기가 더 길게 이어집니다. 어른이 판을 새로 짜거나 “이게 뭐야?” 하고 몰아가듯 묻기보다는, 아이가 만들어 둔 흐름을 따라가며 곁을 채워 주는 편이 좋습니다. 아이가 역할을 바꾸자고 하면 기꺼이 바꿔 주세요. 그 작은 순응이 아이의 상상력을 더 멀리 데려갑니다.</p>
+            <hr />
+            <p>우리 아이가 요즘 가장 즐겨 하는 상상놀이는 무엇인가요? 오늘 그 놀이에 한 번, 아이가 시키는 역할로 들어가 보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Child Mind Institute의 Kathryn L. Keough(캐스린 L. 키오) 박사가 쓰고 임상 감수를 맡은 〈The Power of Pretend Play for Children〉(자료 기준일 2026-12-12)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://childmind.org/article/the-power-of-pretend-play-for-children/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#04 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>아이에게 가상놀이가 가진 힘</dd></div>
+                <div><dt>원문 저자</dt><dd>캐스린 L. 키오 박사 (Child Mind Institute)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-12</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://childmind.org/article/the-power-of-pretend-play-for-children/" target="_blank" rel="noopener">https://childmind.org/article/the-power-of-pretend-play-for-children/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c03">← 이전 편 #03 · 아침마다 토스트 모양으로 실랑이한다면, 빵 문제가 아닐 수 있어요</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c05">다음 편 #05 · 아이가 떼를 쓸 때, 터지기 전에 해 둘 수 있는 것이 있습니다 →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c03" class="col-view" data-col="03" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#03 · 19편 중 17번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#03</span>
+              <span class="kicker-text">&quot;힘든 시간을 보내고 있구나&quot;: 왜 연결(Connection)은 &#x27;나쁜 행동&#x27;에 보상을 주는 것이 아닌가 · 원문 저자 캐시 고든 (Hand in Hand Parenting)</span>
+            </div>
+            <h2 class="col-title">아침마다 토스트 모양으로 실랑이한다면, 빵 문제가 아닐 수 있어요</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-11 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#03 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>무엇 하나 제자리를 찾지 못하는 아침이 있습니다. “어제랑 다른 걸로!” “토스트 가장자리를 잘라 달라니까요.” “양치질 안 해요.” 출근 준비로 바빠지고 나면, 보상을 걸어 보거나 혼을 내 보거나 소리를 지르게 됩니다. “이렇게 사소한 걸로 왜 이렇게 버틸까, 내가 애를 잘못 키우고 있나” 싶어 지치기도 합니다.</p>
+            <h2 class="doc-h2">협조하지 않는 아이는 ‘연결이 끊긴’ 신호를 보냅니다</h2>
+            <p>아이가 협조하지 않을 때, 그 안에는 연결감을 가로막는 무언가가 있습니다. 사람은 마음이 편안하고 곁이 이어져 있다고 느낄 때 비로소 기꺼이 손을 보탭니다. 하루 동안 쌓인 작은 상처, 실망, 끊어진 느낌이 아이의 생각을 막고, 부탁을 받아들일 여유를 빼앗아 갑니다. 어른도 마음이 불안하고 곁이 끊겼다고 느끼는 날에는 부탁받은 일이 손에 잘 잡히지 않습니다. 아이의 그런 날을 조금 더 너그럽게 읽어 주는 셈입니다.</p>
+            <p>그래서 칭얼거림이나 “그게 아니야”식의 불평, 형제를 놀리기, 간단한 부탁도 거부하기, 때리고 차고 무는 행동은 모두 궤도에서 벗어났다는 신호일 수 있습니다. 토스트 모양을 두고 투정하는 아이는 빵이 꼭 그 모양이어야 해서가 아니라, “지금 나 좀 끊겨 있어, 도움이 필요해”라고 보내는 작은 신호일 수 있습니다.</p>
+            <h2 class="doc-h2">‘나쁜 행동’에 상을 주는 것이 아니라, 두려움을 내보내게 하는 것입니다</h2>
+            <p>이럴 때 다가가 공감하고 놀아 주는 것을 ‘나쁜 행동에 보상을 주는 것’으로 걱정하는 부모가 많습니다. 하지만 이 시선에서는 그 행동을 나쁜 행동이라기보다, 아이 속에 뭉쳐 있어 터져 나오는 작은 두려움으로 봅니다. 한계를 정하는 일은 이 접근에서도 꼭 필요합니다. 다만 그 뒤에 따라오는 울음과 떼는 막을 것이 아니라, 갇혀 있던 감정이 밖으로 나오는 자연스러운 과정으로 봅니다.</p>
+            <p>울음을 당장 그치게 하려 달래거나 다른 데로 주의를 돌리기보다, 곁에서 기다려 주세요. 충분히 울고 난 아이는 숨을 크게 들이마시고, 다정하고 협조적이던 본래의 모습으로 돌아오는 경우가 많습니다.</p>
+            <h2 class="doc-h2">오늘부터 해 볼 수 있는 세 가지</h2>
+            <ol><li><strong>불평을 ‘도와 달라는 말’로 읽어 봅니다.</strong><span class="li-cont">“또 저래” 하기 전에 “지금 무언가 버거운 게 있구나” 하고 한 번만 바꿔 생각해 보세요.</span></li><li><strong>웃음으로 긴장을 풀어 줍니다.</strong><span class="li-cont">양치질을 거부할 때 칫솔이 말을 거는 척하거나, 도와준다며 엉뚱한 귀를 닦으려 해 보세요. 아이가 웃으면 힘겨루기가 풀리고 연결이 다시 시작됩니다. 때리려고 달려들 때도 손을 부드럽게 잡아 멈추고 “우리 집에 배고픈 작은 사자가 왔나?” 하고 놀이를 곁들이면, 아이는 웃으며 긴장을 풀어 냅니다.</span></li><li><strong>짧고 다정하게 한계를 말하고, 곁에 머뭅니다.</strong><span class="li-cont">“새 토스트는 안 만들어 줄게. 속상하겠다.” 짧고 다정한 두 문장이면 충분합니다. 설명을 길게 붙이지 않아도, 아이가 울음을 쏟아내는 동안 조용히 곁에 있어 주는 것으로 충분합니다.</span></li></ol>
+            <p>흐름은 늘 비슷합니다. <strong>신호를 알아차리고, 다가가고, 한계를 세우고, 감정을 들어 주는 것.</strong> 그 폭풍 너머에서, 아이는 다시 다정하고 협조적인 모습으로 돌아옵니다.</p>
+            <hr />
+            <p>이번 주 우리 아이가 가장 자주 투정을 부렸던 순간은 언제였나요? 그때 아이가 정말 건네려던 말은 무엇이었을지, 한 번 짚어 보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Hand in Hand Parenting의 Kathy Gordon(캐시 고든)이 〈힘든 시간을 보내고 있구나: 왜 연결은 ‘나쁜 행동’에 보상을 주는 것이 아닌가〉(자료 기준일 2026-12-11)에서 나눈 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.handinhandparenting.org/2017/08/connection-parenting-doesnt-reward-bad-behavior/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#03 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>&quot;힘든 시간을 보내고 있구나&quot;: 왜 연결(Connection)은 &#x27;나쁜 행동&#x27;에 보상을 주는 것이 아닌가</dd></div>
+                <div><dt>원문 저자</dt><dd>캐시 고든 (Hand in Hand Parenting)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-11</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.handinhandparenting.org/2017/08/connection-parenting-doesnt-reward-bad-behavior/" target="_blank" rel="noopener">https://www.handinhandparenting.org/2017/08/connection-parenting-doesnt-reward-bad-behavior/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c02">← 이전 편 #02 · 아이가 감정을 주체하지 못할 때, 무엇부터 도와줘야 할까요?</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c04">다음 편 #04 · 아이가 인형을 아기처럼 돌볼 때, 그 놀이 속에서 무엇이 자랄까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c02" class="col-view" data-col="02" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#02 · 19편 중 18번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#02</span>
+              <span class="kicker-text">아이가 감정을 조절하도록 돕는 방법 · 원문 저자 베키 케네디 박사 (Good Inside)</span>
+            </div>
+            <h2 class="col-title">아이가 감정을 주체하지 못할 때, 무엇부터 도와줘야 할까요?</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-10 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#02 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>아이가 화가 나면 때리고, 던지고, 소리를 지릅니다. 그때마다 “때리면 안 돼!”라고 말해 보지만, 다음에도 비슷한 장면이 반복됩니다. “제 말이 왜 전달되지 않을까요?” “아이 기질이 원래 센 걸까요?” 하고 자책하거나 걱정하게 됩니다.</p>
+            <p>그럴 때 살펴볼 것은 행동 자체보다 그 아래에 있는 감정입니다. 어린아이는 몸으로 감당하기에 너무 큰 감정을 자주 만나고, 그 감정은 결국 행동으로 터져 나옵니다.</p>
+            <h2 class="doc-h2">행동은 표면이고, 그 아래에 감정이 있습니다</h2>
+            <p>아이는 속이나 상황을 다잡을 수 없다고 느끼면, 겉잡을 수 없는 행동으로 흘러갑니다. 그래서 “때리지 마”라는 말이 잘 먹히지 않는 것입니다. 큰 감정을 다루는 힘을 ‘정서 조절’이라고 합니다. 한 가지 희망적인 것은, 이 힘이 정해진 시기에 저절로 생기는 게 아니라 <strong>양육자에게 위로받고 함께 가라앉는 경험</strong>을 통해 자란다는 점입니다. 아이는 어른이 자기 옆에서 차분해지는 것을 보며, 어느 날 스스로를 달래는 법을 배우게 됩니다.</p>
+            <h2 class="doc-h2">감정이 올라올 때, 함께 해 볼 세 가지</h2>
+            <ol><li><strong>부모의 몸부터 차분하게 만듭니다.</strong><span class="li-cont">아이의 감정 폭풍 앞에서 흔들리지 않는 어른의 태도가 가장 큰 양육 도구입니다. 화가 올라오면 잠시 멈추고 숨을 고르며 “지금이 힘든 건 내가 부족해서가 아니라, 이 장면 자체가 어려운 거야” 하고 마음에 말을 걸어 보세요. 목소리를 높였다면 그 뒤에 다시 곁으로 다가가면 됩니다. 아이에게 필요한 건 한 번도 실수하지 않는 어른이 아니라, 어긋난 뒤에 돌아오는 어른입니다.</span></li><li><strong>감정에 이름을 붙여 줍니다.</strong><span class="li-cont">고치려 하거나 조언하기보다, 아이가 무엇을 느끼는지 짧게 짚어 주세요. “퍼즐이 안 맞아서 정말 답답했구나.” “울어도 괜찮아. 내가 옆에 있을게.” 이름이 붙으면 아이는 그 큰 감각과 관계를 맺기 시작하고, 조금씩 반응하기 전에 멈춰 볼 수 있게 됩니다.</span></li><li><strong>떼쓰기를 막기보다, 안전을 지켜 주세요.</strong><span class="li-cont">떼쓰기는 아이가 “내가 원하는 게 있어, 지금 많이 답답해!”를 온몸으로 보여 주는 건강한 발달의 신호이기도 합니다. 부모는 “나는 안전해, 비상사태가 아니야”라고 스스로를 진정시키고, 위험한 행동에는 분명하게 선을 그어 주면 됩니다. “그 신발을 꼭 신고 싶었지. 그래도 물건을 던지는 건 멈춰야 해.” 감정은 받아 주고, 행동의 경계는 지키는 것입니다.</span></li></ol>
+            <h2 class="doc-h2">‘아이가 문제’가 아니라 ‘아직 기술이 부족한 것’입니다</h2>
+            <p>감정이 커질 때 아이와 부모는 서로 반대편에 선 것이 아니라, 같은 팀이 되어야 합니다. 필요한 것은 아이를 다그치는 일이 아니라, 함께 쓸 수 있는 작은 도구입니다.</p>
+            <ul><li><strong>마음 문장</strong>: “나는 힘든 시간을 보내는 중이야”, “어려운 일도 해낼 수 있어”처럼 큰 감정이 올 때 되뇔 짧은 말을 정해 봅니다.</li><li><strong>따뜻한 코코아 호흡</strong>: 손에 따뜻한 코코아 한 잔을 들고 있다고 상상하며, 향을 깊게 들이마시고 컵을 식히듯 천천히 내쉬어 봅니다.</li><li><strong>미리 연습해 보기</strong>: 병원에 가기 며칠 전처럼 예정된 일이 있다면, 그날의 마음을 미리 짚어 보며 준비해 두는 것도 좋습니다.</li></ul>
+            <p>아이의 감정이 커서 이야기를 거부할 때도 있습니다. 그럴 땐 “네가 느끼는 큰 감정, 내가 옆에서 같이 견뎌 줄게” 하고 짧게 전해 보세요. 짧은 손놀이로 곁을 지켜 주는 것도 도움이 됩니다.</p>
+            <hr />
+            <p>우리 아이의 감정이 가장 크게 올라왔던 순간은 언제였나요? 그때 아이 곁에 있던 어른의 표정은 어땠는지 한 번 떠올려 보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 임상심리학자 Becky Kennedy(베키 케네디)의 〈How to Help Your Child Regulate Their Emotions〉(자료 기준일 2026-12-10)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.goodinside.com/blog/how-to-help-your-child-regulate-their-emotions/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#02 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>아이가 감정을 조절하도록 돕는 방법</dd></div>
+                <div><dt>원문 저자</dt><dd>베키 케네디 박사 (Good Inside)</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-10</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.goodinside.com/blog/how-to-help-your-child-regulate-their-emotions/" target="_blank" rel="noopener">https://www.goodinside.com/blog/how-to-help-your-child-regulate-their-emotions/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev" href="#c01">← 이전 편 #01 · 아이와 놀아 줄 때, “뭘 해 줘야 하지” 막막하다면</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c03">다음 편 #03 · 아침마다 토스트 모양으로 실랑이한다면, 빵 문제가 아닐 수 있어요 →</a>
+          </nav>
+        </div>
+      </article>
+
+      <article id="c01" class="col-view" data-col="01" hidden>
+        <div class="col-inner">
+          <div class="col-top">
+            <a class="back" href="#list">← 목록으로</a>
+            <span class="pos">#01 · 19편 중 19번째</span>
+          </div>
+
+          <header class="col-head">
+            <div class="col-kicker">
+              <span class="num-chip">#01</span>
+              <span class="kicker-text">놀이가 기술을 키우고 우리를 연결한다 · 원문 저자 자넷 랜스베리 × 티나 페인 브라이슨 박사</span>
+            </div>
+            <h2 class="col-title">아이와 놀아 줄 때, “뭘 해 줘야 하지” 막막하다면</h2>
+            <p class="col-sub">이음홍보팀 재작성 초안 · 2026-12-10 · 원본 완역 웹 비공개</p>
+          </header>
+
+          <section class="pane pane-draft" aria-label="#01 이음 재작성 초안">
+            <div class="pane-head">
+              <span class="pane-tag">[다듬은 글]</span>
+              <span class="pane-note">이음홍보팀 재작성 초안 · 새로 쓴 글</span>
+            </div>
+            <div class="pane-body draft-body">
+            <p>아이 곁에 앉아 장난감을 마주하면, 오히려 어색해질 때가 있습니다. “놀이가 중요하다는 건 알겠는데, 막상 바닥에 앉으면 뭘 해 줘야 할지 모르겠어요.” “아이가 하는 대로 두자니 어색하고, 그렇다고 제가 이끌자니 놀이가 아닌 것 같고요.” 그런 마음이 드는 것은 놀이를 몰라서가 아닙니다. 놀이에는 정해진 정답이 없기 때문입니다.</p>
+            <p>아이가 자라면서 놀이는 더 정교한 언어가 됩니다. 아직 말로 다 표현하지 못하는 마음도, 놀이 안에서는 몸짓과 이야기로 풀려 나옵니다. 그래서 아이와 노는 시간은 그저 시간을 보내는 일이 아니라, 아이의 내면을 들여다보고 함께 연결되는 길이 됩니다.</p>
+            <h2 class="doc-h2">놀이의 주인을 아이에게 넘겨 주세요</h2>
+            <p>어른이 놀이에 들어갈 때 가장 흔히 빠지는 함정은, 놀이를 이끌거나 가르치려 하고 교훈을 얹으려는 마음입니다. 하지만 놀이의 힘은 짧게는 5분이라도, 바닥에서든 차 안에서든 <strong>놀이의 방향을 아이가 잡고 어른이 그 뒤를 따라가는 데</strong> 있습니다. 아이는 놀이 속에서 “내가 대장이 되어 볼까”, “명령하는 기분은 어떨까”, “조금 못된 말투도 써 볼까” 하고 안전하게 시험해 봅니다.</p>
+            <p>놀이와 위협감은 함께 머물기 어렵습니다. 아이가 즐겁게 놀고 있다는 것은 마음이 안전한 상태라는 뜻이고, 그 안에서 무섭거나 버거운 일을 작은 조각으로 나누어 소화해 갑니다. 집에 불이 났다면 쿠션으로 벽을 쌓아 결말을 바꿔 보는 식으로요. 실제 사건과는 한 걸음 떨어진 자리에서, 아이는 자기 속도의 ‘작은 용량’으로 어려운 경험을 다루는 힘을 키웁니다.</p>
+            <h2 class="doc-h2">거친 놀이가 보여도 ‘성격’으로 해석하지 않기</h2>
+            <p>아기 인형의 머리를 문틈에 끼워 보거나 인형에게 장난을 걸면, 부모는 “저래도 괜찮나” 걱정스러워집니다. 하지만 놀이는 아이의 성격을 그대로 비추는 거울이 아닙니다. 이 시기의 거친 놀이는 힘의 세기, 무게, 몸의 감각을 탐색하는 몸놀이에 가까운 경우가 많습니다. 안전이 확보된 자리에서, 이렇게 곁들여 보세요.</p>
+            <ol><li><strong>이야기를 살짝 얹어 줍니다.</strong><span class="li-cont">“아기 인형이 머리가 아픈가 봐. 한번 안아 줄까?”처럼 아이의 놀이에 감정을 살짝 불어넣으면, 아이가 놀이 속에서 마음을 다뤄 보게 됩니다.</span></li><li><strong>‘그만’보다 ‘세기를 조절’로 제안해 봅니다.</strong><span class="li-cont">칼싸움이 아주 거셌다면 “방금은 아주 셌네. 이번엔 중간 세기로 해 볼까? 내가 먼저 보여줄게.” 하고 말해 보세요. 멈추라는 말 대신 스스로 브레이크를 밟아 보는 연습이 됩니다.</span></li></ol>
+            <h2 class="doc-h2">아이 앞에서 “나도 떨린다”를 먼저 말해 보세요</h2>
+            <p>“나도 이건 처음이라 조금 긴장돼.” 부모가 먼저 이렇게 말해 주면, 아이는 어려운 일 앞에서 떨리는 감정이 자신만 이상한 것이 아니라는 걸 배웁니다. 그리고 아이는 놀이를 이어 가기 위해 스스로 해결책을 찾아냅니다. “걱정 마, 내가 같이 가 줄게”처럼요. 이 작은 장면이 곧 내 감정을 알아차리고, 도움을 청해 조절하는 연습이 됩니다.</p>
+            <p>아이가 치즈 포장지를 뜯지 못해 끙끙대고 있을 때, 바로 손을 뻗어 대신 해결해 주고 싶어집니다. 한 박자만 기다리며 “먼저 뭐부터 해 볼까?” 하고 물어봐 주세요. 스스로 씨름해 본 경험이 쌓일 때 아이 안의 유능감이 자랍니다.</p>
+            <hr />
+            <p>아이와 놀 때 자주 하게 되는 말은 어떤 것인가요? 오늘은 5분만, 아이가 이끄는 대로 따라가 보시면 어떨까요.</p>
+            <hr />
+            <p><strong>참고 자료</strong> 이 글은 Janet Lansbury(자넷 랜스베리)와 Tina Payne Bryson(티나 페인 브라이슨)의 대담 〈Play That Builds Skills and Bonds Us〉(자료 기준일 2026-12-10)의 주요 개념을 참고하여, 이음 정서발달연구소의 시선으로 새롭게 재구성한 초안입니다.</p>
+            <ul><li>원문 출처: https://www.janetlansbury.com/2025/04/play-that-builds-skills-and-bonds-us-with-dr-tina-payne-bryson/</li></ul>
+            <hr />
+            <p><strong>이음 정서발달연구소</strong> 아이의 발달과 정서, 행동을 함께 살피며 우리 아이에게 맞는 양육의 방향을 찾아갑니다.</p>
+            <ul><li>홈페이지: https://ieumedu.co.kr</li><li>카카오톡 채널 문의: https://pf.kakao.com/_ZkexmX</li><li>전화: 010-2255-4279</li><li>주소: 인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</li></ul>
+            </div>
+          </section>
+
+          <section class="pane pane-original" aria-label="#01 원본 완역 안내">
+            <div class="pane-head">
+              <span class="pane-tag">[원본 완역]</span>
+              <span class="pane-note">웹 비공개 · 로컬 백업 보관</span>
+            </div>
+            <div class="pane-body">
+              <p class="lock-title">원문 완역은 저작권 보호를 위해 웹에 올리지 않았습니다.</p>
+              <p>원본 완역은 <code>칼럼원본백업_2026-12-27/</code>에 원문 그대로 보관되어 있으며, 이 페이지에는 본문이 실리지 않습니다.</p>
+              <dl class="meta-dl">
+                <div><dt>주제</dt><dd>놀이가 기술을 키우고 우리를 연결한다</dd></div>
+                <div><dt>원문 저자</dt><dd>자넷 랜스베리 × 티나 페인 브라이슨 박사</dd></div>
+                <div><dt>번역일</dt><dd>2026-12-10</dd></div>
+                <div><dt>원문 링크</dt><dd class="link-dd"><a href="https://www.janetlansbury.com/2025/04/play-that-builds-skills-and-bonds-us-with-dr-tina-payne-bryson/" target="_blank" rel="noopener">https://www.janetlansbury.com/2025/04/play-that-builds-skills-and-bonds-us-with-dr-tina-payne-bryson/</a></dd></div>
+              </dl>
+            </div>
+          </section>
+
+          <p class="copyright-note">원문 출처 표기 · 정식 공개 시 재작성본으로 교체</p>
+
+          <nav class="pager" aria-label="편 이동">
+            <a class="prev spacer" href="#list" tabindex="-1" aria-hidden="true">←</a>
+            <a class="to-list" href="#list">목록으로</a>
+            <a class="next" href="#c02">다음 편 #02 · 아이가 감정을 주체하지 못할 때, 무엇부터 도와줘야 할까요? →</a>
+          </nav>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="page-foot">
+    이음 정서발달연구소 · 내부 검토 전용 숨김 페이지<br />
+    <span class="foot-url">ieumedu.co.kr/col-draft-9f4k.html</span>
+  </footer>
+
+  <script>
+  (function () {
+    var views = Array.prototype.slice.call(document.querySelectorAll('.col-view'));
+    var listView = document.getElementById('list-view');
+    function route() {
+      var m = (location.hash || '').match(/^#c(\d{2})$/);
+      var target = m ? document.getElementById('c' + m[1]) : null;
+      views.forEach(function (v) { v.hidden = (v !== target); });
+      if (listView) listView.hidden = !!target;
+      if (target) { window.scrollTo(0, 0); }
+    }
+    window.addEventListener('hashchange', route);
+    route();
+  })();
+  </script>
+</body>
+</html>
