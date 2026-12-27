@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>이용 안내 | 상담 비용·결제·환불 기준 — 이음 정서발달연구소</title>
-  <meta name="description" content="부모상담 시간(월~토 09:00~20:00), 전체 비용표(단회기 60,000원·3회기 180,000원·검사 55,000원~), 계좌이체 결제, 예약 변경·환불 기준을 한눈에. 모든 비용 VAT 포함." />
+  <meta name="description" content="부모상담 시간(월~토 09:00~20:00), 간단 비용표(단회기 60,000원·3회기 180,000원·검사 55,000원~), 계좌이체 결제, 예약 변경·환불 기준을 한눈에. 모든 비용 VAT 포함." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -294,9 +294,8 @@
     }
     .day--off { background: transparent; border: 1px dashed #D6CBB6; color: #5B6660; font-weight: 600; }
 
-    /* 1단 — 전체 비용표 */
+    /* 1단 — 135: 간단 비용표 (프로그램명 + 금액만) */
     .fee-table { display: grid; }
-    .fee-head { display: none; }
     .fee-row {
       display: flex;
       align-items: center;
@@ -317,10 +316,21 @@
       letter-spacing: -0.02em;
       line-height: 1.45;
     }
-    .fee-sub { font-size: 13px; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; }
-    .fee-go { color: var(--green); font-weight: 700; margin-left: 2px; }
+    .fee-soon {
+      display: inline-block;
+      margin-left: 7px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-deep);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      vertical-align: 2px;
+      white-space: nowrap;
+    }
     .fee-price { flex-shrink: 0; text-align: right; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 6px; }
-    .fee-old { font-size: 13px; color: #8C8280; text-decoration: line-through; }
     .fee-amount {
       font-size: 15.5px;
       font-weight: 800;
@@ -331,25 +341,6 @@
     /* 129: 다회기 총액 표기 · 오픈 예정 행 톤 완화 */
     .fee-total { font-size: 12.5px; font-weight: 700; color: var(--muted-strong, #5B6660); letter-spacing: -0.01em; }
     .fee-row--soon .fee-name { color: var(--ink-soft); }
-    .fee-row--soon .fee-go { color: #9DB5A8; }
-    .fee-row--link { transition: color 0.15s ease; }
-    .fee-row--link:hover .fee-name { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-    .fee-row--link:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 3px; border-radius: 6px; }
-    .fee-foot {
-      margin: 14px 0 0;
-      padding-top: 12px;
-      border-top: 1px solid #EFEBE0;
-      display: flex;
-      align-items: baseline;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 4px 12px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .fee-foot a { color: var(--green); font-weight: 700; text-decoration: none; white-space: nowrap; }
-    .fee-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* lists */
     .rule-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -535,7 +526,6 @@
     /* 128: B-8 터치 타깃 44px 보정 (price.html 해당) */
     .skip { display: inline-flex; align-items: center; min-height: 44px; }
     .biz-line a { display: inline-block; padding: 12px 0; margin: -12px 0; }
-    .fee-foot a { display: inline-flex; align-items: center; min-height: 44px; }
     @media (max-width: 767px) {
       .brand { min-height: 44px; display: inline-flex; align-items: center; }
       /* 129: 모바일 비용표 — 금액 아래에 (총)을 쌓아 프로그램명·구성이 줄바꿈되지 않게 */
@@ -586,20 +576,7 @@
       .box--pay .pay-notes { margin-top: 22px; gap: 0; }
       .box--pay .pay-notes li { padding: 11px 0; }
       .box--pay .pay-notes li + li { border-top: 1px solid rgba(42, 92, 70, 0.12); }
-      .fee-head {
-        display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.5fr) auto;
-        column-gap: 18px;
-        padding: 0 0 8px;
-        font-size: 12.5px;
-        font-weight: 700;
-        color: var(--muted);
-        letter-spacing: -0.01em;
-        border-bottom: 1px solid #EFEBE0;
-      }
-      .fee-head span:last-child { text-align: right; }
-      .fee-row { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.5fr) auto; align-items: center; column-gap: 18px; }
-      .fee-row .fee-info { display: contents; }
+      .fee-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 18px; }
       .fee-price { justify-self: end; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
@@ -680,7 +657,7 @@
   <meta property="og:site_name" content="이음 정서발달연구소" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="이용 안내 | 상담 비용·결제·환불 기준 — 이음 정서발달연구소" />
-  <meta property="og:description" content="부모상담 시간(월~토 09:00~20:00), 전체 비용표(단회기 60,000원·3회기 180,000원·검사 55,000원~), 계좌이체 결제, 예약 변경·환불 기준을 한눈에. 모든 비용 VAT 포함." />
+  <meta property="og:description" content="부모상담 시간(월~토 09:00~20:00), 간단 비용표(단회기 60,000원·3회기 180,000원·검사 55,000원~), 계좌이체 결제, 예약 변경·환불 기준을 한눈에. 모든 비용 VAT 포함." />
   <meta property="og:url" content="https://ieumedu.co.kr/price.html" />
   <meta property="og:image" content="https://ieumedu.co.kr/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -702,7 +679,6 @@
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="./index.html">홈</a>
-        <a href="./price.html" class="active" aria-current="page">이용 안내</a>
         <div class="nav-drop-wrap">
           <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-program-menu" aria-haspopup="true">프로그램<span class="nav-caret" aria-hidden="true">▾</span></button>
           <div class="nav-drop" id="nav-program-menu" aria-label="프로그램">
@@ -711,8 +687,7 @@
             <a href="./free-check.html">자가점검</a>
           </div>
         </div>
-        <a href="./process.html">진행 방법</a>
-        <a href="./columns.html">양육 칼럼</a>
+        <a href="./price.html" class="active" aria-current="page">이용 안내</a>
         <a href="./expert.html">전문가 소개</a>
         <a href="./faq.html">자주 묻는 질문</a>
       </nav>
@@ -747,55 +722,35 @@
     <section class="doc" aria-label="이용 안내">
       <div class="container">
         <div class="doc-grid">
-          <!-- 1단 — 전체 비용표 (VAT 포함 1회) -->
+          <!-- 1단 — 135: 간단 비용표 (프로그램명 + 금액만 · VAT 포함 1회) -->
           <section class="box box--fees" aria-labelledby="fees-title">
-            <h2 class="box-title" id="fees-title">전체 비용표<span class="box-vat">(VAT 포함)</span></h2>
-            <div class="fee-head" aria-hidden="true"><span>프로그램</span><span>구성·시간</span><span>금액</span></div>
+            <h2 class="box-title" id="fees-title">간단 비용표<span class="box-vat">(VAT 포함)</span></h2>
             <div class="fee-table">
-              <a class="fee-row fee-row--link" href="./counseling.html#single">
-                <span class="fee-info">
-                  <span class="fee-name">단회기 집중 부모상담 <span class="fee-go" aria-hidden="true">→</span></span>
-                  <span class="fee-sub">사전질문지·상황·행동·결과(A·B·C) 기록, 50분</span>
-                </span>
+              <div class="fee-row">
+                <span class="fee-name">단회기 집중 부모상담</span>
                 <span class="fee-price"><span class="fee-amount">60,000원</span></span>
-              </a>
-              <a class="fee-row fee-row--link fee-row--total" href="./counseling.html#deep">
-                <span class="fee-info">
-                  <span class="fee-name">3회기 심화 부모상담 <span class="fee-go" aria-hidden="true">→</span></span>
-                  <span class="fee-sub">아이 기질+부모 1인 양육태도 포함, 3회</span>
-                </span>
+              </div>
+              <div class="fee-row fee-row--total">
+                <span class="fee-name">3회기 심화 부모상담</span>
                 <span class="fee-price"><span class="fee-amount">180,000원</span><span class="fee-total">(총)</span></span>
-              </a>
-              <a class="fee-row fee-row--link fee-row--soon fee-row--total" href="./counseling.html#coaching">
-                <span class="fee-info">
-                  <span class="fee-name">8회기 부모·아이 상호작용 코칭 <span class="fee-go" aria-hidden="true">→</span></span>
-                  <span class="fee-sub">8회 · 오픈 예정</span>
-                </span>
+              </div>
+              <div class="fee-row fee-row--soon fee-row--total">
+                <span class="fee-name">8회기 부모·아이 상호작용 코칭<span class="fee-soon">오픈 예정</span></span>
                 <span class="fee-price"><span class="fee-amount">450,000원</span><span class="fee-total">(총)</span></span>
-              </a>
-              <a class="fee-row fee-row--link" href="./test-programs.html#parenting">
-                <span class="fee-info">
-                  <span class="fee-name">나는 어떤 부모일까? <span class="fee-go" aria-hidden="true">→</span></span>
-                  <span class="fee-sub">PAT-2, 30분 · 부부 2인 60분 80,000원</span>
-                </span>
-                <span class="fee-price"><span class="fee-amount">55,000원</span></span>
-              </a>
-              <a class="fee-row fee-row--link" href="./test-programs.html#temperament">
-                <span class="fee-info">
-                  <span class="fee-name">‘우리 아이와 나’ 기질 궁합 <span class="fee-go" aria-hidden="true">→</span></span>
-                  <span class="fee-sub">TCI 2건, 60분</span>
-                </span>
+              </div>
+              <div class="fee-row fee-row--total">
+                <span class="fee-name">나는 어떤 부모일까?</span>
+                <span class="fee-price"><span class="fee-amount">55,000원</span><span class="fee-total">부부 2인 80,000원</span></span>
+              </div>
+              <div class="fee-row">
+                <span class="fee-name">‘우리 아이와 나’ 기질 궁합</span>
                 <span class="fee-price"><span class="fee-amount">80,000원</span></span>
-              </a>
-              <a class="fee-row fee-row--link" href="./test-programs.html#development">
-                <span class="fee-info">
-                  <span class="fee-name">발달에 딱 맞는 양육 방식은? <span class="fee-go" aria-hidden="true">→</span></span>
-                  <span class="fee-sub">K-CDI+PAT-2, 60분</span>
-                </span>
+              </div>
+              <div class="fee-row">
+                <span class="fee-name">발달에 딱 맞는 양육 방식은?</span>
                 <span class="fee-price"><span class="fee-amount">80,000원</span></span>
-              </a>
+              </div>
             </div>
-            <p class="fee-foot"><a href="./programs.html">프로그램 상세 보기 →</a></p>
           </section>
 
           <!-- 2단 — 좌: 결제 안내 · 계좌이체 / 우: 상담 시간 + 예약 변경·환불 -->
@@ -857,7 +812,6 @@
               </ol>
               <div class="proc-links">
                 <a class="proc-link" href="./process.html">자세한 진행 방법 보기 →</a>
-                <a class="proc-link proc-link--faq" href="./faq.html">자주 묻는 질문 →</a>
               </div>
             </div>
           </section>
@@ -877,11 +831,11 @@
   <!-- Mobile Sticky Bottom Navigation -->
   <div class="sticky" aria-label="하단 빠른 이동">
     <nav class="sticky-nav">
+      <a href="./index.html">홈</a>
       <a href="./programs.html">프로그램</a>
-      <a href="./resources.html">양육 자료</a>
       <a href="./price.html" class="on" aria-current="page">이용 안내</a>
       <a href="./expert.html">전문가</a>
-      <a href="./faq.html">질문</a>
+      <a href="./faq.html">FAQ</a>
     </nav>
   </div>
 

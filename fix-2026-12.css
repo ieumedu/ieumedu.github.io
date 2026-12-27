@@ -76,3 +76,35 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
   .site-footer .biz-line strong { color: #D8E2DC; }
   .site-footer .sep { color: #b3c0b9; }
 }
+
+/* ============================================================
+   135: 모바일(390px) 상단 제목 밴드(.hero) 컴팩트
+   — 패딩·여백을 절반 가까이 줄여 스크롤 없이 첫 화면에 본문·카드가 들어오게
+   (데스크톱 768px+ 규칙은 건드리지 않음)
+   ============================================================ */
+@media (max-width: 767px) {
+  /* 공통 밴드형 hero */
+  .hero { padding: 12px 0 10px; }
+  .hero .hub-badge { margin-bottom: 6px; }
+  .hero h1 { font-size: 26px; line-height: 1.26; }
+  .hero .hub-sub { margin: 4px auto 0; font-size: 14px; line-height: 1.45; }
+
+  /* 홈 hero (hero--v114) */
+  .hero--v114 { padding: 10px 0 8px; }
+  .hero--v114 .hero-badge { margin-bottom: 5px; }
+  .hero--v114 .hero-sub { margin: 4px auto 0; }
+  .hero--v114 .hero-link { margin: 0 0 4px; }
+
+  /* 자가점검 허브 (hero--compact) */
+  .hero--compact { padding: 9px 0 8px; }
+  .hero--compact .hero-sub { margin-top: 4px; }
+
+  /* 검사 상세 3페이지 hero (hero-grid + 사진) */
+  .hero .hero-badge { margin-bottom: 7px; }
+  .hero .hero-sub { margin: 0 0 8px; line-height: 1.5; }
+  .hero .keyline { margin: 0 0 8px; padding: 8px 12px; }
+  .hero .price-row { margin-bottom: 10px; }
+  .hero .price-couple { margin: -4px 0 8px; }
+  .hero .hero-actions { margin-bottom: 6px; }
+  .hero-grid { gap: 12px; }
+}
