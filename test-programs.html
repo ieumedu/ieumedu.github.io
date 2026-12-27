@@ -229,9 +229,6 @@
       gap: 4px;
     }
     .brief-row { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.52; font-weight: 600; letter-spacing: -0.01em; }
-    .brief-list { list-style: none; margin: 5px 0 0; padding: 0; display: grid; gap: 2px; }
-    .brief-list li { position: relative; padding-left: 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
-    .brief-list li::before { content: ""; position: absolute; left: 1px; top: 0.68em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
     .brief-k {
       display: inline-block;
       margin-right: 7px;
@@ -287,33 +284,28 @@
       flex-shrink: 0;
     }
 
-    /* ================= CARDS FOOT: 내부 링크 1줄 ================= */
+    /* ================= CARDS FOOT: 하단 보조 링크 1줄 (142: price·process·expert·faq 동일 규격, 44px 터치) ================= */
     .cards-foot { margin-top: 18px; display: flex; flex-direction: column; align-items: center; }
-    .page-links {
+    .doc-more {
+      margin: 0;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       align-items: center;
-      column-gap: 2px;
-      margin: 0;
-      padding: 0;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--green);
+      justify-content: center;
+      gap: 0 10px;
     }
-    .page-links a {
+    .doc-more-link, .doc-more-sub {
       display: inline-flex;
       align-items: center;
+      gap: 5px;
       min-height: 44px;
-      padding: 0 9px;
-      color: var(--green);
       text-decoration: none;
-      border-radius: 8px;
-      transition: color 0.15s ease;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
     }
-    .page-links a:hover { color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px; }
-    .page-links .link-sep { color: #B8BDB9; font-size: 13px; line-height: 1; }
+    .doc-more-link { font-size: 13px; font-weight: 700; color: var(--green); }
+    .doc-more-sub { font-size: 12px; font-weight: 600; color: #5B6660; }
+    .doc-more-link:hover, .doc-more-sub:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* ================= FOOTER (left aligned, same height/margins on both pages) ================= */
     .biz-footer {
@@ -381,6 +373,8 @@
       .pcard-title { font-size: 24px; }
       .spec { margin-top: 9px; }
       .spec-row { grid-template-columns: 86px minmax(0, 1fr); gap: 12px; padding: 7px 0; }
+      .doc-more { gap: 0 16px; }
+      .doc-more-link { font-size: 13.5px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
@@ -536,7 +530,7 @@
           <article class="pcard" id="parenting" aria-labelledby="parenting-title">
             <div class="pcard-grid">
               <figure class="pcard-media pcard-media--parenting">
-                <img src="./parenting_v4.png" alt="나의 양육 스타일, 나는 어떤 부모일까? — 양육태도검사 + 부모상담 30분" width="800" height="600" decoding="async" />
+                <img src="./parenting_v4.webp" alt="나의 양육 스타일, 나는 어떤 부모일까? — 양육태도검사 + 부모상담 30분" width="800" height="600" decoding="async" />
               </figure>
               <div class="pcard-body">
                 <div class="pcard-top">
@@ -547,11 +541,6 @@
                 <div class="brief">
                   <div class="brief-block">
                     <p class="brief-row"><span class="brief-k">이런 고민일 때</span>내가 너무 엄한지, 너무 무른지, 지금처럼 키워도 괜찮은지 궁금할 때</p>
-                    <ul class="brief-list">
-                      <li>내가 너무 엄하거나 무른 건 아닐지 궁금한 분</li>
-                      <li>화내지 않으려 참다가 한 번에 터지는 분</li>
-                      <li>지금 내 양육 방식이 아이에게 잘 맞는지 객관적으로 보고 싶은 분</li>
-                    </ul>
                   </div>
                   <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>8가지 양육 태도로 보는 나의 강점과 흔들리기 쉬운 순간</p>
                 </div>
@@ -569,7 +558,7 @@
                     <dd>
                       <ol class="steps">
                         <li><span class="step-n" aria-hidden="true">1</span>카톡 신청·입금</li>
-                        <li><span class="step-n" aria-hidden="true">2</span>PAT-2 검사 코드 발송 (43문항 · 약 20분)</li>
+                        <li><span class="step-n" aria-hidden="true">2</span>PAT-2 검사 코드 발송</li>
                         <li><span class="step-n" aria-hidden="true">3</span>온라인 부모상담 (1인 30분 · 부부 2인 60분)</li>
                         <li><span class="step-n" aria-hidden="true">4</span>결과보고서 PDF 발송</li>
                       </ol>
@@ -592,22 +581,17 @@
           <article class="pcard" id="temperament" aria-labelledby="temperament-title">
             <div class="pcard-grid">
               <figure class="pcard-media pcard-media--temperament">
-                <img src="./gunghap_v3.png" alt="‘우리 아이와 나’ 기질 궁합 — 우리 아이와 나, 기질 궁합은? TCI 검사 + 부모상담 60분" width="800" height="600" loading="lazy" decoding="async" />
+                <img src="./gunghap_v3.webp" alt="‘우리 아이와 나’ 기질 궁합 — 우리 아이와 나, 기질 궁합은? TCI 검사 + 부모상담 60분" width="800" height="600" loading="lazy" decoding="async" />
               </figure>
               <div class="pcard-body">
                 <div class="pcard-top">
                   <span class="pcard-num">02</span>
                 </div>
                 <h2 class="pcard-title" id="temperament-title">‘우리 아이와 나’ 기질 궁합</h2>
-                <p class="pcard-meta">TCI(기질 검사) 부모+아이 · 60분 · 만 3세 미만은 STS 6요인(만 3세 미만용 짧은 기질검사)</p>
+                <p class="pcard-meta">TCI(기질 검사) 아이+부모 · 60분 · 만 3세 미만은 STS 6요인(만 3세 미만용 짧은 기질검사)</p>
                 <div class="brief">
                   <div class="brief-block">
                     <p class="brief-row"><span class="brief-k">이런 고민일 때</span>분명 아이를 사랑하는데 유독 나랑 자꾸 부딪히는 이유가 궁금할 때</p>
-                    <ul class="brief-list">
-                      <li>유독 특정 상황에서 아이랑 자꾸 부딪히는 분</li>
-                      <li>우리 아이가 원래 이런 기질일까 궁금한 분</li>
-                      <li>육아책대로 해도 우리 집엔 잘 안 맞는 분</li>
-                    </ul>
                   </div>
                   <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>두 사람의 타고난 기질 차이와 덜 부딪히며 대하는 기준</p>
                 </div>
@@ -625,7 +609,7 @@
                     <dd>
                       <ol class="steps">
                         <li><span class="step-n" aria-hidden="true">1</span>카톡 신청·입금</li>
-                        <li><span class="step-n" aria-hidden="true">2</span>온라인 검사 코드 발송 (아이+부모 · 약 10~15분)</li>
+                        <li><span class="step-n" aria-hidden="true">2</span>온라인 검사 코드 발송</li>
                         <li><span class="step-n" aria-hidden="true">3</span>온라인 부모상담 60분</li>
                         <li><span class="step-n" aria-hidden="true">4</span>해석보고서 PDF 2부 발송</li>
                       </ol>
@@ -648,7 +632,7 @@
           <article class="pcard" id="development" aria-labelledby="development-title">
             <div class="pcard-grid">
               <figure class="pcard-media pcard-media--development">
-                <img src="./development_v4.png" alt="발달에 딱 맞는 양육 방식은? — 발달검사 + 양육태도검사 + 부모상담 60분" width="800" height="600" loading="lazy" decoding="async" />
+                <img src="./development_v4.webp" alt="발달에 딱 맞는 양육 방식은? — 발달검사 + 양육태도검사 + 부모상담 60분" width="800" height="600" loading="lazy" decoding="async" />
               </figure>
               <div class="pcard-body">
                 <div class="pcard-top">
@@ -659,11 +643,6 @@
                 <div class="brief">
                   <div class="brief-block">
                     <p class="brief-row"><span class="brief-k">이런 고민일 때</span>지금 하는 훈육과 놀이가 아이 발달 속도에 맞는지 헷갈릴 때</p>
-                    <ul class="brief-list">
-                      <li>우리 아이 발달이 또래에 맞게 잘 크고 있는지 궁금한 분</li>
-                      <li>아이의 발달 속도에 맞는 상호작용 방법을 알고 싶은 분</li>
-                      <li>내 양육 태도가 아이에게 어떤 영향을 주는지 돌아보고 싶은 분</li>
-                    </ul>
                   </div>
                   <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>현재 발달 단계에 맞는 상호작용 방법</p>
                 </div>
@@ -701,14 +680,12 @@
           </article>
 
         </div>
+      <!-- 3단 — 보조 링크 (이용 안내 / 프로그램 전체 보기) -->
       <div class="cards-foot">
-        <nav class="page-links" aria-label="관련 안내">
-          <a href="./process.html">진행 방법</a>
-          <span class="link-sep" aria-hidden="true">·</span>
-          <a href="./price.html">비용·환불 기준</a>
-          <span class="link-sep" aria-hidden="true">·</span>
-          <a href="./faq.html">자주 묻는 질문</a>
-        </nav>
+        <p class="doc-more">
+          <a class="doc-more-link" href="./price.html">이용 안내(절차·계좌·환불) <span aria-hidden="true">→</span></a>
+          <a class="doc-more-sub" href="./programs.html">프로그램 전체 보기 <span aria-hidden="true">→</span></a>
+        </p>
       </div>
       </div>
     </section>

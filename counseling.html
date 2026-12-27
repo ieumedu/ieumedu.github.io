@@ -292,33 +292,28 @@
       flex-shrink: 0;
     }
 
-    /* ================= CARDS FOOT: 내부 링크 1줄 ================= */
+    /* ================= CARDS FOOT: 하단 보조 링크 1줄 (142: price·process·expert·faq 동일 규격, 44px 터치) ================= */
     .cards-foot { margin-top: 18px; display: flex; flex-direction: column; align-items: center; }
-    .page-links {
+    .doc-more {
+      margin: 0;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       align-items: center;
-      column-gap: 2px;
-      margin: 0;
-      padding: 0;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--green);
+      justify-content: center;
+      gap: 0 10px;
     }
-    .page-links a {
+    .doc-more-link, .doc-more-sub {
       display: inline-flex;
       align-items: center;
+      gap: 5px;
       min-height: 44px;
-      padding: 0 9px;
-      color: var(--green);
       text-decoration: none;
-      border-radius: 8px;
-      transition: color 0.15s ease;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
     }
-    .page-links a:hover { color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px; }
-    .page-links .link-sep { color: #B8BDB9; font-size: 13px; line-height: 1; }
+    .doc-more-link { font-size: 13px; font-weight: 700; color: var(--green); }
+    .doc-more-sub { font-size: 12px; font-weight: 600; color: #5B6660; }
+    .doc-more-link:hover, .doc-more-sub:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* ================= FOOTER (left aligned, same height/margins on both pages) ================= */
     .biz-footer {
@@ -386,6 +381,8 @@
       .pcard-title { font-size: 24px; }
       .spec { margin-top: 9px; }
       .spec-row { grid-template-columns: 86px minmax(0, 1fr); gap: 12px; padding: 7px 0; }
+      .doc-more { gap: 0 16px; }
+      .doc-more-link { font-size: 13.5px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
@@ -541,7 +538,7 @@
           <article class="pcard" id="single" aria-labelledby="single-title">
             <div class="pcard-grid">
               <figure class="pcard-media pcard-media--single">
-                <img src="./counseling_3d_01_single.png" alt="둥근 안경과 돋보기를 든 젤리 토끼 캐릭터와 아이디어 전구" width="864" height="1152" decoding="async" />
+                <img src="./counseling_3d_01_single.webp" alt="둥근 안경과 돋보기를 든 젤리 토끼 캐릭터와 아이디어 전구" width="864" height="1152" decoding="async" />
               </figure>
               <div class="pcard-body">
                 <div class="pcard-top"><span class="pcard-num">01</span></div>
@@ -575,7 +572,7 @@
           <article class="pcard" id="deep" aria-labelledby="deep-title">
             <div class="pcard-grid">
               <figure class="pcard-media pcard-media--deep">
-                <img src="./counseling_3d_02_deep.png" alt="새싹을 든 아기 여우 캐릭터가 초록 블록 계단을 오르는 모습" width="864" height="1152" loading="lazy" decoding="async" />
+                <img src="./counseling_3d_02_deep.webp" alt="새싹을 든 아기 여우 캐릭터가 초록 블록 계단을 오르는 모습" width="864" height="1152" loading="lazy" decoding="async" />
               </figure>
               <div class="pcard-body">
                 <div class="pcard-top"><span class="pcard-num">02</span></div>
@@ -609,7 +606,7 @@
           <article class="pcard" id="coaching" aria-labelledby="coaching-title">
             <div class="pcard-grid">
               <figure class="pcard-media pcard-media--coaching">
-                <img src="./counseling_3d_03_coaching.png" alt="엄마 곰과 아기 곰이 분홍 공을 함께 굴리는 모습" width="1152" height="864" loading="lazy" decoding="async" />
+                <img src="./counseling_3d_03_coaching.webp" alt="엄마 곰과 아기 곰이 분홍 공을 함께 굴리는 모습" width="1152" height="864" loading="lazy" decoding="async" />
               </figure>
               <div class="pcard-body">
                 <div class="pcard-top"><span class="pcard-num">03</span></div>
@@ -639,14 +636,12 @@
             </div>
           </article>
         </div>
+      <!-- 3단 — 보조 링크 (이용 안내 / 프로그램 전체 보기) -->
       <div class="cards-foot">
-        <nav class="page-links" aria-label="관련 안내">
-          <a href="./process.html">진행 방법</a>
-          <span class="link-sep" aria-hidden="true">·</span>
-          <a href="./price.html">비용·환불 기준</a>
-          <span class="link-sep" aria-hidden="true">·</span>
-          <a href="./faq.html">자주 묻는 질문</a>
-        </nav>
+        <p class="doc-more">
+          <a class="doc-more-link" href="./price.html">이용 안내(절차·계좌·환불) <span aria-hidden="true">→</span></a>
+          <a class="doc-more-sub" href="./programs.html">프로그램 전체 보기 <span aria-hidden="true">→</span></a>
+        </p>
       </div>
       </div>
     </section>
