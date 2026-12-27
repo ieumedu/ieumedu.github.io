@@ -122,54 +122,65 @@
     }
     .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
 
-    /* ================= SLIM HERO ================= */
+    /* ================= HERO BAND (same air as price · process · expert) ================= */
     .hero {
-      background: var(--hero-bg);
-      border-bottom: 2px solid var(--hero-line);
+      padding: 22px 0 16px;
+      background:
+        radial-gradient(58% 130% at 12% -10%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 62%),
+        radial-gradient(46% 120% at 88% -5%, rgba(198, 224, 210, 0.55) 0%, rgba(198, 224, 210, 0) 64%),
+        radial-gradient(36% 90% at 84% 110%, rgba(226, 168, 160, 0.10) 0%, rgba(226, 168, 160, 0) 70%),
+        #eef4f0;
     }
     .hero-inner {
-      max-width: 1120px;
-      min-height: 97px;
+      max-width: 720px;
       margin: 0 auto;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
+      text-align: center;
     }
-    .hero-dot {
-      width: 12px;
-      height: 12px;
+    .hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dcebe2;
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .hub-badge .dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--dot);
-      flex-shrink: 0;
-      margin-right: 12px;
     }
     .hero h1 {
       margin: 0;
-      font-size: clamp(26px, 2.4vw, 32px);   /* 23 → 26~32px (124: 카드 제목 21px의 1.3배 이상) */
+      font-size: 28px;
       font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
+      line-height: 1.3;
+      letter-spacing: -0.025em;
       color: var(--ink);
-      white-space: nowrap;
     }
-    .hero-sep {
-      width: 1px;
-      height: 28px;
-      background: var(--sep);
-      margin: 0 22px;
-      flex-shrink: 0;
-    }
-    .hero-sub {
-      margin: 0;
-      font-size: 17px;
+    .hub-sub {
+      margin: 7px auto 0;
+      max-width: 560px;
+      font-size: 14.5px;
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.55;
       letter-spacing: -0.01em;
       color: var(--ink-soft);
     }
+    .thread-divider {
+      display: block;
+      width: 100%;
+      height: 16px;
+    }
 
     /* ================= CARDS (1 x 3) ================= */
-    .cards { padding: 38px 0 38px; }
+    .cards { padding: 10px 0 0; }
     .card-grid {
       max-width: 1120px;
       margin: 0 auto;
@@ -182,7 +193,7 @@
       background: #FFFFFF;
       border: 1px solid var(--card-line);
       border-radius: 18px;
-      padding: 16px 16px 22px;
+      padding: 14px 16px 14px;
       display: flex;
       flex-direction: column;
       scroll-margin-top: 76px;
@@ -192,16 +203,17 @@
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 322 / 258;
+      aspect-ratio: 322 / 244;
       object-fit: cover;
-      object-position: 50% 76%;
+      object-position: 50% 71%;
       border-radius: 12px;
       background: var(--hero-bg);
     }
+    .card-media--deep img { object-position: 50% 66%; }
     .card-media--coaching img { object-position: 50% 62%; }
     .card-body { padding: 0 10px; display: flex; flex-direction: column; }
     .card-title {
-      margin: 20px 0 0;
+      margin: 14px 0 0;
       font-size: 21px;
       font-weight: 800;
       line-height: 1.3;
@@ -209,15 +221,23 @@
       color: var(--ink);
     }
     .card-meta {
-      margin: 7px 0 0;
+      margin: 5px 0 0;
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       line-height: 1.5;
       letter-spacing: -0.01em;
+      color: var(--ink-soft);
+    }
+    .card-incl {
+      margin: 2px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
       color: var(--muted);
     }
     .badge-soon {
@@ -235,12 +255,12 @@
       white-space: nowrap;
     }
     .brief {
-      margin-top: 14px;
-      padding: 13px 15px 14px;
+      margin-top: 10px;
+      padding: 12px 15px 12px;
       background: var(--box);
       border-radius: 12px;
       display: grid;
-      row-gap: 15px;
+      row-gap: 12px;
     }
     .brief-row {
       display: grid;
@@ -263,7 +283,7 @@
       letter-spacing: -0.02em;
       color: var(--ink);
     }
-    .meta-list { margin: 16px 0 0; display: grid; row-gap: 10px; }
+    .meta-list { margin: 12px 0 0; display: grid; row-gap: 8px; }
     .meta-row {
       display: grid;
       grid-template-columns: 40px minmax(0, 1fr);
@@ -288,9 +308,56 @@
     .meta-row--price dd {
       font-size: 19px;
       font-weight: 800;
-      line-height: 1.45;
+      line-height: 1.35;
       letter-spacing: -0.02em;
       color: var(--ink);
+    }
+    .meta-row--price .price-sub {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ================= CARDS FOOT (links + VAT note) ================= */
+    .cards-foot {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .page-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      column-gap: 2px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--green);
+    }
+    .page-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 9px;
+      color: var(--green);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: color 0.15s ease;
+    }
+    .page-links a:hover { color: var(--green-deep); text-decoration: underline; text-underline-offset: 3px; }
+    .page-links .link-sep { color: #B8BDB9; font-size: 13px; line-height: 1; }
+    .cards-vat {
+      margin: 0 0 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--muted);
     }
 
     /* ================= FOOTER (2 lines + guide link) ================= */
@@ -318,16 +385,6 @@
     .biz-line .sep { display: inline-block; margin: 0 7px; color: #B8BDB9; }
     .biz-line a { color: inherit; text-decoration: none; white-space: nowrap; }
     .biz-line a:hover { color: var(--green); }
-    .footer-guide {
-      margin: 0;
-      font-size: 12.5px;
-      color: var(--muted);
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .footer-guide:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-
     /* ================= MOBILE STICKY BAR ================= */
     .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--card-line); padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
     .sticky-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
@@ -356,30 +413,31 @@
       body { padding-bottom: 36px; }
       .nav-links { display: flex; }
       .sticky { display: none; }
+      .hero { padding: 20px 0 15px; }
+      .hero h1 { font-size: 32px; }
+      .hub-sub { font-size: 15px; }
+      .thread-divider { height: 22px; }
     }
     @media (min-width: 960px) {
       body { padding-bottom: 0; }
       .nav-qr { display: inline-flex; }
+      .hero { padding: 12px 0 9px; }
+      .hub-badge { margin-bottom: 5px; }
+      .hero h1 { font-size: 34px; line-height: 1.25; }
+      .hub-sub { margin-top: 4px; }
+      .thread-divider { height: 16px; }
+      .biz-footer { padding: 12px 0 13px; }
     }
     @media (min-width: 960px) and (max-width: 1080px) {
       .nav-links { gap: 12px; font-size: 13px; }
     }
     @media (max-width: 860px) {
       .card-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-      .cards { padding-top: 22px; padding-bottom: 28px; }
-      .hero-inner { min-height: 0; padding-top: 14px; padding-bottom: 14px; row-gap: 2px; }
-      .hero h1 { font-size: 21px; }
-      .hero-sep { display: none; }
-      .hero-sub { flex: 1 1 100%; margin-top: 4px; padding-left: 24px; font-size: 15.5px; }
+      .cards { padding-top: 10px; padding-bottom: 0; }
       .biz-footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .footer-guide { white-space: normal; }
     }
     @media (max-width: 359px) {
       .brand-name { display: none; }
-    }
-    /* 모바일 h1 */
-    @media (max-width: 720px) {
-      .hero h1 { font-size: 24px; white-space: normal; }
     }
   </style>
 <style id="ieum-nav-drop-style">
@@ -468,21 +526,30 @@
         <a href="./faq.html">자주 묻는 질문</a>
       </nav>
       <div class="nav-actions">
+        <a class="nav-qr" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" title="카카오톡 채널 추가 QR" aria-label="카카오톡 채널 추가 QR">
+          <img src="./kakao_qr.png" alt="" width="600" height="600" />
+        </a>
         <a href="https://pf.kakao.com/_ZkexmX/friend" class="nav-cta" target="_blank" rel="noopener">카카오톡 문의</a>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Slim hero (~97px) -->
+    <!-- Hero band (배지 → h1 → 중앙 부제, 다른 페이지와 동일) -->
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-inner">
-        <span class="hero-dot" aria-hidden="true"></span>
+        <div class="hub-badge"><span class="dot" aria-hidden="true"></span>프로그램 · 부모상담</div>
         <h1 id="page-title">부모상담</h1>
-        <span class="hero-sep" aria-hidden="true"></span>
-        <p class="hero-sub">일상에서 반복되는 양육의 어려움을 함께 풀어 가고 싶어요.</p>
+        <p class="hub-sub">일상에서 반복되는 양육의 어려움을 함께 풀어 가고 싶어요.</p>
       </div>
     </section>
+
+    <!-- Signature thread divider (same as price · process · expert) -->
+    <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path fill="#eef4f0" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
+      <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
+      <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
+    </svg>
 
     <!-- 3 cards in one row (1 x 3) -->
     <section class="cards" aria-label="부모상담 프로그램">
@@ -495,7 +562,8 @@
           </figure>
           <div class="card-body">
             <h2 class="card-title" id="single-title">단회기 집중상담</h2>
-            <p class="card-meta">50분</p>
+            <p class="card-meta">1회 · 50분</p>
+            <p class="card-incl">사전질문지 · 상황·행동·결과(A·B·C) 기록 포함</p>
             <div class="brief">
               <div class="brief-row">
                 <span class="brief-k brief-k--worry">고민</span>
@@ -513,7 +581,7 @@
               </div>
               <div class="meta-row meta-row--price">
                 <dt>비용</dt>
-                <dd>60,000원 (VAT 포함)</dd>
+                <dd>60,000원 <span class="price-sub">(1회)</span></dd>
               </div>
             </dl>
           </div>
@@ -521,12 +589,13 @@
 
         <!-- #deep — 3회기 심화상담 -->
         <article class="card" id="deep" aria-labelledby="deep-title">
-          <figure class="card-media">
+          <figure class="card-media card-media--deep">
             <img src="./counseling_3d_02_deep.png" alt="새싹을 든 아기 여우 캐릭터가 초록 블록 계단을 오르는 모습" width="864" height="1152" loading="lazy" decoding="async" />
           </figure>
           <div class="card-body">
             <h2 class="card-title" id="deep-title">3회기 심화상담</h2>
-            <p class="card-meta">3회 · 아이 기질 + 부모 1인 양육태도 포함</p>
+            <p class="card-meta">3회 · 회당 50분</p>
+            <p class="card-incl">아이 기질검사 + 부모 1인 양육태도검사 포함</p>
             <div class="brief">
               <div class="brief-row">
                 <span class="brief-k brief-k--worry">고민</span>
@@ -544,7 +613,7 @@
               </div>
               <div class="meta-row meta-row--price">
                 <dt>비용</dt>
-                <dd>180,000원 (VAT 포함)</dd>
+                <dd>180,000원 <span class="price-sub">(3회 총액)</span></dd>
               </div>
             </dl>
           </div>
@@ -557,7 +626,8 @@
           </figure>
           <div class="card-body">
             <h2 class="card-title" id="coaching-title">8회기 상호작용 코칭</h2>
-            <p class="card-meta">8회 <span class="badge-soon">준비 중</span></p>
+            <p class="card-meta">8회 · <span class="badge-soon">준비 중</span></p>
+            <p class="card-incl">놀이·상호작용 코칭</p>
             <div class="brief">
               <div class="brief-row">
                 <span class="brief-k brief-k--worry">고민</span>
@@ -575,12 +645,23 @@
               </div>
               <div class="meta-row meta-row--price">
                 <dt>비용</dt>
-                <dd>450,000원 (VAT 포함)</dd>
+                <dd>450,000원 <span class="price-sub">(8회 총액 · 오픈 예정)</span></dd>
               </div>
             </dl>
           </div>
         </article>
 
+      </div>
+
+      <div class="cards-foot">
+        <nav class="page-links" aria-label="관련 안내">
+          <a href="./process.html">진행 방법</a>
+          <span class="link-sep" aria-hidden="true">·</span>
+          <a href="./price.html">비용·환불 기준</a>
+          <span class="link-sep" aria-hidden="true">·</span>
+          <a href="./faq.html">자주 묻는 질문</a>
+        </nav>
+        <p class="cards-vat">모든 비용은 VAT 포함 금액입니다.</p>
       </div>
     </section>
 
@@ -592,7 +673,6 @@
         <p class="biz-line"><strong>이음 정서발달연구소</strong><span class="nw"><span class="sep" aria-hidden="true">·</span>사업자등록번호 142-29-01997</span><span class="nw"><span class="sep" aria-hidden="true">·</span>전화 010-2255-4279</span></p>
         <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<span class="nw"><span class="sep" aria-hidden="true">·</span><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></span></p>
       </div>
-      <a class="footer-guide" href="./price.html">예약·변경·환불은 이용 안내에서 확인하세요.</a>
     </div>
   </footer>
 
