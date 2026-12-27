@@ -146,7 +146,6 @@
     .hub-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
       background: #E8F1EC;
@@ -156,12 +155,6 @@
       line-height: 1.25;
       letter-spacing: -0.01em;
       margin-bottom: 16px;
-    }
-    .hub-badge .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--pink);
     }
     .hero h1 {
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
@@ -208,7 +201,6 @@
     .doc-title {
       display: flex;
       align-items: center;
-      gap: 10px;
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       font-size: 20px;
       font-weight: 700;
@@ -217,18 +209,8 @@
       color: var(--ink);
       margin: 0 0 16px;
     }
-    .doc-title::before {
-      content: "";
-      flex-shrink: 0;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--pink);
-    }
     .doc-card--cream .doc-title { color: var(--green-deep); }
     .doc-card--blush .doc-title { color: var(--rose-deep); }
-    .doc-card--blush .doc-title::before { background: var(--rose); }
-    .doc-card--soft .doc-title::before { background: #9DB5A8; }
 
     .doc-main {
       margin: 0;
@@ -540,7 +522,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-inner">
-          <div class="hub-badge"><span class="dot" aria-hidden="true"></span>이용 안내 · 준비</div>
+          <div class="hub-badge">이용 안내 · 준비</div>
           <h1>상담 전 준비 · Zoom 참여 안내</h1>
         </div>
       </div>

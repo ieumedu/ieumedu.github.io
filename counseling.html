@@ -128,7 +128,6 @@
     .hub-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
       background: #E8F1EC;
@@ -139,7 +138,6 @@
       letter-spacing: -0.01em;
       margin-bottom: 16px;
     }
-    .hub-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
     .hero h1 {
       font-family: var(--font-heading);
       font-size: 32px;
@@ -213,8 +211,7 @@
     }
     .brief-row { margin: 0; font-size: 13px; color: var(--ink); line-height: 1.52; font-weight: 600; letter-spacing: -0.01em; }
     .brief-list { list-style: none; margin: 5px 0 0; padding: 0; display: grid; gap: 2px; }
-    .brief-list li { position: relative; padding-left: 12px; font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
-    .brief-list li::before { content: ""; position: absolute; left: 1px; top: 0.68em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
+    .brief-list li { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em; }
     .brief-k {
       display: inline-block;
       margin-right: 7px;
@@ -443,7 +440,7 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="container">
         <div class="hero-inner">
-          <div class="hub-badge"><span class="dot" aria-hidden="true"></span>프로그램 · 양육상담</div>
+          <div class="hub-badge">프로그램 · 양육상담</div>
           <h1 id="page-title">양육상담</h1>
           <p class="hub-sub">일상에서 반복되는 양육의 어려움을 함께 풀어 가고 싶어요.</p>
         </div>
