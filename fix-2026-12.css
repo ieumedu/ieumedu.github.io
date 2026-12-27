@@ -111,3 +111,181 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
 
 /* 135 (T-01): 푸터 높이 통일 — 두 줄 사이 2px gap 제거 (전 페이지 데스크톱 63px) */
 .biz-footer-inner, .site-footer-inner { gap: 0; }
+
+/* ============================================================
+   144 · 티켓 #9-1 — 이음 디자인 시스템 토큰·컴포넌트 선(先) 정의
+   shadcn/ui 뼈대(토큰 기반·낮은 장식) + 절제된 Cult UI 결(미세한 모션·헤어라인)
+   모든 이름은 신규 --ieum-* / .ieum-ui-* 프리픽스만 사용 → 기존 화면 변화 0.
+   ============================================================ */
+:root {
+  /* 색상 — 명도 대비 4.5:1 이상 (#4B5751: 흰 바탕 7.55:1 · 세이지 7.00:1 · 블러시 6.94:1) */
+  --ieum-primary: #1E4433;
+  --ieum-primary-hover: #173628;
+  --ieum-accent: #A04B42;
+  --ieum-accent-muted: #8E4A41;
+  --ieum-surface: #FFFFFF;
+  --ieum-tint-sage: #F4F7F5;
+  --ieum-tint-blush: #FAF4F3;
+  --ieum-border: #E2E7E4;
+  --ieum-fg: #1F2924;
+  --ieum-fg-muted: #4B5751;
+
+  /* 비주얼 하이어라키 */
+  --ieum-text-h1: clamp(1.75rem, 3vw, 2.25rem);
+  --ieum-text-h2: 1.5rem;
+  --ieum-text-body: 0.96875rem;
+  --ieum-text-sm: 0.8125rem;
+
+  /* 그리드 · 스페이싱 (4/8px 배수) */
+  --ieum-max-w: 1000px;
+  --ieum-gap: 24px;
+  --ieum-space-1: 4px;
+  --ieum-space-2: 8px;
+  --ieum-space-3: 12px;
+  --ieum-space-4: 16px;
+  --ieum-space-5: 20px;
+  --ieum-space-6: 24px;
+  --ieum-space-7: 28px;
+  --ieum-space-8: 32px;
+  --ieum-space-9: 36px;
+  --ieum-space-10: 40px;
+  --ieum-space-11: 44px;
+  --ieum-space-12: 48px;
+
+  /* 반경 */
+  --ieum-radius-lg: 20px;
+  --ieum-radius-md: 12px;
+  --ieum-radius-pill: 999px;
+
+  /* 모션 (절제된 Cult UI 결) */
+  --ieum-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ieum-duration: 0.18s;
+}
+
+/* 1) 카드 — 흰 표면 · 1px 헤어라인 · 미세 그림자 · 절제된 hover */
+.ieum-ui-card {
+  background: var(--ieum-surface);
+  border: 1px solid var(--ieum-border);
+  border-radius: var(--ieum-radius-lg);
+  padding: var(--ieum-space-6);
+  box-shadow: 0 1px 2px rgba(31, 41, 36, 0.04);
+  color: var(--ieum-fg);
+  transition: border-color var(--ieum-duration) var(--ieum-ease),
+              box-shadow var(--ieum-duration) var(--ieum-ease),
+              transform var(--ieum-duration) var(--ieum-ease);
+}
+.ieum-ui-card:hover {
+  border-color: #CFDAD4;
+  box-shadow: 0 6px 20px rgba(30, 68, 51, 0.07);
+  transform: translateY(-2px);
+}
+
+/* 2) 버튼 — primary / outline / ghost */
+.ieum-ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ieum-space-2);
+  min-height: 44px;
+  padding: 0 var(--ieum-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--ieum-radius-pill);
+  background: transparent;
+  color: var(--ieum-fg);
+  font: inherit;
+  font-size: var(--ieum-text-body);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ieum-duration) var(--ieum-ease),
+              border-color var(--ieum-duration) var(--ieum-ease),
+              color var(--ieum-duration) var(--ieum-ease),
+              transform var(--ieum-duration) var(--ieum-ease);
+}
+.ieum-ui-btn:focus-visible { outline: 2px solid var(--ieum-primary); outline-offset: 2px; }
+.ieum-ui-btn:active { transform: translateY(1px); }
+.ieum-ui-btn:disabled, .ieum-ui-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.ieum-ui-btn--primary { background: var(--ieum-primary); border-color: var(--ieum-primary); color: #FFFFFF; }
+.ieum-ui-btn--primary:hover { background: var(--ieum-primary-hover); border-color: var(--ieum-primary-hover); }
+.ieum-ui-btn--outline { background: var(--ieum-surface); border-color: var(--ieum-border); color: var(--ieum-primary); }
+.ieum-ui-btn--outline:hover { background: var(--ieum-tint-sage); border-color: var(--ieum-primary); }
+.ieum-ui-btn--ghost { background: transparent; color: var(--ieum-fg-muted); }
+.ieum-ui-btn--ghost:hover { background: var(--ieum-tint-sage); color: var(--ieum-primary); }
+
+/* 3) 배지 — sage / blush / neutral */
+.ieum-ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--ieum-radius-pill);
+  font-size: var(--ieum-text-sm);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.ieum-ui-badge--sage { background: var(--ieum-tint-sage); color: var(--ieum-primary); }
+.ieum-ui-badge--blush { background: var(--ieum-tint-blush); color: var(--ieum-accent-muted); }
+.ieum-ui-badge--neutral { background: var(--ieum-tint-sage); color: var(--ieum-fg-muted); }
+
+/* 4) 아코디언 — <details class="ieum-ui-accordion"><summary>…</summary>…</details> */
+.ieum-ui-accordion { border-bottom: 1px solid var(--ieum-border); }
+.ieum-ui-accordion:first-child { border-top: 1px solid var(--ieum-border); }
+.ieum-ui-accordion > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ieum-space-4);
+  min-height: 44px;
+  padding: var(--ieum-space-4) 0;
+  list-style: none;
+  cursor: pointer;
+  color: var(--ieum-fg);
+  font-size: var(--ieum-text-body);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  transition: color var(--ieum-duration) var(--ieum-ease);
+}
+.ieum-ui-accordion > summary::-webkit-details-marker { display: none; }
+.ieum-ui-accordion > summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 4px 0;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--ieum-duration) var(--ieum-ease);
+}
+.ieum-ui-accordion[open] > summary::after { transform: rotate(225deg); margin-bottom: -3px; }
+.ieum-ui-accordion > summary:hover { color: var(--ieum-primary); }
+.ieum-ui-accordion > summary:focus-visible { outline: 2px solid var(--ieum-primary); outline-offset: 2px; border-radius: 6px; }
+.ieum-ui-accordion-body {
+  padding: 0 0 var(--ieum-space-5);
+  color: var(--ieum-fg-muted);
+  font-size: var(--ieum-text-body);
+  line-height: 1.75;
+}
+
+/* 5) 구분선 */
+.ieum-ui-separator {
+  display: block;
+  height: 1px;
+  margin: var(--ieum-space-6) 0;
+  padding: 0;
+  border: 0;
+  background: var(--ieum-border);
+}
+
+/* 모션 존중 — 동작 줄이기 설정에서는 전환을 끔 */
+@media (prefers-reduced-motion: reduce) {
+  :root { --ieum-duration: 0.01ms; }
+  .ieum-ui-card, .ieum-ui-btn, .ieum-ui-accordion > summary, .ieum-ui-accordion > summary::after { transition: none; }
+  .ieum-ui-card:hover, .ieum-ui-btn:active { transform: none; }
+}
