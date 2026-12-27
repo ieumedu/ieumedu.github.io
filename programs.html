@@ -4,8 +4,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>프로그램 전체 보기 | 맞춤형·검사 기반 부모상담 — 이음 정서발달연구소</title>
-  <meta name="description" content="이음 정서발달연구소의 모든 프로그램 — 단회기·3회기 부모상담, 8회기 상호작용 코칭(준비 중), PAT-2·TCI·K-CDI 검사 기반 부모상담, 부모 자가점검을 한눈에." />
+  <title>프로그램 | 양육상담 · 검사 및 해석상담 · 자가점검 — 이음 정서발달연구소</title>
+  <meta name="description" content="이음 정서발달연구소 프로그램 입구 — 양육상담(60,000원~) · 검사 및 해석상담(55,000원~) · 자가점검(참고용). 지금 필요한 갈래를 골라 보세요." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -212,8 +212,94 @@
       height: 24px;
     }
 
+    /* ================= 143: A안 — 3갈래 문패 카드 ================= */
+    .gate-section { padding: 8px 0 2px; }
+    .gate-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .gate-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 18px 17px;
+      background: var(--surface);
+      border: 1px solid var(--green-line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .gate-card:hover, .gate-card:focus-visible {
+      border-color: var(--green);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .gate-head { display: flex; align-items: baseline; gap: 9px; }
+    .gate-num {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--pink-deep);
+      white-space: nowrap;
+    }
+    .gate-title {
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--green-deep);
+      white-space: nowrap;
+    }
+    .gate-go {
+      margin-left: auto;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .gate-card:hover .gate-go { text-decoration: underline; text-underline-offset: 3px; }
+    .gate-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .gate-price {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--green);
+    }
+    .gate-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .gate-desc {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+    .hub-footnote {
+      margin: 10px 0 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted-strong, #5B6660);
+      letter-spacing: -0.01em;
+      line-height: 1.5;
+    }
+
     /* ================= 132: 지금 내 고민은? 4행 길잡이 ================= */
-    .worry-guide { padding: 6px 0 30px; }
+    .worry-guide { padding: 14px 0 30px; }
     .worry-title {
       font-family: "Noto Serif KR", "Pretendard", serif;
       font-size: 19px;
@@ -256,271 +342,6 @@
       color: var(--green);
       white-space: nowrap;
     }
-
-    /* ================= PROGRAM LIST ================= */
-    .prog-list {
-      display: grid;
-      gap: 16px;
-      padding-bottom: 8px;
-    }
-    .prog-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      padding: 20px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-    }
-    a.prog-card:hover {
-      border-color: var(--green-line);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
-    }
-    .prog-card.featured {
-      padding: 18px;
-      border-color: var(--green-line);
-      box-shadow: var(--shadow-md);
-    }
-    .prog-media img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 14px;
-    }
-    .prog-body {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      min-width: 0;
-    }
-    .prog-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .prog-badge::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--pink);
-    }
-    .prog-title {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-      margin: 0;
-      color: var(--green-deep);
-    }
-    .prog-price {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .prog-price .now {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-    .prog-price .vat {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: -0.01em;
-    }
-    .prog-price .note {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--pink-deep);
-      background: var(--pink-soft);
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-    .prog-desc {
-      font-size: 15.5px;
-      color: var(--ink-soft);
-      margin: 0;
-      line-height: 1.62;
-    }
-    .prog-points {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 5px;
-      font-size: 15.5px;
-      color: var(--ink-soft);
-    }
-    .prog-points li { display: flex; gap: 8px; align-items: flex-start; }
-    .prog-points li::before {
-      content: "·";
-      color: var(--pink-deep);
-      font-weight: 800;
-      line-height: 1.5;
-    }
-    /* 132: 02 검사 카드 CTA — 01 카드와 같은 글자 링크 */
-    .prog-go {
-      margin-top: 2px;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--green);
-    }
-
-    /* Compact minor cards */
-    .prog-card.minor {
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 12px;
-      padding: 18px 20px;
-    }
-    .prog-card.minor .prog-title {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-      display: block;
-    }
-    .prog-card.minor .prog-role {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .prog-side {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      white-space: nowrap;
-    }
-    .prog-card.minor .prog-price .now {
-      font-size: 15.5px;
-    }
-    .prog-card.minor .prog-price {
-      gap: 4px;
-    }
-    .prog-card.minor .prog-price .vat {
-      font-size: 13px;
-    }
-    .prog-link {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--green);
-    }
-
-    /* ================= 4 PILLARS ================= */
-    .pillar { margin-bottom: 30px; }
-    .pillar-head {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 6px 10px;
-      margin: 0 2px 12px;
-    }
-    .pillar-num {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--pink-deep);
-    }
-    .pillar-title {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin: 0;
-      line-height: 1.3;
-    }
-    .pillar-sub {
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .coming-card {
-      background: var(--bg);
-      border: 1px dashed var(--green-line);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 14px;
-    }
-    .coming-badge {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--green);
-      background: var(--green-soft);
-      padding: 4px 11px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .coming-card p {
-      margin: 0;
-      font-size: 15.5px;
-      color: var(--ink-soft);
-      line-height: 1.55;
-    }
-
-    /* ================= CLOSING CTA ================= */
-    .cta-box {
-      background: var(--pink-soft);
-      border-radius: var(--radius-lg);
-      padding: 34px 24px;
-      text-align: center;
-    }
-    .cta-box h2 {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--ink);
-      margin: 0 0 10px;
-      letter-spacing: -0.02em;
-    }
-    .cta-box p {
-      font-size: 15.5px;
-      color: var(--ink-soft);
-      margin: 0 auto 22px;
-      max-width: 480px;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--green);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 15.5px;
-      font-weight: 700;
-      padding: 14px 24px;
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(42, 92, 70, 0.18);
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-    .btn-primary:hover { background: var(--green-deep); transform: translateY(-1px); }
 
     /* ================= FOOTER (2 editorial lines, same as index.html) ================= */
     .biz-footer {
@@ -600,28 +421,9 @@
       .hero { padding: 44px 0 34px; }
       .hero h1 { font-size: 36px; line-height: 1.34; }
       .thread-divider { height: 28px; }
-      .worry-guide { padding: 10px 0 40px; }
+      .worry-guide { padding: 8px 0 22px; }
       .worry-row { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 22px; min-height: 56px; }
       .worry-text { font-size: 15.5px; }
-      .prog-list { gap: 20px; }
-      .prog-card.featured {
-        grid-template-columns: 0.92fr 1.08fr;
-        gap: 34px;
-        align-items: center;
-        padding: 22px;
-      }
-      .prog-card.featured .prog-body { padding: 8px 8px 8px 0; gap: 12px; }
-      .prog-card.featured .prog-title { font-size: 22px; }
-      .prog-card.featured .prog-price .now { font-size: 22px; }
-      .prog-card.minor { padding: 22px 26px; }
-      .prog-card.minor .prog-title { font-size: 15.5px; }
-      .prog-card.minor .prog-price .now { font-size: 15.5px; }
-      .pillar { margin-bottom: 36px; }
-      .pillar-title { font-size: 22px; }
-      .pillar-head { margin-bottom: 14px; }
-      .coming-card { padding: 22px 26px; }
-      .cta-box { padding: 48px 32px; }
-      .cta-box h2 { font-size: 22px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
@@ -640,208 +442,23 @@
     @media (min-width: 960px) and (max-width: 1080px) {
       .nav-links { gap: 13px; font-size: 13.5px; }
     }
-
-    /* ================= 113: 01 상담 안내 overview + 03 준비 중 통합 카드 ================= */
-    .counsel-card {
-      background: var(--surface);
-      border: 1px solid var(--green-line);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
+    @media (min-width: 900px) {
+      .gate-section { padding: 10px 0 2px; }
+      .gate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .gate-card { padding: 20px 18px 22px; gap: 10px; min-height: 186px; }
+      .gate-title { font-size: 20px; }
+      .gate-price { font-size: 18px; }
+      .hub-footnote { margin-top: 12px; }
     }
-    .counsel-card .prog-body { gap: 8px; }
-    .counsel-lead { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
-    .counsel-pair {
-      width: 100%;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-    }
-    .counsel-item {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-    .counsel-item--first { background: #F7F2E6; border-color: #EDE4D2; }
-    .counsel-item-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .counsel-name {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-      color: var(--green-deep);
-    }
-    .counsel-tag {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--pink-deep);
-      background: var(--pink-soft);
-      padding: 2px 9px;
-      border-radius: 999px;
-      line-height: 1.45;
-      white-space: nowrap;
-    }
-    .counsel-desc { margin: 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
-    .counsel-terms { margin: 2px 0 0; font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: -0.01em; }
-    .counsel-terms .vat { font-weight: 600; color: var(--muted); }
-
-    .coming-card--unified { align-items: flex-start; }
-    .coming-body { flex: 1 1 260px; min-width: 0; }
-    .coming-title {
-      margin: 0 0 3px !important;
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--ink) !important;
-      letter-spacing: -0.015em;
-      line-height: 1.5;
-    }
-    .coming-link {
-      display: inline-flex;
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--green);
-      text-decoration: none;
-    }
-    .coming-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-    @media (min-width: 768px) {
-      .counsel-card { padding: 26px 28px; }
-      .counsel-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .counsel-name { font-size: 20px; }
-      .counsel-item { padding: 16px 18px; }
+    @media (min-width: 960px) {
+      .gate-card { padding: 22px 24px 22px; gap: 11px; min-height: 174px; }
+      .gate-num { font-size: 14px; }
+      .gate-title { font-size: 23px; }
+      .gate-go { font-size: 19px; }
+      .gate-price { font-size: 19px; }
+      .gate-desc { font-size: 15px; }
     }
 
-    /* ================= 114: 01 맞춤형 부모상담 tier links + 03 자가점검 row ================= */
-    .tier-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
-    }
-    .tier-link {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      background: var(--surface);
-      border: 1px solid var(--green-line);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      padding: 20px;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-    }
-    .tier-link:hover { border-color: var(--green); box-shadow: var(--shadow-md); transform: translateY(-2px); }
-    .tier-link-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-    .tier-link-num { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--pink-deep); }
-    .tier-link-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.4;
-      white-space: nowrap;
-    }
-    .tier-link-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--pink-soft);
-      color: var(--pink-deep);
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.4;
-      white-space: nowrap;
-    }
-    .tier-link-title {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.35;
-      color: var(--green-deep);
-    }
-    .tier-link-desc { font-size: 15px; color: var(--ink-soft); line-height: 1.6; }
-    .tier-link-terms { font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: -0.01em; line-height: 1.5; }
-    .tier-link-go { margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 700; color: var(--green); }
-    .tier-link:hover .tier-link-go { text-decoration: underline; text-underline-offset: 3px; }
-    .tier-link-terms .vat { font-weight: 600; color: var(--muted); white-space: nowrap; }
-    .tier-foot { margin: 12px 0 0; text-align: right; }
-    .tier-foot a { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; }
-    .tier-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-    .selfcheck-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 16px 20px;
-      border-radius: var(--radius-md);
-      background: #F7F2E6;
-      border: 1px solid #DCE6DE;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
-    }
-    .selfcheck-row:hover { border-color: var(--green-line); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
-    .selfcheck-row-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .selfcheck-row-pill {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .selfcheck-row-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .selfcheck-row-title {
-      font-family: "Noto Serif KR", "Pretendard", serif;
-      font-size: 18px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.4;
-      color: var(--ink);
-    }
-    .selfcheck-row-sub { font-size: 13px; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; text-wrap: balance; }
-    .selfcheck-row-sub .nw { white-space: nowrap; }
-    .selfcheck-row-go { flex-shrink: 0; font-size: 14px; font-weight: 700; color: var(--green); white-space: nowrap; }
-
-    @media (max-width: 559px) {
-      .selfcheck-row { align-items: flex-start; }
-      .selfcheck-row-main { flex-direction: column; align-items: flex-start; gap: 8px; }
-    }
-    @media (min-width: 768px) {
-      .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-      .tier-link { padding: 22px 20px; }
-      .tier-link-title { font-size: 19px; }
-      .selfcheck-row { padding: 18px 24px; }
-    }
-    /* ================= 124 audit fix: 검사 카드 전체 클릭 · 문단 항목 분리 ================= */
-    .prog-card--link { cursor: pointer; }
-    .prog-card--link:hover .prog-go { text-decoration: underline; text-underline-offset: 3px; }
-    .prog-meta { display: block; margin-top: 4px; font-size: 13px; color: #55605A; line-height: 1.55; }
-    .prog-sub { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.45; color: var(--ink-soft); }
   </style>
 <style id="ieum-nav-drop-style">
   /* ==== 프로그램▾ 드롭다운 (전 페이지 공유) ==== */
@@ -894,8 +511,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="이음 정서발달연구소" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="프로그램 전체 보기 | 맞춤형·검사 기반 부모상담 — 이음 정서발달연구소" />
-  <meta property="og:description" content="이음 정서발달연구소의 모든 프로그램 — 단회기·3회기 부모상담, 8회기 상호작용 코칭(준비 중), PAT-2·TCI·K-CDI 검사 기반 부모상담, 부모 자가점검을 한눈에." />
+  <meta property="og:title" content="프로그램 | 양육상담 · 검사 및 해석상담 · 자가점검 — 이음 정서발달연구소" />
+  <meta property="og:description" content="이음 정서발달연구소 프로그램 입구 — 양육상담(60,000원~) · 검사 및 해석상담(55,000원~) · 자가점검(참고용). 지금 필요한 갈래를 골라 보세요." />
   <meta property="og:url" content="https://ieumedu.co.kr/programs.html" />
   <meta property="og:image" content="https://ieumedu.co.kr/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -920,8 +537,8 @@
         <div class="nav-drop-wrap">
           <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="nav-program-menu" aria-haspopup="true" aria-current="true">프로그램<span class="nav-caret" aria-hidden="true">▾</span></button>
           <div class="nav-drop" id="nav-program-menu" aria-label="프로그램">
-            <a href="./counseling.html">부모상담</a>
-            <a href="./test-programs.html">검사 및 해석</a>
+            <a href="./counseling.html">양육상담</a>
+            <a href="./test-programs.html">검사 및 해석상담</a>
             <a href="./free-check.html">자가점검</a>
           </div>
         </div>
@@ -945,7 +562,7 @@
         <div class="hero-inner">
           <div class="hub-badge"><span class="dot" aria-hidden="true"></span>프로그램</div>
           <h1>프로그램</h1>
-          <p class="hub-sub">맞춤형 부모상담 · 검사 기반 부모상담 · 자가점검을 한눈에 정리했습니다.</p>
+          <p class="hub-sub">양육상담 · 검사 및 해석상담 · 자가점검을 한눈에 정리했습니다.</p>
         </div>
       </div>
     </section>
@@ -957,144 +574,43 @@
       <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
     </svg>
 
-    <section style="padding: 0 0 8px;">
+    <!-- 143: A안 — 3갈래 문패 카드 (상세 카드 6장 제거, 기관교육 09~11 · 신규 07·08 숨김 유지) -->
+    <section class="gate-section" aria-label="프로그램 3갈래">
       <div class="container">
-
-        <!-- 1. 맞춤형 부모상담 -->
-        <div class="pillar">
-          <div class="pillar-head">
-            <span class="pillar-num">01</span>
-            <h2 class="pillar-title">맞춤형 부모상담</h2>
-            <span class="pillar-sub">집에서 반복되는 행동, 어떻게 도울지 고민될 때</span>
-          </div>
-          <div class="tier-grid">
-            <a class="tier-link" href="./counseling.html#single">
-              <span class="tier-link-top"><span class="tier-link-num">01</span><span class="tier-link-tag">빠른 정리</span></span>
-              <span class="tier-link-title">단회기 집중 부모상담</span>
-              <span class="tier-link-desc">사전질문지와 상황·행동·결과(A·B·C) 기록으로 반복되는 장면을 정리하고, 50분 상담에서 바로 써 볼 대응법을 찾습니다.</span>
-              <span class="tier-link-terms">50분 · 60,000원 <span class="vat">(VAT 포함)</span></span>
-              <span class="tier-link-go">자세히 보기 →</span>
-            </a>
-            <a class="tier-link" href="./counseling.html#deep">
-              <span class="tier-link-top"><span class="tier-link-num">02</span><span class="tier-link-tag">깊은 변화</span></span>
-              <span class="tier-link-title">3회기 심화 부모상담</span>
-              <span class="tier-link-desc">아이 기질검사와 부모 1인 양육태도검사로 방향을 잡고, 세 번에 걸쳐 가정 내 실천을 점검합니다.</span>
-              <span class="tier-link-terms">3회 · 180,000원(총) <span class="vat">(VAT 포함)</span></span>
-              <span class="tier-link-go">자세히 보기 →</span>
-            </a>
-            <a class="tier-link" href="./counseling.html#coaching">
-              <span class="tier-link-top"><span class="tier-link-num">03</span><span class="tier-link-tag">함께 연습</span><span class="tier-link-pill">준비 중</span></span>
-              <span class="tier-link-title">8회기 부모·아이 상호작용 코칭</span>
-              <span class="tier-link-desc">부모와 아이가 함께 노는 시간을 통해 상호작용의 주고받음을 회기마다 연습합니다.</span>
-              <span class="tier-link-terms">8회 · 오픈 예정 · 450,000원(총) <span class="vat">(VAT 포함)</span></span>
-              <span class="tier-link-go">자세히 보기 →</span>
-            </a>
-          </div>
-          <p class="tier-foot"><a href="./counseling.html">맞춤형 부모상담 전체 보기 →</a></p>
-        </div>
-
-        <!-- 2. 검사 기반 부모상담 -->
-        <div class="pillar">
-          <div class="pillar-head">
-            <span class="pillar-num">02</span>
-            <h2 class="pillar-title">검사 기반 부모상담</h2>
-            <span class="pillar-sub">아이의 기질과 발달, 나의 양육 태도가 궁금할 때</span>
-          </div>
-          <div class="prog-list">
-
-            <!-- 2-1. 양육태도검사 + 부모상담 -->
-            <a class="prog-card prog-card--link featured" href="./test-programs.html#parenting" aria-label="나는 어떤 부모일까? 자세히 보기">
-              <div class="prog-media">
-                <img src="./parenting_v4.png" alt="나의 양육 스타일, 나는 어떤 부모일까? — 양육태도검사 + 부모상담 30분" />
-              </div>
-              <div class="prog-body">
-                <span class="prog-badge">내 양육태도</span>
-                <h3 class="prog-title">나는 어떤 부모일까?</h3>
-                <p class="prog-sub">나의 양육 스타일</p>
-                <div class="prog-price">
-                  <span class="now">55,000원</span>
-                  <span class="vat">(VAT 포함)</span>
-                  <span class="note">부부 2인 60분 · 80,000원</span>
-                </div>
-                <p class="prog-desc">PAT-2 부모양육태도검사 · 온라인 부모상담 30분<span class="prog-meta">대상: 영유아 · 초등학생 부모 (1인 또는 부부 2인)</span></p>
-                <ul class="prog-points">
-                  <li>8가지 양육 태도로 나의 말과 행동 습관을 한눈에 봅니다.</li>
-                  <li>결과보고서 PDF를 보내 드립니다.</li>
-                </ul>
-                <span class="prog-go" aria-hidden="true">자세히 보기 →</span>
-              </div>
-            </a>
-
-            <!-- 2-2. 기질 궁합 -->
-            <a class="prog-card prog-card--link featured" href="./test-programs.html#temperament" aria-label="‘우리 아이와 나’ 기질 궁합 자세히 보기">
-              <div class="prog-media">
-                <img src="./gunghap_v3.png" alt="‘우리 아이와 나’ 기질 궁합 — 우리 아이와 나, 기질 궁합은? TCI 검사 + 부모상담 60분" />
-              </div>
-              <div class="prog-body">
-                <span class="prog-badge">아이·나 기질</span>
-                <h3 class="prog-title">‘우리 아이와 나’ 기질 궁합</h3>
-                <p class="prog-sub">아이와 나의 타고난 기질 차이</p>
-                <div class="prog-price">
-                  <span class="now">80,000원</span>
-                  <span class="vat">(VAT 포함)</span>
-                </div>
-                <p class="prog-desc">TCI 기질검사(아이+부모) · 온라인 부모상담 60분<span class="prog-meta">대상: 12개월 이상 영유아 · 초등학생과 부모 1인</span><span class="prog-meta">만 3세 미만은 STS 6요인 기질검사로 진행</span></p>
-                <ul class="prog-points">
-                  <li>아이와 부모의 기질을 함께 살펴 궁합을 읽습니다.</li>
-                  <li>해석보고서 PDF 2부를 보내 드립니다.</li>
-                </ul>
-                <span class="prog-go" aria-hidden="true">자세히 보기 →</span>
-              </div>
-            </a>
-
-            <!-- 2-3. 발달검사 + 양육태도검사 + 부모상담 -->
-            <a class="prog-card prog-card--link featured" href="./test-programs.html#development" aria-label="발달에 딱 맞는 양육 방식은? 자세히 보기">
-              <div class="prog-media">
-                <img src="./development_v4.png" alt="발달에 딱 맞는 양육 방식은? — 발달검사 + 양육태도검사 + 부모상담 60분" />
-              </div>
-              <div class="prog-body">
-                <span class="prog-badge">발달 맞춤</span>
-                <h3 class="prog-title">발달에 딱 맞는 양육 방식은?</h3>
-                <p class="prog-sub">발달 단계에 맞는 상호작용 방법</p>
-                <div class="prog-price">
-                  <span class="now">80,000원</span>
-                  <span class="vat">(VAT 포함)</span>
-                </div>
-                <p class="prog-desc">K-CDI 아동발달검사 + PAT-2 부모양육태도검사 2판 · 온라인 부모상담 60분<span class="prog-meta">대상: 영유아 (만 15개월 ~ 6세)와 부모 1인</span><span class="prog-meta">만 15개월 미만 영아는 K-CDI infant(영아용 발달검사)로 진행</span></p>
-                <ul class="prog-points">
-                  <li>우리 아이의 발달 속도와 그에 맞는 상호작용 방법을, 양육태도 분석으로 맞춤 컨설팅합니다.</li>
-                  <li>결과보고서 PDF 2부를 보내 드립니다.</li>
-                </ul>
-                <span class="prog-go" aria-hidden="true">자세히 보기 →</span>
-              </div>
-            </a>
-
-          </div>
-          <p class="tier-foot"><a href="./test-programs.html">검사 기반 부모상담 전체 보기 →</a></p>
-        </div>
-
-        <!-- 3. 자가점검 -->
-        <div class="pillar">
-          <div class="pillar-head">
-            <span class="pillar-num">03</span>
-            <h2 class="pillar-title">자가점검</h2>
-          </div>
-          <a class="selfcheck-row" href="./free-check.html">
-            <span class="selfcheck-row-main">
-              <span class="selfcheck-row-pill">자가점검</span>
-              <span class="selfcheck-row-text">
-                <span class="selfcheck-row-title">부모가 직접 해 보는 자가점검</span>
-                <span class="selfcheck-row-sub">외부 기관·연구진이 공개한 발달·양육신념 <span class="nw">점검 도구</span></span>
-              </span>
+        <div class="gate-grid">
+          <a class="gate-card" href="./counseling.html">
+            <span class="gate-head">
+              <span class="gate-num">01</span>
+              <span class="gate-title">양육상담</span>
+              <span class="gate-go" aria-hidden="true">→</span>
             </span>
-            <span class="selfcheck-row-go">살펴보기 →</span>
+            <span class="gate-meta"><span class="gate-price">60,000원~</span></span>
+            <span class="gate-desc">지금 겪는 양육 고민을 1:1로 정리하고 싶을 때</span>
+          </a>
+          <a class="gate-card" href="./test-programs.html">
+            <span class="gate-head">
+              <span class="gate-num">02</span>
+              <span class="gate-title">검사 및 해석상담</span>
+              <span class="gate-go" aria-hidden="true">→</span>
+            </span>
+            <span class="gate-meta"><span class="gate-price">55,000원~</span></span>
+            <span class="gate-desc">검사 결과로 아이와 부모의 특성을 보고 싶을 때</span>
+          </a>
+          <a class="gate-card" href="./free-check.html">
+            <span class="gate-head">
+              <span class="gate-num">03</span>
+              <span class="gate-title">자가점검</span>
+              <span class="gate-go" aria-hidden="true">→</span>
+            </span>
+            <span class="gate-meta"><span class="gate-tag">참고용</span></span>
+            <span class="gate-desc">공개된 도구로 아이의 발달과 양육신념을 직접 살펴보고 싶을 때</span>
           </a>
         </div>
-
+        <p class="hub-footnote">모든 비용은 VAT 포함 금액입니다.</p>
       </div>
     </section>
 
-    <!-- 135: 지금 내 고민은? 4행 길잡이 — 카드(01·02·03) 아래로 이동 -->
+    <!-- 135: 지금 내 고민은? 4행 길잡이 — 문패 카드(01·02·03) 아래 컴팩트 배치 -->
     <section class="worry-guide" aria-labelledby="worry-title">
       <div class="container">
         <h2 class="worry-title" id="worry-title">지금 내 고민은?</h2>
@@ -1118,7 +634,6 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <footer class="biz-footer">
