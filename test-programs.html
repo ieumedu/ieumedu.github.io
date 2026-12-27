@@ -52,7 +52,7 @@
       font-size: 15.5px;
       line-height: 1.62;
       word-break: keep-all;
-      padding-bottom: calc(108px + env(safe-area-inset-bottom));
+      padding-bottom: calc(80px + env(safe-area-inset-bottom));
     }
 
     main { flex: 1 0 auto; }
@@ -364,10 +364,9 @@
 
     /* ================= MOBILE STICKY BAR ================= */
     .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
-    .sticky-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px; }
+    .sticky-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .sticky-nav a { text-decoration: none; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); padding: 6px 2px; border-radius: 8px; text-align: center; white-space: nowrap; }
     .sticky-nav a:hover, .sticky-nav a.on { background: var(--green-soft); color: var(--green); }
-    .sticky-cta { display: block; width: 100%; background: var(--green); color: #FFFFFF; text-decoration: none; text-align: center; font-size: 15.5px; font-weight: 700; padding: 12px 14px; border-radius: 12px; }
 
     /* ================= BREAKPOINTS ================= */
     @media (max-width: 859px) {
@@ -611,9 +610,6 @@
                     <dd><strong>1인 55,000원 (VAT 포함)</strong> · 부부 2인 80,000원 (VAT 포함)</dd>
                   </div>
                 </dl>
-                <div class="pcard-actions">
-                  <a class="pcard-cta" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
-                </div>
               </div>
             </div>
           </article>
@@ -666,9 +662,6 @@
                     <dd><strong>80,000원 (VAT 포함)</strong></dd>
                   </div>
                 </dl>
-                <div class="pcard-actions">
-                  <a class="pcard-cta" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
-                </div>
               </div>
             </div>
           </article>
@@ -721,15 +714,11 @@
                     <dd><strong>80,000원 (VAT 포함)</strong></dd>
                   </div>
                 </dl>
-                <div class="pcard-actions">
-                  <a class="pcard-cta" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
-                </div>
               </div>
             </div>
           </article>
         </div>
         <div class="page-cta">
-          <a class="cta-btn cta-btn--primary" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
           <a class="cta-btn cta-btn--ghost" href="./price.html">이용 안내 보기</a>
         </div>
         <p class="page-note">온라인 검사 코드 발송 → 온라인 부모상담 → 결과보고서 PDF 순서로 진행합니다. 예약·변경·환불 기준은 <a href="./price.html">이용 안내</a>에서 확인하세요. 모든 비용은 VAT 포함 금액입니다.</p>
@@ -756,7 +745,6 @@
       <a href="./expert.html">전문가</a>
       <a href="./faq.html">질문</a>
     </nav>
-    <a href="https://pf.kakao.com/_ZkexmX/friend" class="sticky-cta" target="_blank" rel="noopener">카카오톡으로 문의하기</a>
   </div>
 <script id="ieum-nav-drop-script">
 (function () {
