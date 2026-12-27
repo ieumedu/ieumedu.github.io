@@ -378,7 +378,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
 }
 
 /* 6) 앵커로 이동할 때 고정 헤더(63~69px)에 가리지 않게 */
-#steps, #refund-title, #faq-worry, #faq-use, #faq-safe { scroll-margin-top: 84px; }
+#steps, #location, #refund-title, #faq-worry, #faq-use, #faq-safe { scroll-margin-top: 84px; }
 
 /* 7) epaq-self-check 다크 모드 안전 바·푸터 입구 색 맞춤 */
 @media (prefers-color-scheme: dark) {
@@ -390,4 +390,30 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
   .safety-bar--epaq .safety-tel { color: #7FBFA0; }
   .safety-bar--epaq .safety-bar-note { color: #A6B2AB; }
   .safety-bar--epaq .safety-sep { color: #5C6B63; }
+}
+
+/* ============================================================
+   150: PC 상단 메뉴 8개 일렬 (프로그램 드롭다운 제거 · 양육 칼럼 준비 중)
+   — 1440 · 1280 · 1024px에서도 한 줄(63px) 유지, 카톡 버튼과 겹침 0
+   ============================================================ */
+.nav-links .nav-disabled,
+.site-nav .nav-disabled {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 2px;
+  color: #8C9A91;
+  font-weight: 500;
+  cursor: default;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (min-width: 960px) and (max-width: 1080px) {
+  .nav-links, .site-nav { gap: 11px; }
+}
+@media (min-width: 1081px) {
+  .nav-links, .site-nav { gap: 16px; }
+}
+@media (prefers-color-scheme: dark) {
+  .site-nav .nav-disabled { color: #6F7E76; }
 }

@@ -76,9 +76,10 @@
 - [양육상담](https://ieumedu.co.kr/counseling.html): 단회기 양육상담·3회기 심화 양육상담·8회기 상호작용 코칭 상세
 - [검사 및 해석상담](https://ieumedu.co.kr/test-programs.html): PAT-2·TCI·K-CDI 검사와 상담 상세
 - [프로그램](https://ieumedu.co.kr/programs.html): 전체 프로그램 한눈에 보기
-- [이용 안내](https://ieumedu.co.kr/price.html): 상담 시간, 결제·예약 변경·환불 기준
+- [이용 안내](https://ieumedu.co.kr/price.html): 상담 시간, 결제·예약 변경·환불 기준, 위치 안내(주소·비상주 오피스·약도)
 - [상담 전 준비](https://ieumedu.co.kr/process.html): 문의→일정 조율→Zoom 상담 순서·참여 안내
-- [전문가 소개](https://ieumedu.co.kr/expert.html): 이지선 대표 소개
+- [전문가 소개](https://ieumedu.co.kr/expert.html): 이지선 대표 소개·이음의 철학·이렇게 일합니다·주요 자격 및 활동
+- [위치 안내](https://ieumedu.co.kr/location.html): 사업장 주소와 약도·길찾기
 - [자주 묻는 질문](https://ieumedu.co.kr/faq.html): 이용 전 궁금한 점, 기록·비밀·안전, 상담 가능한 고민
 - [부모 자가점검](https://ieumedu.co.kr/free-check.html): 새싹과 단비·EPAQ 안내
 - [EPAQ 양육신념 자기점검](https://ieumedu.co.kr/epaq-self-check.html): 24문항 자기점검

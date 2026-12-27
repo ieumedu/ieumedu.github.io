@@ -298,17 +298,6 @@
     .step-body strong { display: block; font-size: 15.5px; font-weight: 700; color: var(--ink); margin-bottom: 2px; letter-spacing: -0.01em; }
     .step-body span { display: block; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
 
-    /* info rows */
-    .info-rows { display: grid; }
-    .info-row { display: flex; gap: 12px; padding: 12px 0; align-items: baseline; }
-    .info-row:first-child { padding-top: 2px; }
-    .info-row + .info-row { border-top: 1px solid rgba(186, 98, 88, 0.18); }
-    .info-row:last-child { padding-bottom: 0; }
-    .info-key { flex-shrink: 0; width: 78px; font-size: 13px; font-weight: 700; color: var(--rose-deep); letter-spacing: -0.01em; }
-    .info-val { font-size: 15.5px; color: var(--ink); line-height: 1.6; }
-    .doc-card--soft .info-key { color: var(--green); }
-    .doc-card--soft .info-row + .info-row { border-top-color: rgba(42, 92, 70, 0.14); }
-
     /* 3단 — 보조 링크 (이용 안내 / 프로그램) */
     .doc-more {
       margin: 0;
@@ -382,6 +371,21 @@
       color: var(--ink-soft);
       line-height: 1.62;
     }
+    /* 150: 이음의 철학 (이지선 대표 소개 카드 안) */
+    .expert-philosophy { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid rgba(42, 92, 70, 0.14); }
+    .expert-philosophy-title {
+      margin: 0 0 10px;
+      font-family: "Noto Serif KR", "Pretendard", serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--green-deep);
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+    }
+    .philosophy-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .philosophy-list li { font-size: 15px; color: var(--ink-soft); line-height: 1.62; word-break: keep-all; }
+    .philosophy-list strong { display: block; font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+    .philosophy-list span { display: block; }
     .cred-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .cred-item {
       background: rgba(255, 255, 255, 0.78);
@@ -394,40 +398,6 @@
       text-align: center;
       line-height: 1.45;
     }
-
-    /* location */
-    .addr-main { font-size: 22px; font-weight: 700; color: var(--green); letter-spacing: -0.02em; line-height: 1.45; }
-    .addr-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
-    .map-wrap {
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid #ECE6D8;
-      background: #FFFFFF;
-      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.05);
-      max-width: 640px;
-      margin: 0 auto;
-    }
-    .map-wrap img { display: block; width: 100%; height: auto; }
-    .map-link {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      max-width: 320px;
-      min-height: 44px;
-      margin: 18px auto 0;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: var(--blush-band);
-      border: 1.5px solid #D99A90;
-      color: var(--rose-deep);
-      text-decoration: none;
-      font-size: 15.5px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      transition: background 0.15s ease;
-    }
-    .map-link:hover { background: #FBEAE6; }
 
     /* CTA */
     .doc-cta { margin-top: 24px; display: flex; justify-content: center; }
@@ -558,50 +528,6 @@
       .nav-links { gap: 13px; font-size: 13.5px; }
     }
   </style>
-<style id="ieum-nav-drop-style">
-  /* ==== 프로그램▾ 드롭다운 (전 페이지 공유) ==== */
-  .nav-drop-wrap { position: relative; display: inline-flex; align-items: center; }
-  .nav-drop-btn {
-    display: inline-flex; align-items: center; gap: 3px;
-    margin: 0; padding: 4px 2px; border: 0; border-radius: 4px; background: none;
-    font: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit;
-    color: inherit; cursor: pointer; white-space: nowrap;
-  }
-  .nav-drop-btn:hover, .nav-drop-btn:focus-visible, .nav-drop-btn.active,
-  .nav-drop-wrap.open .nav-drop-btn { color: #2A5C46; font-weight: 700; }
-  .nav-drop-btn:focus-visible { outline: 2px solid #2A5C46; outline-offset: 3px; }
-  .nav-caret { display: inline-block; font-size: 10px; line-height: 1; }
-  .nav-drop-wrap.open .nav-caret { transform: rotate(180deg); }
-  .nav-drop-wrap::after { content: ""; position: absolute; left: -12px; right: -12px; top: 100%; height: 12px; }
-  .nav-drop {
-    position: absolute; top: calc(100% + 8px); left: 50%;
-    transform: translateX(-50%); min-width: 212px; padding: 6px;
-    background: #FFFFFF; border: 1px solid #CFE0D7; border-radius: 14px;
-    box-shadow: 0 14px 34px rgba(42, 92, 70, 0.16);
-    display: none; flex-direction: column; gap: 2px; z-index: 60;
-  }
-  .nav-drop-wrap.open .nav-drop { display: flex; }
-  @media (hover: hover) {
-    .nav-drop-wrap:hover .nav-drop { display: flex; }
-    .nav-drop-wrap:hover .nav-caret { transform: rotate(180deg); }
-  }
-  .nav-drop a {
-    display: flex; align-items: center; gap: 8px;
-    padding: 9px 12px; border-radius: 9px;
-    font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4;
-    color: #4B5751; text-decoration: none; white-space: nowrap;
-    transition: background 0.12s ease, color 0.12s ease;
-  }
-  .nav-drop a::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #CFE0D7; flex-shrink: 0; }
-  .nav-drop a:hover, .nav-drop a:focus-visible { background: #EAF2EE; color: #2A5C46; }
-  .nav-drop a:focus-visible { outline: 2px solid #2A5C46; outline-offset: -2px; }
-  .nav-drop a.active, .nav-drop a[aria-current="page"] { background: #EAF2EE; color: #2A5C46; font-weight: 700; }
-  .nav-drop a.active::before, .nav-drop a[aria-current="page"]::before { background: #E2A8A0; }
-  @media (prefers-color-scheme: dark) {
-    .nav-drop-btn.dark-safe:hover, .nav-drop-btn.dark-safe:focus-visible,
-    .nav-drop-btn.dark-safe.active, .nav-drop-wrap.open .nav-drop-btn.dark-safe { color: #7FBFA0; }
-  }
-</style>
   <!-- 124 audit fix: 공통 대비 보정 CSS -->
   <link rel="stylesheet" href="./fix-2026-12.css" />
   <!-- 2026-12 SEO · 공유 메타 -->
@@ -632,18 +558,13 @@
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="./index.html">홈</a>
-        <div class="nav-drop-wrap">
-          <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="nav-program-menu" aria-haspopup="true">프로그램<span class="nav-caret" aria-hidden="true">▾</span></button>
-          <div class="nav-drop" id="nav-program-menu" aria-label="프로그램">
-            <a href="./counseling.html">양육상담</a>
-            <a href="./test-programs.html">검사 및 해석상담</a>
-            <a href="./free-check.html">자가점검</a>
-            <a href="./programs.html">프로그램 전체 보기</a>
-          </div>
-        </div>
         <a href="./price.html">이용 안내</a>
+        <a href="./counseling.html">양육상담</a>
+        <a href="./test-programs.html">검사 및 해석</a>
+        <a href="./free-check.html">자가점검</a>
         <a href="./expert.html" class="active" aria-current="page">전문가 소개</a>
         <a href="./faq.html">자주 묻는 질문</a>
+        <span class="nav-disabled" aria-disabled="true" title="준비 중">양육 칼럼</span>
       </nav>
       <div class="nav-actions">
         <a class="nav-qr" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener" title="카카오톡 채널 추가 QR" aria-label="카카오톡 채널 추가 QR">
@@ -685,6 +606,14 @@
                 <p class="expert-partner">처음 문의부터 화상 상담, 마무리까지 이지선 대표가 직접 1:1로 함께합니다.</p>
               </div>
             </div>
+            <div class="expert-philosophy">
+              <h3 class="expert-philosophy-title" id="philosophy-title">이음의 철학</h3>
+              <ul class="philosophy-list">
+                <li><strong>아이의 입장에서 봅니다</strong><span>같은 행동도 아이가 지금 할 수 있는 일과 느끼는 감정에 따라 의미가 달라집니다. 아이의 기질, 그날의 상황, 어른과 주고받은 반응을 함께 살핍니다.</span></li>
+                <li><strong>부모와 함께 판단합니다</strong><span>이미 해 본 일과 잘된 날을 묻고, 그 가정에서 이어 갈 방법을 함께 찾습니다.</span></li>
+                <li><strong>필요한 만큼 돕습니다</strong><span>무엇을 지켜볼지, 언제 다른 도움이 필요할지 설명합니다.</span></li>
+              </ul>
+            </div>
           </section>
 
           <section class="doc-card doc-card--soft" aria-labelledby="how-title">
@@ -715,25 +644,6 @@
             </div>
           </section>
 
-          <section class="doc-card doc-card--soft" aria-labelledby="visit-title">
-            <h2 class="doc-title" id="visit-title">오시는 길 · 연락처</h2>
-            <div class="info-rows">
-              <div class="info-row">
-                <span class="info-key">운영 형태</span>
-                <span class="info-val">비대면 Zoom 화상 전용 (방문 상담 미진행)</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">사업장 주소</span>
-                <span class="info-val">인천 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">대표 전화</span>
-                <span class="info-val">010-2255-4279</span>
-              </div>
-            </div>
-            <a class="map-link" href="./location.html">약도 · 길찾기 보기 <span aria-hidden="true">→</span></a>
-          </section>
-
           <!-- 3단 — 보조 링크 (이용 안내 / 프로그램) -->
           <p class="doc-more">
             <a class="doc-more-link" href="./price.html">이용 안내(절차·계좌·환불) <span aria-hidden="true">→</span></a>
@@ -757,7 +667,7 @@
     <div class="biz-footer-inner">
       <p class="biz-line"><strong>이음 정서발달연구소</strong><span class="nw"><span class="sep" aria-hidden="true">·</span>사업자등록번호 142-29-01997</span><span class="nw"><span class="sep" aria-hidden="true">·</span>전화 010-2255-4279</span></p>
       <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)<span class="nw"><span class="sep" aria-hidden="true">·</span><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></span></p>
-      <p class="footer-links"><a href="./process.html">상담 전 준비</a><span class="sep" aria-hidden="true">·</span><a href="./location.html">오시는 길</a></p>
+      <p class="footer-links"><a href="./programs.html">프로그램 전체</a><span class="sep" aria-hidden="true">·</span><a href="./process.html">상담 전 준비</a><span class="sep" aria-hidden="true">·</span><a href="./price.html#location">오시는 길</a></p>
     </div>
   </footer>
 
@@ -771,72 +681,5 @@
       <a href="./faq.html">자주 묻는 질문</a>
     </nav>
   </div>
-<script id="ieum-nav-drop-script">
-(function () {
-  "use strict";
-  var wraps = Array.prototype.slice.call(document.querySelectorAll(".nav-drop-wrap"));
-  if (!wraps.length) return;
-  var lastPointer = 0;
-  document.addEventListener("pointerdown", function () { lastPointer = Date.now(); }, true);
-  function closeAll(except) {
-    for (var i = 0; i < wraps.length; i++) {
-      if (wraps[i] === except) continue;
-      wraps[i].classList.remove("open");
-      var b = wraps[i].querySelector(".nav-drop-btn");
-      if (b) b.setAttribute("aria-expanded", "false");
-    }
-  }
-  wraps.forEach(function (w) {
-    var btn = w.querySelector(".nav-drop-btn");
-    var menu = w.querySelector(".nav-drop");
-    if (!btn || !menu) return;
-    var skipFocusOpen = false;
-    function setOpen(open) {
-      w.classList.toggle("open", open);
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var willOpen = !w.classList.contains("open");
-      closeAll(w);
-      setOpen(willOpen);
-    });
-    w.addEventListener("focusin", function () {
-      if (skipFocusOpen) return;
-      if (Date.now() - lastPointer < 500) return;
-      setOpen(true);
-    });
-    w.addEventListener("focusout", function (e) {
-      if (!e.relatedTarget || !w.contains(e.relatedTarget)) setOpen(false);
-    });
-    w.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" || e.key === "Esc") {
-        e.stopPropagation();
-        skipFocusOpen = true;
-        setOpen(false);
-        btn.focus();
-        window.setTimeout(function () { skipFocusOpen = false; }, 50);
-      }
-    });
-    btn.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown" || e.key === "Down") {
-        e.preventDefault();
-        setOpen(true);
-        var first = menu.querySelector("a");
-        if (first) first.focus();
-      }
-    });
-    menu.addEventListener("keydown", function (e) {
-      var items = Array.prototype.slice.call(menu.querySelectorAll("a"));
-      var idx = items.indexOf(document.activeElement);
-      if (e.key === "ArrowDown" || e.key === "Down") { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
-      else if (e.key === "ArrowUp" || e.key === "Up") { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
-    });
-  });
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest || !e.target.closest(".nav-drop-wrap")) closeAll(null);
-  });
-})();
-</script>
 </body>
 </html>
