@@ -204,11 +204,11 @@
       height: 24px;
     }
 
-    /* ================= INFO BOXES (clean 2×2 + 이용 절차 strip) ================= */
+    /* ================= INFO BOXES (이용 절차 전폭 + 2×2 대칭 그리드) ================= */
     .doc { padding: 10px 0 20px; }
     .doc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
-    .doc-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .doc-stack { display: grid; gap: 16px; align-content: start; }
+    /* 156: 4개 카드 2×2 대칭 그리드 — 동일 폭 · 행별 동일 높이(stretch) · 균일 gap */
+    .doc-quad { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: stretch; }
     .box {
       display: flex;
       flex-direction: column;
@@ -359,8 +359,9 @@
     .doc-more-link:hover, .doc-more-sub:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* 150: 위치 안내 카드 (기존 location.html 요약 · #location) */
+    /* 156: 2×2 2열 폭에 맞춰 세로 1열 + 약도 링크 카드 하단 정렬(margin-top:auto) */
     .box--location { background: var(--surface); border-color: #ECE6D8; }
-    .location-body { display: grid; gap: 14px; }
+    .location-body { display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; }
     .info-rows { display: grid; }
     .info-row { display: flex; gap: 12px; padding: 12px 0; align-items: baseline; }
     .info-row:first-child { padding-top: 2px; }
@@ -372,17 +373,13 @@
     .info-val a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .map-link {
       display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-      align-self: flex-start; min-height: 44px; padding: 10px 20px;
+      align-self: flex-start; margin-top: auto; min-height: 44px; padding: 10px 20px;
       border-radius: 14px; background: var(--blush-band); border: 1.5px solid #D99A90;
       color: var(--rose-deep); text-decoration: none;
-      font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em;
+      font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap;
       transition: background 0.15s ease;
     }
     .map-link:hover { background: #FBEAE6; }
-    @media (min-width: 768px) {
-      .box--location .location-body { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px; }
-      .box--location .map-link { align-self: center; white-space: nowrap; }
-    }
 
     /* lists */
     .rule-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -550,8 +547,7 @@
       .thread-divider { height: 28px; }
       .doc { padding: 16px 0 56px; }
       .doc-grid { gap: 18px; }
-      .doc-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
-      .doc-stack { gap: 18px; }
+      .doc-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
       .box { padding: 26px 24px; }
       .box--steps { padding: 24px 24px 26px; }
       .box--steps .box-title { margin-bottom: 18px; }
@@ -562,8 +558,7 @@
       .step-desc { margin-top: 3px; font-size: 13px; line-height: 1.5; }
       .doc-more { gap: 0 16px; }
       .doc-more-link { font-size: 13.5px; }
-      /* 128: 2단 좌우 높이 균형 (결제 카드 내용 여유 + 우측 스택 높이 압축) */
-      .box--cream, .box--refund { padding-top: 24px; padding-bottom: 24px; }
+      /* 156: 4개 카드 패딩 동일(.box) — 이전 128 높이 보정 패딩 오버라이드 제거 */
       .time-list { margin-top: 10px; padding-top: 10px; }
       .time-days { margin-top: 12px; }
       .box--refund .rule-list { gap: 6px; }
@@ -590,8 +585,7 @@
       .doc { padding: 22px 0 56px; }
       .box { padding: 30px 32px; }
       .box--steps { padding: 26px 32px 28px; }
-      /* 128: 1440 2단 좌우 하단선 정확히 맞춤 (결제 카드 여백 보정) */
-      .box--pay .box-title { margin-bottom: 20px; }
+      /* 156: 4개 카드 제목 아래 여백 통일(.box-title 기본 16px) */
       .box--pay .pay-notes li { padding: 13px 0; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
@@ -694,9 +688,33 @@
             </ol>
           </section>
 
-          <!-- 2단 — 좌: 결제 안내 · 계좌이체 / 우: 상담 시간 + 예약 변경·환불 -->
-          <div class="doc-cols">
-            <!-- 2단 왼쪽 — 결제 안내 · 계좌이체 -->
+          <!-- 156: 2×2 대칭 그리드 — 1행: 상담 시간 / 예약 변경 및 환불 안내 · 2행: 결제 안내·계좌이체 / 위치 안내 -->
+          <div class="doc-quad">
+            <!-- 1행 좌 — 상담 시간 -->
+            <section class="box box--cream" aria-labelledby="time-title">
+              <h2 class="box-title" id="time-title">상담 시간</h2>
+              <div class="time-body">
+                <p class="time-main">월~토 09:00 ~ 20:00</p>
+                <ul class="time-list">
+                  <li>1회 50분 (검사+상담은 30분/60분)</li>
+                  <li>일요일 휴무 · 비대면 Zoom 화상상담</li>
+                </ul>
+                <div class="time-days" role="img" aria-label="월요일부터 토요일까지 운영, 일요일 휴무">
+                  <span class="day">월</span><span class="day">화</span><span class="day">수</span><span class="day">목</span><span class="day">금</span><span class="day">토</span><span class="day day--off">일</span>
+                </div>
+              </div>
+            </section>
+            <!-- 1행 우 — 예약 변경 및 환불 안내 -->
+            <section class="box box--refund" aria-labelledby="refund-title">
+              <h2 class="box-title" id="refund-title">예약 변경 및 환불 안내</h2>
+              <ul class="rule-list">
+                <li><strong>예약 변경</strong> · 상담 하루 전까지 1회 변경 가능합니다 (당일 변경은 어렵습니다)</li>
+                <li><strong>예외 변경</strong> · 본인·아이 질병 및 천재지변은 증빙 제출 시 1회 조정해 드립니다</li>
+                <li><strong>환불 기준</strong> · 하루 전까지 전액 환불, 당일 취소·불참은 환불이 어렵습니다</li>
+                <li><strong>다회기 기준</strong> · 3회기·8회기 중도 환불 시 진행 회기 단가(60,000원) 차감 · 유효기간 1년</li>
+              </ul>
+            </section>
+            <!-- 2행 좌 — 결제 안내 · 계좌이체 -->
             <section class="box box--pay" aria-labelledby="pay-title">
               <h2 class="box-title" id="pay-title">결제 안내 · 계좌이체</h2>
               <ul class="rule-list pay-notes">
@@ -716,59 +734,32 @@
                 </div>
               </div>
             </section>
-            <div class="doc-stack">
-              <!-- 2단 오른쪽 위 — 상담 시간 -->
-              <section class="box box--cream" aria-labelledby="time-title">
-                <h2 class="box-title" id="time-title">상담 시간</h2>
-                <div class="time-body">
-                  <p class="time-main">월~토 09:00 ~ 20:00</p>
-                  <ul class="time-list">
-                    <li>1회 50분 (검사+상담은 30분/60분)</li>
-                    <li>일요일 휴무 · 비대면 Zoom 화상상담</li>
-                  </ul>
-                  <div class="time-days" role="img" aria-label="월요일부터 토요일까지 운영, 일요일 휴무">
-                    <span class="day">월</span><span class="day">화</span><span class="day">수</span><span class="day">목</span><span class="day">금</span><span class="day">토</span><span class="day day--off">일</span>
+            <!-- 2행 우 — 위치 안내 (기존 location.html 요약 카드 · #location) -->
+            <section class="box box--location" id="location" aria-labelledby="location-title">
+              <h2 class="box-title" id="location-title">위치 안내</h2>
+              <div class="location-body">
+                <div class="info-rows">
+                  <div class="info-row">
+                    <span class="info-key">온라인 상담</span>
+                    <span class="info-val">모든 상담은 비대면 Zoom 화상으로 진행합니다 (방문 상담 미진행)</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-key">사업장 주소</span>
+                    <span class="info-val">인천 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-key">비상주 오피스</span>
+                    <span class="info-val">사업자 등록 주소로 쓰는 비상주 오피스이며, 대면 상담실로 운영하지 않습니다</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-key">대표 전화</span>
+                    <span class="info-val"><a href="tel:01022554279">010-2255-4279</a></span>
                   </div>
                 </div>
-              </section>
-              <!-- 2단 오른쪽 아래 — 예약 변경 및 환불 안내 -->
-              <section class="box box--refund" aria-labelledby="refund-title">
-                <h2 class="box-title" id="refund-title">예약 변경 및 환불 안내</h2>
-                <ul class="rule-list">
-                  <li><strong>예약 변경</strong> · 상담 하루 전까지 1회 변경 가능합니다 (당일 변경은 어렵습니다)</li>
-                  <li><strong>예외 변경</strong> · 본인·아이 질병 및 천재지변은 증빙 제출 시 1회 조정해 드립니다</li>
-                  <li><strong>환불 기준</strong> · 하루 전까지 전액 환불, 당일 취소·불참은 환불이 어렵습니다</li>
-                  <li><strong>다회기 기준</strong> · 3회기·8회기 중도 환불 시 진행 회기 단가(60,000원) 차감 · 유효기간 1년</li>
-                </ul>
-              </section>
-            </div>
-          </div>
-
-          <!-- 4단 — 위치 안내 (기존 location.html 요약 카드) -->
-          <section class="box box--location" id="location" aria-labelledby="location-title">
-            <h2 class="box-title" id="location-title">위치 안내</h2>
-            <div class="location-body">
-              <div class="info-rows">
-                <div class="info-row">
-                  <span class="info-key">온라인 상담</span>
-                  <span class="info-val">모든 상담은 비대면 Zoom 화상으로 진행합니다 (방문 상담 미진행)</span>
-                </div>
-                <div class="info-row">
-                  <span class="info-key">사업장 주소</span>
-                  <span class="info-val">인천 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</span>
-                </div>
-                <div class="info-row">
-                  <span class="info-key">비상주 오피스</span>
-                  <span class="info-val">사업자 등록 주소로 쓰는 비상주 오피스이며, 대면 상담실로 운영하지 않습니다</span>
-                </div>
-                <div class="info-row">
-                  <span class="info-key">대표 전화</span>
-                  <span class="info-val"><a href="tel:01022554279">010-2255-4279</a></span>
-                </div>
+                <a class="map-link" href="./location.html">약도 · 길찾기 보기 <span aria-hidden="true">→</span></a>
               </div>
-              <a class="map-link" href="./location.html">약도 · 길찾기 보기 <span aria-hidden="true">→</span></a>
-            </div>
-          </section>
+            </section>
+          </div>
 
           <!-- 3단 — 보조 링크 (메인: 프로그램별 구성·비용 / 보조: 상담 전 준비·유의사항) -->
           <p class="doc-more">
