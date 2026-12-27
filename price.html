@@ -207,6 +207,8 @@
     /* ================= INFO BOXES (clean 2×2 + 이용 절차 strip) ================= */
     .doc { padding: 10px 0 20px; }
     .doc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+    .doc-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .doc-stack { display: grid; gap: 16px; align-content: start; }
     .box {
       display: flex;
       flex-direction: column;
@@ -292,8 +294,9 @@
     }
     .day--off { background: transparent; border: 1px dashed #D6CBB6; color: #5B6660; font-weight: 600; }
 
-    /* Box 2 — 전체 비용표 */
+    /* 1단 — 전체 비용표 */
     .fee-table { display: grid; }
+    .fee-head { display: none; }
     .fee-row {
       display: flex;
       align-items: center;
@@ -334,7 +337,7 @@
       border-top: 1px solid #EFEBE0;
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
+      justify-content: flex-end;
       flex-wrap: wrap;
       gap: 4px 12px;
       font-size: 13px;
@@ -419,65 +422,42 @@
     .copy-btn.copied { background: var(--green-deep); }
     .pay-notes { margin-top: 16px; }
 
-    /* Box 5 — 이용 절차 strip */
-    .proc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
-    .proc-step { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; }
-    .proc-step:first-child { padding-top: 0; }
-    .proc-step:last-child { padding-bottom: 0; }
-    .proc-step + .proc-step { border-top: 1px solid #EFEBE0; }
+    /* 3단 — 이용 절차 (얇은 1줄 안내 바) */
+    .box--steps { padding: 10px 16px; }
+    .steps-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 4px; }
+    .steps-row .box-title { grid-column: 1; grid-row: 1; margin: 0; font-size: 17px; }
+    .proc-steps { grid-column: 1 / -1; grid-row: 2; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; align-items: center; gap: 2px 3px; }
+    .proc-step { display: inline-flex; align-items: center; gap: 3px; padding: 0; }
+    .proc-step + .proc-step { border-top: 0; }
+    .proc-step:not(:first-child)::before { content: "→"; color: #7C9A8C; font-weight: 700; font-size: 12px; margin-right: 0; }
     .proc-num {
       flex-shrink: 0;
-      width: 28px;
-      height: 28px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       background: var(--green);
       color: #FFFFFF;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 1px;
     }
-    .proc-body { min-width: 0; }
-    .proc-head {
-      margin: 0;
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.45;
-    }
-    .proc-sub { margin: 2px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; }
-    .proc-foot {
-      margin: 14px 0 0;
-      padding-top: 12px;
-      border-top: 1px solid #EFEBE0;
-      text-align: right;
-    }
-    .proc-foot a { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; }
-    .proc-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-    /* CTA */
-    .doc-cta { margin-top: 24px; display: flex; justify-content: center; }
-    .doc-cta a {
+    .proc-head { font-size: 12px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.45; white-space: nowrap; }
+    .proc-link {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 100%;
-      max-width: 360px;
-      padding: 15px 22px;
-      border-radius: 14px;
-      background: var(--green);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 15.5px;
+      min-height: 44px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16);
-      transition: background 0.15s ease, transform 0.15s ease;
+      color: var(--green);
+      text-decoration: none;
+      white-space: nowrap;
     }
-    .doc-cta a:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .proc-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* ================= FOOTER (2 editorial lines, same as index.html) ================= */
     .biz-footer {
@@ -543,6 +523,14 @@
       color: var(--green);
     }
 
+    /* 128: B-8 터치 타깃 44px 보정 (price.html 해당) */
+    .skip { display: inline-flex; align-items: center; min-height: 44px; }
+    .biz-line a { display: inline-block; padding: 12px 2px; margin: -12px 0; }
+    .fee-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 767px) {
+      .brand { min-height: 44px; display: inline-flex; align-items: center; }
+    }
+
     /* ================= BREAKPOINTS ================= */
     @media (min-width: 768px) and (max-width: 959px) {
       .topnav-inner { padding: 10px 16px; gap: 10px; }
@@ -557,14 +545,45 @@
       .hero h1 { font-size: 36px; line-height: 1.34; }
       .thread-divider { height: 28px; }
       .doc { padding: 16px 0 56px; }
-      .doc-grid { gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+      .doc-grid { gap: 18px; }
+      .doc-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+      .doc-stack { gap: 18px; }
       .box { padding: 26px 24px; }
-      .box--steps { grid-column: 1 / -1; }
-      .proc-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .proc-step { padding: 0 18px; }
-      .proc-step:first-child { padding-left: 0; }
-      .proc-step:last-child { padding-right: 0; }
-      .proc-step + .proc-step { border-top: 0; border-left: 1px solid #EFEBE0; }
+      .box--steps { padding: 12px 24px; }
+      .steps-row { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 18px; row-gap: 0; }
+      .steps-row .box-title { grid-column: 1; grid-row: 1; }
+      .proc-steps { grid-column: 2; grid-row: 1; gap: 4px 8px; }
+      .proc-link { grid-column: 3; grid-row: 1; }
+      .proc-head { font-size: 14px; }
+      .proc-num { width: 22px; height: 22px; }
+      /* 128: 2단 좌우 높이 균형 (결제 카드 내용 여유 + 우측 스택 높이 압축) */
+      .box--cream, .box--refund { padding-top: 24px; padding-bottom: 24px; }
+      .time-list { margin-top: 10px; padding-top: 10px; }
+      .time-days { margin-top: 12px; }
+      .box--refund .rule-list { gap: 6px; }
+      .box--refund .rule-list li { line-height: 1.55; }
+      .box--pay .bank-box { padding: 26px 24px 28px; }
+      .box--pay .bank-holder { margin-top: 10px; }
+      .box--pay .bank-number { margin-top: 10px; font-size: 28px; }
+      .box--pay .copy-btn { margin-top: 16px; }
+      .box--pay .pay-notes { margin-top: 22px; gap: 0; }
+      .box--pay .pay-notes li { padding: 11px 0; }
+      .box--pay .pay-notes li + li { border-top: 1px solid rgba(42, 92, 70, 0.12); }
+      .fee-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.5fr) auto;
+        column-gap: 18px;
+        padding: 0 0 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: -0.01em;
+        border-bottom: 1px solid #EFEBE0;
+      }
+      .fee-head span:last-child { text-align: right; }
+      .fee-row { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.5fr) auto; align-items: center; column-gap: 18px; }
+      .fee-row .fee-info { display: contents; }
+      .fee-price { justify-self: end; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
@@ -581,6 +600,11 @@
       .hero h1 { font-size: 36px; line-height: 1.32; letter-spacing: -0.03em; }
       .doc { padding: 22px 0 56px; }
       .box { padding: 30px 32px; }
+      .box--steps { padding: 12px 32px; }
+      /* 128: 1440 2단 좌우 하단선 정확히 맞춤 (결제 카드 여백 보정) */
+      .box--pay .box-title { margin-bottom: 20px; }
+      .box--pay .bank-box { padding: 30px 24px 32px; }
+      .box--pay .pay-notes li { padding: 13px 0; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
     @media (min-width: 960px) and (max-width: 1080px) {
@@ -706,29 +730,15 @@
     <section class="doc" aria-label="이용 안내">
       <div class="container">
         <div class="doc-grid">
-          <!-- Box 1 — 상담 시간 -->
-          <section class="box box--cream" aria-labelledby="time-title">
-            <h2 class="box-title" id="time-title">상담 시간</h2>
-            <div class="time-body">
-              <p class="time-main">월~토 09:00 ~ 20:00</p>
-              <ul class="time-list">
-                <li>1회 50분 (검사+상담은 30분/60분)</li>
-                <li>일요일 휴무 · 비대면 Zoom 화상상담</li>
-              </ul>
-              <div class="time-days" role="img" aria-label="월요일부터 토요일까지 운영, 일요일 휴무">
-                <span class="day">월</span><span class="day">화</span><span class="day">수</span><span class="day">목</span><span class="day">금</span><span class="day">토</span><span class="day day--off">일</span>
-              </div>
-            </div>
-          </section>
-
-          <!-- Box 2 — 전체 비용표 (VAT 포함) -->
+          <!-- 1단 — 전체 비용표 (VAT 포함 1회) -->
           <section class="box box--fees" aria-labelledby="fees-title">
             <h2 class="box-title" id="fees-title">전체 비용표<span class="box-vat">(VAT 포함)</span></h2>
+            <div class="fee-head" aria-hidden="true"><span>프로그램</span><span>구성·시간</span><span>금액</span></div>
             <div class="fee-table">
               <a class="fee-row fee-row--link" href="./counseling.html#single">
                 <span class="fee-info">
                   <span class="fee-name">단회기 집중 부모상담 <span class="fee-go" aria-hidden="true">→</span></span>
-                  <span class="fee-sub">사전질문지·ABC, 50분</span>
+                  <span class="fee-sub">사전질문지·상황·행동·결과(A·B·C) 기록, 50분</span>
                 </span>
                 <span class="fee-price"><span class="fee-amount">60,000원</span></span>
               </a>
@@ -768,66 +778,68 @@
                 <span class="fee-price"><span class="fee-amount">80,000원</span></span>
               </a>
             </div>
-            <p class="fee-foot">모든 비용은 VAT 포함 금액입니다. <a href="./programs.html">프로그램 상세 보기 →</a></p>
+            <p class="fee-foot"><a href="./programs.html">프로그램 상세 보기 →</a></p>
           </section>
 
-          <!-- Box 3 — 결제 안내 · 계좌이체 -->
-          <section class="box box--pay" aria-labelledby="pay-title">
-            <h2 class="box-title" id="pay-title">결제 안내 · 계좌이체</h2>
-            <div class="bank-box">
-              <span class="bank-name">카카오뱅크</span>
-              <span class="bank-holder">예금주 · 이음 정서발달연구소 (사업자 통장)</span>
-              <p class="bank-number" id="account-number">3333-39-2274009</p>
-              <button type="button" class="copy-btn" id="copy-account-btn" aria-label="카카오뱅크 계좌번호 3333-39-2274009 복사">
-                <span class="copy-label">계좌번호 복사</span>
-              </button>
+          <!-- 2단 — 좌: 결제 안내 · 계좌이체 / 우: 상담 시간 + 예약 변경·환불 -->
+          <div class="doc-cols">
+            <!-- 2단 왼쪽 — 결제 안내 · 계좌이체 -->
+            <section class="box box--pay" aria-labelledby="pay-title">
+              <h2 class="box-title" id="pay-title">결제 안내 · 계좌이체</h2>
+              <div class="bank-box">
+                <span class="bank-name">카카오뱅크</span>
+                <span class="bank-holder">예금주 · 이음 정서발달연구소 (사업자 통장)</span>
+                <p class="bank-number" id="account-number">3333-39-2274009</p>
+                <button type="button" class="copy-btn" id="copy-account-btn" aria-label="카카오뱅크 계좌번호 3333-39-2274009 복사">
+                  <span class="copy-label">계좌번호 복사</span>
+                </button>
+              </div>
+              <ul class="rule-list pay-notes">
+                <li><strong>모바일 송금</strong> · 모바일 뱅킹·카카오페이 송금 가능</li>
+                <li><strong>예약 확정</strong> · 입금 확인 후 예약 확정</li>
+                <li><strong>현금영수증</strong> · 현금영수증 발행 가능 (상담 확정 시 말씀해 주세요)</li>
+                <li><strong>결제 수단</strong> · 현재 계좌이체만 운영합니다.</li>
+              </ul>
+            </section>
+            <div class="doc-stack">
+              <!-- 2단 오른쪽 위 — 상담 시간 -->
+              <section class="box box--cream" aria-labelledby="time-title">
+                <h2 class="box-title" id="time-title">상담 시간</h2>
+                <div class="time-body">
+                  <p class="time-main">월~토 09:00 ~ 20:00</p>
+                  <ul class="time-list">
+                    <li>1회 50분 (검사+상담은 30분/60분)</li>
+                    <li>일요일 휴무 · 비대면 Zoom 화상상담</li>
+                  </ul>
+                  <div class="time-days" role="img" aria-label="월요일부터 토요일까지 운영, 일요일 휴무">
+                    <span class="day">월</span><span class="day">화</span><span class="day">수</span><span class="day">목</span><span class="day">금</span><span class="day">토</span><span class="day day--off">일</span>
+                  </div>
+                </div>
+              </section>
+              <!-- 2단 오른쪽 아래 — 예약 변경 및 환불 안내 -->
+              <section class="box box--refund" aria-labelledby="refund-title">
+                <h2 class="box-title" id="refund-title">예약 변경 및 환불 안내</h2>
+                <ul class="rule-list">
+                  <li><strong>예약 변경</strong> · 상담 하루 전까지 1회 변경 가능합니다 (당일 변경은 어렵습니다)</li>
+                  <li><strong>예외 변경</strong> · 본인·아이 질병 및 천재지변은 증빙 제출 시 1회 조정해 드립니다</li>
+                  <li><strong>환불 기준</strong> · 하루 전까지 전액 환불, 당일 취소·불참은 환불이 어렵습니다</li>
+                  <li><strong>다회기 기준</strong> · 3회기·8회기 중도 환불 시 진행 회기 단가(60,000원) 차감 · 유효기간 1년</li>
+                </ul>
+              </section>
             </div>
-            <ul class="rule-list pay-notes">
-              <li><strong>모바일 송금</strong> · 모바일 뱅킹·카카오페이 송금 가능</li>
-              <li><strong>예약 확정</strong> · 입금 확인 후 예약 확정</li>
-              <li><strong>현금영수증</strong> · 현금영수증 발행 가능 (상담 확정 시 말씀해 주세요)</li>
-              <li><strong>결제 수단</strong> · 현재 계좌이체만 운영합니다.</li>
-            </ul>
-          </section>
+          </div>
 
-          <!-- Box 4 — 예약 변경 및 환불 안내 -->
-          <section class="box box--refund" aria-labelledby="refund-title">
-            <h2 class="box-title" id="refund-title">예약 변경 및 환불 안내</h2>
-            <ul class="rule-list">
-              <li><strong>예약 변경</strong> · 상담 하루 전까지 1회 변경 가능합니다 (당일 변경은 어렵습니다)</li>
-              <li><strong>예외 변경</strong> · 본인·아이 질병 및 천재지변은 증빙 제출 시 1회 조정해 드립니다</li>
-              <li><strong>환불 기준</strong> · 하루 전까지 전액 환불, 당일 취소·불참은 환불이 어렵습니다</li>
-              <li><strong>다회기 기준</strong> · 3회기·8회기 중도 환불 시 진행 회기 단가(60,000원) 차감 · 유효기간 1년</li>
-            </ul>
-          </section>
-
-          <!-- Box 5 — 이용 절차 (full-width strip) -->
+          <!-- 3단 — 이용 절차 (얇은 1줄 안내 바) -->
           <section class="box box--steps" aria-labelledby="steps-title">
-            <h2 class="box-title" id="steps-title">이용 절차</h2>
-            <ol class="proc-steps">
-              <li class="proc-step">
-                <span class="proc-num" aria-hidden="true">1</span>
-                <div class="proc-body">
-                  <p class="proc-head">카카오톡 문의</p>
-                  <p class="proc-sub">이름·연락처·아이 연령·고민</p>
-                </div>
-              </li>
-              <li class="proc-step">
-                <span class="proc-num" aria-hidden="true">2</span>
-                <div class="proc-body">
-                  <p class="proc-head">일정 조율·계좌이체</p>
-                  <p class="proc-sub">입금 확인 후 확정</p>
-                </div>
-              </li>
-              <li class="proc-step">
-                <span class="proc-num" aria-hidden="true">3</span>
-                <div class="proc-body">
-                  <p class="proc-head">1:1 Zoom 화상상담</p>
-                  <p class="proc-sub">링크 발송 · 50분, 검사+상담은 30/60분</p>
-                </div>
-              </li>
-            </ol>
-            <p class="proc-foot"><a href="./process.html">자세한 진행 방법 보기 →</a></p>
+            <div class="steps-row">
+              <h2 class="box-title" id="steps-title">이용 절차</h2>
+              <ol class="proc-steps">
+                <li class="proc-step"><span class="proc-num" aria-hidden="true">1</span><span class="proc-head">카톡 문의</span></li>
+                <li class="proc-step"><span class="proc-num" aria-hidden="true">2</span><span class="proc-head">일정·계좌이체</span></li>
+                <li class="proc-step"><span class="proc-num" aria-hidden="true">3</span><span class="proc-head">Zoom 화상상담</span></li>
+              </ol>
+              <a class="proc-link" href="./process.html">자세한 진행 방법 보기 →</a>
+            </div>
           </section>
         </div>
 
