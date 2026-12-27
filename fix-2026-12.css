@@ -108,3 +108,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
   .hero .hero-actions { margin-bottom: 6px; }
   .hero-grid { gap: 12px; }
 }
+
+/* 135 (T-01): 푸터 높이 통일 — 두 줄 사이 2px gap 제거 (전 페이지 데스크톱 63px) */
+.biz-footer-inner, .site-footer-inner { gap: 0; }
