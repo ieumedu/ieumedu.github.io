@@ -48,8 +48,8 @@
 .back-link { min-height: 44px; }
 @media (max-width: 767px) {
   .nav-cta, .site-nav-cta { padding: 10px 14px; font-size: 13.5px; }
-  /* 하단 고정바가 44px 터치영역으로 높아진 만큼 본문 아래 여백 확보 */
-  body { padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
+  /* 127: 하단 고정바는 5탭(63px)만 남음 → 본문 아래 여백 72px로 정리 */
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
 
 /* 8) 본문 바로가기 링크 */
