@@ -439,6 +439,10 @@
     @media (max-width: 359px) {
       .brand-name { display: none; }
     }
+    /* 132: 모바일 최하단 여백 보강 — 푸터 마지막 줄이 하단 고정 5탭 바(63px)에 가려지지 않게 */
+    @media (max-width: 767px) {
+      html body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+    }
   </style>
 <style id="ieum-nav-drop-style">
   /* ==== 프로그램▾ 드롭다운 (전 페이지 공유) ==== */
