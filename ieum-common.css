@@ -1,0 +1,1991 @@
+/* ============================================================
+   이음 정서발달연구소 — 공통 스타일시트 ieum-common.css (181)
+   - 기준 원본: index.html (홈화면) · 전 공개 페이지(16개)가 이 파일 하나만 불러 씁니다.
+   - fix-2026-12.css (124~177 공통 보정)를 흡수하고, 178~181 통일 기준을 이 파일로 모읍니다.
+   - ① 공통 토큰 ② 기본·타이포 ③ 헤더 ④ 푸터(3줄) ⑤ 히어로 ⑥ 카드·섹션 ⑦ 페이지별 조정
+   - 124~177 레거시 보정은 아래 「0. 레거시 공통 보정」 구역에 순서대로 이어집니다.
+   ============================================================ */
+:root {
+  --muted-strong: #5B6660;   /* 흰 바탕 5.98:1 · #F5F8F6 5.59:1 · #F7F2E6 5.35:1 */
+  --pink-deep: #8E4A41;      /* '준비 중' 배지 등 4.12:1 → 5.59:1 */
+  --rose: #A04B42;           /* 양육 자료 배지·칼럼 기호 4.22:1 → 5.87:1 */
+}
+
+/* 1) 푸터 (전 페이지) — 4.35:1 → 5.59:1 (counseling 3.09 → 5.67) */
+.biz-footer, .biz-line, .biz-line strong, .biz-line a, .footer-guide { color: var(--muted-strong); }
+.biz-line .sep { color: #93A39B; }
+.site-footer, .site-footer .biz-line, .site-footer .biz-line strong, .site-footer .biz-line a { color: var(--muted-strong); }
+.site-footer .sep { color: #93A39B; }
+
+/* 2) 보조 회색 글씨 (베이지/아이보리 바탕 포함) */
+.hub-footnote, .row-sub, .strip-sub { color: var(--muted-strong); }
+
+/* 3) '준비 중' 배지 · 홈 행 화살표 */
+.row-pill { color: #8E4A41; font-size: 13px; padding: 3px 9px; }
+.row-arrow { color: #6F9382; }
+
+/* 4) 검사 카드 대비 */
+.pcard--rose { --accent: #A04B42; }
+.spec-sub { color: #55605A; }
+.page-note { color: #5B6660; }
+.vat-global-note, .page-head .vat-global-note, .pillar-sub, .selfcheck-row-sub { color: #5B6660; }
+
+/* 5) 이용 안내 · 양육 자료 · 전문가 */
+.day--off { color: #5B6660; }
+.doc-grid { align-items: start; }
+.hub-pill--rose { background: #A04B42; }
+.cred-grid { gap: 6px; }
+.cred-item, .cert-list li { min-width: 0; padding: 12px 4px; font-size: 13px; line-height: 1.35; letter-spacing: -0.02em; word-break: keep-all; }
+
+/* 6) 작은 글씨 12px 이상 (장식 ▾ 제외) */
+.sticky-nav a { min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 7px 2px; font-size: 13px; }
+.step-n { width: 18px; height: 18px; font-size: 13px; line-height: 1; }
+.chip-num { font-size: 13px; }
+.flow-badge { font-size: 13px; }
+.chip-tail { font-size: 13px; }
+
+/* 7) 터치 영역 44px */
+.nav-cta, .site-nav-cta { min-height: 44px; }
+.copy-btn { min-height: 44px; }
+.back-link { min-height: 44px; }
+@media (max-width: 767px) {
+  .nav-cta, .site-nav-cta { padding: 10px 14px; font-size: 13px; }
+  /* 127: 하단 고정바는 5탭(63px)만 남음 → 본문 아래 여백 72px로 정리 */
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+
+/* 8) 본문 바로가기 링크 */
+.skip {
+  position: absolute; left: -9999px; top: 0; z-index: 100000;
+  padding: 10px 16px; background: #234937; color: #FFFFFF;
+  font-size: 13px; font-weight: 600; text-decoration: none; border-radius: 0 0 10px 0;
+}
+.skip:focus { left: 0; }
+#main:focus { outline: none; }
+
+/* 9) 키보드 초점 표시 */
+a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offset: 2px; }
+
+/* 10) 검사 카드 사진 따라오기(데스크톱 900px+) — 사진 아래 빈 공간 완화 */
+@media (min-width: 900px) {
+  .pcard { align-items: start; }
+  .pcard-media { position: sticky; top: 80px; }
+}
+
+/* ============================================================
+   135: 모바일(390px) 상단 제목 밴드(.hero) 컴팩트
+   — 패딩·여백을 절반 가까이 줄여 스크롤 없이 첫 화면에 본문·카드가 들어오게
+   (데스크톱 768px+ 규칙은 건드리지 않음)
+   ============================================================ */
+@media (max-width: 767px) {
+  /* 공통 밴드형 hero (157: 새 index.html .v157-index 는 목업 hero 규칙 유지) */
+  body:not(.v157-index) .hero { padding: 12px 0 10px; }
+  body:not(.v157-index) .hero .hub-badge { margin-bottom: 6px; }
+  body:not(.v157-index) .hero h1 { font-size: 32px; line-height: 1.26; }
+  body:not(.v157-index) .hero .hub-sub { margin: 4px auto 0; font-size: 13px; line-height: 1.45; }
+
+  /* 홈 hero (hero--v114) */
+  .hero--v114 { padding: 10px 0 8px; }
+  .hero--v114 .hero-badge { margin-bottom: 5px; }
+  .hero--v114 .hero-sub { margin: 4px auto 0; }
+  .hero--v114 .hero-link { margin: 0 0 4px; }
+
+  /* 자가점검 허브 (hero--compact) */
+  .hero--compact { padding: 9px 0 8px; }
+  .hero--compact .hero-sub { margin-top: 4px; }
+
+  /* 검사 상세 3페이지 hero (hero-grid + 사진) */
+  body:not(.v157-index) .hero .hero-badge { margin-bottom: 7px; }
+  body:not(.v157-index) .hero .hero-sub { margin: 0 0 8px; line-height: 1.5; }
+  .hero .keyline { margin: 0 0 8px; padding: 8px 12px; }
+  .hero .price-row { margin-bottom: 10px; }
+  .hero .price-couple { margin: -4px 0 8px; }
+  .hero .hero-actions { margin-bottom: 6px; }
+  body:not(.v157-index) .hero-grid { gap: 12px; }
+}
+
+/* 135 (T-01): 푸터 높이 통일 — 두 줄 사이 2px gap 제거 (전 페이지 데스크톱 63px) */
+.biz-footer-inner, .site-footer-inner { gap: 0; }
+
+/* ============================================================
+   144 · 티켓 #9-1 — 이음 디자인 시스템 토큰·컴포넌트 선(先) 정의
+   shadcn/ui 뼈대(토큰 기반·낮은 장식) + 절제된 Cult UI 결(미세한 모션·헤어라인)
+   모든 이름은 신규 --ieum-* / .ieum-ui-* 프리픽스만 사용 → 기존 화면 변화 0.
+   ============================================================ */
+:root {
+  /* 색상 — 명도 대비 4.5:1 이상 (#4B5751: 흰 바탕 7.55:1 · 세이지 7.00:1 · 블러시 6.94:1) */
+  --ieum-primary: #1E4433;
+  --ieum-primary-hover: #173628;
+  --ieum-accent: #A04B42;
+  --ieum-accent-muted: #8E4A41;
+  --ieum-surface: #FFFFFF;
+  --ieum-tint-sage: #F4F7F5;
+  --ieum-tint-blush: #FAF4F3;
+  --ieum-border: #E2E7E4;
+  --ieum-fg: #1F2924;
+  --ieum-fg-muted: #4B5751;
+
+  /* 그리드 · 스페이싱 (4/8px 배수) */
+  --ieum-max-w: 1000px;
+  --ieum-gap: 24px;
+  --ieum-space-1: 4px;
+  --ieum-space-2: 8px;
+  --ieum-space-3: 12px;
+  --ieum-space-4: 16px;
+  --ieum-space-5: 20px;
+  --ieum-space-6: 24px;
+  --ieum-space-7: 28px;
+  --ieum-space-8: 32px;
+  --ieum-space-9: 36px;
+  --ieum-space-10: 40px;
+  --ieum-space-11: 44px;
+  --ieum-space-12: 48px;
+
+  /* 반경 */
+  --ieum-radius-lg: 20px;
+  --ieum-radius-md: 12px;
+  --ieum-radius-pill: 999px;
+
+  /* 모션 (절제된 Cult UI 결) */
+  --ieum-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ieum-duration: 0.18s;
+}
+
+/* 1) 카드 — 흰 표면 · 1px 헤어라인 · 미세 그림자 · 절제된 hover */
+.ieum-ui-card {
+  background: var(--ieum-surface);
+  border: 1px solid var(--ieum-border);
+  border-radius: var(--ieum-radius-lg);
+  padding: var(--ieum-space-6);
+  box-shadow: 0 1px 2px rgba(31, 41, 36, 0.04);
+  color: var(--ieum-fg);
+  transition: border-color var(--ieum-duration) var(--ieum-ease),
+              box-shadow var(--ieum-duration) var(--ieum-ease),
+              transform var(--ieum-duration) var(--ieum-ease);
+}
+.ieum-ui-card:hover {
+  border-color: #CFDAD4;
+  box-shadow: 0 6px 20px rgba(30, 68, 51, 0.07);
+  transform: translateY(-2px);
+}
+
+/* 2) 버튼 — primary / outline / ghost */
+.ieum-ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ieum-space-2);
+  min-height: 44px;
+  padding: 0 var(--ieum-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--ieum-radius-pill);
+  background: transparent;
+  color: var(--ieum-fg);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ieum-duration) var(--ieum-ease),
+              border-color var(--ieum-duration) var(--ieum-ease),
+              color var(--ieum-duration) var(--ieum-ease),
+              transform var(--ieum-duration) var(--ieum-ease);
+}
+.ieum-ui-btn:focus-visible { outline: 2px solid var(--ieum-primary); outline-offset: 2px; }
+.ieum-ui-btn:active { transform: translateY(1px); }
+.ieum-ui-btn:disabled, .ieum-ui-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; }
+.ieum-ui-btn--primary { background: var(--ieum-primary); border-color: var(--ieum-primary); color: #FFFFFF; }
+.ieum-ui-btn--primary:hover { background: var(--ieum-primary-hover); border-color: var(--ieum-primary-hover); }
+.ieum-ui-btn--outline { background: var(--ieum-surface); border-color: var(--ieum-border); color: var(--ieum-primary); }
+.ieum-ui-btn--outline:hover { background: var(--ieum-tint-sage); border-color: var(--ieum-primary); }
+.ieum-ui-btn--ghost { background: transparent; color: var(--ieum-fg-muted); }
+.ieum-ui-btn--ghost:hover { background: var(--ieum-tint-sage); color: var(--ieum-primary); }
+
+/* 3) 배지 — sage / blush / neutral */
+.ieum-ui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--ieum-radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.ieum-ui-badge--sage { background: var(--ieum-tint-sage); color: var(--ieum-primary); }
+.ieum-ui-badge--blush { background: var(--ieum-tint-blush); color: var(--ieum-accent-muted); }
+.ieum-ui-badge--neutral { background: var(--ieum-tint-sage); color: var(--ieum-fg-muted); }
+
+/* 4) 아코디언 — <details class="ieum-ui-accordion"><summary>…</summary>…</details> */
+.ieum-ui-accordion { border-bottom: 1px solid var(--ieum-border); }
+.ieum-ui-accordion:first-child { border-top: 1px solid var(--ieum-border); }
+.ieum-ui-accordion > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ieum-space-4);
+  min-height: 44px;
+  padding: var(--ieum-space-4) 0;
+  list-style: none;
+  cursor: pointer;
+  color: var(--ieum-fg);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  transition: color var(--ieum-duration) var(--ieum-ease);
+}
+.ieum-ui-accordion > summary::-webkit-details-marker { display: none; }
+.ieum-ui-accordion > summary::after {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 4px 0;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--ieum-duration) var(--ieum-ease);
+}
+.ieum-ui-accordion[open] > summary::after { transform: rotate(225deg); margin-bottom: -3px; }
+.ieum-ui-accordion > summary:hover { color: var(--ieum-primary); }
+.ieum-ui-accordion > summary:focus-visible { outline: 2px solid var(--ieum-primary); outline-offset: 2px; border-radius: 6px; }
+.ieum-ui-accordion-body {
+  padding: 0 0 var(--ieum-space-5);
+  color: var(--ieum-fg-muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* 5) 구분선 */
+.ieum-ui-separator {
+  display: block;
+  height: 1px;
+  margin: var(--ieum-space-6) 0;
+  padding: 0;
+  border: 0;
+  background: var(--ieum-border);
+}
+
+/* 모션 존중 — 동작 줄이기 설정에서는 전환을 끔 */
+@media (prefers-reduced-motion: reduce) {
+  :root { --ieum-duration: 0.01ms; }
+  .ieum-ui-card, .ieum-ui-btn, .ieum-ui-accordion > summary, .ieum-ui-accordion > summary::after { transition: none; }
+  .ieum-ui-card:hover, .ieum-ui-btn:active { transform: none; }
+}
+
+/* ============================================================
+   149: 3축 점검 합의안 1묶음 — FAQ 링크 · 하단 탭 라벨 · 앵커 보정
+   (151에서 안전 안내 바 규칙 삭제 · 153에서 .footer-links 규칙 삭제)
+   ============================================================ */
+
+/* 3) FAQ 답변 끝 관련 페이지 링크 (1개) */
+.faq-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1E4433;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.faq-link:hover, .faq-link:focus-visible { color: #2A5C46; border-bottom-color: #A6C0B3; }
+.faq-link:focus-visible { outline: 2px solid #2A5C46; outline-offset: 2px; border-radius: 4px; }
+
+/* 4) 전문가 소개 '이렇게 일합니다' 3줄 블록 (expert.html .steps 재사용) */
+.how-steps { list-style: none; margin: 14px 0 0; padding: 0; }
+
+/* 5) 모바일 하단 탭 라벨을 상단 메뉴와 같은 말로 — 긴 라벨은 두 줄 허용 */
+.sticky-nav a {
+  white-space: normal;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  padding-left: 1px;
+  padding-right: 1px;
+}
+
+/* 6) 앵커로 이동할 때 고정 헤더(63~69px)에 가리지 않게 */
+#steps, #location, #refund-title, #faq-worry, #faq-use, #faq-safe { scroll-margin-top: 84px; }
+
+/* ============================================================
+   150: PC 상단 메뉴 8개 일렬 (프로그램 드롭다운 제거 · 양육 칼럼 준비 중)
+   — 1440 · 1280 · 1024px에서도 한 줄(63px) 유지, 카톡 버튼과 겹침 0
+   ============================================================ */
+.nav-links .nav-disabled,
+.site-nav .nav-disabled {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 2px;
+  color: #8C9A91;
+  font-weight: 500;
+  cursor: default;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (min-width: 960px) and (max-width: 1080px) {
+  .nav-links, .site-nav { gap: 11px; }
+}
+@media (min-width: 1081px) {
+  .nav-links, .site-nav { gap: 16px; }
+}
+
+/* ============================================================
+   151 (2번 묶음): 모바일(≤640px) 상단 헤더 슬림화 · 앵커 보정 · 푸터 구조 정리
+   ============================================================ */
+
+/* 1) 모바일(≤640px) 헤더 52~56px 1줄 — 로고+짧은 표기 / 카톡 문의 알약 2요소 (터치 44px 유지) */
+.nav-cta .cta-short, .site-nav-cta .cta-short { display: none; }
+@media (max-width: 640px) {
+  .topnav-inner, .site-topnav-inner { padding: 4px 14px; gap: 8px; }
+  .brand, .site-brand { gap: 7px; }
+  .brand img, .site-brand img { width: 28px; height: 28px; }
+  .brand-name, .site-brand-name { display: inline; font-size: 13px; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+  .nav-cta, .site-nav-cta { min-height: 44px; padding: 0 12px; font-size: 13px; letter-spacing: -0.01em; }
+  .nav-cta .cta-full, .site-nav-cta .cta-full { display: none; }
+  .nav-cta .cta-short, .site-nav-cta .cta-short { display: inline; }
+  /* 헤더 높이(53px)에 맞춘 앵커 보정 — 641~767px은 84px 유지 */
+  #steps, #location, #refund-title, #faq-worry, #faq-use, #faq-safe { scroll-margin-top: 66px; }
+}
+@media (max-width: 340px) {
+  .topnav-inner, .site-topnav-inner { padding: 4px 12px; gap: 6px; }
+  .brand-name, .site-brand-name { font-size: 13px; }
+  .nav-cta, .site-nav-cta { padding: 0 10px; }
+}
+
+/* ============================================================
+   153: 모바일(≤640px) programs.html 01·02·03 입구 카드 3장 압축
+   — 지금 내 고민은?(.worry-guide) 삭제 후 3장이 390×844 한 화면에
+     깔끔하게 들어오도록 패딩·간격만 줄임 (641px+ · PC 규칙은 그대로)
+   164: 두 색 곡선을 푸터 바로 위로 내린 뒤로는 .gate-section 패딩을
+     기본값(32px 0 24px)과 같게 두어 위·아래 여백을 맞춤
+   ============================================================ */
+@media (max-width: 640px) {
+  .gate-section { padding: 32px 0 24px; }
+  .gate-grid { gap: 8px; }
+  .gate-card { gap: 8px; }
+  .gate-card.ieum-ui-card { padding: 12px 16px; }
+}
+
+
+/* ============================================================
+   157 — 4번 확정: Pretendard 1종 통일 · 4단계 타이포 · 밝은 팔레트 공통 토큰
+   (전 16개 HTML 공통 · 각 페이지 인라인 스타일 뒤에서 마지막으로 적용)
+   - 바탕: 화이트 #FFFFFF · 맑은 아이보리 #FAFBF8 · #FBF9F4
+   - 딥그린 #1E4433 · #2A5C46 은 로고·핵심 텍스트·버튼 포인트에만
+   - 밝은 세이지 #E8F1EC · 블러시 #F7E9E6 / #C98C86 은은하게
+   - 타이포 4단계: h1 32px/700 · h2 20px/700 · body 15.5px · sm 13px
+   ============================================================ */
+:root {
+  /* 밝은 기본 바탕 */
+  --ieum-bg-white: #FFFFFF;
+  --ieum-bg-ivory: #FAFBF8;
+  --ieum-bg-ivory-warm: #FBF9F4;
+  /* 딥그린 — 포인트 전용 */
+  --ieum-deep-green: #1E4433;
+  --ieum-green-157: #2A5C46;
+  /* 밝은 세이지·블러시 */
+  --ieum-sage-157: #E8F1EC;
+  --ieum-sage-line-157: #D6E4DC;
+  --ieum-blush-157: #F7E9E6;
+  --ieum-blush-mid-157: #C98C86;
+  --ieum-blush-ink-157: #8E4A41;
+  /* 텍스트·헤어라인 */
+  --ieum-ink-157: #1F2924;
+  --ieum-ink-soft-157: #4B5751;
+  --ieum-muted-157: #6C7771;
+  --ieum-line-157: #ECE8DF;
+  --ieum-line-soft-157: #F1EEE7;
+  /* 타이포 4단계 (Pretendard 단일) */
+  --ieum-font-157: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --ieum-fs-h1: 36px;
+  --ieum-fs-h2: 24px;
+  --ieum-fs-body: 16px;
+  --ieum-fs-sm: 13px;
+}
+
+/* 3) 공통 구조 표면 — 가벼운 아이보리 · 세이지 · 블러시 */
+.accent-bar,
+.site-accent {
+  height: 3px;
+  background: linear-gradient(90deg, #2A5C46 0%, #7FA694 34%, #E8F1EC 58%, #F7E9E6 78%, #C98C86 100%);
+}
+.topnav { background: rgba(250, 251, 248, 0.92); }
+.biz-footer { background: #FAFBF8; border-top-color: #ECE8DF; }
+.sticky { background: rgba(250, 251, 248, 0.96); border-top-color: #ECE8DF; }
+
+
+/* ============================================================
+   171: 글씨 크기 상향 (Pretendard 1종 유지) + 푸터 기관교육·출강 문의
+   - H1: PC 36px / 모바일(≤640px) 32px · H2: 24px · 본문: 16px
+   - 프로그램 설명: 14px · 버튼: 14px · 보조 설명: 13~13.5px
+   - 본문 16px 는 각 페이지 인라인 15.5px → 16px 반영, 여기서는 제목·설명·버튼·푸터 링크 보정
+   ============================================================ */
+
+/* 2) 프로그램 설명 14px (14~15px 기준) */
+.pcard-meta, .pcard-meta .vat, .brief-row, .brief-list li, .brief-k,
+.pcard-note, .cards-note, .price-sub, .spec-sub, .spec dt,
+.steps li, .step-desc, .table-note, .info-note, .pcard-tag,
+.flow-d, .page-note, .hub-note { font-size: 14px; }
+
+/* 3) 버튼 14px (이미 15.5px 이상인 큰 CTA 버튼은 유지) */
+.nav-cta, .site-nav-cta, .faq-link, .back-link, .copy-btn,
+.btn-sm, .mini-btn { font-size: 14px; }
+body.v157-index .btn-primary,
+body.v157-index .branch-link,
+body.v157-index .gate-go { font-size: 14px; }
+
+
+/* ============================================================
+   181 — ieum-common.css 단일 기준층 (index.html 홈화면 기준)
+   - 16개 공개 HTML 이 불러 쓰는 유일한 공통 스타일시트(fix-2026-12.css 흡수).
+   - ① 공통 토큰 ② 기본·타이포 ③ 공통 헤더 ④ 공통 푸터(3줄)
+     ⑤ 히어로(배지·H1·부제) ⑥ 큰 카드·섹션 리듬 ⑦ 페이지별 미세 조정
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   ① 공통 토큰 — index.html 과 같은 값
+   ------------------------------------------------------------ */
+:root {
+  /* 색 */
+  --ieum-white: #FFFFFF;
+  --ieum-bg: #FAFBF8;
+  --ieum-bg-warm: #FBF9F4;
+  --ieum-green: #2A5C46;
+  --ieum-green-deep: #1E4433;
+  --ieum-sage: #E8F1EC;
+  --ieum-sage-line: #D6E4DC;
+  --ieum-blush: #F7E9E6;
+  --ieum-blush-mid: #C98C86;
+  --ieum-blush-ink: #8E4A41;
+  --ieum-ink: #1F2924;
+  --ieum-ink-soft: #4B5751;
+  --ieum-muted: #5B6660;
+  --ieum-line: #ECE8DF;
+  --ieum-line-soft: #F1EEE7;
+
+  /* 글자색 역할 (23:59 기준) */
+  --ieum-text-title: #1F2924;
+  --ieum-text-body: #4B5751;
+  --ieum-text-muted: #5B6660;
+  --ieum-text-highlight: #1E4433;
+  --ieum-text-counseling: #2A5C46;
+  --ieum-text-test: #8E4A41;
+  --ieum-text-on-dark: #FFFFFF;
+
+  /* 타이포 — 36/32 · 24 · 19 · 16 · 13 */
+  --ieum-font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --ieum-fs-h1: 36px;
+  --ieum-fs-h1-sm: 32px;
+  --ieum-fs-h2: 24px;
+  --ieum-fs-h3: 19px;
+  --ieum-fs-body: 16px;
+  --ieum-fs-sm: 13px;
+  --ieum-lh-h1: 1.35;
+  --ieum-lh-h1-sm: 1.32;
+  --ieum-lh-title: 1.42;
+  --ieum-lh-body: 1.66;
+  --ieum-lh-sm: 1.5;
+  --ieum-ls-h1: -0.03em;
+  --ieum-ls-h2: -0.022em;
+  --ieum-ls-h3: -0.018em;
+  --ieum-ls-body: -0.012em;
+  --ieum-ls-sm: -0.008em;
+  --ieum-ls-eyebrow: 0.02em;
+
+  /* 모서리 · 그림자 · 컨테이너 */
+  --ieum-radius-xl: 32px;
+  --ieum-radius-lg: 24px;
+  --ieum-radius-md: 18px;
+  --ieum-radius-pill: 999px;
+  --ieum-shadow-card: 0 1px 2px rgba(31, 41, 36, 0.03), 0 14px 36px rgba(30, 68, 51, 0.055);
+  --ieum-shadow-hover: 0 2px 4px rgba(31, 41, 36, 0.04), 0 20px 44px rgba(30, 68, 51, 0.09);
+  --ieum-container: 1200px;
+  --ieum-gutter: 28px;
+
+  /* 페이지 로컬 토큰(index 외 공개 페이지)도 같은 팔레트로 고정 */
+  --ieum-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ieum-duration: 0.18s;
+}
+
+/* ------------------------------------------------------------
+   ② 기본 · 타이포 — Pretendard 단일, 16/400/1.66/-0.012em/#1F2924
+   ------------------------------------------------------------ */
+html body {
+  font-family: var(--ieum-font);
+}
+html body button,
+html body input,
+html body select,
+html body textarea {
+  font-family: inherit;
+}
+body {
+  background: var(--ieum-bg);
+  color: var(--ieum-ink);
+  font-family: var(--ieum-font);
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  letter-spacing: var(--ieum-ls-body);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* 서브페이지 페이지 토큰을 index 팔레트·모서리로 고정 */
+body:not(.v157-index) {
+  --bg: #FAFBF8;
+  --surface: #FFFFFF;
+  --ink: #1F2924;
+  --ink-soft: #4B5751;
+  --muted: #5B6660;
+  --line: #ECE8DF;
+  --green: #2A5C46;
+  --green-deep: #1E4433;
+  --green-soft: #E8F1EC;
+  --green-line: #D6E4DC;
+  --pink-soft: #F7E9E6;
+  --pink-deep: #8E4A41;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+}
+
+/* 타이포 5단계 유틸 (.t-h1/.t-h2/.t-h3/.t-body/.t-sm/.eyebrow) */
+.t-h1,
+body:not(.v157-index) h1,
+body.v157-index h1 {
+  margin: 0;
+  font-size: var(--ieum-fs-h1);
+  font-weight: 700;
+  line-height: var(--ieum-lh-h1);
+  letter-spacing: var(--ieum-ls-h1);
+  color: var(--ieum-text-title);
+}
+.t-h2,
+body:not(.v157-index) h2,
+body.v157-index h2 {
+  margin: 0;
+  font-size: var(--ieum-fs-h2);
+  font-weight: 700;
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h2);
+  color: var(--ieum-text-title);
+}
+.t-h3 {
+  margin: 0;
+  font-size: var(--ieum-fs-h3);
+  font-weight: 600;
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h3);
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) h3 {
+  font-size: var(--ieum-fs-h3);
+  font-weight: 600;
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h3);
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) .doc-title,
+body:not(.v157-index) .box-title,
+body:not(.v157-index) .pcard-title,
+body:not(.v157-index) .sec-title,
+body:not(.v157-index) .result-h {
+  color: var(--ieum-text-title);
+}
+.t-body {
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  letter-spacing: var(--ieum-ls-body);
+  color: var(--ieum-ink-soft);
+}
+.t-sm {
+  font-size: var(--ieum-fs-sm);
+  font-weight: 400;
+  line-height: var(--ieum-lh-sm);
+  letter-spacing: var(--ieum-ls-sm);
+  color: var(--ieum-muted);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--ieum-fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: var(--ieum-ls-eyebrow);
+  color: var(--ieum-green);
+}
+@media (max-width: 640px) {
+  .t-h1,
+  body:not(.v157-index) h1,
+  body.v157-index h1 {
+    font-size: var(--ieum-fs-h1-sm);
+  }
+}
+@media (max-width: 767px) {
+  .t-h1,
+  body:not(.v157-index) h1,
+  body.v157-index h1,
+  body:not(.v157-index) .hero h1,
+  body:not(.v157-index) .hero-inner h1 {
+    line-height: var(--ieum-lh-h1-sm);
+  }
+  .t-h3 {
+    font-size: 18px;
+  }
+}
+
+/* ------------------------------------------------------------
+   ③ 공통 헤더 — index.html 과 같은 1200px / 28px / 62px / gap 20
+   ------------------------------------------------------------ */
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 251, 248, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--ieum-line-soft);
+}
+.site-topnav {
+  position: static;
+  background: rgba(250, 251, 248, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--ieum-line-soft);
+}
+.topnav-inner,
+.site-topnav-inner {
+  max-width: var(--ieum-container);
+  margin: 0 auto;
+  padding: 0 var(--ieum-gutter);
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand,
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.brand img,
+.site-brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: block;
+}
+.brand-name,
+.site-brand-name {
+  font-size: var(--ieum-fs-body);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ieum-green);
+  white-space: nowrap;
+}
+.nav-links,
+.site-nav {
+  display: flex;
+  align-items: center;
+  font-size: var(--ieum-fs-sm);
+  font-weight: 500;
+  color: var(--ieum-ink-soft);
+  white-space: nowrap;
+}
+.nav-links a,
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 1px;
+  min-height: 44px;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.16s var(--ieum-ease);
+}
+.nav-links a:hover,
+.site-nav a:hover {
+  color: var(--ieum-green);
+}
+.nav-links a.active,
+.site-nav a.active {
+  color: var(--ieum-text-counseling);
+  font-weight: 600;
+}
+.nav-actions,
+.site-nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.nav-cta,
+.site-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--ieum-green);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.16s var(--ieum-ease), transform 0.16s var(--ieum-ease);
+}
+.nav-cta:hover,
+.site-nav-cta:hover {
+  background: var(--ieum-green-deep);
+  transform: translateY(-1px);
+}
+.nav-cta .cta-short,
+.site-nav-cta .cta-short {
+  display: none;
+}
+@media (max-width: 959px) {
+  .brand-name,
+  .site-brand-name {
+    display: none;
+  }
+  .nav-links,
+  .site-nav {
+    gap: 10px;
+  }
+}
+@media (max-width: 767px) {
+  .topnav-inner,
+  .site-topnav-inner {
+    height: 52px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .brand img,
+  .site-brand img {
+    width: 30px;
+    height: 30px;
+  }
+  .brand-name,
+  .site-brand-name {
+    display: inline;
+  }
+  .nav-links,
+  .site-nav {
+    display: none;
+  }
+  .nav-cta,
+  .site-nav-cta {
+    padding: 0 14px;
+  }
+  .nav-cta .cta-full,
+  .site-nav-cta .cta-full {
+    display: none;
+  }
+  .nav-cta .cta-short,
+  .site-nav-cta .cta-short {
+    display: inline;
+  }
+}
+@media (max-width: 640px) {
+  .topnav-inner,
+  .site-topnav-inner {
+    padding: 4px 14px;
+    gap: 8px;
+  }
+  .brand img,
+  .site-brand img {
+    width: 28px;
+    height: 28px;
+  }
+  .brand-name,
+  .site-brand-name {
+    font-size: 13px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .nav-cta,
+  .site-nav-cta {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 340px) {
+  .topnav-inner,
+  .site-topnav-inner {
+    padding: 4px 12px;
+    gap: 6px;
+  }
+  .nav-cta,
+  .site-nav-cta {
+    padding: 0 10px;
+  }
+}
+
+/* ------------------------------------------------------------
+   ④ 공통 푸터 — 딱 3줄 (명칭 → 주소 → 홈페이지 · 전화 · 사업자등록번호)
+   ------------------------------------------------------------ */
+.biz-footer,
+.site-footer {
+  margin-top: 0;
+  padding: 12px 16px 14px;
+  font-size: var(--ieum-fs-sm);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  color: var(--ieum-text-muted);
+  background: var(--ieum-bg);
+  border-top: 1px solid var(--ieum-line);
+}
+.biz-footer-inner,
+.site-footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+.biz-name {
+  margin: 0 0 3px;
+  line-height: 1.3;
+}
+.biz-name strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ieum-text-title);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.biz-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  font-size: clamp(8.5px, 2.8vw, 13px);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: -0.03em;
+  color: var(--ieum-text-muted);
+}
+.biz-info .biz-line,
+.biz-info .biz-row {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
+.biz-info .biz-line a {
+  color: inherit;
+  text-decoration: none;
+}
+.biz-info a:hover,
+.biz-info a:focus-visible {
+  color: var(--ieum-green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.biz-row {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+.biz-row .sep {
+  display: inline-block;
+  margin: 0 2px;
+  color: #93A39B;
+  font-weight: 700;
+}
+.biz-item {
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .biz-footer,
+  .site-footer {
+    padding: 12px 10px 14px;
+  }
+}
+@media (min-width: 768px) {
+  .biz-footer,
+  .site-footer {
+    padding: 11px 20px 12px;
+  }
+  .biz-footer-inner,
+  .site-footer-inner {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .biz-info {
+    align-items: flex-start;
+    font-size: 13px;
+    letter-spacing: normal;
+    line-height: 1.55;
+  }
+  .biz-row {
+    justify-content: flex-start;
+  }
+  .biz-row .sep {
+    margin: 0 5px;
+  }
+}
+
+/* ------------------------------------------------------------
+   ⑤ 히어로 — 배지(.hero-pill) → 20px → H1 → 18px → 부제(.hero-sub)
+   index.html 히어로와 같은 문구·간격·글씨체·색
+   ------------------------------------------------------------ */
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--ieum-sage);
+  color: var(--ieum-green);
+  font-size: var(--ieum-fs-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  margin-bottom: 20px;
+}
+body:not(.v157-index) .hero .hero-sub,
+body:not(.v157-index) .hero .hub-sub {
+  margin: 18px auto 0;
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  letter-spacing: var(--ieum-ls-body);
+  color: var(--ieum-ink-soft);
+}
+body:not(.v157-index) .hero-grid .hero-sub {
+  margin: 18px 0 16px;
+  max-width: 520px;
+}
+body.v157-index .hero-pill {
+  margin-bottom: 20px;
+}
+body.v157-index .hero-sub {
+  margin-top: 18px;
+}
+.hero h1 .hl,
+.hub-title .hl {
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+  color: var(--ieum-text-highlight);
+}
+.hero h1 .hl::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 3px;
+  height: 10px;
+  background: var(--ieum-blush);
+  border-radius: 6px;
+  z-index: -1;
+}
+
+/* 서브페이지 히어로 밴드 리듬 — index 히어로와 같은 상·하 여백 */
+body:not(.v157-index) .hero {
+  padding: 42px 0 26px;
+}
+@media (max-width: 767px) {
+  body:not(.v157-index) .hero {
+    padding: 18px 0 14px;
+  }
+}
+
+/* ------------------------------------------------------------
+   ⑥ 큰 카드 · 섹션 리듬 — index .gate 기준
+   흰 표면 · 1px #ECE8DF · 모서리 24px · 홈 그림자 · 여백 28/30/26
+   ------------------------------------------------------------ */
+body:not(.v157-index) .pcard,
+body:not(.v157-index) .doc-card,
+body:not(.v157-index) .box,
+body:not(.v157-index) .gate-card.ieum-ui-card,
+body:not(.v157-index) .hub-card {
+  background: var(--ieum-white);
+  border: 1px solid var(--ieum-line);
+  border-radius: var(--ieum-radius-lg);
+  box-shadow: var(--ieum-shadow-card);
+}
+body:not(.v157-index) .pcard,
+body:not(.v157-index) .doc-card {
+  border-color: var(--ieum-line);
+}
+body:not(.v157-index) .doc-card--cream,
+body:not(.v157-index) .pcard--cream {
+  background: var(--ieum-white);
+  border-color: var(--ieum-line);
+}
+body:not(.v157-index) .doc-card--blush {
+  background: var(--ieum-bg-warm);
+  border-color: var(--ieum-line);
+}
+body:not(.v157-index) .doc-card--soft,
+body:not(.v157-index) .pcard--soft {
+  background: var(--ieum-bg);
+  border-color: var(--ieum-line);
+  box-shadow: none;
+}
+body:not(.v157-index) a.doc-card:hover,
+body:not(.v157-index) .gate-card.ieum-ui-card:hover,
+body:not(.v157-index) .gate-card.ieum-ui-card:focus-visible,
+body:not(.v157-index) .hub-card:hover {
+  border-color: var(--ieum-sage-line);
+  box-shadow: var(--ieum-shadow-hover);
+}
+body:not(.v157-index) .gate-card.ieum-ui-card:hover,
+body:not(.v157-index) .gate-card.ieum-ui-card:focus-visible {
+  transform: translateY(-3px);
+}
+@media (min-width: 768px) {
+  body:not(.v157-index) .pcard,
+  body:not(.v157-index) .doc-card,
+  body:not(.v157-index) .box {
+    padding: 28px 30px 26px;
+  }
+  body:not(.v157-index) .gate-card.ieum-ui-card {
+    padding: 28px 30px 26px;
+  }
+}
+@media (max-width: 767px) {
+  body:not(.v157-index) .pcard,
+  body:not(.v157-index) .doc-card,
+  body:not(.v157-index) .box {
+    padding: 20px 22px 18px;
+  }
+}
+/* 안쪽 작은 버튼의 중복 그림자 제거 */
+body:not(.v157-index) .doc-cta a,
+body:not(.v157-index) .pcard-cta,
+body:not(.v157-index) .cta-btn,
+body:not(.v157-index) .btn-primary {
+  box-shadow: none;
+}
+
+/* 섹션 리듬 — index .section(84px 0 / 모바일 56px 0) */
+body:not(.v157-index) .cards,
+body:not(.v157-index) .doc,
+body:not(.v157-index) .gate-section,
+body:not(.v157-index) .tools {
+  padding: 28px 0 72px;
+}
+@media (max-width: 767px) {
+  body:not(.v157-index) .cards,
+  body:not(.v157-index) .doc,
+  body:not(.v157-index) .gate-section,
+  body:not(.v157-index) .tools {
+    padding: 16px 0 48px;
+  }
+}
+body:not(.v157-index) section:not([class]),
+body:not(.v157-index) .sec-alt {
+  padding: 56px 0;
+}
+@media (min-width: 768px) {
+  body:not(.v157-index) section:not([class]),
+  body:not(.v157-index) .sec-alt {
+    padding: 84px 0;
+  }
+}
+
+/* 공통 버튼 — index .btn-primary / .nav-cta 결 (알약 · #2A5C46 · hover #1E4433) */
+body:not(.v157-index) .btn-primary,
+body:not(.v157-index) .doc-cta a,
+body:not(.v157-index) .pcard-cta,
+body:not(.v157-index) .cta-btn--primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--ieum-green);
+  color: #FFFFFF;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: background 0.16s var(--ieum-ease), transform 0.16s var(--ieum-ease);
+}
+body:not(.v157-index) .btn-primary:hover,
+body:not(.v157-index) .doc-cta a:hover,
+body:not(.v157-index) .pcard-cta:hover,
+body:not(.v157-index) .cta-btn--primary:hover {
+  background: var(--ieum-green-deep);
+  transform: translateY(-1px);
+}
+body:not(.v157-index) .btn-secondary,
+body:not(.v157-index) .cta-btn--ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--ieum-white);
+  border: 1px solid var(--ieum-sage-line);
+  color: var(--ieum-green);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: background 0.16s var(--ieum-ease), border-color 0.16s var(--ieum-ease);
+}
+body:not(.v157-index) .btn-secondary:hover,
+body:not(.v157-index) .cta-btn--ghost:hover {
+  background: var(--ieum-sage);
+  border-color: var(--ieum-green);
+}
+
+/* 배지 — index .hero-pill/.gate-eyebrow 결 */
+body:not(.v157-index) .hub-badge,
+body:not(.v157-index) .hero-badge,
+body:not(.v157-index) .pcard-tag,
+body:not(.v157-index) .badge-soon,
+body:not(.v157-index) .meta-pill,
+body:not(.v157-index) .step-tag,
+body:not(.v157-index) .pcard-pill-soon {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: var(--ieum-fs-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+/* ------------------------------------------------------------
+   ⑦ 페이지별 미세 조정
+   ------------------------------------------------------------ */
+
+/* ―― ⑦-1 counseling.html · test-programs.html (6개 카드 공통) ―― */
+body:not(.v157-index) .pcard-title {
+  font-size: var(--ieum-fs-h2);
+  font-weight: 700;
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h2);
+}
+body:not(.v157-index) .pcard-num,
+body:not(.v157-index) .pcard-meta,
+body:not(.v157-index) .pcard-meta .vat {
+  font-size: 14px;
+  font-weight: 600;
+}
+body:not(.v157-index) .pcard-meta,
+body:not(.v157-index) .pcard-meta .vat {
+  color: var(--ieum-text-muted);
+}
+body:not(.v157-index) .brief-k {
+  color: var(--ieum-text-title);
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  padding: 1px 9px;
+  background: transparent;
+}
+body:not(.v157-index) .brief-row,
+body:not(.v157-index) .brief-list li {
+  color: var(--ieum-text-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  letter-spacing: var(--ieum-ls-body);
+}
+body:not(.v157-index) .spec-row dt {
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) .spec-row dd {
+  color: var(--ieum-text-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+}
+body:not(.v157-index) .spec dd strong {
+  color: var(--ieum-text-title);
+  font-weight: 700;
+}
+body:not(.v157-index) .steps li {
+  color: var(--ieum-text-body);
+}
+body:not(.v157-index) .step-n {
+  color: var(--ieum-text-on-dark);
+}
+body:not(.v157-index) .price-sub,
+body:not(.v157-index) .pcard-note,
+body:not(.v157-index) .spec-sub,
+body:not(.v157-index) .cards-note {
+  color: var(--ieum-text-muted);
+}
+/* 카드 번호 — 양육상담 3카드 #2A5C46 / 검사 3카드 #8E4A41 */
+body:not(.v157-index) #single .pcard-num,
+body:not(.v157-index) #deep .pcard-num,
+body:not(.v157-index) #coaching .pcard-num {
+  color: var(--ieum-text-counseling);
+}
+body:not(.v157-index) #parenting .pcard-num,
+body:not(.v157-index) #temperament .pcard-num,
+body:not(.v157-index) #development .pcard-num {
+  color: var(--ieum-text-test);
+}
+/* 카드 안쪽 라벨 상자·점선 — 홈 카드처럼 헤어라인 한 겹(#ECE8DF)으로 낮춤 */
+body:not(.v157-index) .brief {
+  background: var(--ieum-bg);
+  border: 1px solid var(--ieum-line);
+  border-left: 3px solid var(--ieum-text-counseling);
+  border-radius: var(--ieum-radius-md);
+}
+body:not(.v157-index) :is(#parenting, #temperament, #development, #epaq) .brief {
+  border-left-color: var(--ieum-text-test);
+}
+body:not(.v157-index) .spec {
+  border-top-color: var(--ieum-line);
+}
+body:not(.v157-index) .spec-row {
+  border-bottom-color: var(--ieum-line);
+}
+body:not(.v157-index) .steps li {
+  background: var(--ieum-bg);
+  border-color: var(--ieum-line);
+}
+body:not(.v157-index) .step-n {
+  background: var(--ieum-text-counseling);
+  color: var(--ieum-text-on-dark);
+}
+body:not(.v157-index) :is(#parenting, #temperament, #development, #epaq) .step-n {
+  background: var(--ieum-text-test);
+}
+
+/* ―― ⑦-2 programs.html — 3갈래 입구 카드 ―― */
+body:not(.v157-index) .gate-title {
+  font-size: var(--ieum-fs-h2);
+  font-weight: 700;
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h2);
+  color: var(--ieum-text-title);
+  white-space: normal;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+body:not(.v157-index) .gate-desc {
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  letter-spacing: var(--ieum-ls-body);
+  color: var(--ieum-text-body);
+}
+body:not(.v157-index) .gate-num {
+  font-size: var(--ieum-fs-sm);
+  font-weight: 600;
+  padding: 3px 10px;
+}
+/* 양육상담 #2A5C46 · 검사 #8E4A41 · 자가점검 #4B5751 */
+body:not(.v157-index) .gate-card[href="./counseling.html"] .gate-num,
+body:not(.v157-index) .gate-card[href="./counseling.html"] .gate-go {
+  color: var(--ieum-text-counseling);
+}
+body:not(.v157-index) .gate-card[href="./test-programs.html"] .gate-num,
+body:not(.v157-index) .gate-card[href="./test-programs.html"] .gate-go {
+  color: var(--ieum-text-test);
+}
+body:not(.v157-index) .gate-card[href="./free-check.html"] .gate-num,
+body:not(.v157-index) .gate-card[href="./free-check.html"] .gate-go {
+  color: var(--ieum-text-body);
+}
+body:not(.v157-index) .gate-card[href="./counseling.html"] .gate-num {
+  background: var(--ieum-sage);
+}
+body:not(.v157-index) .gate-card[href="./test-programs.html"] .gate-num {
+  background: var(--ieum-blush);
+}
+body:not(.v157-index) .gate-card[href="./free-check.html"] .gate-num {
+  background: var(--ieum-bg-warm);
+}
+body:not(.v157-index) .gate-card:hover .gate-go,
+body:not(.v157-index) .gate-card:focus-visible .gate-go {
+  color: #FFFFFF;
+}
+body:not(.v157-index) .gate-go {
+  width: 32px;
+  height: 32px;
+  font-size: 16px;
+  background: var(--ieum-sage);
+}
+body:not(.v157-index) .gate-card[href="./test-programs.html"] .gate-go {
+  background: var(--ieum-blush);
+}
+body:not(.v157-index) .gate-card[href="./free-check.html"] .gate-go {
+  background: var(--ieum-bg-warm);
+}
+body:not(.v157-index) .gate-card:hover .gate-go,
+body:not(.v157-index) .gate-card:focus-visible .gate-go {
+  background: var(--ieum-green);
+}
+
+/* ―― ⑦-3 price.html — 이용 절차·안내 카드 ―― */
+body:not(.v157-index) .steps-flow .step-item {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  gap: 12px;
+}
+body:not(.v157-index) .steps-flow .step-title {
+  margin-top: 0;
+  font-size: var(--ieum-fs-h3);
+  font-weight: 600;
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h3);
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) .steps-flow .step-desc {
+  margin-top: 0;
+  color: var(--ieum-text-body);
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  letter-spacing: var(--ieum-ls-body);
+}
+@media (min-width: 960px) {
+  body:not(.v157-index) .steps-flow .step-title {
+    font-size: var(--ieum-fs-h2);
+    font-weight: 700;
+    letter-spacing: var(--ieum-ls-h2);
+  }
+}
+body:not(.v157-index) .info-val {
+  color: var(--ieum-text-body);
+  line-height: var(--ieum-lh-body);
+  font-weight: 400;
+}
+body:not(.v157-index) .info-val a {
+  color: var(--green);
+  font-weight: 600;
+}
+body:not(.v157-index) .rule-list li,
+body:not(.v157-index) .tip-list li,
+body:not(.v157-index) .time-list li {
+  color: var(--ieum-text-body);
+  line-height: var(--ieum-lh-body);
+}
+body:not(.v157-index) .rule-list li strong {
+  color: var(--ieum-text-title);
+  font-weight: 700;
+}
+/* process.html — 비밀 보장·기록 핵심 문구는 진한 제목색 유지 */
+body:not(.v157-index) .info-val--strong {
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) .box--steps {
+  border-radius: var(--ieum-radius-lg);
+}
+body:not(.v157-index) .bank-box {
+  background: var(--ieum-bg);
+  border: 1px solid var(--ieum-line);
+  border-radius: var(--ieum-radius-md);
+}
+body:not(.v157-index) .bank-row {
+  border-top-color: var(--ieum-line);
+}
+body:not(.v157-index) .info-row + .info-row {
+  border-top-color: var(--ieum-line);
+}
+body:not(.v157-index) .step + .step,
+body:not(.v157-index) .faq-item + .faq-item,
+body:not(.v157-index) .disc-row + .disc-row,
+body:not(.v157-index) .expert-partner,
+body:not(.v157-index) .expert-philosophy {
+  border-top-color: var(--ieum-line);
+}
+body:not(.v157-index) .day {
+  border-color: var(--ieum-line);
+}
+body:not(.v157-index) .day--off {
+  border-color: var(--ieum-line);
+  color: var(--ieum-text-muted);
+}
+body:not(.v157-index) .time-list {
+  border-top-color: var(--ieum-line);
+}
+body:not(.v157-index) .day,
+body:not(.v157-index) .time-main,
+body:not(.v157-index) .step-title,
+body:not(.v157-index) .doc-card--cream .doc-title,
+body:not(.v157-index) .doc-card--blush .doc-title {
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) .time-main {
+  font-size: var(--ieum-fs-h3);
+  font-weight: 600;
+  letter-spacing: var(--ieum-ls-h3);
+}
+body:not(.v157-index) .doc-main,
+body:not(.v157-index) .disc-new {
+  color: var(--ieum-text-title);
+  font-size: var(--ieum-fs-h3);
+  font-weight: 600;
+  letter-spacing: var(--ieum-ls-h3);
+}
+body:not(.v157-index) .doc-main .go {
+  color: var(--ieum-green);
+}
+body:not(.v157-index) .doc-sub {
+  line-height: var(--ieum-lh-body);
+  color: var(--ieum-text-body);
+}
+body:not(.v157-index) .doc-meta {
+  color: var(--ieum-text-muted);
+}
+
+/* ―― ⑦-4 expert.html · process.html · faq.html · location.html (doc 카드) ―― */
+body:not(.v157-index) .expert-bio,
+body:not(.v157-index) .expert-partner,
+body:not(.v157-index) .philosophy-list li,
+body:not(.v157-index) .philosophy-list span,
+body:not(.v157-index) .step-body span {
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  color: var(--ieum-text-body);
+}
+body:not(.v157-index) .expert-philosophy-title {
+  font-size: var(--ieum-fs-h3);
+  font-weight: 600;
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h3);
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) .step-body strong,
+body:not(.v157-index) .philosophy-list strong {
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) .faq-q {
+  color: var(--ieum-text-highlight);
+}
+body:not(.v157-index) .faq-a {
+  color: var(--ieum-text-body);
+}
+body:not(.v157-index) .faq-a-wrap {
+  border-color: var(--ieum-line);
+}
+body:not(.v157-index) .cred-item {
+  background: var(--ieum-bg);
+  border: 1px solid var(--ieum-line);
+  border-radius: var(--ieum-radius-md);
+}
+body:not(.v157-index) .expert-photo {
+  border-color: var(--ieum-line);
+  border-radius: var(--ieum-radius-md);
+}
+
+/* ―― ⑦-5 free-check.html — 자가점검 허브 ―― */
+body:not(.v157-index) .hero--compact {
+  padding: 42px 0 26px;
+}
+@media (max-width: 767px) {
+  body:not(.v157-index) .hero--compact {
+    padding: 18px 0 14px;
+  }
+}
+body:not(.v157-index) #saessak .pcard-num {
+  color: var(--ieum-text-counseling);
+}
+body:not(.v157-index) #epaq .pcard-num {
+  color: var(--ieum-text-test);
+}
+body:not(.v157-index) .pcard-title {
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) .jump-chips a {
+  border-color: var(--ieum-line);
+  border-radius: var(--ieum-radius-pill);
+  padding: 9px 16px;
+  background: var(--ieum-white);
+}
+body:not(.v157-index) .jump-chips a:hover {
+  border-color: var(--ieum-sage-line);
+  background: var(--ieum-bg-warm);
+}
+body:not(.v157-index) .chip-num {
+  color: var(--ieum-text-counseling);
+}
+body:not(.v157-index) .chip-tail {
+  color: var(--ieum-text-muted);
+}
+body:not(.v157-index) .pcard-cta,
+body:not(.v157-index) .cta-btn--primary {
+  font-size: 16px;
+  font-weight: 600;
+}
+body:not(.v157-index) .page-note {
+  color: var(--ieum-text-muted);
+}
+
+/* ―― ⑦-6 location.html ―― */
+body:not(.v157-index) .addr-main {
+  font-size: var(--ieum-fs-h3);
+  font-weight: 600;
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) .addr-sub {
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  color: var(--ieum-text-muted);
+}
+body:not(.v157-index) .map-wrap {
+  border-radius: var(--ieum-radius-lg);
+  border-color: var(--ieum-line);
+}
+body:not(.v157-index) .map-link {
+  border-radius: 999px;
+  border-color: var(--ieum-sage-line);
+  background: var(--ieum-sage);
+}
+
+/* ―― ⑦-7 resources.html — 양육 자료 허브 카드 ―― */
+body:not(.v157-index) .hub-card {
+  overflow: hidden;
+}
+body:not(.v157-index) .hub-desc {
+  color: var(--ieum-text-body);
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  letter-spacing: var(--ieum-ls-body);
+}
+body:not(.v157-index) .hub-note,
+body:not(.v157-index) .hub-note p {
+  color: var(--ieum-text-muted);
+}
+body:not(.v157-index) .hub-btn {
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: none;
+}
+body:not(.v157-index) .hub-btn--green,
+body:not(.v157-index) .hub-btn--rose {
+  background: var(--ieum-green);
+  color: #FFFFFF;
+}
+body:not(.v157-index) .hub-pill--green {
+  background: var(--ieum-green);
+}
+body:not(.v157-index) .hub-pill--rose {
+  background: var(--ieum-blush-ink);
+}
+
+/* ―― ⑦-8 parenting.html · temperament.html · development.html (검사 상세) ―― */
+body:not(.v157-index) .sec-desc {
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  letter-spacing: var(--ieum-ls-body);
+  color: var(--ieum-text-body);
+}
+body:not(.v157-index) .sec-eyebrow {
+  color: var(--ieum-green);
+  font-size: var(--ieum-fs-sm);
+  font-weight: 600;
+  letter-spacing: var(--ieum-ls-eyebrow);
+  text-transform: none;
+}
+body:not(.v157-index) .rec-card {
+  background: var(--ieum-white);
+  border: 1px solid var(--ieum-line);
+  border-radius: var(--ieum-radius-lg);
+  box-shadow: var(--ieum-shadow-card);
+}
+body:not(.v157-index) .rec-card p {
+  color: var(--ieum-text-title);
+  font-size: var(--ieum-fs-body);
+  font-weight: 600;
+  line-height: 1.55;
+}
+body:not(.v157-index) .rec-check {
+  border-radius: 12px;
+  background: var(--ieum-sage);
+  color: var(--ieum-green);
+}
+body:not(.v157-index) .step-card {
+  background: var(--ieum-white);
+  border: 1px solid var(--ieum-line);
+  border-radius: var(--ieum-radius-lg);
+  box-shadow: var(--ieum-shadow-card);
+}
+body:not(.v157-index) .step-card h3 {
+  font-size: var(--ieum-fs-body);
+  font-weight: 600;
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) .step-card h3 .step-sub {
+  color: var(--ieum-text-muted);
+}
+body:not(.v157-index) .step-tag {
+  background: var(--ieum-sage);
+  color: var(--ieum-green);
+}
+body:not(.v157-index) .table-wrap {
+  border-radius: var(--ieum-radius-lg);
+  border-color: var(--ieum-line);
+  box-shadow: var(--ieum-shadow-card);
+}
+body:not(.v157-index) .info-table th,
+body:not(.v157-index) .info-table td {
+  border-bottom-color: var(--ieum-line);
+}
+body:not(.v157-index) .info-table th {
+  background: var(--ieum-sage);
+  color: var(--ieum-green);
+}
+body:not(.v157-index) .info-table td {
+  color: var(--ieum-text-body);
+  font-weight: 400;
+}
+body:not(.v157-index) .info-table tr.cost td strong {
+  color: var(--ieum-text-title);
+  font-size: var(--ieum-fs-h3);
+  font-weight: 600;
+}
+body:not(.v157-index) .cta-box {
+  background: var(--ieum-sage);
+  border: 1px solid var(--ieum-sage-line);
+  border-radius: var(--ieum-radius-xl);
+}
+body:not(.v157-index) .cta-box h2 {
+  color: var(--ieum-text-title);
+  font-size: var(--ieum-fs-h2);
+  font-weight: 700;
+  letter-spacing: var(--ieum-ls-h2);
+  line-height: var(--ieum-lh-title);
+}
+body:not(.v157-index) .cta-box p {
+  color: var(--ieum-text-body);
+  line-height: var(--ieum-lh-body);
+}
+body:not(.v157-index) .keyline {
+  background: var(--ieum-sage);
+  border: 1px solid var(--ieum-sage-line);
+  border-radius: var(--ieum-radius-md);
+  color: var(--ieum-text-highlight);
+  font-size: var(--ieum-fs-body);
+  font-weight: 600;
+  line-height: 1.5;
+}
+body:not(.v157-index) .price-now {
+  color: var(--ieum-text-title);
+}
+body:not(.v157-index) .price-cap,
+body:not(.v157-index) .price-vat,
+body:not(.v157-index) .table-note {
+  color: var(--ieum-text-muted);
+}
+body:not(.v157-index) .price-couple {
+  background: var(--ieum-blush);
+  color: var(--ieum-blush-ink);
+  border-radius: 999px;
+}
+body:not(.v157-index) .p-hero-media img,
+body:not(.v157-index) .t-hero-media img,
+body:not(.v157-index) .dev-hero-media img {
+  border-radius: var(--ieum-radius-xl);
+  border: 1px solid var(--ieum-line);
+  box-shadow: var(--ieum-shadow-card);
+}
+body:not(.v157-index) .hero-grid {
+  gap: 46px;
+}
+
+/* ―― ⑦-9 columns.html — 카드뉴스 이미지(v3)만 예외, 틀은 공통 ―― */
+body:not(.v157-index) .col-viewer img {
+  border-radius: var(--ieum-radius-md);
+  border-color: var(--ieum-line);
+}
+body:not(.v157-index) .col-list {
+  border-top-color: var(--ieum-line);
+}
+body:not(.v157-index) .col-list li {
+  border-bottom-color: var(--ieum-line);
+}
+body:not(.v157-index) .col-item {
+  color: var(--ieum-text-body);
+}
+body:not(.v157-index) .col-item.is-active {
+  background: var(--ieum-sage);
+  color: var(--ieum-text-highlight);
+}
+body:not(.v157-index) .col-item:hover {
+  background: var(--ieum-sage);
+}
+
+/* ―― ⑦-10 epaq-self-check.html — 다크 예외 없이 index 라이트 톤 통일 ―― */
+html[data-wide] {
+  --bg: #FAFBF8;
+  --surface: #FFFFFF;
+  --surface-soft: #FBF9F4;
+  --ink: #1F2924;
+  --muted: #5B6660;
+  --line: #ECE8DF;
+  --green: #2A5C46;
+  --green-soft: #E8F1EC;
+  --green-hover: #1E4433;
+  --radius: 24px;
+}
+html[data-wide] body {
+  background: var(--ieum-bg);
+  color: var(--ieum-ink);
+}
+html[data-wide] .wrap {
+  max-width: 720px;
+  padding: 24px 16px 0;
+}
+html[data-wide] .hero-card,
+html[data-wide] .result-card,
+html[data-wide] .explain-card {
+  background: var(--ieum-white);
+  border: 1px solid var(--ieum-line);
+  border-radius: var(--ieum-radius-lg);
+  box-shadow: var(--ieum-shadow-card);
+}
+html[data-wide] .hero-card {
+  padding: 28px 30px 26px;
+  margin-bottom: 18px;
+}
+html[data-wide] .result-card,
+html[data-wide] .explain-card {
+  padding: 28px 30px 26px;
+  margin-bottom: 18px;
+}
+@media (max-width: 767px) {
+  html[data-wide] .hero-card,
+  html[data-wide] .result-card,
+  html[data-wide] .explain-card {
+    padding: 20px 22px 18px;
+  }
+}
+html[data-wide] .title-ko {
+  margin: 0;
+}
+html[data-wide] .hero-card .hero-pill {
+  margin-bottom: 20px;
+}
+html[data-wide] .title-en {
+  margin: 18px 0 22px;
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  letter-spacing: var(--ieum-ls-body);
+  color: var(--ieum-ink-soft);
+}
+html[data-wide] .lead-q {
+  font-size: var(--ieum-fs-h3);
+  font-weight: 600;
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h3);
+  color: var(--ieum-text-title);
+}
+html[data-wide] .sub-qs {
+  background: var(--ieum-bg-warm);
+  border: 1px solid var(--ieum-line);
+  border-radius: var(--ieum-radius-md);
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  letter-spacing: var(--ieum-ls-body);
+  color: var(--ieum-text-body);
+}
+html[data-wide] .intro-p,
+html[data-wide] .explain-p,
+html[data-wide] .domain-desc {
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  letter-spacing: var(--ieum-ls-body);
+  color: var(--ieum-text-body);
+}
+html[data-wide] .intro-note,
+html[data-wide] .reflect-note {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ieum-text-muted);
+}
+html[data-wide] .intro-note strong {
+  color: var(--ieum-text-title);
+}
+html[data-wide] .meta-pill {
+  background: var(--ieum-sage);
+  color: var(--ieum-green);
+  padding: 6px 14px;
+  font-size: var(--ieum-fs-sm);
+  font-weight: 600;
+  line-height: 1.3;
+}
+html[data-wide] .btn-sm {
+  min-height: 38px;
+  border-radius: 999px;
+  border-color: var(--ieum-line);
+  background: var(--ieum-white);
+  color: var(--ieum-ink-soft);
+}
+html[data-wide] .btn-sm.on {
+  background: var(--ieum-sage);
+  border-color: var(--ieum-green);
+  color: var(--ieum-green);
+}
+html[data-wide] .acc-group {
+  gap: 9px;
+}
+html[data-wide] details.acc,
+html[data-wide] .q-card,
+html[data-wide] .review-item,
+html[data-wide] .survey-footer {
+  background: var(--ieum-white);
+  border: 1px solid var(--ieum-line);
+  border-radius: var(--ieum-radius-md);
+}
+html[data-wide] details.acc summary {
+  color: var(--ieum-text-title);
+}
+html[data-wide] .acc-body {
+  font-size: var(--ieum-fs-sm);
+  color: var(--ieum-text-muted);
+}
+html[data-wide] .acc-label {
+  color: var(--ieum-text-title);
+}
+html[data-wide] .survey-sticky {
+  background: var(--ieum-bg);
+  border-bottom-color: var(--ieum-line);
+}
+html[data-wide] .bar-track,
+html[data-wide] .meter-track {
+  background: var(--ieum-sage);
+}
+html[data-wide] .q-num {
+  background: var(--ieum-sage);
+  color: var(--ieum-green);
+  border-radius: 8px;
+}
+html[data-wide] .q-text {
+  color: var(--ieum-text-title);
+}
+html[data-wide] .q-en,
+html[data-wide] .scale-hint,
+html[data-wide] .missing-msg {
+  color: var(--ieum-text-muted);
+}
+html[data-wide] .scale-btn {
+  background: var(--ieum-bg);
+  border-color: var(--ieum-line);
+  border-radius: 12px;
+}
+html[data-wide] .result-h {
+  font-size: var(--ieum-fs-h2);
+  font-weight: 700;
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h2);
+  color: var(--ieum-text-title);
+}
+html[data-wide] .result-sub {
+  font-size: var(--ieum-fs-body);
+  font-weight: 400;
+  line-height: var(--ieum-lh-body);
+  color: var(--ieum-text-muted);
+}
+html[data-wide] .meter-name {
+  color: var(--ieum-text-title);
+}
+html[data-wide] .meter-en,
+html[data-wide] .meter-axis {
+  color: var(--ieum-text-muted);
+}
+html[data-wide] .score-disclaimer {
+  background: var(--ieum-bg);
+  border: 1px solid var(--ieum-line);
+  border-radius: var(--ieum-radius-md);
+}
+html[data-wide] .score-disclaimer p {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ieum-text-body);
+}
+html[data-wide] .explain-h {
+  font-size: var(--ieum-fs-h3);
+  font-weight: 600;
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h3);
+  color: var(--ieum-text-title);
+}
+html[data-wide] .domain-title {
+  color: var(--ieum-text-title);
+  font-weight: 600;
+}
+html[data-wide] .domain-en {
+  color: var(--ieum-text-muted);
+}
+html[data-wide] .domain-box {
+  border-top-color: var(--ieum-line);
+}
+html[data-wide] .reflect-box {
+  background: var(--ieum-sage);
+  border-radius: var(--ieum-radius-md);
+}
+html[data-wide] .reflect-title {
+  color: var(--ieum-green);
+  font-weight: 600;
+}
+html[data-wide] .reflect-q {
+  color: var(--ieum-text-title);
+  line-height: var(--ieum-lh-body);
+}
+html[data-wide] .confirm-bar {
+  background: var(--ieum-bg-warm);
+  border-color: var(--ieum-line);
+  border-radius: var(--ieum-radius-md);
+}
+html[data-wide] .mini-btn {
+  border-color: var(--ieum-line);
+  border-radius: 999px;
+  background: var(--ieum-white);
+  color: var(--ieum-ink);
+  min-height: 44px;
+}
+html[data-wide] .review-ans {
+  background: var(--ieum-sage);
+  color: var(--ieum-green);
+}
+html[data-wide] table.tbl th,
+html[data-wide] table.tbl td {
+  border-bottom-color: var(--ieum-line);
+}
+html[data-wide] .back-link {
+  color: var(--ieum-text-muted);
+}
+html[data-wide] .site-footer {
+  margin-top: 28px;
+}

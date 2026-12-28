@@ -361,8 +361,8 @@
       .nav-links { gap: 13px; font-size: 13px; }
     }
   </style>
-  <!-- 124 audit fix: 공통 대비 보정 CSS -->
-  <link rel="stylesheet" href="./fix-2026-12.css" />
+  <!-- 공통 스타일시트 (index.html 기준 · 181) -->
+  <link rel="stylesheet" href="./ieum-common.css?v=1" />
   <!-- 2026-12 SEO · 공유 메타 -->
   <link rel="canonical" href="https://ieumedu.co.kr/columns.html" />
   <meta property="og:type" content="website" />
@@ -410,7 +410,8 @@
     <section class="hero">
       <div class="container">
         <div class="hero-inner">
-          <h1>아이를 이해하는 <span class="hl">양육 칼럼</span></h1>
+          <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
+          <h1>아이를 이해하는<br /><span class="hl">양육 칼럼</span></h1>
           <p class="hub-sub">한 편씩 차례로 전해 드립니다.</p>
         </div>
       </div>
@@ -419,12 +420,12 @@
     <section class="columns" aria-label="양육 칼럼 목록">
       <div class="container">
         <figure class="col-viewer">
-          <img id="col-viewer-img" src="./assets/today-book-03.png" alt="오늘, 책 한 줄 03 · 불안을 다스리는 일 — 아이가 해내야 하고 마음 에너지의 더 큰 부분을 쓰게 되는 가장 큰 심리적 과제 하나는, 불안을 다스리는 것이다. (Klein, 1932, Ch. 2, p. 50)" width="1080" height="1350" />
+          <img id="col-viewer-img" src="./assets/today-book-03.png?v=2" alt="오늘, 책 한 줄 03 · 불안을 다스리는 일 — 아이가 해내야 하고 마음 에너지의 더 큰 부분을 쓰게 되는 가장 큰 심리적 과제 하나는, 불안을 다스리는 것이다. (Klein, 1932, Ch. 2, p. 50)" width="1080" height="1350" />
         </figure>
         <ol class="col-list" aria-label="오늘, 책 한 줄 목록">
           <li>
             <button type="button" class="col-item is-active" aria-pressed="true"
-              data-src="./assets/today-book-03.png"
+              data-src="./assets/today-book-03.png?v=2"
               data-alt="오늘, 책 한 줄 03 · 불안을 다스리는 일 — 아이가 해내야 하고 마음 에너지의 더 큰 부분을 쓰게 되는 가장 큰 심리적 과제 하나는, 불안을 다스리는 것이다. (Klein, 1932, Ch. 2, p. 50)">
               <span class="col-item-title">03 · 불안을 다스리는 일</span>
               <span class="col-item-arrow" aria-hidden="true">›</span>
@@ -432,7 +433,7 @@
           </li>
           <li>
             <button type="button" class="col-item" aria-pressed="false"
-              data-src="./assets/today-book-02.png"
+              data-src="./assets/today-book-02.png?v=2"
               data-alt="오늘, 책 한 줄 02 · 평가의 자리 — 그러나 내담자중심 치료에서 상담사의 행동에 대한 한 가지 설명은, 그가 평가의 자리를 일관되게 내담자에게 둔다는 것이다. (Rogers, 1951, Ch. 4, p. 150)">
               <span class="col-item-title">02 · 평가의 자리</span>
               <span class="col-item-arrow" aria-hidden="true">›</span>
@@ -440,7 +441,7 @@
           </li>
           <li>
             <button type="button" class="col-item" aria-pressed="false"
-              data-src="./assets/today-book-01.png"
+              data-src="./assets/today-book-01.png?v=2"
               data-alt="오늘, 책 한 줄 01 · 받아들여지는 경험 — 자신의 이야기를 할 기회가 있고, 그 이야기가 따뜻한 마음으로 받아들여지는 것 — 그것만으로도 깊이 치유하는 경험이다. (O’Hara 외, 2025, Ch. 2, p. 12)">
               <span class="col-item-title">01 · 받아들여지는 경험</span>
               <span class="col-item-arrow" aria-hidden="true">›</span>
@@ -461,10 +462,8 @@
     <div class="biz-footer-inner">
       <p class="biz-name"><strong>이음 정서발달연구소</strong></p>
       <div class="biz-info">
-        <p class="biz-row"><span class="biz-item">사업자등록번호 142-29-01997</span><span class="sep" aria-hidden="true">·</span><span class="biz-item">전화 010-2255-4279</span></p>
-        <p class="biz-line">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</p>
-        <p class="biz-line"><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></p>
-        <p class="biz-line biz-line--inquiry"><a href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">기관교육·출강 문의</a></p>
+<p class="biz-line biz-line--addr">인천광역시 연수구 하모니로178번길 22, 7층 707호 (송도GTX센트럴빌딩)</p>
+        <p class="biz-row biz-row--meta"><span class="biz-item"><a href="https://ieumedu.co.kr">https://ieumedu.co.kr</a></span><span class="sep" aria-hidden="true">·</span><span class="biz-item">전화 010-2255-4279</span><span class="sep" aria-hidden="true">·</span><span class="biz-item">사업자등록번호 142-29-01997</span></p>
       </div>
     </div>
   </footer>
