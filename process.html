@@ -181,7 +181,7 @@
     }
 
     /* ================= DOC CARDS ================= */
-    .doc { padding: 10px 0 20px; }
+    .doc { padding: 10px 0 30px; }
     .doc-stack { display: grid; gap: 16px; }
     .doc-card {
       display: block;
@@ -239,28 +239,6 @@
     .doc-main .go { color: var(--green); font-weight: 700; }
     .doc-sub { margin: 8px 0 0; font-size: 15.5px; color: var(--ink-soft); line-height: 1.62; }
     .doc-meta { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
-
-    /* 3단 — 보조 링크 (이용 안내 / 프로그램) */
-    .doc-more {
-      margin: 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0 10px;
-    }
-    .doc-more-link, .doc-more-sub {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      min-height: 44px;
-      text-decoration: none;
-      white-space: nowrap;
-      letter-spacing: -0.01em;
-    }
-    .doc-more-link { font-size: 13px; font-weight: 600; color: var(--green); }
-    .doc-more-sub { font-size: 13px; font-weight: 600; color: #5B6660; }
-    .doc-more-link:hover, .doc-more-sub:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* info rows */
     .info-rows { display: grid; }
@@ -451,8 +429,6 @@
       .doc-card { padding: 30px 32px; }
       .cred-grid { grid-template-columns: repeat(4, 1fr); }
       .info-key { width: 96px; }
-      .doc-more { gap: 0 16px; }
-      .doc-more-link { font-size: 13px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
@@ -578,11 +554,6 @@
             </div>
           </section>
 
-          <!-- 3단 — 보조 링크 (이용 안내 / 프로그램) -->
-          <p class="doc-more">
-            <a class="doc-more-link" href="./price.html">이용 안내(절차·계좌·환불) <span aria-hidden="true">→</span></a>
-            <a class="doc-more-sub" href="./programs.html">프로그램 보러 가기 <span aria-hidden="true">→</span></a>
-          </p>
         </div>
 
       </div>
