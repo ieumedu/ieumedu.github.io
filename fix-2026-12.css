@@ -518,3 +518,56 @@ body.v157-index .gate-go { font-size: 14px; }
   .site-footer .biz-info .biz-line--inquiry a:hover,
   .site-footer .biz-info .biz-line--inquiry a:focus-visible { color: #A6D6BE; text-decoration-color: #7FBFA0; }
 }
+
+
+/* ============================================================
+   178 — 전 공개 서브페이지 제목·카드 제목을 index.html 톤으로 통일
+   실측(index.html): h1 700 · #1F2924 · 자간 -0.03em · 행간 1.35 (모바일 1.32)
+                      h2·카드 제목 700 · #1F2924 · 자간 -0.022em · 행간 1.42
+                      body 400 · #1F2924/#4B5751 · 자간 -0.012em · 행간 1.65 · antialiased
+   - index.html(body.v157-index)은 자체 규칙 그대로, 서브페이지에만 적용
+   - epaq-self-check.html 다크 모드(#131815)는 페이지 --ink(밝은 글씨)로 보호
+   - 171 글씨 크기 하한(13px · 본문 16px)은 건드리지 않음
+   ============================================================ */
+body:not(.v157-index) {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.012em;
+  line-height: 1.65;
+}
+body:not(.v157-index) h1 {
+  font-weight: 700 !important;
+  color: #1F2924 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.35 !important;
+}
+@media (max-width: 767px) {
+  body:not(.v157-index) h1 { line-height: 1.32 !important; }
+}
+body:not(.v157-index) h2,
+body:not(.v157-index) .doc-title,
+body:not(.v157-index) .pcard-title,
+body:not(.v157-index) .box-title,
+body:not(.v157-index) .sec-title,
+body:not(.v157-index) .series-title,
+body:not(.v157-index) .gate-title,
+body:not(.v157-index) .expert-philosophy-title {
+  font-weight: 700 !important;
+  color: #1F2924 !important;
+  letter-spacing: -0.022em !important;
+  line-height: 1.42 !important;
+}
+/* 히어로 부제(.hub-sub) — index .t-body와 같은 자간·행간 */
+body:not(.v157-index) .hub-sub { line-height: 1.66; letter-spacing: -0.012em; }
+/* counseling 포스터 질문(유일하게 800이던 제목)도 같은 굵기·먹색으로 — 포스터 줄간격·강조색은 그래픽 값 유지 */
+body:not(.v157-index) .poster-q {
+  font-weight: 700 !important;
+  color: #1F2924 !important;
+  letter-spacing: -0.03em !important;
+}
+/* epaq-self-check.html 다크 모드(#131815) 보호 — 제목은 페이지 --ink(다크 #F1F4F1)로 되돌림 */
+@media (prefers-color-scheme: dark) {
+  body:not(.v157-index) h1,
+  body:not(.v157-index) h2 { color: var(--ink) !important; }
+}

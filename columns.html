@@ -200,79 +200,68 @@
     /* 164: 본문 끝 곡선 — 푸터 .biz-footer 바로 위 · 아래 여백 */
     .thread-divider--bottom { margin: auto 0 20px; }
 
-    /* ================= SERIES CARD LIST ================= */
-    .columns { padding: 32px 0 24px; }
-    .series-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
+    /* ================= VIEWER + ARCHIVE LIST (178) ================= */
+    .columns { padding: 18px 0 28px; }
+    .col-viewer {
+      margin: 0 auto;
+      max-width: 540px;
     }
-    .series-card {
-      width: 100%;
-      max-width: 560px;
-    }
-    .series-card-inner {
-      background: var(--surface);
-      border: 1px solid #ECE8DF;
-      border-radius: var(--radius-lg);
-      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.06);
-      padding: 18px 14px 14px;
-    }
-    .series-head {
-      text-align: center;
-      padding: 2px 6px 14px;
-    }
-    .series-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #E8F1EC;
-      color: var(--green);
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-    }
-    .series-title {
-      margin: 10px 0 0;
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.42;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-    /* 165: 모바일 전용 줄바꿈 (데스크톱에서는 무시) */
-    .mo-br { display: none; }
-    @media (max-width: 767px) {
-      .mo-br { display: inline; }
-    }
-    .series-source {
-      margin: 7px 0 0;
-      font-size: 13px;
-      line-height: 1.55;
-      letter-spacing: -0.005em;
-      color: #5B6660;
-    }
-    .series-source-cite,
-    .series-source-title {
-      display: inline-block;
-      max-width: 100%;
-      vertical-align: top;
-    }
-    .series-figure { margin: 0; }
-    .series-figure img {
+    .col-viewer img {
       display: block;
       width: 100%;
       height: auto;
       aspect-ratio: 4 / 5;
-      border-radius: 14px;
-      border: 1px solid var(--line);
+      border-radius: 18px;
+      border: 1px solid #ECE8DF;
       background: var(--bg);
+      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.06);
+    }
+    .col-list {
+      list-style: none;
+      margin: 26px auto 0;
+      padding: 0;
+      max-width: 540px;
+      border-top: 1px solid #ECE8DF;
+    }
+    .col-list li { border-bottom: 1px solid #ECE8DF; }
+    .col-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 14px 12px;
+      background: transparent;
+      border: 0;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.42;
+      letter-spacing: -0.02em;
+      color: var(--ink-soft);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .col-item:hover { background: #F4F7F5; color: var(--green-deep); }
+    .col-item:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; border-radius: 8px; }
+    .col-item-title { flex: 1 1 auto; min-width: 0; }
+    .col-item-arrow {
+      flex: 0 0 auto;
+      font-size: 18px;
+      line-height: 1;
+      color: #9AA8A1;
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+    .col-item.is-active {
+      background: #E8F1EC;
+      color: var(--green-deep);
+      font-weight: 700;
+    }
+    .col-item.is-active .col-item-arrow { color: var(--green); transform: translateX(2px); }
+    @media (max-width: 767px) {
+      .columns { padding: 8px 0 24px; }
+      .col-list { margin-top: 20px; }
     }
 
     /* ================= FOOTER (2 editorial lines, same as index.html) ================= */
@@ -349,11 +338,8 @@
       .hero { padding: 44px 0 34px; }
       .hero h1 { font-size: 32px; line-height: 1.34; }
       .thread-divider { height: 28px; }
-      .columns { padding: 26px 0 30px; }
+      .columns { padding: 22px 0 30px; }
       .thread-divider--bottom { margin-bottom: 22px; }
-      .series-card-inner { padding: 24px 20px 20px; }
-      .series-head { padding: 2px 4px 16px; }
-      .series-title { font-size: 21px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
@@ -367,7 +353,7 @@
       .hero { padding: 36px 0 32px; }
       .hub-badge { margin-bottom: 12px; }
       .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.03em; }
-      .columns { padding: 28px 0 32px; }
+      .columns { padding: 24px 0 32px; }
       .thread-divider--bottom { margin-bottom: 24px; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
@@ -411,7 +397,7 @@
         <a href="./free-check.html">자가점검</a>
         <a href="./expert.html">전문가 소개</a>
         <a href="./faq.html">자주 묻는 질문</a>
-        <span class="nav-disabled" aria-disabled="true" title="준비 중">양육 칼럼</span>
+        <a href="./columns.html" class="active" aria-current="page">양육 칼럼</a>
       </nav>
       <div class="nav-actions">
         <a href="https://pf.kakao.com/_ZkexmX/friend" class="nav-cta" target="_blank" rel="noopener" aria-label="카카오톡 문의"><span class="cta-full">카카오톡 문의</span><span class="cta-short" aria-hidden="true">카톡 문의</span></a>
@@ -432,18 +418,33 @@
 
     <section class="columns" aria-label="양육 칼럼 목록">
       <div class="container">
-        <ol class="series-list">
-          <li class="series-card">
-            <article class="series-card-inner">
-              <header class="series-head">
-                <span class="series-badge">오늘, 책 한 줄</span>
-                <h2 class="series-title">오늘, 책 한 줄 01 ·<br class="mo-br" /> 받아들여지는 경험</h2>
-                <p class="series-source"><span class="series-source-cite">O’Hara, Schirmer, Ellwood, &amp; Witteveen (2025) ·</span> <span class="series-source-title">The Practice of Counselling and Psychotherapy, Ch.&nbsp;2, p.&nbsp;12</span></p>
-              </header>
-              <figure class="series-figure">
-                <img src="./assets/today-book-01.png" alt="오늘, 책 한 줄 01 · 받아들여지는 경험 — 자신의 이야기를 할 기회가 있고, 그 이야기가 따뜻한 마음으로 받아들여지는 것 — 그것만으로도 깊이 치유하는 경험이다. (O’Hara 외, 2025, Ch. 2, p. 12)" width="1080" height="1350" />
-              </figure>
-            </article>
+        <figure class="col-viewer">
+          <img id="col-viewer-img" src="./assets/today-book-03.png" alt="오늘, 책 한 줄 03 · 불안을 다스리는 일 — 아이가 해내야 하고 마음 에너지의 더 큰 부분을 쓰게 되는 가장 큰 심리적 과제 하나는, 불안을 다스리는 것이다. (Klein, 1932, Ch. 2, p. 50)" width="1080" height="1350" />
+        </figure>
+        <ol class="col-list" aria-label="오늘, 책 한 줄 목록">
+          <li>
+            <button type="button" class="col-item is-active" aria-pressed="true"
+              data-src="./assets/today-book-03.png"
+              data-alt="오늘, 책 한 줄 03 · 불안을 다스리는 일 — 아이가 해내야 하고 마음 에너지의 더 큰 부분을 쓰게 되는 가장 큰 심리적 과제 하나는, 불안을 다스리는 것이다. (Klein, 1932, Ch. 2, p. 50)">
+              <span class="col-item-title">03 · 불안을 다스리는 일</span>
+              <span class="col-item-arrow" aria-hidden="true">›</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="col-item" aria-pressed="false"
+              data-src="./assets/today-book-02.png"
+              data-alt="오늘, 책 한 줄 02 · 평가의 자리 — 그러나 내담자중심 치료에서 상담사의 행동에 대한 한 가지 설명은, 그가 평가의 자리를 일관되게 내담자에게 둔다는 것이다. (Rogers, 1951, Ch. 4, p. 150)">
+              <span class="col-item-title">02 · 평가의 자리</span>
+              <span class="col-item-arrow" aria-hidden="true">›</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="col-item" aria-pressed="false"
+              data-src="./assets/today-book-01.png"
+              data-alt="오늘, 책 한 줄 01 · 받아들여지는 경험 — 자신의 이야기를 할 기회가 있고, 그 이야기가 따뜻한 마음으로 받아들여지는 것 — 그것만으로도 깊이 치유하는 경험이다. (O’Hara 외, 2025, Ch. 2, p. 12)">
+              <span class="col-item-title">01 · 받아들여지는 경험</span>
+              <span class="col-item-arrow" aria-hidden="true">›</span>
+            </button>
           </li>
         </ol>
       </div>
@@ -475,8 +476,29 @@
       <a href="./programs.html">프로그램</a>
       <a href="./price.html">이용 안내</a>
       <a href="./expert.html">전문가 소개</a>
-      <a href="./faq.html">자주 묻는 질문</a>
+      <a href="./faq.html" aria-label="자주 묻는 질문">FAQ</a>
     </nav>
   </div>
+
+  <script>
+    (function () {
+      var viewer = document.getElementById("col-viewer-img");
+      var items = Array.prototype.slice.call(document.querySelectorAll(".col-item"));
+      if (!viewer || !items.length) return;
+      items.forEach(function (el) {
+        el.addEventListener("click", function () {
+          var src = el.getAttribute("data-src");
+          var alt = el.getAttribute("data-alt");
+          if (src) viewer.setAttribute("src", src);
+          if (alt) viewer.setAttribute("alt", alt);
+          items.forEach(function (other) {
+            var on = other === el;
+            other.classList.toggle("is-active", on);
+            other.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
