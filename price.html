@@ -634,10 +634,7 @@
   /* ============================================================
      182-c — 이음 미술관 · 에디토리얼 2단 (박스 제거 · 좌 1/3 제목 / 우 2/3 본문)
      ============================================================ */
-  body:not(.v157-index) .doc.mprice,
-  body:not(.v157-index) .doc.mexpert { padding: 4px 0 10px; background: transparent; }
-  body:not(.v157-index) .mprice .container,
-  body:not(.v157-index) .mexpert .container { max-width: 1160px; padding: 0 28px; }
+  body:not(.v157-index) .doc.mprice { padding: 4px 0 10px; background: transparent; }
   .ed-rows { display: block; }
   .ed-row {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -654,11 +651,6 @@
   @media (max-width: 959px) {
     .ed-row { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 10px; padding: 20px 0; }
   }
-  @media (max-width: 767px) {
-    body:not(.v157-index) .mprice .container,
-    body:not(.v157-index) .mexpert .container { padding: 0 20px; }
-  }
-
   /* 이용 안내 — 본문 활자 (박스 없음) */
   body:not(.v157-index) .mprice .ed-body .steps-flow { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 22px; }
   body:not(.v157-index) .mprice .ed-body .time-main { margin: 0; }

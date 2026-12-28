@@ -4,8 +4,8 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>양육상담 | 우리 아이 양육방향 상담·우리 아이 맞춤형 심화 양육상담·부모·자녀 놀이상호작용 코칭 — 이음 정서발달연구소</title>
-  <meta name="description" content="떼쓰기·등원 거부처럼 반복되는 양육 고민을 50분 1:1 Zoom 양육상담으로 정리합니다. 우리 아이 양육방향 상담 60,000원, 우리 아이 맞춤형 심화 양육상담 180,000원, 부모·자녀 놀이상호작용 코칭(준비 중). 송도 이음 정서발달연구소." />
+  <title>양육상담 | 우리 아이 양육방향 상담·우리 아이 맞춤형 심화 양육상담·부모·아이 놀이상호작용 코칭 — 이음 정서발달연구소</title>
+  <meta name="description" content="떼쓰기·등원 거부처럼 반복되는 양육 고민을 50분 1:1 Zoom 양육상담으로 정리합니다. 우리 아이 양육방향 상담 60,000원, 우리 아이 맞춤형 심화 양육상담 180,000원, 부모·아이 놀이상호작용 코칭(준비 중). 송도 이음 정서발달연구소." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
@@ -607,11 +607,16 @@
   /* ============================================================
      182-c — 이음 미술관 · 2단 비대칭 (좌측 큐레이션 + 우측 무테 1작품)
      ============================================================ */
-  body:not(.v157-index) .museum { padding: 30px 0 8px; background: transparent; }
+  body:not(.v157-index) .museum {
+    padding: 30px 0 8px; background: transparent;
+    --room-ink: #2A5C46;
+    --room-tint: #F2F7F4;
+    --room-underline: rgba(42, 92, 70, 0.14);
+  }
   body:not(.v157-index) .museum .mc-layout {
-    max-width: 1160px; margin: 0 auto; padding: 0 28px;
+    max-width: 1200px; margin: 0 auto; padding: 0 28px;
     display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
-    column-gap: 72px; align-items: start;
+    column-gap: 72px; align-items: stretch;
   }
   .mc-side { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
   .mc-hero { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
@@ -620,18 +625,18 @@
     margin: 0; font-size: 36px; font-weight: 600; line-height: 1.35;
     letter-spacing: -0.03em; color: var(--ieum-ink);
   }
-  .mc-hero h1 .hl { display: inline-block; position: relative; z-index: 1; color: var(--ieum-green-deep); }
+  .mc-hero h1 .hl { display: inline-block; position: relative; z-index: 1; color: var(--ieum-ink); }
   .mc-hero h1 .hl::after {
     content: ""; position: absolute; left: -4px; right: -4px; bottom: 3px; height: 10px;
-    background: var(--ieum-blush); border-radius: 6px; z-index: -1;
+    background: var(--room-underline); border-radius: 6px; z-index: -1;
   }
   .mc-hero .hub-sub {
-    margin: 12px 0 0; max-width: 380px; font-size: 16px; font-weight: 400;
+    margin: 12px 0 0; max-width: 400px; font-size: 16px; font-weight: 400;
     line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); text-align: left;
   }
 
   /* 좌측 3줄 큐레이션 목록 (columns.html 결) */
-  .mc-list { width: 100%; margin: 26px 0 0; border-top: 1px solid #ECE8DF; display: flex; flex-direction: column; }
+  .mc-list { width: 100%; margin: 38px 0 0; border-top: 1px solid #ECE8DF; display: flex; flex-direction: column; }
   .mc-item {
     position: relative; display: block; width: 100%; min-height: 64px;
     margin: 0; padding: 13px 14px 13px 16px;
@@ -639,41 +644,47 @@
     font-family: inherit; text-align: left; cursor: pointer;
     transition: background 0.15s ease;
   }
-  .mc-item:hover { background: #F6F9F7; }
-  .mc-item:focus-visible { outline: 2px solid var(--ieum-green); outline-offset: -2px; }
+  .mc-item:hover { background: rgba(31, 41, 36, 0.035); }
+  .mc-item:focus-visible { outline: 2px solid var(--room-ink); outline-offset: -2px; }
   .mc-item-head { display: flex; align-items: baseline; gap: 4px; font-size: 16px; font-weight: 600; line-height: 1.42; letter-spacing: -0.02em; color: var(--ieum-ink); }
   .mc-item-num { flex: 0 0 auto; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--ieum-muted); font-variant-numeric: tabular-nums; }
   .mc-item-num::after { content: "·"; margin-left: 6px; color: #A9B3AE; font-weight: 600; }
   .mc-item-title { flex: 1 1 auto; min-width: 0; }
-  .mc-item-sub { display: block; margin: 3px 0 0 33px; font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: -0.008em; color: #5B6660; }
-  .mc-item.is-active { background: #F2F7F4; }
-  .mc-item.is-active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--ieum-green); }
-  .mc-item.is-active .mc-item-num { color: var(--ieum-green); }
-  .mc-item.is-active .mc-item-title { color: var(--ieum-green-deep); font-weight: 700; }
-  .mc-object { width: 100%; margin: 14px 0 0; display: flex; justify-content: center; }
-  .mc-object img { display: block; width: 100%; max-width: 352px; height: auto; }
+  .mc-item-sub { display: block; margin: 3px 0 0 33px; font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: -0.008em; color: #5B6660; white-space: nowrap; }
+  .mc-item.is-active { background: var(--room-tint); }
+  .mc-item.is-active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--room-ink); }
+  .mc-item.is-active .mc-item-num { color: var(--room-ink); }
+  .mc-item.is-active .mc-item-title { color: var(--ieum-ink); font-weight: 700; }
+  .mc-object { width: 100%; margin: auto 0 0; padding: 24px 0 6px; display: flex; justify-content: flex-start; }
+  .mc-object img { display: block; width: auto; max-width: 300px; max-height: 220px; height: auto; }
 
   /* 우측 무테 1작품 (기본 펼침 · 박스/테두리/그림자 없음) */
   .mc-stage { min-width: 0; width: 100%; max-width: 540px; padding-top: 4px; }
   .mc-panel { display: block; scroll-margin-top: 80px; }
   .mc-panel[hidden] { display: none; }
-  .mc-kicker { margin: 0 0 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0.08em; color: var(--ieum-green); font-variant-numeric: tabular-nums; }
-  .mc-kicker::after { content: ""; width: 26px; height: 1px; background: #D6E4DC; }
+  .mc-kicker { margin: 0 0 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0.08em; color: var(--room-ink); font-variant-numeric: tabular-nums; }
+  .mc-kicker::after { content: ""; width: 26px; height: 1px; background: var(--room-ink); opacity: 0.35; }
   body:not(.v157-index) .mc-panel h2.mc-title { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.022em; color: var(--ieum-ink); }
   .mc-meta { margin: 10px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: var(--ieum-muted); }
   .mc-empathy { margin: 28px 0 0; font-size: 16px; font-weight: 400; line-height: 1.75; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
   .mc-k { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: -0.008em; color: var(--ieum-muted); }
-  .mc-price { margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; }
+  .mc-price { margin: 20px 0 0; padding-top: 12px; border-top: 1px solid #F1EEE8; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; }
   .mc-price .mc-k { display: inline; margin: 0; }
   .mc-price strong { font-size: 24px; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; color: var(--ieum-ink); font-variant-numeric: tabular-nums; }
   .mc-price-sub { font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: -0.008em; color: var(--ieum-muted); }
-  .mc-detail { margin: 30px 0 0; padding: 8px 0; border-top: 1px solid #F1EEE8; border-bottom: 1px solid #F1EEE8; }
-  .mc-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; align-items: baseline; padding: 10px 0; }
+  .mc-price-val { font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+  .mc-identity { margin: 12px 0 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+  .mc-brief { margin: 22px 0 0; display: grid; gap: 12px; }
+  .mc-brief-item p { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.75; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+  .mc-brief-item .mc-k { margin-bottom: 3px; }
+  .mc-title .badge-soon { margin-left: 8px; vertical-align: 4px; }
+  .mc-detail { margin: 24px 0 0; padding: 6px 0; border-top: 1px solid #F1EEE8; border-bottom: 1px solid #F1EEE8; }
+  .mc-row { display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: 14px; align-items: baseline; padding: 8px 0; }
   .mc-row dt { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.75; letter-spacing: -0.008em; color: var(--ieum-muted); }
   .mc-row dd { margin: 0; min-width: 0; font-size: 16px; font-weight: 400; line-height: 1.75; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
   .mc-row dd strong { color: var(--ieum-ink); font-weight: 600; }
   .mc-detail .msteps, .mc-detail .msteps li { line-height: 1.75; }
-  .mc-note { margin: 14px 0 0; font-size: 13px; font-weight: 400; line-height: 1.65; letter-spacing: -0.008em; color: var(--ieum-muted); }
+  .mc-note { margin: 10px 0 0; font-size: 13px; font-weight: 400; line-height: 1.65; letter-spacing: -0.008em; color: var(--ieum-muted); }
   .mc-stage .cards-note { margin: 22px 0 0; max-width: 540px; text-align: left; font-size: 13px; line-height: 1.65; letter-spacing: -0.008em; color: #5B6660; }
 
   @media (max-width: 959px) {
@@ -681,7 +692,7 @@
     .mc-side { align-items: stretch; }
     .mc-hero { order: 1; align-items: center; text-align: center; }
     .mc-hero .hub-sub { max-width: 520px; text-align: center; }
-    .mc-object { order: 2; margin: 16px 0 2px; }
+    .mc-object { order: 2; margin: 16px 0 2px; padding: 0; justify-content: center; }
     .mc-object img { max-width: 240px; }
     .mc-list { order: 3; margin-top: 8px; }
     .mc-stage { max-width: none; padding-top: 4px; }
@@ -694,6 +705,7 @@
     .mc-item { min-height: 64px; padding: 13px 12px 13px 14px; }
     .mc-object img { max-width: 220px; }
     .mc-empathy { margin-top: 20px; }
+    .mc-brief { margin-top: 18px; }
     .mc-detail { margin-top: 24px; }
     .mc-row { grid-template-columns: minmax(0, 1fr); row-gap: 1px; padding: 10px 0; }
     .mc-row dt { line-height: 1.5; }
@@ -706,8 +718,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="이음 정서발달연구소" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="양육상담 | 우리 아이 양육방향 상담·우리 아이 맞춤형 심화 양육상담·부모·자녀 놀이상호작용 코칭 — 이음 정서발달연구소" />
-  <meta property="og:description" content="떼쓰기·등원 거부처럼 반복되는 양육 고민을 50분 1:1 Zoom 양육상담으로 정리합니다. 우리 아이 양육방향 상담 60,000원, 우리 아이 맞춤형 심화 양육상담 180,000원, 부모·자녀 놀이상호작용 코칭(준비 중). 송도 이음 정서발달연구소." />
+  <meta property="og:title" content="양육상담 | 우리 아이 양육방향 상담·우리 아이 맞춤형 심화 양육상담·부모·아이 놀이상호작용 코칭 — 이음 정서발달연구소" />
+  <meta property="og:description" content="떼쓰기·등원 거부처럼 반복되는 양육 고민을 50분 1:1 Zoom 양육상담으로 정리합니다. 우리 아이 양육방향 상담 60,000원, 우리 아이 맞춤형 심화 양육상담 180,000원, 부모·아이 놀이상호작용 코칭(준비 중). 송도 이음 정서발달연구소." />
   <meta property="og:url" content="https://ieumedu.co.kr/counseling.html" />
   <meta property="og:image" content="https://ieumedu.co.kr/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -749,22 +761,22 @@
         <div class="mc-side">
           <div class="mc-hero">
             <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
-            <h1 id="page-title">우리 아이와 맞는 방향,<br /> <span class="hl">함께 찾아요</span></h1>
-            <p class="hub-sub">발달·기질·정서에 대한 전문 안내를 바탕으로, 우리 집에 맞는 선택을 함께 살펴봅니다.</p>
+            <h1 id="page-title">아이에게 맞는 양육,<br /> <span class="hl">어떻게</span> 찾을까요?</h1>
+            <p class="hub-sub">양육상담은 마음에 걸리는 장면부터 편하게 이야기하고, 아이에게 맞는 방향을 함께 찾아갑니다.</p>
           </div>
 
           <div class="mc-list" role="tablist" aria-label="양육상담 프로그램" aria-orientation="vertical">
             <button type="button" class="mc-item is-active" role="tab" id="tab-single" aria-selected="true" aria-controls="single" tabindex="0">
-              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">01</span><span class="mc-item-title">우리 아이 양육방향 상담</span></span>
-              <span class="mc-item-sub">60,000원 · 1회 50분</span>
+              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">01</span><span class="mc-item-title">양육방향 상담</span></span>
+              <span class="mc-item-sub">막히는 장면의 대응을 함께 정리</span>
             </button>
             <button type="button" class="mc-item" role="tab" id="tab-deep" aria-selected="false" aria-controls="deep" tabindex="-1">
-              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">02</span><span class="mc-item-title">우리 아이 맞춤형 심화 양육상담</span></span>
-              <span class="mc-item-sub">180,000원 · 3회</span>
+              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">02</span><span class="mc-item-title">맞춤형 심화 양육상담</span></span>
+              <span class="mc-item-sub">3회에 걸쳐 실천하며 조정하기</span>
             </button>
             <button type="button" class="mc-item" role="tab" id="tab-coaching" aria-selected="false" aria-controls="coaching" tabindex="-1">
-              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">03</span><span class="mc-item-title">부모·자녀 놀이상호작용 코칭</span></span>
-              <span class="mc-item-sub">450,000원 · 8회 · 준비 중</span>
+              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">03</span><span class="mc-item-title">부모·아이 놀이상호작용 코칭</span></span>
+              <span class="mc-item-sub">놀이 속 주고받는 반응을 연습</span>
             </button>
           </div>
 
@@ -777,73 +789,90 @@
           <article class="mc-panel" id="single" role="tabpanel" aria-labelledby="tab-single">
             <p class="mc-kicker"><span class="mc-num">01</span></p>
             <h2 class="mc-title" id="single-title">우리 아이 양육방향 상담</h2>
-            <p class="mc-meta">1회 · 50분 · 사전질문지 · 상황·행동·결과(A·B·C) 기록 포함</p>
-            <p class="mc-empathy"><span class="mc-k">이런 고민일 때</span>떼쓰기·등원 거부 같은 장면을 어떻게 이해하고 다룰지 정리하고 싶을 때</p>
-            <p class="mc-price"><span class="mc-k">비용</span><strong>60,000원</strong> <span class="mc-price-sub">(1회 · VAT 포함)</span></p>
+            <p class="mc-identity">한 번의 50분 대화로 지금의 양육 방향을 정리하는 상담</p>
+            <div class="mc-brief">
+              <div class="mc-brief-item">
+                <span class="mc-k">이런 고민일 때</span>
+                <p>떼쓰기·등원 거부 같은 장면을 어떻게 이해하고 다룰지 정리하고 싶을 때</p>
+              </div>
+              <div class="mc-brief-item">
+                <span class="mc-k">무엇을 함께 보는지</span>
+                <p>장면의 전후 맥락, 그리고 부모님이 골라 볼 대응 1~2가지</p>
+              </div>
+            </div>
             <dl class="mc-detail">
               <div class="mc-row">
-                <dt>상담 후 알게 되는 것</dt>
-                <dd>장면의 전후 맥락, 그리고 부모님이 골라 볼 대응 1~2가지</dd>
+                <dt>진행 흐름</dt>
+                <dd><ol class="msteps">
+                    <li><span class="mstep-n" aria-hidden="true">1</span>사전질문지 작성 — 상황·행동·결과(A·B·C) 기록</li>
+                    <li><span class="mstep-n" aria-hidden="true">2</span>50분 온라인 상담</li>
+                  </ol></dd>
               </div>
               <div class="mc-row">
                 <dt>대상</dt>
                 <dd>영유아 아이를 둔 부모 (부모 1인 참여)</dd>
               </div>
-              <div class="mc-row">
-                <dt>진행 방식</dt>
-                <dd><ol class="msteps">
-                    <li><span class="mstep-n" aria-hidden="true">1</span>사전질문지 작성</li>
-                    <li><span class="mstep-n" aria-hidden="true">2</span>50분 온라인 상담</li>
-                  </ol></dd>
-              </div>
             </dl>
             <p class="mc-note">첫 시간에는 인사 나누고, 요즘 가장 마음에 걸리는 장면부터 편하게 이야기해 주세요.</p>
+            <p class="mc-price"><span class="mc-k">비용</span><span class="mc-price-val">1회 50분 · <strong>60,000원</strong>, VAT 포함</span></p>
           </article>
           <article class="mc-panel" id="deep" role="tabpanel" aria-labelledby="tab-deep" hidden>
             <p class="mc-kicker"><span class="mc-num">02</span></p>
             <h2 class="mc-title" id="deep-title">우리 아이 맞춤형 심화 양육상담</h2>
-            <p class="mc-meta">3회 · 회당 50분 · 아이 기질검사 + 부모 1인 양육태도검사 포함</p>
-            <p class="mc-empathy"><span class="mc-k">이런 고민일 때</span>이해는 했는데, 우리 집 장면에 맞춰 조정하며 익히고 싶을 때</p>
-            <p class="mc-price"><span class="mc-k">비용</span><strong>180,000원</strong> <span class="mc-price-sub">(3회 총액 · VAT 포함)</span></p>
+            <p class="mc-identity">검사로 이해한 내용을 3회에 걸쳐 일상 장면에 맞춰 조정하는 상담</p>
+            <div class="mc-brief">
+              <div class="mc-brief-item">
+                <span class="mc-k">이런 고민일 때</span>
+                <p>이해는 했는데, 실제 장면에 맞춰 조정하며 익히고 싶을 때</p>
+              </div>
+              <div class="mc-brief-item">
+                <span class="mc-k">무엇을 함께 보는지</span>
+                <p>상황에 맞춘 대응 방법과, 다시 막힐 때 조정할 기준</p>
+              </div>
+            </div>
             <dl class="mc-detail">
               <div class="mc-row">
-                <dt>상담 후 알게 되는 것</dt>
-                <dd>상황에 맞춘 대응 방법과 다시 막힐 때 조정할 기준</dd>
-              </div>
-              <div class="mc-row">
-                <dt>대상</dt>
-                <dd>영유아 아이를 둔 부모 (부모 1인 참여)</dd>
-              </div>
-              <div class="mc-row">
-                <dt>진행 방식</dt>
+                <dt>진행 흐름</dt>
                 <dd><ol class="msteps">
                     <li><span class="mstep-n" aria-hidden="true">1</span>검사·방향</li>
                     <li><span class="mstep-n" aria-hidden="true">2</span>실천 점검</li>
                     <li><span class="mstep-n" aria-hidden="true">3</span>일상 정착</li>
-                  </ol></dd>
-              </div>
-            </dl>
-          </article>
-          <article class="mc-panel" id="coaching" role="tabpanel" aria-labelledby="tab-coaching" hidden>
-            <p class="mc-kicker"><span class="mc-num">03</span></p>
-            <h2 class="mc-title" id="coaching-title">부모·자녀 놀이상호작용 코칭</h2>
-            <p class="mc-meta">8회 · <span class="badge-soon">준비 중</span> · 놀이·상호작용 코칭</p>
-            <p class="mc-empathy"><span class="mc-k">이런 고민일 때</span>놀이 속에서 아이와 자연스럽게 주고받는 반응을 익히고 싶을 때</p>
-            <p class="mc-price"><span class="mc-k">비용</span><strong>450,000원</strong> <span class="mc-price-sub">(8회 총액 · 오픈 예정 · VAT 포함)</span></p>
-            <dl class="mc-detail">
-              <div class="mc-row">
-                <dt>상담 후 알게 되는 것</dt>
-                <dd>아이의 주도를 따르고, 마음을 말로 받아 주며, 한계를 알리는 반응</dd>
+                  </ol><span class="mspec-sub">아이 기질검사 + 부모 1인 양육태도검사 포함 · 회당 50분</span></dd>
               </div>
               <div class="mc-row">
                 <dt>대상</dt>
                 <dd>영유아 아이를 둔 부모 (부모 1인 참여)</dd>
               </div>
+            </dl>
+            <p class="mc-note">이해에서 끝나지 않도록, 회기 사이에 해 본 것을 함께 점검하고 다음 기준을 조정합니다.</p>
+            <p class="mc-price"><span class="mc-k">비용</span><span class="mc-price-val">3회 · 회당 50분 · <strong>180,000원</strong>, VAT 포함</span></p>
+          </article>
+          <article class="mc-panel" id="coaching" role="tabpanel" aria-labelledby="tab-coaching" hidden>
+            <p class="mc-kicker"><span class="mc-num">03</span></p>
+            <h2 class="mc-title" id="coaching-title">부모·아이 놀이상호작용 코칭 <span class="badge-soon">준비 중</span></h2>
+            <p class="mc-identity">놀이 속에서 아이와 주고받는 반응을 8회에 걸쳐 함께 연습하는 코칭</p>
+            <div class="mc-brief">
+              <div class="mc-brief-item">
+                <span class="mc-k">이런 고민일 때</span>
+                <p>놀이 속에서 아이와 자연스럽게 주고받는 반응을 익히고 싶을 때</p>
+              </div>
+              <div class="mc-brief-item">
+                <span class="mc-k">무엇을 함께 보는지</span>
+                <p>아이의 주도를 따르고, 마음을 말로 받아 주며, 한계를 알리는 반응</p>
+              </div>
+            </div>
+            <dl class="mc-detail">
               <div class="mc-row">
-                <dt>진행 방식</dt>
-                <dd>놀이·상호작용 중심<span class="mspec-sub">오픈 시 안내</span></dd>
+                <dt>진행 흐름</dt>
+                <dd>놀이·상호작용 중심</dd>
+              </div>
+              <div class="mc-row">
+                <dt>대상</dt>
+                <dd>영유아 아이를 둔 부모 (부모 1인 참여)</dd>
               </div>
             </dl>
+            <p class="mc-note">오픈 시 일정과 자세한 진행 내용을 안내해 드립니다.</p>
+            <p class="mc-price"><span class="mc-k">비용</span><span class="mc-price-val">8회 · <strong>450,000원</strong>, VAT 포함 · 오픈 예정</span></p>
           </article>
           <p class="cards-note">한 번으로 마무리하셔도 괜찮고, 다시 궁금한 순간이 오면 언제든 다시 찾아오실 수 있어요.</p>
         </div>
