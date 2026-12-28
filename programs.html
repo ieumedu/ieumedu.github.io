@@ -180,6 +180,28 @@
       color: var(--ink);
       margin: 0;
     }
+    /* 165: 모바일 전용 줄바꿈 (데스크톱에서는 무시) */
+    .mo-br { display: none; }
+    @media (max-width: 767px) {
+      .mo-br { display: inline; }
+    }
+    .hero h1 .hl {
+      display: inline-block;
+      position: relative;
+      z-index: 1;
+      color: var(--green-deep);
+    }
+    .hero h1 .hl::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 3px;
+      height: 10px;
+      background: var(--pink-soft);
+      border-radius: 6px;
+      z-index: -1;
+    }
     .hub-sub {
       margin: 14px auto 0;
       max-width: 560px;
@@ -423,7 +445,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-inner">
-          <h1>프로그램</h1>
+          <h1>지금 상황에 맞는 <span class="hl">프로그램</span>을<br class="mo-br" /> 골라 보세요</h1>
         </div>
       </div>
     </section>

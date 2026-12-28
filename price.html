@@ -165,6 +165,23 @@
       color: var(--ink);
       margin: 0;
     }
+    .hero h1 .hl {
+      display: inline-block;
+      position: relative;
+      z-index: 1;
+      color: var(--green-deep);
+    }
+    .hero h1 .hl::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 3px;
+      height: 10px;
+      background: var(--pink-soft);
+      border-radius: 6px;
+      z-index: -1;
+    }
     .hub-sub {
       margin: 14px auto 0;
       max-width: 560px;
@@ -586,7 +603,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-inner">
-          <h1>이용 안내</h1>
+          <h1>신청부터 상담까지 <span class="hl">이용 안내</span></h1>
         </div>
       </div>
     </section>
