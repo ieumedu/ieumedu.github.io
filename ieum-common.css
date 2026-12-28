@@ -2110,3 +2110,8 @@ html[data-wide] .back-link {
 html[data-wide] .site-footer {
   margin-top: 28px;
 }
+
+/* counseling 포스터(HTML 오버레이) 안 강조 글자 — 구 로즈 #A04B42 → 통일 로즈 #8E4A41 (구 갈색 0건) */
+body:not(.v157-index) .poster-q .pq2 {
+  color: var(--ieum-text-test);
+}
