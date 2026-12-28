@@ -165,6 +165,23 @@
       color: var(--ink);
       margin: 0;
     }
+    .hero h1 .hl {
+      display: inline-block;
+      position: relative;
+      z-index: 1;
+      color: var(--green-deep);
+    }
+    .hero h1 .hl::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 3px;
+      height: 10px;
+      background: var(--pink-soft);
+      border-radius: 6px;
+      z-index: -1;
+    }
     .hub-sub {
       margin: 14px auto 0;
       max-width: 560px;
@@ -503,7 +520,7 @@
       <div class="container">
         <div class="hero-inner">
           <div class="hub-badge">이용 안내 · 준비</div>
-          <h1>상담 전 준비 · Zoom 참여 안내</h1>
+          <h1>편안한 참여를 위한 <span class="hl">상담 전 준비</span></h1>
         </div>
       </div>
     </section>
