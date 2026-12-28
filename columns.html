@@ -360,9 +360,41 @@
     @media (min-width: 960px) and (max-width: 1080px) {
       .nav-links { gap: 13px; font-size: 13px; }
     }
-  </style>
+  
+  /* ============================================================
+     182 — 이음 미술관 · 양육 칼럼 (한 페이지 = 한 방)
+     ============================================================ */
+  body:not(.v157-index) .hero.mhero-c { padding: 10px 0 0; }
+  body:not(.v157-index) .hero.mhero-c .hero-pill { margin-bottom: 14px; }
+  body:not(.v157-index) .hero.mhero-c .hub-sub { margin: 12px auto 0; }
+  body:not(.v157-index) .columns.mcols { padding: 14px 0 10px; }
+  body:not(.v157-index) .mcols .container { max-width: 1200px; padding: 0 28px; }
+  .col-layout { display: grid; grid-template-columns: 452px minmax(0, 1fr); gap: 40px; align-items: center; }
+  body:not(.v157-index) .mcols .col-viewer { margin: 0; max-width: none; width: 100%; }
+  body:not(.v157-index) .mcols .col-viewer img {
+    border-radius: 20px; border: 1px solid var(--ieum-line); box-shadow: none;
+    aspect-ratio: 4 / 5; width: 100%; height: auto;
+  }
+  body:not(.v157-index) .mcols .col-list { margin: 0; max-width: none; border-top: 1px solid var(--ieum-line); }
+  body:not(.v157-index) .mcols .col-item { min-height: 76px; padding: 18px 18px; font-size: 16px; font-weight: 600; line-height: 1.42; letter-spacing: -0.02em; }
+  body:not(.v157-index) .mcols .col-item .col-item-arrow { font-size: 16px; }
+  body:not(.v157-index) .mcols .col-item:hover { background: var(--ieum-bg-warm); color: var(--ieum-ink); }
+  body:not(.v157-index) .mcols .col-item.is-active { background: var(--ieum-sage); color: var(--ieum-green-deep); font-weight: 600; }
+
+  @media (max-width: 899px) {
+    .col-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .mcols .col-viewer { max-width: 460px; margin: 0 auto; }
+    .mcols .col-list { max-width: 460px; margin: 0 auto; }
+  }
+  @media (max-width: 767px) {
+    body:not(.v157-index) .hero.mhero-c { padding: 12px 0 0; }
+    body:not(.v157-index) .columns.mcols { padding: 10px 0 8px; }
+    body:not(.v157-index) .mcols .container { padding: 0 20px; }
+    body:not(.v157-index) .mcols .col-item { min-height: 60px; padding: 14px 12px; }
+  }
+</style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
-  <link rel="stylesheet" href="./ieum-common.css?v=1" />
+  <link rel="stylesheet" href="./ieum-common.css?v=2" />
   <!-- 2026-12 SEO · 공유 메타 -->
   <link rel="canonical" href="https://ieumedu.co.kr/columns.html" />
   <meta property="og:type" content="website" />
@@ -407,7 +439,7 @@
 
   <main id="main" tabindex="-1">
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero mhero-c">
       <div class="container">
         <div class="hero-inner">
           <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
@@ -417,8 +449,9 @@
       </div>
     </section>
 
-    <section class="columns" aria-label="양육 칼럼 목록">
+    <section class="columns mcols" aria-label="양육 칼럼 목록">
       <div class="container">
+        <div class="col-layout">
         <figure class="col-viewer">
           <img id="col-viewer-img" src="./assets/today-book-03.png?v=2" alt="오늘, 책 한 줄 03 · 불안을 다스리는 일 — 아이가 해내야 하고 마음 에너지의 더 큰 부분을 쓰게 되는 가장 큰 심리적 과제 하나는, 불안을 다스리는 것이다. (Klein, 1932, Ch. 2, p. 50)" width="1080" height="1350" />
         </figure>
@@ -448,6 +481,7 @@
             </button>
           </li>
         </ol>
+        </div>
       </div>
     </section>
   <!-- 164: Signature thread divider — 본문 끝(푸터 .biz-footer 바로 위)으로 이동 -->

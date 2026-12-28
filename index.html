@@ -156,9 +156,9 @@
       var(--ivory);
   }
   .hero-grid {
-    display: grid; grid-template-columns: minmax(0, 1fr) 430px;
-    gap: 56px; align-items: center;
-    padding-top: 42px; padding-bottom: 26px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 392px;
+    gap: 52px; align-items: center;
+    padding-top: 28px; padding-bottom: 14px;
   }
   .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
   .hero-pill {
@@ -193,7 +193,7 @@
      GATES — 2갈래 입구 카드 (양육상담 · 검사 및 해석상담)
      가격·세부 리스트 없음
      ============================================================ */
-  .gates { background: var(--ivory); padding: 8px 0 44px; }
+  .gates { background: var(--ivory); padding: 4px 0 30px; }
   .gate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .gate {
     position: relative;
@@ -415,7 +415,7 @@
      ============================================================ */
   @media (max-width: 1099px) {
     .nav-links { gap: 14px; }
-    .hero-grid { grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr) 350px; gap: 40px; }
   }
   @media (max-width: 959px) {
     .brand-name { display: none; }
@@ -470,13 +470,15 @@
       padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
     }
   }
+  /* 182: 본문 끝 v3 물결 (전 페이지와 같은 100% 폭) */
+  body.v157-index .thread-divider { display: block; width: 100%; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { transition: none !important; }
   }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
-  <link rel="stylesheet" href="./ieum-common.css?v=1" />
+  <link rel="stylesheet" href="./ieum-common.css?v=2" />
   <!-- 2026-12 SEO · 공유 메타 -->
   <link rel="canonical" href="https://ieumedu.co.kr/" />
   <meta property="og:type" content="website" />
@@ -706,138 +708,12 @@
     </div>
   </section>
 
-  <!-- ===== 핵심 개념 3장 ===== -->
-  <section class="section section--white" aria-labelledby="sec-concept">
-    <div class="container">
-      <div class="sec-head">
-        <span class="eyebrow">이음의 시선</span>
-        <h2 class="t-h2" id="sec-concept">아이의 행동 너머를 함께 봅니다</h2>
-      </div>
-      <div class="concept-grid">
-
-        <article class="concept">
-          <span class="concept-icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-              <circle cx="19" cy="24" r="11.5" fill="#FFFFFF" stroke="#2A5C46" stroke-width="2.6"/>
-              <circle cx="30.5" cy="27.5" r="7.5" fill="#F7E9E6" stroke="#C98C86" stroke-width="2.4"/>
-            </svg>
-          </span>
-          <div class="concept-text">
-            <h3 class="t-h3">함께 봅니다</h3>
-            <p class="t-body">행동 하나만 보지 않고, 아이의 발달 단계와 기질, 그날의 환경을 함께 살펴봅니다.</p>
-          </div>
-        </article>
-
-        <article class="concept">
-          <span class="concept-icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-              <circle cx="14.5" cy="33.5" r="3.6" fill="#2A5C46"/>
-              <path d="M14.5 23.5a10 10 0 0 1 10 10" stroke="#2A5C46" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M14.5 15a18.5 18.5 0 0 1 18.5 18.5" stroke="#C98C86" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <div class="concept-text">
-            <h3 class="t-h3">신호를 읽습니다</h3>
-            <p class="t-body">부모와 아이 사이에 오가는 작은 신호를 읽고, 그 의미를 함께 풀어 봅니다.</p>
-          </div>
-        </article>
-
-        <article class="concept">
-          <span class="concept-icon" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-              <path d="M9.5 33.5c1-9.5 7-15.5 15.5-15.5 7.2 0 12.4 5.2 13.5 13.5" stroke="#2A5C46" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="24" cy="33.5" r="5.6" fill="#FFFFFF" stroke="#C98C86" stroke-width="2.4"/>
-            </svg>
-          </span>
-          <div class="concept-text">
-            <h3 class="t-h3">이어 줍니다</h3>
-            <p class="t-body">집에서 바로 해 볼 수 있는 작은 방법으로, 오늘의 고민과 내일의 시도를 잇습니다.</p>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 대상별 도움 2갈래 ===== -->
-  <section class="section section--ivory" aria-labelledby="sec-branch">
-    <div class="container">
-      <div class="sec-head">
-        <span class="eyebrow">누구를 위한 도움인가요</span>
-        <h2 class="t-h2" id="sec-branch">지금 마음에 걸리는 곳에서 시작하면 됩니다</h2>
-      </div>
-      <div class="branch-grid">
-
-        <article class="branch branch--counseling">
-          <span class="eyebrow branch-eyebrow">양육상담</span>
-          <h3 class="t-h2">반복되는 행동, 어떻게 도울지 막막할 때</h3>
-          <p class="t-body">아이의 행동에는 발달 단계와 기질, 그날의 환경이 함께 얽혀 있습니다. 최근의 구체적인 상황을 중심으로 함께 살펴봅니다.</p>
-          <div class="tag-row">
-            <span class="tag">떼쓰기·울음</span>
-            <span class="tag">말이 늦어질 때</span>
-            <span class="tag">또래 관계</span>
-            <span class="tag">훈육이 힘들 때</span>
-          </div>
-          <a class="branch-link" href="./counseling.html">양육상담 자세히 보기 <span aria-hidden="true">→</span></a>
-        </article>
-
-        <article class="branch branch--test">
-          <span class="eyebrow branch-eyebrow">검사 및 해석상담</span>
-          <h3 class="t-h2">아이와 나를 더 알고 싶을 때</h3>
-          <p class="t-body">아이의 기질과 발달, 부모의 양육 태도를 검사로 살펴보고, 결과를 일상의 언어로 함께 해석합니다.</p>
-          <div class="tag-row">
-            <span class="tag">PAT-2 양육태도</span>
-            <span class="tag">TCI · STS 기질</span>
-            <span class="tag">K-CDI 발달</span>
-          </div>
-          <a class="branch-link" href="./test-programs.html">검사 및 해석상담 보기 <span aria-hidden="true">→</span></a>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== 진행 흐름 3단계 ===== -->
-  <section class="section section--white" aria-labelledby="sec-flow">
-    <div class="container">
-      <div class="sec-head">
-        <span class="eyebrow">이용 흐름</span>
-        <h2 class="t-h2" id="sec-flow">상담은 이렇게 진행됩니다</h2>
-      </div>
-      <ol class="flow" style="list-style:none; margin:0; padding:0;">
-        <li class="flow-step">
-          <span class="flow-num"><span class="num">1</span>문의</span>
-          <h3 class="t-h2">카톡 문의</h3>
-          <p class="t-body">카카오톡 채널로 간단히 상황을 남겨 주세요.</p>
-        </li>
-        <li class="flow-step">
-          <span class="flow-num"><span class="num">2</span>예약</span>
-          <h3 class="t-h2">일정·입금</h3>
-          <p class="t-body">상담 일정을 정하고, 안내드린 계좌로 입금해 주시면 예약이 확정됩니다.</p>
-        </li>
-        <li class="flow-step">
-          <span class="flow-num"><span class="num">3</span>상담</span>
-          <h3 class="t-h2">Zoom 화상상담</h3>
-          <p class="t-body">약속된 시간에 Zoom으로 1:1 상담을 진행합니다.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ===== 닫는 CTA ===== -->
-  <section class="closing" aria-labelledby="sec-cta">
-    <div class="container">
-      <div class="closing-card">
-        <div class="closing-copy">
-          <span class="eyebrow">카카오톡 문의</span>
-          <h2 class="t-h2" id="sec-cta">어디서부터 시작할지 모르겠다면, 편하게 물어보세요</h2>
-          <p class="t-body">상황을 간단히 남겨 주시면, 필요한 상담이나 검사를 함께 찾아갑니다.</p>
-        </div>
-        <a class="btn-primary" href="https://pf.kakao.com/_ZkexmX/friend" target="_blank" rel="noopener">카카오톡 문의 <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
+  <!-- 182: 본문 끝 v3 초록·분홍 얇은 물결 — 푸터 바로 위 -->
+  <svg class="thread-divider thread-divider--bottom" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="#FAFBF8" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
+    <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
+    <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
+  </svg>
 </main>
 
 <!-- ===== FOOTER — 차분한 2행 (.footer-links 없음 · price.html과 동일한 .biz-footer) ===== -->

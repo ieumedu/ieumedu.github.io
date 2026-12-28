@@ -510,9 +510,93 @@
       letter-spacing: -0.02em;
       color: #2C3A33;
     }
-  </style>
+  
+  /* ============================================================
+     182 — 이음 미술관 · 양육상담 (한 페이지 = 한 방)
+     ============================================================ */
+  body:not(.v157-index) .hero.mhero { padding: 14px 0 6px; }
+  body:not(.v157-index) .container.mhero-grid {
+    max-width: 1200px; padding: 0 28px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 284px;
+    gap: 36px; align-items: center;
+  }
+  .mhero-copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .mhero-copy .hero-pill { margin-bottom: 14px; }
+  .mhero-copy h1 { margin: 0; }
+  body:not(.v157-index) .hero.mhero .mhero-copy .hub-sub { margin: 12px 0 0; max-width: 520px; text-align: left; font-size: 16px; line-height: 1.7; color: var(--ieum-ink-soft); }
+  .mhero-object { margin: 0; width: 100%; display: flex; justify-content: center; align-items: center; }
+  .mhero-object img { display: block; width: 100%; max-width: 284px; height: auto; }
+
+  body:not(.v157-index) .cards.mcards { padding: 4px 0 8px; }
+  .mcards .container { max-width: 1200px; padding: 0 28px; }
+  .mcard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .mcard {
+    background: #FFFFFF; border: 1px solid var(--ieum-line); border-radius: 24px;
+    padding: 22px 22px 20px; display: flex; flex-direction: column; min-width: 0;
+    scroll-margin-top: 80px;
+  }
+  .mcard-head { display: flex; align-items: center; gap: 12px; }
+  .mcard-num {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--ieum-sage); color: var(--ieum-green);
+    font-size: 16px; font-weight: 600; line-height: 1; letter-spacing: 0;
+    padding-bottom: 1px; font-variant-numeric: tabular-nums;
+  }
+  body:not(.v157-index) .mcard h2.mcard-title {
+    margin: 0; font-size: 24px; font-weight: 600; line-height: 1.42;
+    letter-spacing: -0.022em; color: var(--ieum-ink);
+  }
+  .mcard-meta { margin: 10px 0 0 46px; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: var(--ieum-muted); }
+  body:not(.v157-index) .mcard-meta .badge-soon {
+    display: inline; padding: 0; border: 0; border-radius: 0; background: none;
+    color: inherit; font: inherit; letter-spacing: inherit;
+  }
+  .mrows { margin: 16px 0 0; }
+  .mrow {
+    display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 12px;
+    align-items: baseline; padding: 8px 0; border-top: 1px solid var(--ieum-line);
+  }
+  .mrow dt { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: -0.008em; color: var(--ieum-muted); }
+  .mrow dd { margin: 0; min-width: 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+  .mrow dd strong { color: var(--ieum-ink); font-weight: 600; }
+  .mprice-sub { font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--ieum-muted); letter-spacing: -0.008em; }
+  .spec-sub, .mspec-sub { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--ieum-muted); letter-spacing: -0.008em; }
+  .msteps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; }
+  .msteps li { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+  .mstep-n {
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    width: 20px; height: 20px; border-radius: 50%; background: var(--ieum-sage); color: var(--ieum-green);
+    font-size: 13px; font-weight: 600; line-height: 1; padding-bottom: 1px;
+  }
+  .mcard-note { margin: 12px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: var(--ieum-muted); }
+  body:not(.v157-index) .mcards .cards-note { margin: 10px auto 2px; max-width: 720px; text-align: center; font-size: 13px; line-height: 1.6; color: var(--ieum-muted); }
+
+  @media (max-width: 1099px) {
+    body:not(.v157-index) .container.mhero-grid { grid-template-columns: minmax(0, 1fr) 250px; gap: 24px; }
+    .mhero-object img { max-width: 250px; }
+    .mcard-grid { gap: 16px; }
+    .mrow { grid-template-columns: 80px minmax(0, 1fr); column-gap: 10px; }
+  }
+  @media (max-width: 899px) {
+    .mcard-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 767px) {
+    body:not(.v157-index) .hero.mhero { padding: 16px 0 4px; }
+    body:not(.v157-index) .container.mhero-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 0 20px; }
+    .mhero-copy { align-items: center; text-align: center; }
+    .mhero-copy .hero-pill { margin-bottom: 14px; }
+    body:not(.v157-index) .hero.mhero .mhero-copy .hub-sub { margin: 12px auto 0; text-align: center; }
+    .mhero-object { order: 2; }
+    .mhero-object img { max-width: 220px; }
+    .mcards .container { padding: 0 20px; }
+    .mcard { padding: 22px 20px 20px; }
+    .mcard-meta { margin-left: 0; }
+    .mrow { grid-template-columns: minmax(0, 1fr); row-gap: 1px; padding: 10px 0; }
+  }
+</style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
-  <link rel="stylesheet" href="./ieum-common.css?v=1" />
+  <link rel="stylesheet" href="./ieum-common.css?v=2" />
   <!-- 2026-12 SEO · 공유 메타 -->
   <link rel="canonical" href="https://ieumedu.co.kr/counseling.html" />
   <meta property="og:type" content="website" />
@@ -555,143 +639,129 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Hero band (site common: 배지 → h1 → 중앙 부제) -->
-    <section class="hero" aria-labelledby="page-title">
-      <div class="container">
-        <div class="hero-inner">
+    <!-- 182: 슬림 2단 히어로 — 좌 텍스트 · 우 무광 찰흙 오브제(투명 컷아웃) -->
+    <section class="hero mhero" aria-labelledby="page-title">
+      <div class="container mhero-grid">
+        <div class="mhero-copy">
           <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
           <h1 id="page-title">우리 아이와 맞는 방향,<br /> <span class="hl">함께 찾아요</span></h1>
           <p class="hub-sub">발달·기질·정서에 대한 전문 안내를 바탕으로, 우리 집에 맞는 선택을 함께 살펴봅니다.</p>
         </div>
+        <figure class="mhero-object">
+          <img src="./assets/obj-museum-counseling.png" alt="연세이지로 부드럽게 휘어진 무광 찰흙 덩어리와 연분홍 찰흙 구슬이 나란히 놓인 오브제" width="845" height="657" decoding="async" />
+        </figure>
       </div>
     </section>
 
-    <section class="cards" aria-label="양육상담 프로그램">
+    <section class="cards mcards" aria-label="양육상담 프로그램">
       <div class="container">
-        <div class="card-list">
-          <!-- 01 #single — 우리 아이 양육방향 상담 -->
-          <article class="pcard" id="single" aria-labelledby="single-title">
-            <div class="pcard-grid">
-              <figure class="pcard-media pcard-media--single">
-                <div class="poster poster--single">
-                  <img src="./counseling_3d_01_single.webp" alt="둥근 안경과 돋보기를 든 젤리 토끼 캐릭터와 아이디어 전구" width="864" height="1152" decoding="async" />
-                  <div class="poster-txt">
-                    <span class="poster-badge">우리 아이 양육방향 상담 · 50분</span>
-                    <p class="poster-q"><span class="pq1">그 장면,</span><br /><span class="pq2">어떻게 볼까요?</span></p>
-                    <p class="poster-sub">반복되는 장면의 전후 맥락을 정리하고,<br />내일 바로 써 볼 대응을 함께 찾아요.</p>
-                  </div>
-                </div>
-              </figure>
-              <div class="pcard-body">
-                <div class="pcard-top"><span class="pcard-num">01</span></div>
-                <h2 class="pcard-title" id="single-title">우리 아이 양육방향 상담</h2>
-                <p class="pcard-meta">1회 · 50분 · 사전질문지 · 상황·행동·결과(A·B·C) 기록 포함</p>
-                <div class="brief">
-                  <div class="brief-block">
-                    <p class="brief-row"><span class="brief-k">이런 고민일 때</span>떼쓰기·등원 거부 같은 장면을 어떻게 이해하고 다룰지 정리하고 싶을 때</p>
-                  </div>
-                  <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>장면의 전후 맥락, 그리고 부모님이 골라 볼 대응 1~2가지</p>
-                </div>
-                <dl class="spec">
-        <div class="spec-row">
-          <dt>대상</dt>
-          <dd>영유아 아이를 둔 부모 (부모 1인 참여)</dd>
-        </div>
-        <div class="spec-row">
-          <dt>진행 방식</dt>
-          <dd><ol class="steps"><li><span class="step-n" aria-hidden="true">1</span>사전질문지 작성</li><li><span class="step-n" aria-hidden="true">2</span>50분 온라인 상담</li></ol></dd>
-        </div>
-        <div class="spec-row">
-          <dt>비용</dt>
-          <dd><strong>60,000원</strong> <span class="price-sub">(1회 · VAT 포함)</span></dd>
-        </div>
-                </dl>
-                <p class="pcard-note">첫 시간에는 인사 나누고, 요즘 가장 마음에 걸리는 장면부터 편하게 이야기해 주세요.</p>
-              </div>
+        <div class="mcard-grid">
+
+          <!-- 1 — 우리 아이 양육방향 상담 -->
+          <article class="mcard" id="single" aria-labelledby="single-title">
+            <div class="mcard-head">
+              <span class="mcard-num" aria-hidden="true">1</span>
+              <h2 class="mcard-title" id="single-title">우리 아이 양육방향 상담</h2>
             </div>
+            <p class="mcard-meta">1회 · 50분 · 사전질문지 · 상황·행동·결과(A·B·C) 기록 포함</p>
+            <dl class="mrows">
+              <div class="mrow">
+                <dt>이런 고민일 때</dt>
+                <dd>떼쓰기·등원 거부 같은 장면을 어떻게 이해하고 다룰지 정리하고 싶을 때</dd>
+              </div>
+              <div class="mrow">
+                <dt>상담 후 알게 되는 것</dt>
+                <dd>장면의 전후 맥락, 그리고 부모님이 골라 볼 대응 1~2가지</dd>
+              </div>
+              <div class="mrow">
+                <dt>대상</dt>
+                <dd>영유아 아이를 둔 부모 (부모 1인 참여)</dd>
+              </div>
+              <div class="mrow">
+                <dt>진행 방식</dt>
+                <dd>
+                  <ol class="msteps">
+                    <li><span class="mstep-n" aria-hidden="true">1</span>사전질문지 작성</li>
+                    <li><span class="mstep-n" aria-hidden="true">2</span>50분 온라인 상담</li>
+                  </ol>
+                </dd>
+              </div>
+              <div class="mrow">
+                <dt>비용</dt>
+                <dd><strong>60,000원</strong> <span class="mprice-sub">(1회 · VAT 포함)</span></dd>
+              </div>
+            </dl>
+            <p class="mcard-note">첫 시간에는 인사 나누고, 요즘 가장 마음에 걸리는 장면부터 편하게 이야기해 주세요.</p>
           </article>
 
-          <!-- 02 #deep — 우리 아이 맞춤형 심화 양육상담 -->
-          <article class="pcard" id="deep" aria-labelledby="deep-title">
-            <div class="pcard-grid">
-              <figure class="pcard-media pcard-media--deep">
-                <div class="poster poster--deep">
-                  <img src="./counseling_3d_02_deep.webp" alt="새싹을 든 아기 여우 캐릭터가 초록 블록 계단을 오르는 모습" width="864" height="1152" loading="lazy" decoding="async" />
-                  <div class="poster-txt">
-                    <span class="poster-badge">우리 아이 맞춤형 심화 양육상담 · 3회</span>
-                    <p class="poster-q"><span class="pq1">우리 집에 맞는</span><br /><span class="pq2">방법은 뭘까요?</span></p>
-                    <p class="poster-sub">아이 기질과 내 양육 태도를 바탕으로<br />우리 집에 맞는 방법을 천천히 익혀요.</p>
-                  </div>
-                </div>
-              </figure>
-              <div class="pcard-body">
-                <div class="pcard-top"><span class="pcard-num">02</span></div>
-                <h2 class="pcard-title" id="deep-title">우리 아이 맞춤형 심화 양육상담</h2>
-                <p class="pcard-meta">3회 · 회당 50분 · 아이 기질검사 + 부모 1인 양육태도검사 포함</p>
-                <div class="brief">
-                  <div class="brief-block">
-                    <p class="brief-row"><span class="brief-k">이런 고민일 때</span>이해는 했는데, 우리 집 장면에 맞춰 조정하며 익히고 싶을 때</p>
-                  </div>
-                  <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>상황에 맞춘 대응 방법과 다시 막힐 때 조정할 기준</p>
-                </div>
-                <dl class="spec">
-        <div class="spec-row">
-          <dt>대상</dt>
-          <dd>영유아 아이를 둔 부모 (부모 1인 참여)</dd>
-        </div>
-        <div class="spec-row">
-          <dt>진행 방식</dt>
-          <dd><ol class="steps"><li><span class="step-n" aria-hidden="true">1</span>검사·방향</li><li><span class="step-n" aria-hidden="true">2</span>실천 점검</li><li><span class="step-n" aria-hidden="true">3</span>일상 정착</li></ol></dd>
-        </div>
-        <div class="spec-row">
-          <dt>비용</dt>
-          <dd><strong>180,000원</strong> <span class="price-sub">(3회 총액 · VAT 포함)</span></dd>
-        </div>
-                </dl>
-              </div>
+          <!-- 2 — 우리 아이 맞춤형 심화 양육상담 -->
+          <article class="mcard" id="deep" aria-labelledby="deep-title">
+            <div class="mcard-head">
+              <span class="mcard-num" aria-hidden="true">2</span>
+              <h2 class="mcard-title" id="deep-title">우리 아이 맞춤형 심화 양육상담</h2>
             </div>
+            <p class="mcard-meta">3회 · 회당 50분 · 아이 기질검사 + 부모 1인 양육태도검사 포함</p>
+            <dl class="mrows">
+              <div class="mrow">
+                <dt>이런 고민일 때</dt>
+                <dd>이해는 했는데, 우리 집 장면에 맞춰 조정하며 익히고 싶을 때</dd>
+              </div>
+              <div class="mrow">
+                <dt>상담 후 알게 되는 것</dt>
+                <dd>상황에 맞춘 대응 방법과 다시 막힐 때 조정할 기준</dd>
+              </div>
+              <div class="mrow">
+                <dt>대상</dt>
+                <dd>영유아 아이를 둔 부모 (부모 1인 참여)</dd>
+              </div>
+              <div class="mrow">
+                <dt>진행 방식</dt>
+                <dd>
+                  <ol class="msteps">
+                    <li><span class="mstep-n" aria-hidden="true">1</span>검사·방향</li>
+                    <li><span class="mstep-n" aria-hidden="true">2</span>실천 점검</li>
+                    <li><span class="mstep-n" aria-hidden="true">3</span>일상 정착</li>
+                  </ol>
+                </dd>
+              </div>
+              <div class="mrow">
+                <dt>비용</dt>
+                <dd><strong>180,000원</strong> <span class="mprice-sub">(3회 총액 · VAT 포함)</span></dd>
+              </div>
+            </dl>
           </article>
 
-          <!-- 03 #coaching — 부모·자녀 놀이상호작용 코칭 -->
-          <article class="pcard" id="coaching" aria-labelledby="coaching-title">
-            <div class="pcard-grid">
-              <figure class="pcard-media pcard-media--coaching">
-                <div class="poster poster--coaching">
-                  <img src="./counseling_3d_03_coaching.webp" alt="엄마 곰과 아기 곰이 분홍 공을 함께 굴리는 모습" width="1152" height="864" loading="lazy" decoding="async" />
-                  <div class="poster-txt">
-                    <span class="poster-badge">부모·자녀 놀이상호작용 코칭 · 준비 중</span>
-                    <p class="poster-q"><span class="pq1">아이와 노는 시간,</span><br /><span class="pq2">편안하신가요?</span></p>
-                    <p class="poster-sub">놀이 속 주고받기를 함께 살피며<br />자연스럽게 연결되는 반응을 연습해요.</p>
-                  </div>
-                </div>
-              </figure>
-              <div class="pcard-body">
-                <div class="pcard-top"><span class="pcard-num">03</span></div>
-                <h2 class="pcard-title" id="coaching-title">부모·자녀 놀이상호작용 코칭</h2>
-                <p class="pcard-meta">8회 · <span class="badge-soon">준비 중</span> · 놀이·상호작용 코칭</p>
-                <div class="brief">
-                  <div class="brief-block">
-                    <p class="brief-row"><span class="brief-k">이런 고민일 때</span>놀이 속에서 아이와 자연스럽게 주고받는 반응을 익히고 싶을 때</p>
-                  </div>
-                  <p class="brief-row"><span class="brief-k">상담 후 알게 되는 것</span>아이의 주도를 따르고, 마음을 말로 받아 주며, 한계를 알리는 반응</p>
-                </div>
-                <dl class="spec">
-        <div class="spec-row">
-          <dt>대상</dt>
-          <dd>영유아 아이를 둔 부모 (부모 1인 참여)</dd>
-        </div>
-        <div class="spec-row">
-          <dt>진행 방식</dt>
-          <dd>놀이·상호작용 중심<span class="spec-sub">오픈 시 안내</span></dd>
-        </div>
-        <div class="spec-row">
-          <dt>비용</dt>
-          <dd><strong>450,000원</strong> <span class="price-sub">(8회 총액 · 오픈 예정 · VAT 포함)</span></dd>
-        </div>
-                </dl>
-              </div>
+          <!-- 3 — 부모·자녀 놀이상호작용 코칭 -->
+          <article class="mcard" id="coaching" aria-labelledby="coaching-title">
+            <div class="mcard-head">
+              <span class="mcard-num" aria-hidden="true">3</span>
+              <h2 class="mcard-title" id="coaching-title">부모·자녀 놀이상호작용 코칭</h2>
             </div>
+            <p class="mcard-meta">8회 · <span class="badge-soon">준비 중</span> · 놀이·상호작용 코칭</p>
+            <dl class="mrows">
+              <div class="mrow">
+                <dt>이런 고민일 때</dt>
+                <dd>놀이 속에서 아이와 자연스럽게 주고받는 반응을 익히고 싶을 때</dd>
+              </div>
+              <div class="mrow">
+                <dt>상담 후 알게 되는 것</dt>
+                <dd>아이의 주도를 따르고, 마음을 말로 받아 주며, 한계를 알리는 반응</dd>
+              </div>
+              <div class="mrow">
+                <dt>대상</dt>
+                <dd>영유아 아이를 둔 부모 (부모 1인 참여)</dd>
+              </div>
+              <div class="mrow">
+                <dt>진행 방식</dt>
+                <dd>놀이·상호작용 중심<span class="mspec-sub">오픈 시 안내</span></dd>
+              </div>
+              <div class="mrow">
+                <dt>비용</dt>
+                <dd><strong>450,000원</strong> <span class="mprice-sub">(8회 총액 · 오픈 예정 · VAT 포함)</span></dd>
+              </div>
+            </dl>
           </article>
+
         </div>
         <p class="cards-note">한 번으로 마무리하셔도 괜찮고, 다시 궁금한 순간이 오면 언제든 다시 찾아오실 수 있어요.</p>
       </div>

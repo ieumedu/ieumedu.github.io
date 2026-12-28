@@ -553,9 +553,77 @@
     @media (min-width: 960px) and (max-width: 1080px) {
       .nav-links { gap: 13px; font-size: 13px; }
     }
-  </style>
+  
+  /* ============================================================
+     182 — 이음 미술관 · 이용 안내 (한 페이지 = 한 방)
+     ============================================================ */
+  body:not(.v157-index) .hero.mhero-c { padding: 10px 0 0; }
+  body:not(.v157-index) .hero.mhero-c .hero-pill { margin-bottom: 14px; }
+  body:not(.v157-index) .doc.mprice { padding: 2px 0 2px; }
+  body:not(.v157-index) .doc.mprice .container { max-width: 1200px; padding: 0 28px; }
+  body:not(.v157-index) .mprice .doc-grid { gap: 10px; }
+  body:not(.v157-index) .mprice .doc-quad { gap: 10px; }
+  body:not(.v157-index) .mprice .box { padding: 14px 22px 14px; border-radius: 22px; }
+  body:not(.v157-index) .mprice .box-title { margin: 0 0 6px; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.022em; color: var(--ieum-ink); }
+
+  /* 이용 절차 — 제목 왼쪽 · 가로 수평 1·2·3 */
+  body:not(.v157-index) .mprice .box--steps { display: flex; flex-direction: row; align-items: center; gap: 26px; padding: 8px 20px; }
+  body:not(.v157-index) .mprice .box--steps .box-title { margin: 0; flex: 0 0 auto; white-space: nowrap; }
+  body:not(.v157-index) .mprice .steps-flow { flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 16px; margin: 0; }
+  body:not(.v157-index) .mprice .steps-flow .step-item { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; padding: 0; background: transparent; border: 0; border-radius: 0; }
+  body:not(.v157-index) .mprice .steps-flow .step-num {
+    flex: 0 0 auto; width: 28px; height: 28px; margin: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; background: var(--ieum-sage); color: var(--ieum-green);
+    font-size: 13px; font-weight: 600; line-height: 1; padding-bottom: 1px;
+  }
+  body:not(.v157-index) .mprice .steps-flow .step-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  body:not(.v157-index) .mprice .steps-flow .step-title { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.42; letter-spacing: -0.012em; color: var(--ieum-ink); }
+  body:not(.v157-index) .mprice .steps-flow .step-desc { margin: 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: var(--ieum-muted); }
+
+  /* 2×2 카드 안쪽 — 181 규칙(목록 14px·구분선 #ECE8DF) 유지하되 한 화면에 맞게 압축 */
+  body:not(.v157-index) .mprice .rule-list li { padding: 9px 0; }
+  body:not(.v157-index) .mprice .rule-list li:first-child { padding-top: 0; }
+  body:not(.v157-index) .mprice .rule-list li:last-child { padding-bottom: 0; }
+  body:not(.v157-index) .mprice .info-row { padding: 8px 0; }
+  body:not(.v157-index) .mprice .info-row:first-child { padding-top: 0; }
+  body:not(.v157-index) .mprice .info-row:last-child { padding-bottom: 0; }
+  body:not(.v157-index) .mprice .time-main { font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.022em; color: var(--ieum-ink); }
+  body:not(.v157-index) .mprice .time-list { margin-top: 8px; padding-top: 8px; gap: 2px; }
+  body:not(.v157-index) .mprice .time-days { margin-top: 10px; }
+  body:not(.v157-index) .mprice .day { height: 30px; max-width: 34px; }
+  body:not(.v157-index) .mprice .day--off { border: 0; background: transparent; }
+  body:not(.v157-index) .mprice .bank-box {
+    margin-top: 8px; padding: 8px 14px;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center;
+  }
+  body:not(.v157-index) .mprice .bank-name { grid-column: 1; grid-row: 1; }
+  body:not(.v157-index) .mprice .bank-holder { grid-column: 1; grid-row: 2; margin-top: 0; }
+  body:not(.v157-index) .mprice .bank-row { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; padding-top: 0; border-top: 0; flex-wrap: nowrap; }
+  body:not(.v157-index) .mprice .bank-row { margin-top: 6px; padding-top: 6px; }
+  body:not(.v157-index) .mprice .map-link { margin-top: 10px; min-height: 42px; padding: 8px 18px; border-radius: 999px; border-color: var(--ieum-sage-line); background: var(--ieum-sage); color: var(--ieum-green); }
+  body:not(.v157-index) .mprice .map-link:hover { background: var(--ieum-sage-line); }
+  body:not(.v157-index) .mprice .info-key { width: 82px; color: var(--ieum-muted); font-size: 13px; font-weight: 600; }
+  body:not(.v157-index) .mprice .info-val { font-size: 16px; line-height: 1.7; }
+
+  @media (max-width: 959px) {
+    body:not(.v157-index) .mprice .box--steps { flex-direction: column; align-items: stretch; gap: 10px; }
+    body:not(.v157-index) .mprice .steps-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    body:not(.v157-index) .hero.mhero-c { padding: 12px 0 0; }
+    body:not(.v157-index) .doc.mprice { padding: 6px 0 8px; }
+    body:not(.v157-index) .doc.mprice .container { padding: 0 20px; }
+    body:not(.v157-index) .mprice .steps-flow { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    body:not(.v157-index) .mprice .box { padding: 18px 18px 16px; }
+    body:not(.v157-index) .mprice .info-key { width: auto; }
+    body:not(.v157-index) .mprice .info-row { flex-direction: column; gap: 2px; }
+    body:not(.v157-index) .mprice .bank-box { display: block; }
+    body:not(.v157-index) .mprice .bank-row { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--ieum-line); }
+  }
+</style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
-  <link rel="stylesheet" href="./ieum-common.css?v=1" />
+  <link rel="stylesheet" href="./ieum-common.css?v=2" />
   <!-- 2026-12 SEO · 공유 메타 -->
   <link rel="canonical" href="https://ieumedu.co.kr/price.html" />
   <meta property="og:type" content="website" />
@@ -599,8 +667,8 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Hero -->
-    <section class="hero">
+    <!-- 182: 슬림 히어로 -->
+    <section class="hero mhero-c">
       <div class="container">
         <div class="hero-inner">
           <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
@@ -608,10 +676,10 @@
         </div>
       </div>
     </section>
-    <section class="doc" aria-label="이용 안내">
+    <section class="doc mprice" aria-label="이용 안내">
       <div class="container">
         <div class="doc-grid">
-          <!-- 1단 — 137: 이용 절차 3단계 (맨 위 큰 카드) -->
+          <!-- 가로 수평 1·2·3 이용 절차 -->
           <section class="box box--steps" id="steps" aria-labelledby="steps-title">
             <h2 class="box-title" id="steps-title">이용 절차 3단계</h2>
             <ol class="steps-flow">
@@ -639,7 +707,7 @@
             </ol>
           </section>
 
-          <!-- 156: 2×2 대칭 그리드 — 1행: 상담 시간 / 예약 변경 및 환불 안내 · 2행: 결제 안내·계좌이체 / 위치 안내 -->
+          <!-- 2×2 대칭 그리드 — 1행: 상담 시간 / 예약 변경 및 환불 안내 · 2행: 결제 안내·계좌이체 / 위치 안내 -->
           <div class="doc-quad">
             <!-- 1행 좌 — 상담 시간 -->
             <section class="box box--cream" aria-labelledby="time-title">
@@ -685,7 +753,7 @@
                 </div>
               </div>
             </section>
-            <!-- 2행 우 — 위치 안내 (기존 location.html 요약 카드 · #location) -->
+            <!-- 2행 우 — 위치 안내 -->
             <section class="box box--location" id="location" aria-labelledby="location-title">
               <h2 class="box-title" id="location-title">위치 안내</h2>
               <div class="location-body">

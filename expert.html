@@ -488,9 +488,76 @@
     @media (min-width: 960px) and (max-width: 1080px) {
       .nav-links { gap: 13px; font-size: 13px; }
     }
-  </style>
+  
+  /* ============================================================
+     182 — 이음 미술관 · 전문가 소개 (한 페이지 = 한 방)
+     ============================================================ */
+  body:not(.v157-index) .hero.mhero-c { padding: 10px 0 0; }
+  body:not(.v157-index) .hero.mhero-c .hero-pill { margin-bottom: 14px; }
+  body:not(.v157-index) .doc.mexpert { padding: 8px 0 6px; }
+  body:not(.v157-index) .mexpert .container { max-width: 1200px; padding: 0 28px; }
+  .expert-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .xcol { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .xcard { background: #FFFFFF; border: 1px solid var(--ieum-line); border-radius: 24px; padding: 18px 22px; min-width: 0; }
+  body:not(.v157-index) .xcard h2.x-title { margin: 0 0 10px; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.022em; color: var(--ieum-ink); }
+  .x-eyebrow { display: inline-flex; margin: 0 0 4px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0.02em; color: var(--ieum-green); }
+  .x-bio { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+  .x-bio .nw { white-space: nowrap; }
+  .x-partner { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--ieum-line); font-size: 16px; font-weight: 400; line-height: 1.7; color: var(--ieum-ink-soft); }
+  .x-philosophy { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ieum-line); }
+  body:not(.v157-index) .xcard h3.x-sub { margin: 0 0 6px; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.022em; color: var(--ieum-ink); }
+  .xphil { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .xphil li { font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+  .xphil strong { display: block; font-weight: 600; color: var(--ieum-ink); }
+
+  /* 이렇게 일합니다 — 1·2·3 연세이지 원형 + 한 줄씩 */
+  .xsteps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .xsteps li { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+  .xsteps .step-num {
+    flex: 0 0 auto; width: 26px; height: 26px; margin: 1px 0 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; background: var(--ieum-sage); color: var(--ieum-green);
+    font-size: 13px; font-weight: 600; line-height: 1; padding-bottom: 1px;
+  }
+
+  /* 이음의 시선 — 홈에서 옮겨 온 3항목 (기존 문구 그대로) */
+  .xvision { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
+  .xvision li { display: flex; align-items: flex-start; gap: 14px; padding: 10px 0; }
+  .xvision li + li { border-top: 1px solid var(--ieum-line); }
+  .xvision li:last-child { padding-bottom: 0; }
+  .xvision-icon {
+    flex: 0 0 auto; width: 44px; height: 44px; border-radius: 16px;
+    display: grid; place-items: center; border: 1px solid var(--ieum-line);
+  }
+  .xvision-icon svg { display: block; width: 30px; height: 30px; }
+  .xvision li:nth-child(1) .xvision-icon { background: var(--ieum-sage); border-color: var(--ieum-sage); }
+  .xvision li:nth-child(2) .xvision-icon { background: var(--ieum-bg-warm); }
+  .xvision li:nth-child(3) .xvision-icon { background: var(--ieum-blush); border-color: var(--ieum-blush); }
+  .xvision-txt { min-width: 0; }
+  body:not(.v157-index) .xvision h3.ts-title { margin: 0 0 2px; font-size: 19px; font-weight: 600; line-height: 1.42; letter-spacing: -0.018em; color: var(--ieum-ink); }
+  .xvision p { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+
+  /* 주요 자격 및 활동 — 4칸 */
+  .xcred { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .xcred .cred-item {
+    background: var(--ieum-bg); border: 1px solid var(--ieum-line); border-radius: 14px;
+    padding: 10px 6px; font-size: 16px; font-weight: 600; line-height: 1.45;
+    letter-spacing: -0.012em; color: var(--ieum-ink); text-align: center; display: flex; align-items: center; justify-content: center;
+  }
+
+  @media (max-width: 1023px) {
+    .expert-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 767px) {
+    body:not(.v157-index) .hero.mhero-c { padding: 12px 0 0; }
+    body:not(.v157-index) .doc.mexpert { padding: 8px 0 6px; }
+    body:not(.v157-index) .mexpert .container { padding: 0 20px; }
+    .xcred { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .xcard { padding: 18px 18px; }
+  }
+</style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
-  <link rel="stylesheet" href="./ieum-common.css?v=1" />
+  <link rel="stylesheet" href="./ieum-common.css?v=2" />
   <!-- 2026-12 SEO · 공유 메타 -->
   <link rel="canonical" href="https://ieumedu.co.kr/expert.html" />
   <meta property="og:type" content="website" />
@@ -534,8 +601,8 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Hero -->
-    <section class="hero">
+    <!-- 182: 슬림 히어로 -->
+    <section class="hero mhero-c">
       <div class="container">
         <div class="hero-inner">
           <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
@@ -544,58 +611,94 @@
       </div>
     </section>
 
-    <section class="doc" aria-label="전문가 소개">
+    <section class="doc mexpert" aria-label="전문가 소개">
       <div class="container">
-        <div class="doc-stack">
-          <section class="doc-card doc-card--cream" aria-labelledby="expert-name">
-            <h2 class="doc-title" id="expert-name">이지선 대표</h2>
-            <div class="expert-layout">
-              <!-- 대표 사진을 추가할 때는 이 자리에 <img class="expert-photo" src="..." alt="이지선 대표" /> 1장만 넣으면 좌 사진·우 소개로 바로 전환됩니다. -->
-              <div class="expert-text">
-                <p class="expert-bio">아이의 행동 뒤에 담긴 정서와 발달의 흐름을, 부모님과 함께 차분히 살펴봅니다. 아이의 <span class="nw">행동·놀이·정서</span> 상호작용을 살피며 부모님과 함께 양육의 방향을 찾아갑니다.</p>
-                <p class="expert-partner">처음 문의부터 화상 상담, 마무리까지 이지선 대표가 직접 1:1로 함께합니다.</p>
+        <div class="expert-grid">
+
+          <!-- 왼쪽 열 — 전문가 소개 · 이음의 철학 · 이렇게 일합니다 -->
+          <div class="xcol">
+            <section class="xcard" aria-labelledby="expert-name">
+              <h2 class="x-title" id="expert-name">이지선 대표</h2>
+              <p class="x-bio">아이의 행동 뒤에 담긴 정서와 발달의 흐름을, 부모님과 함께 차분히 살펴봅니다. 아이의 <span class="nw">행동·놀이·정서</span> 상호작용을 살피며 부모님과 함께 양육의 방향을 찾아갑니다.</p>
+              <p class="x-partner">처음 문의부터 화상 상담, 마무리까지 이지선 대표가 직접 1:1로 함께합니다.</p>
+              <div class="x-philosophy">
+                <h3 class="x-sub" id="philosophy-title">이음의 철학</h3>
+                <ul class="xphil">
+                  <li><strong>아이의 입장에서 봅니다</strong><span>같은 행동도 아이가 지금 할 수 있는 일과 느끼는 감정에 따라 의미가 달라집니다. 아이의 기질, 그날의 상황, 어른과 주고받은 반응을 함께 살핍니다.</span></li>
+                  <li><strong>부모와 함께 판단합니다</strong><span>이미 해 본 일과 잘된 날을 묻고, 그 가정에서 이어 갈 방법을 함께 찾습니다.</span></li>
+                  <li><strong>필요한 만큼 돕습니다</strong><span>무엇을 지켜볼지, 언제 다른 도움이 필요할지 설명합니다.</span></li>
+                </ul>
               </div>
-            </div>
-            <div class="expert-philosophy">
-              <h3 class="expert-philosophy-title" id="philosophy-title">이음의 철학</h3>
-              <ul class="philosophy-list">
-                <li><strong>아이의 입장에서 봅니다</strong><span>같은 행동도 아이가 지금 할 수 있는 일과 느끼는 감정에 따라 의미가 달라집니다. 아이의 기질, 그날의 상황, 어른과 주고받은 반응을 함께 살핍니다.</span></li>
-                <li><strong>부모와 함께 판단합니다</strong><span>이미 해 본 일과 잘된 날을 묻고, 그 가정에서 이어 갈 방법을 함께 찾습니다.</span></li>
-                <li><strong>필요한 만큼 돕습니다</strong><span>무엇을 지켜볼지, 언제 다른 도움이 필요할지 설명합니다.</span></li>
+            </section>
+
+            <section class="xcard" aria-labelledby="how-title">
+              <h2 class="x-title" id="how-title">이렇게 일합니다</h2>
+              <ol class="xsteps">
+                <li><span class="step-num" aria-hidden="true">1</span><span>부모님이 전해 주신 장면을 먼저 듣습니다.</span></li>
+                <li><span class="step-num" aria-hidden="true">2</span><span>검사로 확인된 것과 가능한 설명을 나눕니다.</span></li>
+                <li><span class="step-num" aria-hidden="true">3</span><span>집에서 해 볼 것과 다음에 볼 것을 함께 정합니다.</span></li>
+              </ol>
+            </section>
+          </div>
+
+          <!-- 오른쪽 열 — 이음의 시선(홈에서 이동) · 주요 자격 및 활동 -->
+          <div class="xcol">
+            <section class="xcard" aria-labelledby="sec-vision">
+              <span class="x-eyebrow">이음의 시선</span>
+              <h2 class="x-title" id="sec-vision">아이의 행동 너머를 함께 봅니다</h2>
+              <ul class="xvision">
+                <li>
+                  <span class="xvision-icon" aria-hidden="true">
+                    <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                      <circle cx="19" cy="24" r="11.5" fill="#FFFFFF" stroke="#2A5C46" stroke-width="2.6"/>
+                      <circle cx="30.5" cy="27.5" r="7.5" fill="#F7E9E6" stroke="#C98C86" stroke-width="2.4"/>
+                    </svg>
+                  </span>
+                  <div class="xvision-txt">
+                    <h3 class="ts-title">함께 봅니다</h3>
+                    <p>행동 하나만 보지 않고, 아이의 발달 단계와 기질, 그날의 환경을 함께 살펴봅니다.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="xvision-icon" aria-hidden="true">
+                    <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                      <circle cx="14.5" cy="33.5" r="3.6" fill="#2A5C46"/>
+                      <path d="M14.5 23.5a10 10 0 0 1 10 10" stroke="#2A5C46" stroke-width="2.6" stroke-linecap="round"/>
+                      <path d="M14.5 15a18.5 18.5 0 0 1 18.5 18.5" stroke="#C98C86" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <div class="xvision-txt">
+                    <h3 class="ts-title">신호를 읽습니다</h3>
+                    <p>부모와 아이 사이에 오가는 작은 신호를 읽고, 그 의미를 함께 풀어 봅니다.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="xvision-icon" aria-hidden="true">
+                    <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                      <path d="M9.5 33.5c1-9.5 7-15.5 15.5-15.5 7.2 0 12.4 5.2 13.5 13.5" stroke="#2A5C46" stroke-width="2.6" stroke-linecap="round"/>
+                      <circle cx="24" cy="33.5" r="5.6" fill="#FFFFFF" stroke="#C98C86" stroke-width="2.4"/>
+                    </svg>
+                  </span>
+                  <div class="xvision-txt">
+                    <h3 class="ts-title">이어 줍니다</h3>
+                    <p>집에서 바로 해 볼 수 있는 작은 방법으로, 오늘의 고민과 내일의 시도를 잇습니다.</p>
+                  </div>
+                </li>
               </ul>
-            </div>
-          </section>
+            </section>
 
-          <section class="doc-card doc-card--soft" aria-labelledby="how-title">
-            <h2 class="doc-title" id="how-title">이렇게 일합니다</h2>
-            <ol class="steps how-steps">
-              <li class="step">
-                <span class="step-num" aria-hidden="true">1</span>
-                <div class="step-body"><span>부모님이 전해 주신 장면을 먼저 듣습니다.</span></div>
-              </li>
-              <li class="step">
-                <span class="step-num" aria-hidden="true">2</span>
-                <div class="step-body"><span>검사로 확인된 것과 가능한 설명을 나눕니다.</span></div>
-              </li>
-              <li class="step">
-                <span class="step-num" aria-hidden="true">3</span>
-                <div class="step-body"><span>집에서 해 볼 것과 다음에 볼 것을 함께 정합니다.</span></div>
-              </li>
-            </ol>
-          </section>
-
-          <section class="doc-card doc-card--blush" aria-labelledby="cred-title">
-            <h2 class="doc-title" id="cred-title">주요 자격 및 활동</h2>
-            <div class="cred-grid">
-              <div class="cred-item">놀이치료사</div>
-              <div class="cred-item">플로어타임치료사</div>
-              <div class="cred-item">삼성아동행동전문가</div>
-              <div class="cred-item">교원4대분야 정서심리강사</div>
-            </div>
-          </section>
+            <section class="xcard" aria-labelledby="cred-title">
+              <h2 class="x-title" id="cred-title">주요 자격 및 활동</h2>
+              <div class="xcred">
+                <div class="cred-item">놀이치료사</div>
+                <div class="cred-item">플로어타임<wbr />치료사</div>
+                <div class="cred-item">삼성아동행동<wbr />전문가</div>
+                <div class="cred-item">교원4대분야 정서심리강사</div>
+              </div>
+            </section>
+          </div>
 
         </div>
-
       </div>
     </section>
   <!-- 164: Signature thread divider — 본문 끝(푸터 .biz-footer 바로 위)으로 이동 -->

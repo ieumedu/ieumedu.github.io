@@ -395,9 +395,52 @@
       .gate-card:hover .gate-go, .gate-card:focus-visible .gate-go { transform: none; }
     }
 
-  </style>
+  
+  /* ============================================================
+     182 — 이음 미술관 · 프로그램 입구 (한 페이지 = 한 방)
+     ============================================================ */
+  body:not(.v157-index) .hero.mhero-c { padding: 10px 0 0; }
+  body:not(.v157-index) .hero.mhero-c .hero-pill { margin-bottom: 14px; }
+  body:not(.v157-index) .gate-section.mgates { flex: 1 1 auto; display: flex; align-items: center; padding: 16px 0 24px; }
+  body:not(.v157-index) .mgates .container { width: 100%; max-width: 1200px; padding: 0 28px; }
+  body:not(.v157-index) .mgates .gate-grid { gap: 22px; }
+  body:not(.v157-index) .mgates .gate-card.ieum-ui-card { padding: 30px 30px 28px; }
+  body:not(.v157-index) .mgates .gate-head { gap: 12px; }
+  body:not(.v157-index) .mgates .gate-num {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; padding: 0; border-radius: 50%;
+    background: var(--ieum-sage); color: var(--ieum-green);
+    font-size: 16px; font-weight: 600; line-height: 1; padding-bottom: 1px;
+  }
+  body:not(.v157-index) .mgates .gate-card[href="./counseling.html"] .gate-num,
+  body:not(.v157-index) .mgates .gate-card[href="./test-programs.html"] .gate-num,
+  body:not(.v157-index) .mgates .gate-card[href="./free-check.html"] .gate-num {
+    background: var(--ieum-sage); color: var(--ieum-green);
+  }
+  body:not(.v157-index) .mgates .gate-card[href="./counseling.html"] .gate-go,
+  body:not(.v157-index) .mgates .gate-card[href="./test-programs.html"] .gate-go,
+  body:not(.v157-index) .mgates .gate-card[href="./free-check.html"] .gate-go {
+    background: var(--ieum-sage); color: var(--ieum-green);
+  }
+  body:not(.v157-index) .mgates .gate-card:hover .gate-go,
+  body:not(.v157-index) .mgates .gate-card:focus-visible .gate-go {
+    background: var(--ieum-green); color: #FFFFFF;
+  }
+  body:not(.v157-index) .mgates .gate-desc { text-wrap: balance; }
+  body:not(.v157-index) .mgates .gate-card.ieum-ui-card:hover,
+  body:not(.v157-index) .mgates .gate-card.ieum-ui-card:focus-visible {
+    border-color: var(--ieum-sage-line); box-shadow: none; transform: none;
+  }
+
+  @media (max-width: 767px) {
+    body:not(.v157-index) .hero.mhero-c { padding: 12px 0 0; }
+    body:not(.v157-index) .gate-section.mgates { padding: 12px 0 10px; }
+    body:not(.v157-index) .mgates .container { padding: 0 20px; }
+    body:not(.v157-index) .mgates .gate-card.ieum-ui-card { padding: 18px 18px 16px; }
+  }
+</style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
-  <link rel="stylesheet" href="./ieum-common.css?v=1" />
+  <link rel="stylesheet" href="./ieum-common.css?v=2" />
   <!-- 2026-12 SEO · 공유 메타 -->
   <link rel="canonical" href="https://ieumedu.co.kr/programs.html" />
   <meta property="og:type" content="website" />
@@ -442,7 +485,7 @@
 
   <main id="main" tabindex="-1">
     <!-- Hero band (배지 → h1 → 중앙 부제, 다른 페이지와 동일) -->
-    <section class="hero">
+    <section class="hero mhero-c">
       <div class="container">
         <div class="hero-inner">
           <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
@@ -452,12 +495,12 @@
     </section>
 
     <!-- 143: A안 — 3갈래 문패 카드 (상세 카드 6장 제거, 기관교육 09~11 · 신규 07·08 숨김 유지) -->
-    <section class="gate-section" aria-label="프로그램 3갈래">
+    <section class="gate-section mgates" aria-label="프로그램 3갈래">
       <div class="container">
         <div class="gate-grid">
           <a class="gate-card ieum-ui-card" href="./counseling.html">
             <span class="gate-head">
-              <span class="gate-num ieum-ui-badge ieum-ui-badge--sage">01</span>
+              <span class="gate-num" aria-hidden="true">1</span>
               <span class="gate-title">양육상담</span>
               <span class="gate-go" aria-hidden="true">→</span>
             </span>
@@ -465,7 +508,7 @@
           </a>
           <a class="gate-card ieum-ui-card" href="./test-programs.html">
             <span class="gate-head">
-              <span class="gate-num ieum-ui-badge ieum-ui-badge--blush">02</span>
+              <span class="gate-num" aria-hidden="true">2</span>
               <span class="gate-title">검사 및 해석상담</span>
               <span class="gate-go" aria-hidden="true">→</span>
             </span>
@@ -473,7 +516,7 @@
           </a>
           <a class="gate-card ieum-ui-card" href="./free-check.html">
             <span class="gate-head">
-              <span class="gate-num ieum-ui-badge ieum-ui-badge--neutral">03</span>
+              <span class="gate-num" aria-hidden="true">3</span>
               <span class="gate-title">자가점검</span>
               <span class="gate-go" aria-hidden="true">→</span>
             </span>
