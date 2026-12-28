@@ -481,7 +481,7 @@ body.v157-index .gate-go { font-size: 14px; }
   --ieum-text-test: #8E4A41;
   --ieum-text-on-dark: #FFFFFF;
 
-  /* 타이포 — 36/32 · 24 · 19 · 16 · 13 */
+  /* 타이포 — 4단계: 36/32 · 24 · 16 · 13 */
   --ieum-font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   --ieum-fs-h1: 36px;
   --ieum-fs-h1-sm: 32px;
@@ -490,10 +490,10 @@ body.v157-index .gate-go { font-size: 14px; }
   --ieum-fs-body: 16px;
   --ieum-fs-sm: 13px;
   --ieum-lh-h1: 1.35;
-  --ieum-lh-h1-sm: 1.32;
+  --ieum-lh-h1-sm: 1.35;
   --ieum-lh-title: 1.42;
-  --ieum-lh-body: 1.66;
-  --ieum-lh-sm: 1.5;
+  --ieum-lh-body: 1.7;
+  --ieum-lh-sm: 1.6;
   --ieum-ls-h1: -0.03em;
   --ieum-ls-h2: -0.022em;
   --ieum-ls-h3: -0.018em;
@@ -517,7 +517,7 @@ body.v157-index .gate-go { font-size: 14px; }
 }
 
 /* ------------------------------------------------------------
-   ② 기본 · 타이포 — Pretendard 단일, 16/400/1.66/-0.012em/#1F2924
+   ② 기본 · 타이포 — Pretendard 단일, 16/400/1.7/-0.012em/#1F2924
    ------------------------------------------------------------ */
 html body {
   font-family: var(--ieum-font);
@@ -566,7 +566,7 @@ body:not(.v157-index) h1,
 body.v157-index h1 {
   margin: 0;
   font-size: var(--ieum-fs-h1);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--ieum-lh-h1);
   letter-spacing: var(--ieum-ls-h1);
   color: var(--ieum-text-title);
@@ -576,7 +576,7 @@ body:not(.v157-index) h2,
 body.v157-index h2 {
   margin: 0;
   font-size: var(--ieum-fs-h2);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--ieum-lh-title);
   letter-spacing: var(--ieum-ls-h2);
   color: var(--ieum-text-title);
@@ -590,10 +590,10 @@ body.v157-index h2 {
   color: var(--ieum-text-title);
 }
 body:not(.v157-index) h3 {
-  font-size: var(--ieum-fs-h3);
+  font-size: var(--ieum-fs-h2);
   font-weight: 600;
   line-height: var(--ieum-lh-title);
-  letter-spacing: var(--ieum-ls-h3);
+  letter-spacing: var(--ieum-ls-h2);
   color: var(--ieum-text-title);
 }
 body:not(.v157-index) .doc-title,
@@ -847,14 +847,32 @@ body:not(.v157-index) .result-h {
 .biz-footer,
 .site-footer {
   margin-top: 0;
-  padding: 12px 16px 14px;
+  padding: 13px 16px 14px;
   font-size: var(--ieum-fs-sm);
   font-weight: 400;
   line-height: 1.55;
   letter-spacing: normal;
   color: var(--ieum-text-muted);
   background: var(--ieum-bg);
-  border-top: 1px solid var(--ieum-line);
+  border-top: 0;
+}
+.thread-divider--bottom {
+  margin: auto 0 0;
+}
+/* 하단 물결 — 181 v3 카드뉴스(today-book-03.png) 하단의 얇고 연한 초록·분홍 두 선 느낌 */
+.thread-divider {
+  height: 24px;
+  overflow: visible;
+}
+.thread-divider path:nth-of-type(2) {
+  stroke: #2A5C46;
+  stroke-width: 1.2px;
+  opacity: 0.3;
+}
+.thread-divider path:nth-of-type(3) {
+  stroke: #D98C86;
+  stroke-width: 1.2px;
+  opacity: 0.22;
 }
 .biz-footer-inner,
 .site-footer-inner {
@@ -926,13 +944,13 @@ body:not(.v157-index) .result-h {
 @media (max-width: 767px) {
   .biz-footer,
   .site-footer {
-    padding: 12px 10px 14px;
+    padding: 13px 10px 14px;
   }
 }
 @media (min-width: 768px) {
   .biz-footer,
   .site-footer {
-    padding: 11px 20px 12px;
+    padding: 13px 20px 12px;
   }
   .biz-footer-inner,
   .site-footer-inner {
@@ -1062,21 +1080,36 @@ body:not(.v157-index) .gate-card.ieum-ui-card:hover,
 body:not(.v157-index) .gate-card.ieum-ui-card:focus-visible {
   transform: translateY(-3px);
 }
+body:not(.v157-index) .card-list,
+body:not(.v157-index) .doc-stack,
+body:not(.v157-index) .doc-grid,
+body:not(.v157-index) .doc-quad,
+body:not(.v157-index) .gate-grid,
+body:not(.v157-index) .rec-grid,
+body:not(.v157-index) .step-grid,
+body:not(.v157-index) .faq-list {
+  gap: 22px;
+}
 @media (min-width: 768px) {
   body:not(.v157-index) .pcard,
   body:not(.v157-index) .doc-card,
-  body:not(.v157-index) .box {
-    padding: 28px 30px 26px;
-  }
+  body:not(.v157-index) .box,
   body:not(.v157-index) .gate-card.ieum-ui-card {
-    padding: 28px 30px 26px;
+    padding: 32px;
+  }
+  body.v157-index .gate {
+    padding: 32px;
   }
 }
 @media (max-width: 767px) {
   body:not(.v157-index) .pcard,
   body:not(.v157-index) .doc-card,
-  body:not(.v157-index) .box {
-    padding: 20px 22px 18px;
+  body:not(.v157-index) .box,
+  body:not(.v157-index) .gate-card.ieum-ui-card {
+    padding: 24px 20px;
+  }
+  body.v157-index .gate {
+    padding: 24px 20px;
   }
 }
 /* 안쪽 작은 버튼의 중복 그림자 제거 */
@@ -1092,14 +1125,14 @@ body:not(.v157-index) .cards,
 body:not(.v157-index) .doc,
 body:not(.v157-index) .gate-section,
 body:not(.v157-index) .tools {
-  padding: 28px 0 72px;
+  padding: 84px 0;
 }
 @media (max-width: 767px) {
   body:not(.v157-index) .cards,
   body:not(.v157-index) .doc,
   body:not(.v157-index) .gate-section,
   body:not(.v157-index) .tools {
-    padding: 16px 0 48px;
+    padding: 56px 0;
   }
 }
 body:not(.v157-index) section:not([class]),
@@ -1185,15 +1218,17 @@ body:not(.v157-index) .pcard-pill-soon {
 /* ―― ⑦-1 counseling.html · test-programs.html (6개 카드 공통) ―― */
 body:not(.v157-index) .pcard-title {
   font-size: var(--ieum-fs-h2);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--ieum-lh-title);
   letter-spacing: var(--ieum-ls-h2);
 }
 body:not(.v157-index) .pcard-num,
 body:not(.v157-index) .pcard-meta,
 body:not(.v157-index) .pcard-meta .vat {
-  font-size: 14px;
+  font-size: var(--ieum-fs-sm);
   font-weight: 600;
+  line-height: var(--ieum-lh-sm);
+  letter-spacing: var(--ieum-ls-sm);
 }
 body:not(.v157-index) .pcard-meta,
 body:not(.v157-index) .pcard-meta .vat {
@@ -1201,8 +1236,10 @@ body:not(.v157-index) .pcard-meta .vat {
 }
 body:not(.v157-index) .brief-k {
   color: var(--ieum-text-title);
-  font-size: 14px;
+  font-size: var(--ieum-fs-sm);
   font-weight: 600;
+  letter-spacing: var(--ieum-ls-sm);
+  line-height: 1.6;
   border: 0;
   padding: 1px 9px;
   background: transparent;
@@ -1217,6 +1254,10 @@ body:not(.v157-index) .brief-list li {
 }
 body:not(.v157-index) .spec-row dt {
   color: var(--ieum-text-title);
+  font-size: var(--ieum-fs-sm);
+  font-weight: 600;
+  letter-spacing: var(--ieum-ls-sm);
+  line-height: 1.6;
 }
 body:not(.v157-index) .spec-row dd {
   color: var(--ieum-text-body);
@@ -1230,6 +1271,9 @@ body:not(.v157-index) .spec dd strong {
 }
 body:not(.v157-index) .steps li {
   color: var(--ieum-text-body);
+  font-size: var(--ieum-fs-sm);
+  font-weight: 600;
+  letter-spacing: var(--ieum-ls-sm);
 }
 body:not(.v157-index) .step-n {
   color: var(--ieum-text-on-dark);
@@ -1237,8 +1281,17 @@ body:not(.v157-index) .step-n {
 body:not(.v157-index) .price-sub,
 body:not(.v157-index) .pcard-note,
 body:not(.v157-index) .spec-sub,
-body:not(.v157-index) .cards-note {
+body:not(.v157-index) .cards-note,
+body:not(.v157-index) .page-note,
+body:not(.v157-index) .table-note,
+body:not(.v157-index) .info-note,
+body:not(.v157-index) .hub-note,
+body:not(.v157-index) .flow-d {
   color: var(--ieum-text-muted);
+  font-size: var(--ieum-fs-sm);
+  font-weight: 400;
+  line-height: var(--ieum-lh-sm);
+  letter-spacing: var(--ieum-ls-sm);
 }
 /* 카드 번호 — 양육상담 3카드 #2A5C46 / 검사 3카드 #8E4A41 */
 body:not(.v157-index) #single .pcard-num,
@@ -1282,7 +1335,7 @@ body:not(.v157-index) :is(#parenting, #temperament, #development, #epaq) .step-n
 /* ―― ⑦-2 programs.html — 3갈래 입구 카드 ―― */
 body:not(.v157-index) .gate-title {
   font-size: var(--ieum-fs-h2);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--ieum-lh-title);
   letter-spacing: var(--ieum-ls-h2);
   color: var(--ieum-text-title);
@@ -1353,27 +1406,86 @@ body:not(.v157-index) .steps-flow .step-item {
   padding: 0;
   gap: 12px;
 }
+body:not(.v157-index) .steps-flow {
+  gap: 14px;
+}
+body:not(.v157-index) .steps-flow .step-item {
+  align-items: flex-start;
+  gap: 10px;
+}
+body:not(.v157-index) .steps-flow .step-num {
+  margin-top: 0;
+}
+@media (min-width: 768px) {
+  body:not(.v157-index) .steps-flow .step-item {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  body:not(.v157-index) .steps-flow .step-num {
+    width: 26px;
+    height: 26px;
+    margin-top: 0;
+  }
+  body:not(.v157-index) .steps-flow .step-title {
+    margin-top: 0;
+  }
+  body:not(.v157-index) .steps-flow .step-desc {
+    margin-top: 2px;
+  }
+}
 body:not(.v157-index) .steps-flow .step-title {
   margin-top: 0;
-  font-size: var(--ieum-fs-h3);
+  font-size: var(--ieum-fs-body);
   font-weight: 600;
   line-height: var(--ieum-lh-title);
-  letter-spacing: var(--ieum-ls-h3);
+  letter-spacing: var(--ieum-ls-body);
   color: var(--ieum-text-title);
 }
 body:not(.v157-index) .steps-flow .step-desc {
-  margin-top: 0;
-  color: var(--ieum-text-body);
-  font-size: var(--ieum-fs-body);
+  margin-top: 2px;
+  color: var(--ieum-text-muted);
+  font-size: var(--ieum-fs-sm);
   font-weight: 400;
-  line-height: var(--ieum-lh-body);
-  letter-spacing: var(--ieum-ls-body);
+  line-height: var(--ieum-lh-sm);
+  letter-spacing: var(--ieum-ls-sm);
 }
-@media (min-width: 960px) {
-  body:not(.v157-index) .steps-flow .step-title {
-    font-size: var(--ieum-fs-h2);
-    font-weight: 700;
-    letter-spacing: var(--ieum-ls-h2);
+/* 예약 변경·환불 · 결제 안내 목록 — 항목 사이 14px + #ECE8DF 구분선 + lh 1.7 */
+body:not(.v157-index) .rule-list {
+  gap: 0;
+}
+body:not(.v157-index) .rule-list li {
+  padding: 14px 0;
+  line-height: var(--ieum-lh-body);
+}
+body:not(.v157-index) .rule-list li + li {
+  border-top: 1px solid var(--ieum-line);
+}
+body:not(.v157-index) .rule-list li:first-child {
+  padding-top: 0;
+}
+body:not(.v157-index) .rule-list li:last-child {
+  padding-bottom: 0;
+}
+body:not(.v157-index) .info-row {
+  padding: 14px 0;
+}
+body:not(.v157-index) .info-row:first-child {
+  padding-top: 0;
+}
+body:not(.v157-index) .info-row:last-child {
+  padding-bottom: 0;
+}
+body:not(.v157-index) .time-list {
+  gap: 14px;
+}
+@media (max-width: 767px) {
+  body:not(.v157-index) .info-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+  body:not(.v157-index) .info-key {
+    width: auto;
   }
 }
 body:not(.v157-index) .info-val {
@@ -1393,7 +1505,8 @@ body:not(.v157-index) .time-list li {
 }
 body:not(.v157-index) .rule-list li strong {
   color: var(--ieum-text-title);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: var(--ieum-ls-body);
 }
 /* process.html — 비밀 보장·기록 핵심 문구는 진한 제목색 유지 */
 body:not(.v157-index) .info-val--strong {
@@ -1438,16 +1551,18 @@ body:not(.v157-index) .doc-card--blush .doc-title {
   color: var(--ieum-text-title);
 }
 body:not(.v157-index) .time-main {
-  font-size: var(--ieum-fs-h3);
+  font-size: var(--ieum-fs-h2);
   font-weight: 600;
-  letter-spacing: var(--ieum-ls-h3);
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h2);
 }
 body:not(.v157-index) .doc-main,
 body:not(.v157-index) .disc-new {
   color: var(--ieum-text-title);
-  font-size: var(--ieum-fs-h3);
+  font-size: var(--ieum-fs-h2);
   font-weight: 600;
-  letter-spacing: var(--ieum-ls-h3);
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h2);
 }
 body:not(.v157-index) .doc-main .go {
   color: var(--ieum-green);
@@ -1470,13 +1585,6 @@ body:not(.v157-index) .step-body span {
   font-weight: 400;
   line-height: var(--ieum-lh-body);
   color: var(--ieum-text-body);
-}
-body:not(.v157-index) .expert-philosophy-title {
-  font-size: var(--ieum-fs-h3);
-  font-weight: 600;
-  line-height: var(--ieum-lh-title);
-  letter-spacing: var(--ieum-ls-h3);
-  color: var(--ieum-text-title);
 }
 body:not(.v157-index) .step-body strong,
 body:not(.v157-index) .philosophy-list strong {
@@ -1546,8 +1654,9 @@ body:not(.v157-index) .page-note {
 
 /* ―― ⑦-6 location.html ―― */
 body:not(.v157-index) .addr-main {
-  font-size: var(--ieum-fs-h3);
+  font-size: var(--ieum-fs-body);
   font-weight: 600;
+  line-height: var(--ieum-lh-title);
   color: var(--ieum-text-title);
 }
 body:not(.v157-index) .addr-sub {
@@ -1561,8 +1670,8 @@ body:not(.v157-index) .map-wrap {
 }
 body:not(.v157-index) .map-link {
   border-radius: 999px;
-  border-color: var(--ieum-sage-line);
-  background: var(--ieum-sage);
+  border-color: var(--ieum-blush-mid);
+  background: var(--ieum-blush);
 }
 
 /* ―― ⑦-7 resources.html — 양육 자료 허브 카드 ―― */
@@ -1584,8 +1693,9 @@ body:not(.v157-index) .hub-btn {
   min-height: 48px;
   padding: 0 24px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: var(--ieum-fs-body);
   font-weight: 600;
+  letter-spacing: var(--ieum-ls-body);
   box-shadow: none;
 }
 body:not(.v157-index) .hub-btn--green,
@@ -1669,7 +1779,7 @@ body:not(.v157-index) .info-table td {
 }
 body:not(.v157-index) .info-table tr.cost td strong {
   color: var(--ieum-text-title);
-  font-size: var(--ieum-fs-h3);
+  font-size: var(--ieum-fs-body);
   font-weight: 600;
 }
 body:not(.v157-index) .cta-box {
@@ -1680,7 +1790,7 @@ body:not(.v157-index) .cta-box {
 body:not(.v157-index) .cta-box h2 {
   color: var(--ieum-text-title);
   font-size: var(--ieum-fs-h2);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: var(--ieum-ls-h2);
   line-height: var(--ieum-lh-title);
 }
@@ -1699,6 +1809,10 @@ body:not(.v157-index) .keyline {
 }
 body:not(.v157-index) .price-now {
   color: var(--ieum-text-title);
+  font-size: var(--ieum-fs-h2);
+  font-weight: 600;
+  line-height: var(--ieum-lh-title);
+  letter-spacing: var(--ieum-ls-h2);
 }
 body:not(.v157-index) .price-cap,
 body:not(.v157-index) .price-vat,
@@ -1739,6 +1853,9 @@ body:not(.v157-index) .col-item.is-active {
   background: var(--ieum-sage);
   color: var(--ieum-text-highlight);
 }
+body:not(.v157-index) .col-item-arrow {
+  font-size: var(--ieum-fs-body);
+}
 body:not(.v157-index) .col-item:hover {
   background: var(--ieum-sage);
 }
@@ -1773,19 +1890,19 @@ html[data-wide] .explain-card {
   box-shadow: var(--ieum-shadow-card);
 }
 html[data-wide] .hero-card {
-  padding: 28px 30px 26px;
+  padding: 32px;
   margin-bottom: 18px;
 }
 html[data-wide] .result-card,
 html[data-wide] .explain-card {
-  padding: 28px 30px 26px;
+  padding: 32px;
   margin-bottom: 18px;
 }
 @media (max-width: 767px) {
   html[data-wide] .hero-card,
   html[data-wide] .result-card,
   html[data-wide] .explain-card {
-    padding: 20px 22px 18px;
+    padding: 24px 20px;
   }
 }
 html[data-wide] .title-ko {
@@ -1803,10 +1920,10 @@ html[data-wide] .title-en {
   color: var(--ieum-ink-soft);
 }
 html[data-wide] .lead-q {
-  font-size: var(--ieum-fs-h3);
+  font-size: var(--ieum-fs-h2);
   font-weight: 600;
   line-height: var(--ieum-lh-title);
-  letter-spacing: var(--ieum-ls-h3);
+  letter-spacing: var(--ieum-ls-h2);
   color: var(--ieum-text-title);
 }
 html[data-wide] .sub-qs {
@@ -1830,8 +1947,10 @@ html[data-wide] .domain-desc {
 }
 html[data-wide] .intro-note,
 html[data-wide] .reflect-note {
-  font-size: 14px;
+  font-size: var(--ieum-fs-sm);
   font-weight: 400;
+  line-height: var(--ieum-lh-sm);
+  letter-spacing: var(--ieum-ls-sm);
   color: var(--ieum-text-muted);
 }
 html[data-wide] .intro-note strong {
@@ -1906,7 +2025,7 @@ html[data-wide] .scale-btn {
 }
 html[data-wide] .result-h {
   font-size: var(--ieum-fs-h2);
-  font-weight: 700;
+  font-weight: 600;
   line-height: var(--ieum-lh-title);
   letter-spacing: var(--ieum-ls-h2);
   color: var(--ieum-text-title);
@@ -1930,15 +2049,17 @@ html[data-wide] .score-disclaimer {
   border-radius: var(--ieum-radius-md);
 }
 html[data-wide] .score-disclaimer p {
-  font-size: 14px;
+  font-size: var(--ieum-fs-sm);
   font-weight: 400;
+  line-height: var(--ieum-lh-sm);
+  letter-spacing: var(--ieum-ls-sm);
   color: var(--ieum-text-body);
 }
 html[data-wide] .explain-h {
-  font-size: var(--ieum-fs-h3);
+  font-size: var(--ieum-fs-h2);
   font-weight: 600;
   line-height: var(--ieum-lh-title);
-  letter-spacing: var(--ieum-ls-h3);
+  letter-spacing: var(--ieum-ls-h2);
   color: var(--ieum-text-title);
 }
 html[data-wide] .domain-title {
