@@ -653,6 +653,13 @@
     .site-footer { background: #131815; border-top-color: #2E3832; color: #A6B2AB; }
     .site-footer .biz-line strong { color: #D8E2DC; }
   }
+
+  /* ===== 182-b — 푸터 위 두 색 물결(다른 페이지와 동일 v3) · 푸터 링크 색상 통일 ===== */
+  .thread-divider { display: block; width: 100%; height: 24px; }
+  html[data-wide] .thread-divider--bottom { margin: 18px 0 0; }
+  html[data-wide] footer.site-footer { margin-top: 0; }
+  .site-footer .biz-row a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
+  .site-footer .biz-row a:hover, .site-footer .biz-row a:focus-visible { color: #2A5C46; text-decoration: underline; text-underline-offset: 2px; }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
   <link rel="stylesheet" href="./ieum-common.css?v=2" />
@@ -860,6 +867,13 @@
     </div>
   </section>
 </div>
+
+  <!-- 182-b: 본문 끝 두 색 곡선 — 다른 페이지와 동일한 v3 초록·분홍 물결 -->
+  <svg class="thread-divider thread-divider--bottom" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="#FAFBF8" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
+    <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
+    <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
+  </svg>
 
   <footer class="site-footer">
   <div class="site-footer-inner">

@@ -421,7 +421,7 @@
   .mcard-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
   .mcard {
     background: #FFFFFF; border: 1px solid var(--ieum-line); border-radius: 24px;
-    padding: 14px 18px 12px; display: flex; flex-direction: column; min-width: 0;
+    padding: 14px 14px 12px; display: flex; flex-direction: column; min-width: 0;
     scroll-margin-top: 80px;
   }
   .mcard-head { display: flex; align-items: center; gap: 12px; }
@@ -437,15 +437,16 @@
     letter-spacing: -0.022em; color: var(--ieum-ink);
   }
   .mcard-meta { margin: 8px 0 0 46px; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: var(--ieum-muted); }
-  .mrows { margin: 10px 0 0; }
+  .mrows { display: flex; flex-direction: column; flex: 1 1 auto; margin: 10px 0 0; border-top: 1px solid #F1EEE8; }
   .mrow {
-    display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 8px;
-    align-items: baseline; padding: 3px 0; border-top: 1px solid var(--ieum-line);
+    display: grid; grid-template-columns: 102px minmax(0, 1fr); column-gap: 10px;
+    align-items: baseline; padding: 4px 0; border-top: 0;
   }
+  .mrow:last-child { margin-top: auto; border-top: 1px solid #F1EEE8; padding-top: 7px; }
   .mrow dt { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: -0.008em; color: var(--ieum-muted); }
   .mrow dd { margin: 0; min-width: 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
   .mrow dd strong { color: var(--ieum-ink); font-weight: 600; }
-  .mprice-sub { font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--ieum-muted); letter-spacing: -0.008em; }
+  .mprice-sub { display: block; font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--ieum-muted); letter-spacing: -0.008em; }
   .mspec-sub { display: block; margin-top: 1px; font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--ieum-muted); letter-spacing: -0.008em; }
   .msteps { list-style: none; margin: 0; padding: 0; display: block; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
   .msteps li { display: inline; }
@@ -461,7 +462,7 @@
 
   @media (max-width: 1099px) {
     .mcard-grid { gap: 16px; }
-    .mrow { grid-template-columns: 76px minmax(0, 1fr); column-gap: 8px; }
+    .mrow { grid-template-columns: minmax(0, 1fr); row-gap: 1px; }
   }
   @media (max-width: 899px) {
     .mcard-grid { grid-template-columns: minmax(0, 1fr); }
@@ -472,6 +473,14 @@
     .mcard { padding: 22px 20px 20px; }
     .mcard-meta { margin-left: 0; }
     .mrow { grid-template-columns: minmax(0, 1fr); row-gap: 1px; padding: 9px 0; }
+  }
+
+  /* ============================================================
+     182-b — 미세 마감: 비용 줄 하단 정렬 · 카드 메모 슬롯
+     ============================================================ */
+  @media (min-width: 1100px) {
+    .mcard { position: relative; padding-bottom: 66px; }
+    .mcard-note { position: absolute; left: 14px; right: 14px; bottom: 12px; margin: 0; }
   }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->

@@ -469,6 +469,14 @@
     @media (min-width: 960px) and (max-width: 1080px) {
       .nav-links { gap: 13px; font-size: 13px; }
     }
+
+    /* ============================================================
+       182-b — 미세 마감: '참여 대상' 괄호 앞 줄나눔(PC) · '가능)' 고아 줄 방지
+       ============================================================ */
+    .d-br { display: none; }
+    @media (min-width: 768px) {
+      .d-br { display: inline; }
+    }
   </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
   <link rel="stylesheet" href="./ieum-common.css?v=2" />
@@ -533,7 +541,7 @@
             <div class="info-rows">
               <div class="info-row">
                 <span class="info-key">참여 대상</span>
-                <span class="info-val">영유아 아이를 둔 부모님 및 예비 부모님 (기본 부모 1인 · PAT-2 양육태도검사는 부부 2인 가능)</span>
+                <span class="info-val">영유아 아이를 둔 부모님 및 예비 부모님<br class="d-br" /> (기본 부모 1인 · PAT-2 양육태도검사는 부부 2인 가능)</span>
               </div>
               <div class="info-row">
                 <span class="info-key">진행 시간</span>

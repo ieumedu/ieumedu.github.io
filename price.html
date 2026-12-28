@@ -592,7 +592,7 @@
   body:not(.v157-index) .mprice .time-list { margin-top: 8px; padding-top: 8px; gap: 2px; }
   body:not(.v157-index) .mprice .time-days { margin-top: 10px; }
   body:not(.v157-index) .mprice .day { height: 30px; max-width: 34px; }
-  body:not(.v157-index) .mprice .day--off { border: 0; background: transparent; }
+  body:not(.v157-index) .mprice .day.day--off { background: #F1EEE8; border: 1px solid #ECE8DF; color: #5B6660; }
   body:not(.v157-index) .mprice .bank-box {
     margin-top: 8px; padding: 8px 14px;
     display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center;
@@ -621,6 +621,15 @@
     body:not(.v157-index) .mprice .bank-box { display: block; }
     body:not(.v157-index) .mprice .bank-row { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--ieum-line); }
   }
+
+  /* ============================================================
+     182-b — 미세 마감: 은은한 구분선 #F1EEE8 · 고아 줄바꿈 방지
+     ============================================================ */
+  .nw { white-space: nowrap; }
+  body:not(.v157-index) .mprice .rule-list li + li,
+  body:not(.v157-index) .mprice .info-row + .info-row,
+  body:not(.v157-index) .mprice .bank-row { border-top-color: #F1EEE8; }
+  body:not(.v157-index) .mprice .time-list { border-top: 1px solid #F1EEE8; }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
   <link rel="stylesheet" href="./ieum-common.css?v=2" />
@@ -730,7 +739,7 @@
                 <li><strong>예약 변경</strong> · 상담 하루 전까지 1회 변경 가능합니다 (당일 변경은 어렵습니다)</li>
                 <li><strong>예외 변경</strong> · 본인·아이 질병 및 천재지변은 증빙 제출 시 1회 조정해 드립니다</li>
                 <li><strong>환불 기준</strong> · 하루 전까지 전액 환불, 당일 취소·불참은 환불이 어렵습니다</li>
-                <li><strong>다회기 기준</strong> · 3회기·8회기 중도 환불 시 진행 회기 단가(60,000원) 차감 · 유효기간 1년</li>
+                <li><strong>다회기 기준</strong> · 3회기·8회기 중도 환불 시 진행 회기 단가(60,000원) 차감 · <span class="nw">유효기간 1년</span></li>
               </ul>
             </section>
             <!-- 2행 좌 — 결제 안내 · 계좌이체 -->
@@ -768,7 +777,7 @@
                   </div>
                   <div class="info-row">
                     <span class="info-key">비상주 오피스</span>
-                    <span class="info-val">사업자 등록 주소로 쓰는 비상주 오피스이며, 대면 상담실로 운영하지 않습니다</span>
+                    <span class="info-val">사업자 등록 주소로 쓰는 비상주 오피스이며, 대면 상담실로 <span class="nw">운영하지 않습니다</span></span>
                   </div>
                   <div class="info-row">
                     <span class="info-key">대표 전화</span>

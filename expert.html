@@ -496,8 +496,9 @@
   body:not(.v157-index) .hero.mhero-c .hero-pill { margin-bottom: 14px; }
   body:not(.v157-index) .doc.mexpert { padding: 8px 0 6px; }
   body:not(.v157-index) .mexpert .container { max-width: 1200px; padding: 0 28px; }
-  .expert-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .expert-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
   .xcol { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .xcol > .xcard:first-child { flex: 1 1 auto; }
   .xcard { background: #FFFFFF; border: 1px solid var(--ieum-line); border-radius: 24px; padding: 18px 22px; min-width: 0; }
   body:not(.v157-index) .xcard h2.x-title { margin: 0 0 10px; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.022em; color: var(--ieum-ink); }
   .x-eyebrow { display: inline-flex; margin: 0 0 4px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0.02em; color: var(--ieum-green); }
@@ -537,8 +538,8 @@
   body:not(.v157-index) .xvision h3.ts-title { margin: 0 0 2px; font-size: 19px; font-weight: 600; line-height: 1.42; letter-spacing: -0.018em; color: var(--ieum-ink); }
   .xvision p { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
 
-  /* 주요 자격 및 활동 — 4칸 */
-  .xcred { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  /* 주요 자격 및 활동 — 2×2 (182-b) */
+  .xcred { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .xcred .cred-item {
     background: var(--ieum-bg); border: 1px solid var(--ieum-line); border-radius: 14px;
     padding: 10px 6px; font-size: 16px; font-weight: 600; line-height: 1.45;
@@ -554,6 +555,9 @@
     body:not(.v157-index) .mexpert .container { padding: 0 20px; }
     .xcred { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .xcard { padding: 18px 18px; }
+  }
+  @media (max-width: 459px) {
+    .xcred { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
