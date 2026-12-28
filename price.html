@@ -50,7 +50,7 @@
       padding-bottom: calc(72px + env(safe-area-inset-bottom));
     }
 
-    main { flex: 1 0 auto; }
+    main { flex: 1 0 auto; display: flex; flex-direction: column; }
     a { color: inherit; }
 
     /* Top accent bar (same as index.html) */
@@ -180,7 +180,7 @@
       height: 24px;
     }
     /* 161: 본문 끝 곡선 — 푸터 .biz-footer 바로 위 · 아래 여백 */
-    .thread-divider--bottom { margin: 0 0 20px; }
+    .thread-divider--bottom { margin: auto 0 20px; }
 
     /* ================= INFO BOXES (이용 절차 전폭 + 2×2 대칭 그리드) ================= */
     .doc { padding: 32px 0 24px; }
@@ -412,8 +412,8 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.55;
-      background: #FBF9F4;
-      border-top: 1px solid #ECE8DF;
+      background: #F2F7F4;
+      border-top: 1px solid #DDE8E1;
     }
     .biz-footer-inner {
       max-width: 1040px;

@@ -50,7 +50,7 @@
       padding-bottom: calc(72px + env(safe-area-inset-bottom));
     }
 
-    main { flex: 1 0 auto; }
+    main { flex: 1 0 auto; display: flex; flex-direction: column; }
     a { color: inherit; }
 
     /* Top accent bar (same as index.html) */
@@ -179,9 +179,11 @@
       width: 100%;
       height: 24px;
     }
+    /* 164: 본문 끝 곡선 — 푸터 .biz-footer 바로 위 · 아래 여백 */
+    .thread-divider--bottom { margin: auto 0 20px; }
 
     /* ================= DOC CARDS ================= */
-    .doc { padding: 10px 0 30px; }
+    .doc { padding: 32px 0 24px; }
     .doc-stack { display: grid; gap: 16px; }
     .doc-card {
       display: block;
@@ -353,8 +355,8 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.55;
-      background: #FBF9F4;
-      border-top: 1px solid #ECE8DF;
+      background: #F2F7F4;
+      border-top: 1px solid #DDE8E1;
     }
     .biz-footer-inner {
       max-width: 1040px;
@@ -424,7 +426,8 @@
       .hero { padding: 44px 0 34px; }
       .hero h1 { font-size: 32px; line-height: 1.34; }
       .thread-divider { height: 28px; }
-      .doc { padding: 16px 0 56px; }
+      .doc { padding: 26px 0 30px; }
+      .thread-divider--bottom { margin-bottom: 22px; }
       .doc-stack { gap: 18px; }
       .doc-card { padding: 30px 32px; }
       .cred-grid { grid-template-columns: repeat(4, 1fr); }
@@ -442,7 +445,8 @@
       .hero { padding: 36px 0 32px; }
       .hub-badge { margin-bottom: 12px; }
       .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.03em; }
-      .doc { padding: 22px 0 56px; }
+      .doc { padding: 28px 0 32px; }
+      .thread-divider--bottom { margin-bottom: 24px; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
     @media (min-width: 960px) and (max-width: 1080px) {
@@ -504,13 +508,6 @@
       </div>
     </section>
 
-    <!-- Signature thread divider (same as index.html) -->
-    <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path fill="#FAFBF8" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
-      <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
-      <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
-    </svg>
-
     <section class="doc" aria-label="상담 전 준비">
       <div class="container">
         <div class="doc-stack">
@@ -558,7 +555,13 @@
 
       </div>
     </section>
-  </main>
+  <!-- 164: Signature thread divider — 본문 끝(푸터 .biz-footer 바로 위)으로 이동 -->
+  <svg class="thread-divider thread-divider--bottom" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="#FAFBF8" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
+    <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
+    <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
+  </svg>
+</main>
 
   <footer class="biz-footer">
     <div class="biz-footer-inner">

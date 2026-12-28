@@ -47,7 +47,7 @@
       padding-bottom: calc(72px + env(safe-area-inset-bottom));
     }
 
-    main { flex: 1 0 auto; }
+    main { flex: 1 0 auto; display: flex; flex-direction: column; }
 
     a { color: inherit; }
 
@@ -192,10 +192,12 @@
       width: 100%;
       height: 24px;
     }
+    /* 164: 본문 끝 곡선 — 푸터 .biz-footer 바로 위 · 아래 여백 */
+    .thread-divider--bottom { margin: auto 0 20px; }
 
     /* ================= 143: A안 — 3갈래 문패 카드 ================= */
     /* 146 · 티켓 #9-2: 표면·헤어라인·그림자·hover는 .ieum-ui-card, 번호는 .ieum-ui-badge, CTA는 .ieum-ui-btn */
-    .gate-section { padding: 8px 0 2px; }
+    .gate-section { padding: 32px 0 24px; }
     .gate-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -260,8 +262,8 @@
       font-size: 13px;
       color: var(--muted);
       line-height: 1.55;
-      background: #FBF9F4;
-      border-top: 1px solid #ECE8DF;
+      background: #F2F7F4;
+      border-top: 1px solid #DDE8E1;
     }
     .biz-footer-inner {
       max-width: 1040px;
@@ -332,6 +334,8 @@
       .hero { padding: 44px 0 34px; }
       .hero h1 { font-size: 32px; line-height: 1.34; }
       .thread-divider { height: 28px; }
+      .gate-section { padding: 26px 0 30px; }
+      .thread-divider--bottom { margin-bottom: 22px; }
       .biz-footer { padding: 13px 20px 14px; }
       .biz-footer-inner { align-items: flex-start; text-align: left; }
     }
@@ -340,6 +344,7 @@
       .hero { padding: 36px 0 32px; }
       .hub-badge { margin-bottom: 12px; }
       .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.03em; }
+      .thread-divider--bottom { margin-bottom: 24px; }
       .topnav-inner { padding: 9px 20px; }
       .brand img { width: 30px; height: 30px; }
       .brand-name { font-size: 15.5px; }
@@ -351,12 +356,13 @@
       .nav-links { gap: 13px; font-size: 13px; }
     }
     @media (min-width: 900px) {
-      .gate-section { padding: 10px 0 2px; }
+      .gate-section { padding: 26px 0 30px; }
       .gate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
       .gate-card.ieum-ui-card { padding: 18px 18px; }
       .gate-title { font-size: 20px; }
     }
     @media (min-width: 960px) {
+      .gate-section { padding: 28px 0 32px; }
       .gate-card.ieum-ui-card { padding: 20px 22px; }
       .gate-title { font-size: 20px; }
       .gate-go { width: 32px; height: 32px; font-size: 15.5px; }
@@ -422,13 +428,6 @@
       </div>
     </section>
 
-    <!-- Signature thread divider (same as index.html · price.html) -->
-    <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path fill="#FAFBF8" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
-      <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
-      <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
-    </svg>
-
     <!-- 143: A안 — 3갈래 문패 카드 (상세 카드 6장 제거, 기관교육 09~11 · 신규 07·08 숨김 유지) -->
     <section class="gate-section" aria-label="프로그램 3갈래">
       <div class="container">
@@ -460,7 +459,13 @@
         </div>
       </div>
     </section>
-  </main>
+  <!-- 164: Signature thread divider — 본문 끝(푸터 .biz-footer 바로 위)으로 이동 -->
+  <svg class="thread-divider thread-divider--bottom" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="#FAFBF8" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
+    <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
+    <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
+  </svg>
+</main>
 
   <footer class="biz-footer">
     <div class="biz-footer-inner">
