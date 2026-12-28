@@ -179,9 +179,11 @@
       width: 100%;
       height: 24px;
     }
+    /* 161: 본문 끝 곡선 — 푸터 .biz-footer 바로 위 · 아래 여백 */
+    .thread-divider--bottom { margin: 0 0 20px; }
 
     /* ================= INFO BOXES (이용 절차 전폭 + 2×2 대칭 그리드) ================= */
-    .doc { padding: 10px 0 20px; }
+    .doc { padding: 32px 0 24px; }
     .doc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
     /* 156: 4개 카드 2×2 대칭 그리드 — 동일 폭 · 행별 동일 높이(stretch) · 균일 gap */
     .doc-quad { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: stretch; }
@@ -300,28 +302,6 @@
       letter-spacing: -0.01em;
       line-height: 1.45;
     }
-
-    /* 3단 — 보조 링크 (프로그램별 구성·비용 / 상담 전 준비·유의사항) */
-    .doc-more {
-      margin: 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0 10px;
-    }
-    .doc-more-link, .doc-more-sub {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      min-height: 44px;
-      text-decoration: none;
-      white-space: nowrap;
-      letter-spacing: -0.01em;
-    }
-    .doc-more-link { font-size: 13px; font-weight: 600; color: var(--green); }
-    .doc-more-sub { font-size: 13px; font-weight: 600; color: #5B6660; }
-    .doc-more-link:hover, .doc-more-sub:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     /* 150: 위치 안내 카드 (기존 location.html 요약 · #location) */
     /* 156: 2×2 2열 폭에 맞춰 세로 1열 + 약도 링크 카드 하단 정렬(margin-top:auto) */
@@ -510,7 +490,8 @@
       .hero { padding: 44px 0 34px; }
       .hero h1 { font-size: 32px; line-height: 1.34; }
       .thread-divider { height: 28px; }
-      .doc { padding: 16px 0 56px; }
+      .doc { padding: 26px 0 30px; }
+      .thread-divider--bottom { margin-bottom: 22px; }
       .doc-grid { gap: 18px; }
       .doc-quad { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
       .box { padding: 26px 24px; }
@@ -521,8 +502,6 @@
       .step-num { width: 30px; height: 30px; font-size: 13px; }
       .step-title { margin-top: 10px; font-size: 15.5px; line-height: 1.35; }
       .step-desc { margin-top: 3px; font-size: 13px; line-height: 1.5; }
-      .doc-more { gap: 0 16px; }
-      .doc-more-link { font-size: 13px; }
       /* 156: 4개 카드 패딩 동일(.box) — 이전 128 높이 보정 패딩 오버라이드 제거 */
       .time-list { margin-top: 10px; padding-top: 10px; }
       .time-days { margin-top: 12px; }
@@ -546,7 +525,8 @@
       .hero { padding: 36px 0 32px; }
       .hub-badge { margin-bottom: 12px; }
       .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.03em; }
-      .doc { padding: 22px 0 56px; }
+      .doc { padding: 28px 0 32px; }
+      .thread-divider--bottom { margin-bottom: 24px; }
       .box { padding: 30px 32px; }
       .box--steps { padding: 26px 32px 28px; }
       /* 156: 4개 카드 제목 아래 여백 통일(.box-title 기본 16px) */
@@ -610,14 +590,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Signature thread divider (same as index.html) -->
-    <svg class="thread-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path fill="#FAFBF8" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
-      <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
-      <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
-    </svg>
-
     <section class="doc" aria-label="이용 안내">
       <div class="container">
         <div class="doc-grid">
@@ -721,17 +693,17 @@
               </div>
             </section>
           </div>
-
-          <!-- 3단 — 보조 링크 (메인: 프로그램별 구성·비용 / 보조: 상담 전 준비·유의사항) -->
-          <p class="doc-more">
-            <a class="doc-more-link" href="./programs.html">프로그램별 구성·비용 보러 가기 <span aria-hidden="true">→</span></a>
-            <a class="doc-more-sub" href="./process.html">상담 전 준비·유의사항 <span aria-hidden="true">→</span></a>
-          </p>
         </div>
 
       </div>
     </section>
-  </main>
+  <!-- 161: Signature thread divider — 본문 끝(푸터 .biz-footer 바로 위)으로 이동 -->
+  <svg class="thread-divider thread-divider--bottom" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="#FAFBF8" d="M0,0 H1440 V11 C1200,-4.5 960,26.5 720,11 C480,-4.5 240,26.5 0,11 Z"/>
+    <path fill="none" stroke="#2A5C46" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.55" d="M0,17 C240,32 480,2 720,17 C960,32 1200,2 1440,17"/>
+    <path fill="none" stroke="#DF8E8A" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity="0.75" d="M0,22.5 C240,37.5 480,7.5 720,22.5 C960,37.5 1200,7.5 1440,22.5"/>
+  </svg>
+</main>
 
   <footer class="biz-footer">
     <div class="biz-footer-inner">
