@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>상담 문의 남기기 | 이음 정서발달연구소</title>
-  <meta name="description" content="이음 정서발달연구소 상담 문의 접수 페이지입니다." />
+  <meta name="description" content="이음 정서발달연구소 상담 접수 페이지입니다." />
   <meta name="theme-color" content="#FAFBF8" />
   <link rel="icon" href="./favicon.ico" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -77,9 +77,8 @@
       border: 1px dashed #C9BFB0;
       border-radius: 999px;
     }
-    .eyebrow { margin: 0 0 2px; font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: 0.04em; }
     h1 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 32px;
       line-height: 1.28;
       font-weight: 700;
@@ -141,6 +140,7 @@
 
     .chips { display: grid; gap: 8px; }
     .chips.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .chips.cols-2.chips-keep2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .chips.flow { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip { position: relative; display: block; margin: 0; cursor: pointer; }
     .chips.flow .chip { flex: 0 0 auto; }
@@ -275,7 +275,9 @@
     }
     .summary-row { display: flex; gap: 10px; padding: 0 0 8px; font-size: 14px; line-height: 1.5; }
     .summary-row dt { flex: 0 0 96px; margin: 0; padding-top: 1px; font-size: 13px; font-weight: 600; color: var(--muted); }
-    .summary-row dd { margin: 0; min-width: 0; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+    .summary-row dd { margin: 0; min-width: 0; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .summary-row.is-block { display: block; }
+    .summary-row.is-block dt { margin: 0 0 3px; padding-top: 0; }
     .link-btn {
       min-height: 44px;
       margin-top: 14px;
@@ -331,9 +333,8 @@
   <main id="main">
     <section class="intro" aria-labelledby="pageTitle">
       <p class="draft-flag" id="draftFlag" title="실제로 전송되지 않는 테스트용 페이지입니다.">시안 · 테스트용 페이지</p>
-      <p class="eyebrow">상담 문의</p>
       <h1 id="pageTitle">상담 문의 남기기</h1>
-      <p class="lead">아래 다섯 가지만 적어 주시면 돼요.<br />30초면 충분합니다.</p>
+      <p class="lead">남겨 주신 내용은 문의 회신 외에는 쓰지 않아요.<br />아이 실명·상세 병력은 적지 않으셔도 됩니다.</p>
       <p class="draft-note" id="draftNote">테스트용 페이지라 입력한 내용은 어디에도 전송되지 않습니다.</p>
     </section>
 
@@ -360,49 +361,64 @@
         </div>
       </div>
 
-      <!-- 2. 아이 연령대 -->
-      <div class="field-card" role="radiogroup" aria-labelledby="ageLbl" aria-describedby="ageErr">
+      <!-- 2. 아이 연령 / 성별 -->
+      <div class="field-card">
         <div class="legend-row">
-          <span class="lbl" id="ageLbl">아이 연령대</span>
+          <span class="lbl" id="childLbl">아이 연령 / 성별</span>
           <span class="tag tag-req">필수</span>
-          <span class="hint">하나만 선택</span>
         </div>
-        <div class="chips cols-2" id="ageChips">
-          <label class="chip"><input type="radio" name="age" value="0~24개월" /><span class="chip-txt">0~24개월</span></label>
-          <label class="chip"><input type="radio" name="age" value="25~48개월" /><span class="chip-txt">25~48개월</span></label>
-          <label class="chip"><input type="radio" name="age" value="5~7세" /><span class="chip-txt">5~7세</span></label>
-          <label class="chip"><input type="radio" name="age" value="기타 (직접 문의)" /><span class="chip-txt">기타 (직접 문의)</span></label>
+        <div class="grid-2">
+          <div class="sub">
+            <label class="sub-lbl" for="age">아이 연령</label>
+            <input class="input" id="age" name="age" type="text" autocomplete="off" placeholder="예: 2023년 4월생 (또는 32개월)" maxlength="40" required aria-describedby="ageErr" />
+            <p class="err" id="ageErr" role="alert" hidden></p>
+          </div>
+          <div class="sub" role="radiogroup" aria-labelledby="genderLbl" aria-describedby="genderErr">
+            <span class="sub-lbl" id="genderLbl">성별</span>
+            <div class="chips cols-2 chips-keep2" id="genderChips">
+              <label class="chip"><input type="radio" name="gender" value="여아" /><span class="chip-txt">여아</span></label>
+              <label class="chip"><input type="radio" name="gender" value="남아" /><span class="chip-txt">남아</span></label>
+            </div>
+            <p class="err" id="genderErr" role="alert" hidden></p>
+          </div>
         </div>
-        <p class="err" id="ageErr" role="alert" hidden></p>
       </div>
 
-      <!-- 3. 관심 항목 -->
-      <div class="field-card" role="radiogroup" aria-labelledby="interestLbl" aria-describedby="interestErr">
+      <!-- 3. 관심 항목 (선택) -->
+      <div class="field-card" role="radiogroup" aria-labelledby="interestLbl">
         <div class="legend-row">
           <span class="lbl" id="interestLbl">관심 항목</span>
-          <span class="tag tag-req">필수</span>
+          <span class="tag tag-opt">선택</span>
           <span class="hint">하나만 선택</span>
         </div>
         <div class="chips cols-2" id="interestChips">
-          <label class="chip chip-wide"><input type="radio" name="interest" value="잘 모르겠어요 · 추천 받고 싶어요" checked /><span class="chip-txt">잘 모르겠어요 · 추천 받고 싶어요</span></label>
           <label class="chip"><input type="radio" name="interest" value="양육상담" /><span class="chip-txt">양육상담</span></label>
           <label class="chip"><input type="radio" name="interest" value="기질·발달 검사" /><span class="chip-txt">기질·발달 검사</span></label>
-          <label class="chip chip-wide"><input type="radio" name="interest" value="기관·어린이집 강의 문의" /><span class="chip-txt">기관·어린이집 강의 문의</span></label>
+          <label class="chip chip-wide"><input type="radio" name="interest" value="아직 미정" /><span class="chip-txt">아직 미정</span></label>
         </div>
-        <p class="err" id="interestErr" role="alert" hidden></p>
       </div>
 
-      <!-- 4. 지금 가장 고민되는 한 줄 -->
+      <!-- 4. 요즘 마음에 걸리는 장면 (선택) -->
       <div class="field-card">
         <div class="legend-row">
-          <label class="lbl" for="concern">지금 가장 고민되는 한 줄</label>
+          <label class="lbl" for="concern">요즘 마음에 걸리는 장면</label>
           <span class="tag tag-opt">선택</span>
         </div>
-        <textarea class="input" id="concern" name="concern" rows="2" maxlength="200" placeholder="예: 밤에 잠들기까지 시간이 오래 걸려요." aria-describedby="concernHelp"></textarea>
-        <p class="help" id="concernHelp">한두 줄로 편하게 적어 주세요. 아이 실명·상세 병력은 적지 않으셔도 됩니다.</p>
+        <textarea class="input" id="concern" name="concern" rows="4" maxlength="500" placeholder="예: 밤에 잠들기까지 시간이 오래 걸려요." aria-describedby="concernHelp"></textarea>
+        <p class="help" id="concernHelp">편하게 적어 주세요. 비워 두셔도 괜찮아요.</p>
       </div>
 
-      <!-- 5. 희망 요일·시간대 -->
+      <!-- 5. 상담을 통해 기대하는 변화 (선택) -->
+      <div class="field-card">
+        <div class="legend-row">
+          <label class="lbl" for="hope">상담을 통해 기대하는 변화</label>
+          <span class="tag tag-opt">선택</span>
+        </div>
+        <textarea class="input" id="hope" name="hope" rows="4" maxlength="500" aria-describedby="hopeHelp"></textarea>
+        <p class="help" id="hopeHelp">이 시간이 지나고 우리 집이 어떤 모습이면 좋을지, 떠오르는 게 있다면 편하게 적어 주세요. 아직 막연하시면 비워 두셔도 괜찮아요.</p>
+      </div>
+
+      <!-- 6. 희망 요일·시간대 -->
       <div class="field-card" role="group" aria-labelledby="timeLbl">
         <div class="legend-row">
           <span class="lbl" id="timeLbl">희망 요일·시간대</span>
@@ -492,10 +508,11 @@
 
       const nameEl = $('name');
       const phoneEl = $('phone');
+      const ageEl = $('age');
+      const genderChips = $('genderChips');
       const concernEl = $('concern');
+      const hopeEl = $('hope');
       const consentEl = $('consent');
-      const ageChips = $('ageChips');
-      const interestChips = $('interestChips');
 
       function showErr(id, msg) {
         const el = $(id);
@@ -528,16 +545,14 @@
           showErr('phoneErr', '연락처를 확인해 주세요. 예: 010-1234-5678');
         }
       });
-      Array.prototype.forEach.call(form.querySelectorAll('input[name="age"]'), function (r) {
-        r.addEventListener('change', function () {
-          ageChips.classList.remove('has-err');
-          hideErr('ageErr');
-        });
+      ageEl.addEventListener('input', function () {
+        ageEl.removeAttribute('aria-invalid');
+        hideErr('ageErr');
       });
-      Array.prototype.forEach.call(form.querySelectorAll('input[name="interest"]'), function (r) {
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="gender"]'), function (r) {
         r.addEventListener('change', function () {
-          interestChips.classList.remove('has-err');
-          hideErr('interestErr');
+          genderChips.classList.remove('has-err');
+          hideErr('genderErr');
         });
       });
       consentEl.addEventListener('change', function () { hideErr('consentErr'); });
@@ -545,11 +560,11 @@
       function validate() {
         const invalid = [];
         hideErr('nameErr'); hideErr('phoneErr'); hideErr('ageErr');
-        hideErr('interestErr'); hideErr('consentErr'); hideErr('sendErr');
-        ageChips.classList.remove('has-err');
-        interestChips.classList.remove('has-err');
+        hideErr('genderErr'); hideErr('consentErr'); hideErr('sendErr');
+        genderChips.classList.remove('has-err');
         nameEl.removeAttribute('aria-invalid');
         phoneEl.removeAttribute('aria-invalid');
+        ageEl.removeAttribute('aria-invalid');
 
         if (!nameEl.value.trim()) {
           nameEl.setAttribute('aria-invalid', 'true');
@@ -566,15 +581,15 @@
           showErr('phoneErr', '연락처를 확인해 주세요. 예: 010-1234-5678');
           invalid.push(phoneEl);
         }
-        if (!form.querySelector('input[name="age"]:checked')) {
-          ageChips.classList.add('has-err');
-          showErr('ageErr', '아이 연령대를 선택해 주세요.');
-          invalid.push(form.querySelector('input[name="age"]'));
+        if (!ageEl.value.trim()) {
+          ageEl.setAttribute('aria-invalid', 'true');
+          showErr('ageErr', '아이 연령을 적어 주세요.');
+          invalid.push(ageEl);
         }
-        if (!form.querySelector('input[name="interest"]:checked')) {
-          interestChips.classList.add('has-err');
-          showErr('interestErr', '관심 항목을 선택해 주세요.');
-          invalid.push(form.querySelector('input[name="interest"]'));
+        if (!form.querySelector('input[name="gender"]:checked')) {
+          genderChips.classList.add('has-err');
+          showErr('genderErr', '성별을 선택해 주세요.');
+          invalid.push(form.querySelector('input[name="gender"]'));
         }
         if (!consentEl.checked) {
           showErr('consentErr', '개인정보 수집·이용에 동의해 주세요.');
@@ -584,15 +599,17 @@
       }
 
       function collect() {
-        const age = form.querySelector('input[name="age"]:checked');
+        const gender = form.querySelector('input[name="gender"]:checked');
         const interest = form.querySelector('input[name="interest"]:checked');
         const times = Array.prototype.slice.call(form.querySelectorAll('input[name="times"]:checked')).map(function (i) { return i.value; });
         return {
           name: nameEl.value.trim(),
           phone: phoneEl.value.trim(),
-          age: age ? age.value : '',
+          age: ageEl.value.trim(),
+          gender: gender ? gender.value : '',
           interest: interest ? interest.value : '',
           concern: concernEl.value.trim(),
+          hope: hopeEl.value.trim(),
           times: times,
           consent: consentEl.checked === true,
           source: 'ieum_inquiry_draft',
@@ -603,15 +620,16 @@
       function renderSummary(d) {
         const rows = [
           ['보호자', d.name + ' · ' + d.phone],
-          ['아이 연령대', d.age],
-          ['관심 항목', d.interest],
-          ['희망 요일·시간대', d.times.length ? d.times.join(', ') : '선택 안 함']
+          ['아이', d.age + (d.gender ? ' · ' + d.gender : '')],
+          ['관심 항목', d.interest || '선택 안 함']
         ];
-        if (d.concern) rows.push(['고민 한 줄', d.concern]);
+        if (d.concern) rows.push(['요즘 마음에 걸리는 장면', d.concern, true]);
+        if (d.hope) rows.push(['상담을 통해 기대하는 변화', d.hope, true]);
+        rows.push(['희망 요일·시간대', d.times.length ? d.times.join(', ') : '선택 안 함']);
         doneSummary.innerHTML = '';
         rows.forEach(function (r) {
           const wrap = document.createElement('div');
-          wrap.className = 'summary-row';
+          wrap.className = 'summary-row' + (r[2] ? ' is-block' : '');
           const dt = document.createElement('dt');
           dt.textContent = r[0];
           const dd = document.createElement('dd');
