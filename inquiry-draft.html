@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>상담 문의 남기기 | 이음 정서발달연구소</title>
+  <meta name="description" content="이음 정서발달연구소 상담 문의 접수 페이지입니다." />
+  <meta name="theme-color" content="#FAFBF8" />
+  <link rel="icon" href="./favicon.ico" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #FAFBF8;
+      --surface: #FFFFFF;
+      --cream: #FBF9F4;
+      --green: #2A5C46;
+      --green-deep: #1E4433;
+      --green-soft: #E8F1EC;
+      --green-line: #D6E4DC;
+      --blush-soft: #F7E9E6;
+      --blush-mid: #C98C86;
+      --blush-ink: #8E4A41;
+      --ink: #1F2924;
+      --ink-soft: #4B5751;
+      --muted: #67726C;
+      --line: #ECE8DF;
+      --neutral-soft: #F1EEE7;
+      --shadow-card: 0 1px 2px rgba(31, 41, 36, 0.03), 0 10px 26px rgba(30, 68, 51, 0.045);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+    html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    button, input, textarea { font: inherit; color: inherit; }
+
+    .accent-bar {
+      height: 3px;
+      background: linear-gradient(90deg, #2A5C46 0%, #7FA694 34%, #E8F1EC 58%, #F7E9E6 78%, #C98C86 100%);
+    }
+
+    .topbar { border-bottom: 1px solid var(--line); background: rgba(250, 251, 248, 0.94); }
+    .topbar-inner { max-width: 640px; margin: 0 auto; padding: 11px 16px; display: flex; align-items: center; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; display: block; }
+    .brand-name { font-size: 16px; font-weight: 600; color: var(--green); letter-spacing: -0.02em; white-space: nowrap; }
+
+    main { flex: 1 0 auto; width: 100%; max-width: 640px; margin: 0 auto; padding: 18px 16px 26px; }
+
+    .intro { text-align: center; padding: 4px 0; }
+    .draft-flag {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 4px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--muted);
+      background: var(--cream);
+      border: 1px dashed #C9BFB0;
+      border-radius: 999px;
+    }
+    .eyebrow { margin: 0 0 2px; font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: 0.04em; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.28;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .lead { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink-soft); }
+    .draft-note { margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+
+    .form { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+    .field-card {
+      margin: 0;
+      padding: 15px 15px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .legend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 11px; }
+    .lbl { font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; line-height: 1.4; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+    .tag-req { background: var(--green-soft); color: var(--green); }
+    .tag-opt { background: var(--neutral-soft); color: #566159; }
+    .hint { font-size: 13px; font-weight: 500; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .sub-lbl { display: block; margin: 0 0 5px; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+
+    .input {
+      display: block;
+      width: 100%;
+      height: 50px;
+      padding: 0 14px;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--green-line);
+      border-radius: 12px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    .input::placeholder { color: #6A756F; opacity: 1; }
+    .input:focus { border-color: var(--green); background: #FFFFFF; box-shadow: 0 0 0 3px rgba(42, 92, 70, 0.14); }
+    .input[aria-invalid="true"] { border-color: var(--blush-mid); background: #FFFCFB; }
+    textarea.input { height: auto; min-height: 84px; padding: 12px 14px; line-height: 1.55; resize: vertical; }
+
+    .chips { display: grid; gap: 8px; }
+    .chips.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .chips.flow { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { position: relative; display: block; margin: 0; cursor: pointer; }
+    .chips.flow .chip { flex: 0 0 auto; }
+    .chip input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: 0; opacity: 0; }
+    .chip-txt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 8px 10px;
+      border: 1px solid var(--green-line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.35;
+      transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+      word-break: keep-all;
+    }
+    .chips.flow .chip-txt { width: auto; padding: 8px 14px; }
+    .chip:hover .chip-txt { border-color: #9DBBAD; }
+    .chip input:checked + .chip-txt {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green-deep);
+      font-weight: 700;
+      box-shadow: inset 0 0 0 1px var(--green);
+    }
+    .chip input:focus-visible + .chip-txt { outline: 2px solid var(--green); outline-offset: 2px; }
+    .chip-wide { grid-column: 1 / -1; }
+    .chips.has-err .chip-txt { border-color: var(--blush-mid); }
+
+    .help { margin: 7px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .err { margin: 7px 0 0; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--blush-ink); }
+    .send-err { text-align: center; margin: 2px 0 0; }
+
+    .consent {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      margin: 0;
+      cursor: pointer;
+    }
+    .cbx { flex: 0 0 auto; width: 22px; height: 22px; margin: 0; accent-color: var(--green); }
+    .consent-txt { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .consent-detail { margin: 8px 0 0; padding: 0 0 0 32px; list-style: none; }
+    .consent-detail li { font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+    .final-note {
+      margin: 6px 0 0;
+      padding: 12px 14px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    .submit {
+      width: 100%;
+      min-height: 54px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 14px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(42, 92, 70, 0.18);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .submit:hover { background: var(--green-deep); }
+    .submit:active { transform: translateY(1px); }
+    .submit:focus-visible { outline: 3px solid rgba(42, 92, 70, 0.35); outline-offset: 2px; }
+    .submit:disabled { opacity: 0.68; cursor: default; transform: none; }
+
+    .done {
+      margin-top: 16px;
+      padding: 26px 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      outline: none;
+    }
+    .done-check {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .done-msg {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.55;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .done-preview {
+      display: inline-block;
+      margin: 12px 0 0;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--blush-soft);
+      color: var(--blush-ink);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .summary {
+      margin: 18px 0 0;
+      padding: 14px 14px 6px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      text-align: left;
+    }
+    .summary-row { display: flex; gap: 10px; padding: 0 0 8px; font-size: 14px; line-height: 1.5; }
+    .summary-row dt { flex: 0 0 96px; margin: 0; padding-top: 1px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .summary-row dd { margin: 0; min-width: 0; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+    .link-btn {
+      min-height: 44px;
+      margin-top: 14px;
+      padding: 8px 14px;
+      border: 1px solid var(--green-line);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .link-btn:hover { background: var(--green-soft); }
+    .link-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+    .safety { margin: 16px 2px 0; text-align: center; font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+    .foot { padding: 14px 16px calc(20px + env(safe-area-inset-bottom)); text-align: center; }
+    .foot p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    @media (min-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 641px) {
+      .topbar-inner { padding: 12px 18px; }
+      main { padding: 24px 18px 32px; }
+      h1 { font-size: 36px; }
+      .field-card { padding: 18px 18px 19px; }
+      .done { padding: 30px 22px 26px; }
+      .done-msg { font-size: 22px; }
+    }
+    @media (max-width: 359px) {
+      .chips.cols-2 { grid-template-columns: 1fr; }
+      .chip-txt { padding: 8px 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="accent-bar" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./logo.png" alt="이음 정서발달연구소 로고" width="32" height="32" />
+        <span class="brand-name">이음 정서발달연구소</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="draft-flag" id="draftFlag" title="실제로 전송되지 않는 테스트용 페이지입니다.">시안 · 테스트용 페이지</p>
+      <p class="eyebrow">상담 문의</p>
+      <h1 id="pageTitle">상담 문의 남기기</h1>
+      <p class="lead">아래 다섯 가지만 적어 주시면 돼요.<br />30초면 충분합니다.</p>
+      <p class="draft-note" id="draftNote">테스트용 페이지라 입력한 내용은 어디에도 전송되지 않습니다.</p>
+    </section>
+
+    <!-- ===== 입력 화면 ===== -->
+    <form class="form" id="inquiryForm" novalidate>
+      <!-- 1. 보호자 성함(또는 호칭) / 연락처 -->
+      <div class="field-card">
+        <div class="legend-row">
+          <span class="lbl">보호자 성함(또는 호칭) / 연락처</span>
+          <span class="tag tag-req">필수</span>
+          <span class="hint">회신용</span>
+        </div>
+        <div class="grid-2">
+          <div class="sub">
+            <label class="sub-lbl" for="name">성함(또는 호칭)</label>
+            <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="예: 김지은 / ○○ 엄마" maxlength="40" required aria-describedby="nameErr" />
+            <p class="err" id="nameErr" role="alert" hidden></p>
+          </div>
+          <div class="sub">
+            <label class="sub-lbl" for="phone">연락처</label>
+            <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" maxlength="20" required aria-describedby="phoneErr" />
+            <p class="err" id="phoneErr" role="alert" hidden></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 아이 연령대 -->
+      <div class="field-card" role="radiogroup" aria-labelledby="ageLbl" aria-describedby="ageErr">
+        <div class="legend-row">
+          <span class="lbl" id="ageLbl">아이 연령대</span>
+          <span class="tag tag-req">필수</span>
+          <span class="hint">하나만 선택</span>
+        </div>
+        <div class="chips cols-2" id="ageChips">
+          <label class="chip"><input type="radio" name="age" value="0~24개월" /><span class="chip-txt">0~24개월</span></label>
+          <label class="chip"><input type="radio" name="age" value="25~48개월" /><span class="chip-txt">25~48개월</span></label>
+          <label class="chip"><input type="radio" name="age" value="5~7세(미취학)" /><span class="chip-txt">5~7세(미취학)</span></label>
+          <label class="chip"><input type="radio" name="age" value="기타 (직접 문의)" /><span class="chip-txt">기타 (직접 문의)</span></label>
+        </div>
+        <p class="err" id="ageErr" role="alert" hidden></p>
+      </div>
+
+      <!-- 3. 관심 항목 -->
+      <div class="field-card" role="radiogroup" aria-labelledby="interestLbl" aria-describedby="interestErr">
+        <div class="legend-row">
+          <span class="lbl" id="interestLbl">관심 항목</span>
+          <span class="tag tag-req">필수</span>
+          <span class="hint">하나만 선택</span>
+        </div>
+        <div class="chips cols-2" id="interestChips">
+          <label class="chip chip-wide"><input type="radio" name="interest" value="잘 모르겠어요 · 추천 받고 싶어요" checked /><span class="chip-txt">잘 모르겠어요 · 추천 받고 싶어요</span></label>
+          <label class="chip"><input type="radio" name="interest" value="양육상담" /><span class="chip-txt">양육상담</span></label>
+          <label class="chip"><input type="radio" name="interest" value="기질·발달 검사" /><span class="chip-txt">기질·발달 검사</span></label>
+          <label class="chip chip-wide"><input type="radio" name="interest" value="기관·어린이집 강의 문의" /><span class="chip-txt">기관·어린이집 강의 문의</span></label>
+        </div>
+        <p class="err" id="interestErr" role="alert" hidden></p>
+      </div>
+
+      <!-- 4. 지금 가장 고민되는 한 줄 -->
+      <div class="field-card">
+        <div class="legend-row">
+          <label class="lbl" for="concern">지금 가장 고민되는 한 줄</label>
+          <span class="tag tag-opt">선택</span>
+        </div>
+        <textarea class="input" id="concern" name="concern" rows="2" maxlength="200" placeholder="예: 밤에 잠들기까지 시간이 오래 걸려요." aria-describedby="concernHelp"></textarea>
+        <p class="help" id="concernHelp">한두 줄로 편하게 적어 주세요. 아이 실명·상세 병력은 적지 않으셔도 됩니다.</p>
+      </div>
+
+      <!-- 5. 희망 요일·시간대 -->
+      <div class="field-card" role="group" aria-labelledby="timeLbl">
+        <div class="legend-row">
+          <span class="lbl" id="timeLbl">희망 요일·시간대</span>
+          <span class="tag tag-opt">선택</span>
+          <span class="hint">여러 개 선택 가능</span>
+        </div>
+        <div class="chips flow" id="timeChips">
+          <label class="chip"><input type="checkbox" name="times" value="평일 오전" /><span class="chip-txt">평일 오전</span></label>
+          <label class="chip"><input type="checkbox" name="times" value="평일 오후" /><span class="chip-txt">평일 오후</span></label>
+          <label class="chip"><input type="checkbox" name="times" value="평일 저녁" /><span class="chip-txt">평일 저녁</span></label>
+          <label class="chip"><input type="checkbox" name="times" value="주말" /><span class="chip-txt">주말</span></label>
+          <label class="chip"><input type="checkbox" name="times" value="아직 미정" /><span class="chip-txt">아직 미정</span></label>
+        </div>
+      </div>
+
+      <!-- 개인정보 수집·이용 동의 -->
+      <div class="field-card consent-card">
+        <label class="consent" for="consent">
+          <input type="checkbox" class="cbx" id="consent" name="consent" required aria-describedby="consentDetail consentErr" />
+          <span class="consent-txt">개인정보 수집·이용에 동의합니다</span>
+          <span class="tag tag-req">필수</span>
+        </label>
+        <ul class="consent-detail" id="consentDetail">
+          <li>목적: 문의 회신 및 상담 안내</li>
+          <li>[개인정보 보관 기간: 추후 확정]</li>
+        </ul>
+        <p class="err" id="consentErr" role="alert" hidden></p>
+      </div>
+
+      <p class="final-note">접수만으로 예약이 확정되지는 않으며, 회신 및 입금 확인 후 확정됩니다.</p>
+      <p class="err send-err" id="sendErr" role="alert" hidden></p>
+
+      <button type="submit" class="submit" id="submitBtn">접수하기</button>
+    </form>
+
+    <!-- ===== 완료 화면 (제출 후 전환) ===== -->
+    <section class="done" id="doneView" hidden tabindex="-1" aria-label="접수 완료">
+      <div class="done-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.3 4.3L19 7.5" /></svg>
+      </div>
+      <p class="done-msg">접수가 완료되었어요. 확인 후 영업시간 내 연락드리고, 예약 확정 시 사전접수지 링크를 함께 보내 드립니다.</p>
+      <p class="done-preview" id="donePreview">시안 미리보기 · 실제로는 전송되지 않았습니다.</p>
+      <dl class="summary" id="doneSummary" aria-label="남겨 주신 내용"></dl>
+      <button type="button" class="link-btn" id="backToForm">입력 화면으로 돌아가기</button>
+    </section>
+
+    <p class="safety">당장 안전이 걱정되는 상황은 109(자살예방상담)·112·119에 먼저 연락해 주세요.</p>
+  </main>
+
+  <footer class="foot">
+    <p>이음 정서발달연구소</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------
+         라이브 전환: 아래 SCRIPT_URL 에 Google Apps Script 웹 앱 배포 URL을
+         넣으면 시안 모드가 사라지고 실제 접수(Google Sheets 저장 + 메일 알림)가 됩니다.
+         비어 있거나 다른 값이면 '시안 · 테스트용 페이지'로만 동작합니다.
+         (예: 'https://script.google.com/macros/s/배포ID/exec')
+         ------------------------------------------------------------------ */
+      const SCRIPT_URL = '';
+
+      const isLive = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec\/?$/.test(SCRIPT_URL.trim());
+      const isDraft = !isLive;
+      document.documentElement.setAttribute('data-mode', isDraft ? 'draft' : 'live');
+
+      const $ = function (id) { return document.getElementById(id); };
+      const form = $('inquiryForm');
+      const doneView = $('doneView');
+      const doneSummary = $('doneSummary');
+      const donePreview = $('donePreview');
+      const backToForm = $('backToForm');
+      const submitBtn = $('submitBtn');
+      const sendErr = $('sendErr');
+      const draftFlag = $('draftFlag');
+      const draftNote = $('draftNote');
+
+      if (!isDraft) {
+        draftFlag.hidden = true;
+        draftNote.hidden = true;
+        donePreview.hidden = true;
+        backToForm.hidden = true;
+      }
+
+      const nameEl = $('name');
+      const phoneEl = $('phone');
+      const concernEl = $('concern');
+      const consentEl = $('consent');
+      const ageChips = $('ageChips');
+      const interestChips = $('interestChips');
+
+      function showErr(id, msg) {
+        const el = $(id);
+        if (!el) return;
+        el.textContent = msg;
+        el.hidden = false;
+      }
+      function hideErr(id) {
+        const el = $(id);
+        if (!el) return;
+        el.hidden = true;
+        el.textContent = '';
+      }
+
+      function normalizePhone(v) { return String(v || '').replace(/[\s\-().]/g, ''); }
+      function isValidPhone(v) { return /^(?:0\d{8,10}|\+?\d{10,15})$/.test(normalizePhone(v)); }
+
+      nameEl.addEventListener('input', function () {
+        nameEl.removeAttribute('aria-invalid');
+        hideErr('nameErr');
+      });
+      phoneEl.addEventListener('input', function () {
+        phoneEl.removeAttribute('aria-invalid');
+        hideErr('phoneErr');
+      });
+      phoneEl.addEventListener('blur', function () {
+        const v = phoneEl.value.trim();
+        if (v && !isValidPhone(v)) {
+          phoneEl.setAttribute('aria-invalid', 'true');
+          showErr('phoneErr', '연락처를 확인해 주세요. 예: 010-1234-5678');
+        }
+      });
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="age"]'), function (r) {
+        r.addEventListener('change', function () {
+          ageChips.classList.remove('has-err');
+          hideErr('ageErr');
+        });
+      });
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="interest"]'), function (r) {
+        r.addEventListener('change', function () {
+          interestChips.classList.remove('has-err');
+          hideErr('interestErr');
+        });
+      });
+      consentEl.addEventListener('change', function () { hideErr('consentErr'); });
+
+      function validate() {
+        const invalid = [];
+        hideErr('nameErr'); hideErr('phoneErr'); hideErr('ageErr');
+        hideErr('interestErr'); hideErr('consentErr'); hideErr('sendErr');
+        ageChips.classList.remove('has-err');
+        interestChips.classList.remove('has-err');
+        nameEl.removeAttribute('aria-invalid');
+        phoneEl.removeAttribute('aria-invalid');
+
+        if (!nameEl.value.trim()) {
+          nameEl.setAttribute('aria-invalid', 'true');
+          showErr('nameErr', '성함(또는 호칭)을 적어 주세요.');
+          invalid.push(nameEl);
+        }
+        const phone = phoneEl.value.trim();
+        if (!phone) {
+          phoneEl.setAttribute('aria-invalid', 'true');
+          showErr('phoneErr', '연락처를 적어 주세요.');
+          invalid.push(phoneEl);
+        } else if (!isValidPhone(phone)) {
+          phoneEl.setAttribute('aria-invalid', 'true');
+          showErr('phoneErr', '연락처를 확인해 주세요. 예: 010-1234-5678');
+          invalid.push(phoneEl);
+        }
+        if (!form.querySelector('input[name="age"]:checked')) {
+          ageChips.classList.add('has-err');
+          showErr('ageErr', '아이 연령대를 선택해 주세요.');
+          invalid.push(form.querySelector('input[name="age"]'));
+        }
+        if (!form.querySelector('input[name="interest"]:checked')) {
+          interestChips.classList.add('has-err');
+          showErr('interestErr', '관심 항목을 선택해 주세요.');
+          invalid.push(form.querySelector('input[name="interest"]'));
+        }
+        if (!consentEl.checked) {
+          showErr('consentErr', '개인정보 수집·이용에 동의해 주세요.');
+          invalid.push(consentEl);
+        }
+        return invalid;
+      }
+
+      function collect() {
+        const age = form.querySelector('input[name="age"]:checked');
+        const interest = form.querySelector('input[name="interest"]:checked');
+        const times = Array.prototype.slice.call(form.querySelectorAll('input[name="times"]:checked')).map(function (i) { return i.value; });
+        return {
+          name: nameEl.value.trim(),
+          phone: phoneEl.value.trim(),
+          age: age ? age.value : '',
+          interest: interest ? interest.value : '',
+          concern: concernEl.value.trim(),
+          times: times,
+          consent: consentEl.checked === true,
+          source: 'ieum_inquiry_draft',
+          clientTime: new Date().toISOString()
+        };
+      }
+
+      function renderSummary(d) {
+        const rows = [
+          ['보호자', d.name + ' · ' + d.phone],
+          ['아이 연령대', d.age],
+          ['관심 항목', d.interest],
+          ['희망 요일·시간대', d.times.length ? d.times.join(', ') : '선택 안 함']
+        ];
+        if (d.concern) rows.push(['고민 한 줄', d.concern]);
+        doneSummary.innerHTML = '';
+        rows.forEach(function (r) {
+          const wrap = document.createElement('div');
+          wrap.className = 'summary-row';
+          const dt = document.createElement('dt');
+          dt.textContent = r[0];
+          const dd = document.createElement('dd');
+          dd.textContent = r[1];
+          wrap.appendChild(dt);
+          wrap.appendChild(dd);
+          doneSummary.appendChild(wrap);
+        });
+      }
+
+      function showDone(data, preview) {
+        renderSummary(data);
+        donePreview.hidden = !preview;
+        backToForm.hidden = !preview;
+        form.hidden = true;
+        doneView.hidden = false;
+        doneView.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+
+      backToForm.addEventListener('click', function () {
+        doneView.hidden = true;
+        form.hidden = false;
+        window.scrollTo(0, 0);
+        nameEl.focus({ preventScroll: true });
+      });
+
+      function sendToScript(data) {
+        const params = new URLSearchParams();
+        params.set('payload', JSON.stringify(data));
+        const ctrl = new AbortController();
+        const timer = setTimeout(function () { ctrl.abort(); }, 15000);
+        return fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: params,
+          signal: ctrl.signal,
+          redirect: 'follow'
+        }).then(function (res) {
+          return res.text().then(function (text) {
+            let json = null;
+            try { json = JSON.parse(text); } catch (e) {}
+            if (!res.ok || !json || json.ok !== true) throw new Error('send_failed');
+            return json;
+          });
+        }).finally(function () {
+          clearTimeout(timer);
+        });
+      }
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        const invalid = validate();
+        if (invalid.length) {
+          const first = invalid[0];
+          first.focus({ preventScroll: true });
+          const card = first.closest('.field-card');
+          if (card) card.scrollIntoView({ block: 'center', behavior: 'auto' });
+          return;
+        }
+        const data = collect();
+        if (isDraft) {
+          showDone(data, true);
+          return;
+        }
+        submitBtn.disabled = true;
+        submitBtn.textContent = '접수 중…';
+        sendToScript(data).then(function () {
+          showDone(data, false);
+        }).catch(function () {
+          showErr('sendErr', '접수에 실패했어요. 잠시 후 다시 시도해 주세요.');
+          sendErr.scrollIntoView({ block: 'center', behavior: 'auto' });
+        }).finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = '접수하기';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
