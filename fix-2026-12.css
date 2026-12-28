@@ -131,9 +131,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
   --ieum-fg-muted: #4B5751;
 
   /* 비주얼 하이어라키 */
-  --ieum-text-h1: 32px;
-  --ieum-text-h2: 20px;
-  --ieum-text-body: 15.5px;
+  --ieum-text-h1: 36px;
+  --ieum-text-h2: 24px;
+  --ieum-text-body: 16px;
   --ieum-text-sm: 13px;
 
   /* 그리드 · 스페이싱 (4/8px 배수) */
@@ -446,9 +446,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
   --ieum-line-soft-157: #F1EEE7;
   /* 타이포 4단계 (Pretendard 단일) */
   --ieum-font-157: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-  --ieum-fs-h1: 32px;
-  --ieum-fs-h2: 20px;
-  --ieum-fs-body: 15.5px;
+  --ieum-fs-h1: 36px;
+  --ieum-fs-h2: 24px;
+  --ieum-fs-body: 16px;
   --ieum-fs-sm: 13px;
 }
 
@@ -461,8 +461,9 @@ html body *::after {
 }
 
 /* 2) 타이포 4단계 — h1 32px/700 · h2 20px/700 (body 15.5px · sm 13px 은 각 페이지 규칙) */
-body h1 { font-size: 32px !important; font-weight: 700 !important; }
-body h2 { font-size: 20px !important; font-weight: 700 !important; }
+body h1 { font-size: 36px !important; font-weight: 700 !important; }
+@media (max-width: 640px) { body h1 { font-size: 32px !important; } }
+body h2 { font-size: 24px !important; font-weight: 700 !important; }
 
 /* 3) 공통 구조 표면 — 가벼운 아이보리 · 세이지 · 블러시 */
 .accent-bar,
@@ -473,3 +474,47 @@ body h2 { font-size: 20px !important; font-weight: 700 !important; }
 .topnav { background: rgba(250, 251, 248, 0.92); }
 .biz-footer { background: #FAFBF8; border-top-color: #ECE8DF; }
 .sticky { background: rgba(250, 251, 248, 0.96); border-top-color: #ECE8DF; }
+
+
+/* ============================================================
+   171: 글씨 크기 상향 (Pretendard 1종 유지) + 푸터 기관교육·출강 문의
+   - H1: PC 36px / 모바일(≤640px) 32px · H2: 24px · 본문: 16px
+   - 프로그램 설명: 14px · 버튼: 14px · 보조 설명: 13~13.5px
+   - 본문 16px 는 각 페이지 인라인 15.5px → 16px 반영, 여기서는 제목·설명·버튼·푸터 링크 보정
+   ============================================================ */
+
+/* 1) 제목 H1 · H2 */
+body h1 { font-size: 36px !important; }
+body h2 { font-size: 24px !important; }
+@media (max-width: 640px) {
+  body h1 { font-size: 32px !important; }
+}
+
+/* 2) 프로그램 설명 14px (14~15px 기준) */
+.pcard-meta, .pcard-meta .vat, .brief-row, .brief-list li, .brief-k,
+.pcard-note, .cards-note, .price-sub, .spec-sub, .spec dt,
+.steps li, .step-desc, .table-note, .info-note, .pcard-tag,
+.flow-d, .page-note, .hub-note { font-size: 14px; }
+
+/* 3) 버튼 14px (이미 15.5px 이상인 큰 CTA 버튼은 유지) */
+.nav-cta, .site-nav-cta, .faq-link, .back-link, .copy-btn,
+.btn-sm, .mini-btn { font-size: 14px; }
+body.v157-index .btn-primary,
+body.v157-index .branch-link,
+body.v157-index .gate-go { font-size: 14px; }
+
+/* 4) 푸터 기관교육·출강 문의 — .biz-info 하단 보조 1줄 (화살표 없음 · 절제된 밑줄) */
+.biz-info .biz-line--inquiry { margin-top: 3px; }
+.biz-info .biz-line--inquiry a,
+.site-footer .biz-info .biz-line--inquiry a {
+  color: #2A5C46; font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 3px; text-decoration-color: #A9C4B6;
+}
+.biz-info .biz-line--inquiry a:hover,
+.biz-info .biz-line--inquiry a:focus-visible { color: #1E4433; text-decoration-color: #2A5C46; }
+@media (prefers-color-scheme: dark) {
+  .site-footer .biz-info .biz-line--inquiry a { color: #7FBFA0; text-decoration-color: #466C5A; }
+  .site-footer .biz-info .biz-line--inquiry a:hover,
+  .site-footer .biz-info .biz-line--inquiry a:focus-visible { color: #A6D6BE; text-decoration-color: #7FBFA0; }
+}
