@@ -393,6 +393,120 @@
     @media (max-width: 359px) {
       .brand-name { display: none; }
     }
+
+    /* ===== 169: 포스터 텍스트 오버레이 (01·02·03) ===== */
+    .pcard-media { width: 100%; }
+    .poster {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      container-type: inline-size;
+      background: #d6e0d8;
+    }
+    .pcard .poster > img {
+      position: relative;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .poster::before, .poster::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .poster::before {
+      top: 0;
+      height: 30%;
+      background: linear-gradient(to bottom, var(--scrim-top) 0%, var(--scrim-top) 64%, var(--scrim-top-0) 100%);
+    }
+    .poster::after {
+      bottom: 0;
+      height: 22%;
+      background: linear-gradient(to top, var(--scrim-bottom) 0%, var(--scrim-bottom) 56%, var(--scrim-bottom-0) 100%);
+    }
+    .poster--single {
+      --scrim-top: rgba(226, 235, 228, 0.94);
+      --scrim-top-0: rgba(226, 235, 228, 0);
+      --scrim-bottom: rgba(222, 232, 224, 0.97);
+      --scrim-bottom-0: rgba(222, 232, 224, 0);
+      background: #d6e0d8;
+    }
+    .poster--deep {
+      --scrim-top: rgba(246, 240, 229, 0.94);
+      --scrim-top-0: rgba(246, 240, 229, 0);
+      --scrim-bottom: rgba(247, 242, 231, 0.97);
+      --scrim-bottom-0: rgba(247, 242, 231, 0);
+      background: #f0e9dc;
+    }
+    .poster--coaching {
+      --scrim-top: rgba(232, 239, 233, 0.94);
+      --scrim-top-0: rgba(232, 239, 233, 0);
+      --scrim-bottom: rgba(233, 239, 232, 0.97);
+      --scrim-bottom-0: rgba(233, 239, 232, 0);
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(to bottom, #cfd9d1 0%, #d3dcd4 24%, #dbe3dc 68%, #e1e8e1 100%);
+    }
+    .pcard .poster--coaching > img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 120%;
+      height: auto;
+      transform: translate(-50%, -50%);
+      object-fit: initial;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+    }
+    .poster-txt {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      padding: 4.6cqw 5.2cqw 3.6cqw;
+    }
+    .poster-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5em 1.05em;
+      border-radius: 999px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-size: clamp(12px, 4.4cqw, 18px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .poster-q {
+      margin: 2.2cqw 0 0;
+      font-family: var(--font-heading);
+      font-size: clamp(18px, 8.6cqw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      color: var(--green-deep);
+    }
+    .poster-q .pq2 { color: var(--accent); }
+    .poster-sub {
+      margin: auto 0 0;
+      font-size: clamp(12px, 4.5cqw, 18px);
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+      color: #2C3A33;
+    }
   </style>
   <!-- 124 audit fix: 공통 대비 보정 CSS -->
   <link rel="stylesheet" href="./fix-2026-12.css" />
@@ -456,7 +570,14 @@
           <article class="pcard" id="single" aria-labelledby="single-title">
             <div class="pcard-grid">
               <figure class="pcard-media pcard-media--single">
-                <img src="./counseling_3d_01_single.webp" alt="둥근 안경과 돋보기를 든 젤리 토끼 캐릭터와 아이디어 전구" width="864" height="1152" decoding="async" />
+                <div class="poster poster--single">
+                  <img src="./counseling_3d_01_single.webp" alt="둥근 안경과 돋보기를 든 젤리 토끼 캐릭터와 아이디어 전구" width="864" height="1152" decoding="async" />
+                  <div class="poster-txt">
+                    <span class="poster-badge">단회기 양육상담 · 50분</span>
+                    <p class="poster-q"><span class="pq1">왜 자꾸</span><br /><span class="pq2">반복될까요?</span></p>
+                    <p class="poster-sub">반복되는 장면의 전후 맥락을 정리하고,<br />내일 바로 써 볼 대응을 함께 찾아요.</p>
+                  </div>
+                </div>
               </figure>
               <div class="pcard-body">
                 <div class="pcard-top"><span class="pcard-num">01</span></div>
@@ -490,7 +611,14 @@
           <article class="pcard" id="deep" aria-labelledby="deep-title">
             <div class="pcard-grid">
               <figure class="pcard-media pcard-media--deep">
-                <img src="./counseling_3d_02_deep.webp" alt="새싹을 든 아기 여우 캐릭터가 초록 블록 계단을 오르는 모습" width="864" height="1152" loading="lazy" decoding="async" />
+                <div class="poster poster--deep">
+                  <img src="./counseling_3d_02_deep.webp" alt="새싹을 든 아기 여우 캐릭터가 초록 블록 계단을 오르는 모습" width="864" height="1152" loading="lazy" decoding="async" />
+                  <div class="poster-txt">
+                    <span class="poster-badge">3회기 심화 · 검사 포함</span>
+                    <p class="poster-q"><span class="pq1">알아도 왜</span><br /><span class="pq2">자꾸 돌아갈까요?</span></p>
+                    <p class="poster-sub">아이 기질과 내 양육 태도를 바탕으로<br />우리 집에 맞는 방법을 천천히 익혀요.</p>
+                  </div>
+                </div>
               </figure>
               <div class="pcard-body">
                 <div class="pcard-top"><span class="pcard-num">02</span></div>
@@ -524,7 +652,14 @@
           <article class="pcard" id="coaching" aria-labelledby="coaching-title">
             <div class="pcard-grid">
               <figure class="pcard-media pcard-media--coaching">
-                <img src="./counseling_3d_03_coaching.webp" alt="엄마 곰과 아기 곰이 분홍 공을 함께 굴리는 모습" width="1152" height="864" loading="lazy" decoding="async" />
+                <div class="poster poster--coaching">
+                  <img src="./counseling_3d_03_coaching.webp" alt="엄마 곰과 아기 곰이 분홍 공을 함께 굴리는 모습" width="1152" height="864" loading="lazy" decoding="async" />
+                  <div class="poster-txt">
+                    <span class="poster-badge">8회기 코칭 · 준비 중</span>
+                    <p class="poster-q"><span class="pq1">아이와 노는 시간,</span><br /><span class="pq2">편안하신가요?</span></p>
+                    <p class="poster-sub">놀이 속 주고받기를 함께 살피며<br />자연스럽게 연결되는 반응을 연습해요.</p>
+                  </div>
+                </div>
               </figure>
               <div class="pcard-body">
                 <div class="pcard-top"><span class="pcard-num">03</span></div>
