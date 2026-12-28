@@ -471,5 +471,5 @@ body h2 { font-size: 20px !important; font-weight: 700 !important; }
   background: linear-gradient(90deg, #2A5C46 0%, #7FA694 34%, #E8F1EC 58%, #F7E9E6 78%, #C98C86 100%);
 }
 .topnav { background: rgba(250, 251, 248, 0.92); }
-.biz-footer { background: #F2F7F4; border-top-color: #DDE8E1; }
+.biz-footer { background: #FAFBF8; border-top-color: #ECE8DF; }
 .sticky { background: rgba(250, 251, 248, 0.96); border-top-color: #ECE8DF; }
