@@ -630,6 +630,63 @@
   body:not(.v157-index) .mprice .info-row + .info-row,
   body:not(.v157-index) .mprice .bank-row { border-top-color: #F1EEE8; }
   body:not(.v157-index) .mprice .time-list { border-top: 1px solid #F1EEE8; }
+
+  /* ============================================================
+     182-c — 이음 미술관 · 에디토리얼 2단 (박스 제거 · 좌 1/3 제목 / 우 2/3 본문)
+     ============================================================ */
+  body:not(.v157-index) .doc.mprice,
+  body:not(.v157-index) .doc.mexpert { padding: 4px 0 10px; background: transparent; }
+  body:not(.v157-index) .mprice .container,
+  body:not(.v157-index) .mexpert .container { max-width: 1160px; padding: 0 28px; }
+  .ed-rows { display: block; }
+  .ed-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 56px; align-items: start; padding: 22px 0;
+  }
+  .ed-row + .ed-row { border-top: 1px solid #F1EEE8; }
+  .ed-side { min-width: 0; }
+  .ed-body { min-width: 0; }
+  body:not(.v157-index) .ed-title {
+    margin: 0; font-size: 24px; font-weight: 600; line-height: 1.42;
+    letter-spacing: -0.022em; color: var(--ieum-ink); word-break: keep-all;
+  }
+  .ed-row[id] { scroll-margin-top: 80px; }
+  @media (max-width: 959px) {
+    .ed-row { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 10px; padding: 20px 0; }
+  }
+  @media (max-width: 767px) {
+    body:not(.v157-index) .mprice .container,
+    body:not(.v157-index) .mexpert .container { padding: 0 20px; }
+  }
+
+  /* 이용 안내 — 본문 활자 (박스 없음) */
+  body:not(.v157-index) .mprice .ed-body .steps-flow { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 22px; }
+  body:not(.v157-index) .mprice .ed-body .time-main { margin: 0; }
+  body:not(.v157-index) .mprice .ed-body .time-list { margin-top: 10px; padding-top: 10px; border-top: 1px solid #F1EEE8; gap: 4px; }
+  body:not(.v157-index) .mprice .ed-body .time-days { margin-top: 12px; }
+  body:not(.v157-index) .mprice .ed-body .rule-list { gap: 0; }
+  body:not(.v157-index) .mprice .ed-body .rule-list li { padding: 7px 0; border-top: 0; }
+  body:not(.v157-index) .mprice .ed-body .rule-list li:first-child { padding-top: 2px; }
+  body:not(.v157-index) .mprice .ed-body .rule-list li:last-child { padding-bottom: 2px; }
+  body:not(.v157-index) .mprice .ed-body .rule-list li + li { border-top: 0; }
+  body:not(.v157-index) .mprice .ed-body .info-rows { display: grid; }
+  body:not(.v157-index) .mprice .ed-body .info-row { padding: 7px 0; border-top: 0; }
+  body:not(.v157-index) .mprice .ed-body .info-row:first-child { padding-top: 2px; }
+  body:not(.v157-index) .mprice .ed-body .info-row:last-child { padding-bottom: 2px; }
+  body:not(.v157-index) .mprice .ed-body .info-row + .info-row { border-top: 0; }
+  body:not(.v157-index) .mprice .ed-body .location-body { gap: 10px; }
+  body:not(.v157-index) .mprice .ed-body .bank-box {
+    margin-top: 16px; padding: 14px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px; align-items: center; background: transparent; border: 0; border-top: 1px solid #F1EEE8; border-radius: 0;
+  }
+  body:not(.v157-index) .mprice .ed-body .bank-name { grid-column: 1; grid-row: 1; }
+  body:not(.v157-index) .mprice .ed-body .bank-holder { grid-column: 1; grid-row: 2; margin-top: 2px; }
+  body:not(.v157-index) .mprice .ed-body .bank-row { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; padding-top: 0; border-top: 0; flex-wrap: nowrap; }
+  @media (max-width: 767px) {
+    body:not(.v157-index) .mprice .ed-body .steps-flow { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    body:not(.v157-index) .mprice .ed-body .bank-box { display: block; }
+    body:not(.v157-index) .mprice .ed-body .bank-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid #F1EEE8; }
+  }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
   <link rel="stylesheet" href="./ieum-common.css?v=2" />
@@ -685,13 +742,16 @@
         </div>
       </div>
     </section>
+
+    <!-- 182-c: 에디토리얼 2단 (좌 1/3 섹션 제목 · 우 2/3 조용한 본문 · 박스 제거) -->
     <section class="doc mprice" aria-label="이용 안내">
       <div class="container">
-        <div class="doc-grid">
-          <!-- 가로 수평 1·2·3 이용 절차 -->
-          <section class="box box--steps" id="steps" aria-labelledby="steps-title">
-            <h2 class="box-title" id="steps-title">이용 절차 3단계</h2>
-            <ol class="steps-flow">
+        <div class="ed-rows">
+
+          <section class="ed-row" id="steps" aria-labelledby="steps-title">
+            <div class="ed-side"><h2 class="ed-title" id="steps-title">이용 절차 3단계</h2></div>
+            <div class="ed-body">
+              <ol class="steps-flow">
               <li class="step-item">
                 <span class="step-num" aria-hidden="true">1</span>
                 <span class="step-body">
@@ -714,13 +774,12 @@
                 </span>
               </li>
             </ol>
+            </div>
           </section>
 
-          <!-- 2×2 대칭 그리드 — 1행: 상담 시간 / 예약 변경 및 환불 안내 · 2행: 결제 안내·계좌이체 / 위치 안내 -->
-          <div class="doc-quad">
-            <!-- 1행 좌 — 상담 시간 -->
-            <section class="box box--cream" aria-labelledby="time-title">
-              <h2 class="box-title" id="time-title">상담 시간</h2>
+          <section class="ed-row" aria-labelledby="time-title">
+            <div class="ed-side"><h2 class="ed-title" id="time-title">상담 시간</h2></div>
+            <div class="ed-body">
               <div class="time-body">
                 <p class="time-main">월~토 09:00 ~ 20:00</p>
                 <ul class="time-list">
@@ -731,20 +790,24 @@
                   <span class="day">월</span><span class="day">화</span><span class="day">수</span><span class="day">목</span><span class="day">금</span><span class="day">토</span><span class="day day--off">일</span>
                 </div>
               </div>
-            </section>
-            <!-- 1행 우 — 예약 변경 및 환불 안내 -->
-            <section class="box box--refund" aria-labelledby="refund-title">
-              <h2 class="box-title" id="refund-title">예약 변경 및 환불 안내</h2>
+            </div>
+          </section>
+
+          <section class="ed-row" aria-labelledby="refund-title">
+            <div class="ed-side"><h2 class="ed-title" id="refund-title">예약 변경 및 환불 안내</h2></div>
+            <div class="ed-body">
               <ul class="rule-list">
                 <li><strong>예약 변경</strong> · 상담 하루 전까지 1회 변경 가능합니다 (당일 변경은 어렵습니다)</li>
                 <li><strong>예외 변경</strong> · 본인·아이 질병 및 천재지변은 증빙 제출 시 1회 조정해 드립니다</li>
                 <li><strong>환불 기준</strong> · 하루 전까지 전액 환불, 당일 취소·불참은 환불이 어렵습니다</li>
                 <li><strong>다회기 기준</strong> · 3회기·8회기 중도 환불 시 진행 회기 단가(60,000원) 차감 · <span class="nw">유효기간 1년</span></li>
               </ul>
-            </section>
-            <!-- 2행 좌 — 결제 안내 · 계좌이체 -->
-            <section class="box box--pay" aria-labelledby="pay-title">
-              <h2 class="box-title" id="pay-title">결제 안내 · 계좌이체</h2>
+            </div>
+          </section>
+
+          <section class="ed-row" aria-labelledby="pay-title">
+            <div class="ed-side"><h2 class="ed-title" id="pay-title">결제 안내 · 계좌이체</h2></div>
+            <div class="ed-body">
               <ul class="rule-list pay-notes">
                 <li><strong>모바일 송금</strong> · 모바일 뱅킹·카카오페이 송금 가능</li>
                 <li><strong>예약 확정</strong> · 입금 확인 후 예약 확정</li>
@@ -761,10 +824,12 @@
                   </button>
                 </div>
               </div>
-            </section>
-            <!-- 2행 우 — 위치 안내 -->
-            <section class="box box--location" id="location" aria-labelledby="location-title">
-              <h2 class="box-title" id="location-title">위치 안내</h2>
+            </div>
+          </section>
+
+          <section class="ed-row" id="location" aria-labelledby="location-title">
+            <div class="ed-side"><h2 class="ed-title" id="location-title">위치 안내</h2></div>
+            <div class="ed-body">
               <div class="location-body">
                 <div class="info-rows">
                   <div class="info-row">
@@ -786,10 +851,10 @@
                 </div>
                 <a class="map-link" href="./location.html">약도 · 길찾기 보기 <span aria-hidden="true">→</span></a>
               </div>
-            </section>
-          </div>
-        </div>
+            </div>
+          </section>
 
+        </div>
       </div>
     </section>
   <!-- 161: Signature thread divider — 본문 끝(푸터 .biz-footer 바로 위)으로 이동 -->

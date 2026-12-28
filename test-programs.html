@@ -482,6 +482,107 @@
     .mcard { position: relative; padding-bottom: 66px; }
     .mcard-note { position: absolute; left: 14px; right: 14px; bottom: 12px; margin: 0; }
   }
+
+  /* ============================================================
+     182-c — 이음 미술관 · 2단 비대칭 (좌측 큐레이션 + 우측 무테 1작품)
+     ============================================================ */
+  body:not(.v157-index) .museum { padding: 30px 0 8px; background: transparent; }
+  body:not(.v157-index) .museum .mc-layout {
+    max-width: 1160px; margin: 0 auto; padding: 0 28px;
+    display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    column-gap: 72px; align-items: start;
+  }
+  .mc-side { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  .mc-hero { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .mc-hero .hero-pill { margin-bottom: 14px; }
+  body:not(.v157-index) .mc-hero h1 {
+    margin: 0; font-size: 36px; font-weight: 600; line-height: 1.35;
+    letter-spacing: -0.03em; color: var(--ieum-ink);
+  }
+  .mc-hero h1 .hl { display: inline-block; position: relative; z-index: 1; color: var(--ieum-green-deep); }
+  .mc-hero h1 .hl::after {
+    content: ""; position: absolute; left: -4px; right: -4px; bottom: 3px; height: 10px;
+    background: var(--ieum-blush); border-radius: 6px; z-index: -1;
+  }
+  .mc-hero .hub-sub {
+    margin: 12px 0 0; max-width: 380px; font-size: 16px; font-weight: 400;
+    line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); text-align: left;
+  }
+
+  /* 좌측 3줄 큐레이션 목록 (columns.html 결) */
+  .mc-list { width: 100%; margin: 26px 0 0; border-top: 1px solid #ECE8DF; display: flex; flex-direction: column; }
+  .mc-item {
+    position: relative; display: block; width: 100%; min-height: 64px;
+    margin: 0; padding: 13px 14px 13px 16px;
+    background: transparent; border: 0; border-bottom: 1px solid #ECE8DF;
+    font-family: inherit; text-align: left; cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .mc-item:hover { background: #F6F9F7; }
+  .mc-item:focus-visible { outline: 2px solid var(--ieum-green); outline-offset: -2px; }
+  .mc-item-head { display: flex; align-items: baseline; gap: 4px; font-size: 16px; font-weight: 600; line-height: 1.42; letter-spacing: -0.02em; color: var(--ieum-ink); }
+  .mc-item-num { flex: 0 0 auto; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--ieum-muted); font-variant-numeric: tabular-nums; }
+  .mc-item-num::after { content: "·"; margin-left: 6px; color: #A9B3AE; font-weight: 600; }
+  .mc-item-title { flex: 1 1 auto; min-width: 0; }
+  .mc-item-sub { display: block; margin: 3px 0 0 33px; font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: -0.008em; color: #5B6660; }
+  .mc-item.is-active { background: #F2F7F4; }
+  .mc-item.is-active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--ieum-green); }
+  .mc-item.is-active .mc-item-num { color: var(--ieum-green); }
+  .mc-item.is-active .mc-item-title { color: var(--ieum-green-deep); font-weight: 700; }
+  .mc-object { width: 100%; margin: 14px 0 0; display: flex; justify-content: center; }
+  .mc-object img { display: block; width: 100%; max-width: 352px; height: auto; }
+
+  /* 우측 무테 1작품 (기본 펼침 · 박스/테두리/그림자 없음) */
+  .mc-stage { min-width: 0; width: 100%; max-width: 540px; padding-top: 4px; }
+  .mc-panel { display: block; scroll-margin-top: 80px; }
+  .mc-panel[hidden] { display: none; }
+  .mc-kicker { margin: 0 0 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0.08em; color: var(--ieum-green); font-variant-numeric: tabular-nums; }
+  .mc-kicker::after { content: ""; width: 26px; height: 1px; background: #D6E4DC; }
+  body:not(.v157-index) .mc-panel h2.mc-title { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.022em; color: var(--ieum-ink); }
+  .mc-meta { margin: 10px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: var(--ieum-muted); }
+  .mc-empathy { margin: 28px 0 0; font-size: 16px; font-weight: 400; line-height: 1.75; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+  .mc-k { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: -0.008em; color: var(--ieum-muted); }
+  .mc-price { margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; }
+  .mc-price .mc-k { display: inline; margin: 0; }
+  .mc-price strong { font-size: 24px; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; color: var(--ieum-ink); font-variant-numeric: tabular-nums; }
+  .mc-price-sub { font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: -0.008em; color: var(--ieum-muted); }
+  .mc-detail { margin: 30px 0 0; padding: 8px 0; border-top: 1px solid #F1EEE8; border-bottom: 1px solid #F1EEE8; }
+  .mc-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; align-items: baseline; padding: 10px 0; }
+  .mc-row dt { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.75; letter-spacing: -0.008em; color: var(--ieum-muted); }
+  .mc-row dd { margin: 0; min-width: 0; font-size: 16px; font-weight: 400; line-height: 1.75; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+  .mc-row dd strong { color: var(--ieum-ink); font-weight: 600; }
+  .mc-detail .msteps, .mc-detail .msteps li { line-height: 1.75; }
+  .mc-note { margin: 14px 0 0; font-size: 13px; font-weight: 400; line-height: 1.65; letter-spacing: -0.008em; color: var(--ieum-muted); }
+  .mc-stage .cards-note { margin: 22px 0 0; max-width: 540px; text-align: left; font-size: 13px; line-height: 1.65; letter-spacing: -0.008em; color: #5B6660; }
+
+  @media (max-width: 959px) {
+    body:not(.v157-index) .museum .mc-layout { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 22px; max-width: 620px; }
+    .mc-side { align-items: stretch; }
+    .mc-hero { order: 1; align-items: center; text-align: center; }
+    .mc-hero .hub-sub { max-width: 520px; text-align: center; }
+    .mc-object { order: 2; margin: 16px 0 2px; }
+    .mc-object img { max-width: 240px; }
+    .mc-list { order: 3; margin-top: 8px; }
+    .mc-stage { max-width: none; padding-top: 4px; }
+  }
+  @media (max-width: 767px) {
+    body:not(.v157-index) .museum { padding: 18px 0 6px; }
+    body:not(.v157-index) .museum .mc-layout { padding: 0 20px; row-gap: 18px; }
+    body:not(.v157-index) .mc-hero h1 { font-size: 32px; line-height: 1.35; }
+    .mc-hero .hub-sub { margin-top: 10px; font-size: 15px; line-height: 1.65; }
+    .mc-item { min-height: 64px; padding: 13px 12px 13px 14px; }
+    .mc-object img { max-width: 220px; }
+    .mc-empathy { margin-top: 20px; }
+    .mc-detail { margin-top: 24px; }
+    .mc-row { grid-template-columns: minmax(0, 1fr); row-gap: 1px; padding: 10px 0; }
+    .mc-row dt { line-height: 1.5; }
+  }
+
+  /* 182-c — 검사 및 해석: 한 줄 흐름을 좌측 큐레이션 부제로 */
+  body:not(.v157-index) .mc-hero .tflow { margin: 14px 0 0; justify-content: flex-start; gap: 6px 8px; }
+  @media (max-width: 959px) {
+    body:not(.v157-index) .mc-hero .tflow { justify-content: center; }
+  }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
   <link rel="stylesheet" href="./ieum-common.css?v=2" />
@@ -527,173 +628,150 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- 182: 슬림 히어로 -->
-    <section class="hero mhero-c" aria-labelledby="page-title">
-      <div class="container">
-        <div class="hero-inner">
-          <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
-          <h1 id="page-title">아이와 부모를 이해하는<br /> <span class="hl">검사 및 해석상담</span></h1>
-        </div>
-        <!-- 한 줄 흐름: 1 카톡 → 2 코드 → 3 상담 → 4 PDF -->
-        <div class="tflow-wrap">
-          <ol class="tflow" aria-label="검사 및 해석상담 진행 흐름">
-            <li><span class="tflow-num" aria-hidden="true">1</span>카톡</li>
-            <li class="tflow-arrow" aria-hidden="true">→</li>
-            <li><span class="tflow-num" aria-hidden="true">2</span>코드</li>
-            <li class="tflow-arrow" aria-hidden="true">→</li>
-            <li><span class="tflow-num" aria-hidden="true">3</span>상담</li>
-            <li class="tflow-arrow" aria-hidden="true">→</li>
-            <li><span class="tflow-num" aria-hidden="true">4</span>PDF</li>
-          </ol>
-        </div>
-      </div>
-    </section>
+    <!-- 182-c: 좌측 큐레이션(제목·3줄 목록·오브제) + 우측 무테 1작품 (2단 비대칭) -->
+    <section class="museum" aria-label="검사 및 해석상담 프로그램">
+      <div class="container mc-layout">
+        <div class="mc-side">
+          <div class="mc-hero">
+            <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
+            <h1 id="page-title">아이와 부모를 이해하는<br /> <span class="hl">검사 및 해석상담</span></h1>
+            <ol class="tflow" aria-label="검사 및 해석상담 진행 흐름">
+              <li><span class="tflow-num" aria-hidden="true">1</span>카톡</li>
+              <li class="tflow-arrow" aria-hidden="true">→</li>
+              <li><span class="tflow-num" aria-hidden="true">2</span>코드</li>
+              <li class="tflow-arrow" aria-hidden="true">→</li>
+              <li><span class="tflow-num" aria-hidden="true">3</span>상담</li>
+              <li class="tflow-arrow" aria-hidden="true">→</li>
+              <li><span class="tflow-num" aria-hidden="true">4</span>PDF</li>
+            </ol>
+          </div>
 
-    <section class="cards mcards" aria-label="검사 및 해석상담 프로그램">
-      <div class="container">
-        <div class="mcard-grid">
+          <div class="mc-list" role="tablist" aria-label="검사 및 해석상담 프로그램" aria-orientation="vertical">
+            <button type="button" class="mc-item is-active" role="tab" id="tab-parenting" aria-selected="true" aria-controls="parenting" tabindex="0">
+              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">01</span><span class="mc-item-title">나는 어떤 부모일까?</span></span>
+              <span class="mc-item-sub">1인 55,000원 · 부부 2인 80,000원</span>
+            </button>
+            <button type="button" class="mc-item" role="tab" id="tab-temperament" aria-selected="false" aria-controls="temperament" tabindex="-1">
+              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">02</span><span class="mc-item-title">우리 아이와 나, 기질궁합</span></span>
+              <span class="mc-item-sub">80,000원 · 60분</span>
+            </button>
+            <button type="button" class="mc-item" role="tab" id="tab-development" aria-selected="false" aria-controls="development" tabindex="-1">
+              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">03</span><span class="mc-item-title">우리 아이 발달에 맞는 양육은?</span></span>
+              <span class="mc-item-sub">80,000원 · 60분</span>
+            </button>
+          </div>
 
-          <!-- 1 — 나는 어떤 부모일까? -->
-          <article class="mcard" id="parenting" aria-labelledby="parenting-title">
-            <div class="mcard-head">
-              <span class="mcard-num" aria-hidden="true">1</span>
-              <h2 class="mcard-title" id="parenting-title">나는 어떤 부모일까?</h2>
-            </div>
-            <p class="mcard-meta">PAT-2(부모 양육태도 검사 2판) · 1인 30분 / 부부 2인 60분</p>
-            <dl class="mrows">
-              <div class="mrow">
-                <dt>이런 고민일 때</dt>
-                <dd>내가 너무 엄한지, 너무 무른지, 지금처럼 키워도 괜찮은지 궁금할 때</dd>
-              </div>
-              <div class="mrow">
+          <figure class="mc-object">
+            <img src="./assets/obj-museum-test.png" alt="아이보리·연분홍·연세이지 무광 찰흙 덩어리 세 개와 작은 원목 링, 테라코타 구슬이 나란히 놓인 오브제" width="871" height="426" decoding="async" />
+          </figure>
+        </div>
+
+        <div class="mc-stage">
+          <article class="mc-panel" id="parenting" role="tabpanel" aria-labelledby="tab-parenting">
+            <p class="mc-kicker"><span class="mc-num">01</span></p>
+            <h2 class="mc-title" id="parenting-title">나는 어떤 부모일까?</h2>
+            <p class="mc-meta">PAT-2(부모 양육태도 검사 2판) · 1인 30분 / 부부 2인 60분</p>
+            <p class="mc-empathy"><span class="mc-k">이런 고민일 때</span>내가 너무 엄한지, 너무 무른지, 지금처럼 키워도 괜찮은지 궁금할 때</p>
+            <p class="mc-price"><span class="mc-k">비용</span><strong>1인 55,000원 · 부부 2인 80,000원</strong> <span class="mc-price-sub">(VAT 포함)</span></p>
+            <dl class="mc-detail">
+              <div class="mc-row">
                 <dt>상담 후 알게 되는 것</dt>
                 <dd>8가지 양육 태도로 보는 나의 강점과 흔들리기 쉬운 순간</dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>대상</dt>
                 <dd>영유아 아이를 둔 부모 (1인 또는 부부 2인)</dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>검사 구성</dt>
                 <dd>PAT-2 — 8요인(지지표현 · 합리적 설명 · 성취압력 · 간섭 · 처벌 · 감독 · 과잉기대 · 비일관성) · 43문항 · 약 20분</dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>진행 방식</dt>
-                <dd>
-                  <ol class="msteps">
+                <dd><ol class="msteps">
                     <li><span class="mstep-n" aria-hidden="true">1</span>카톡 신청·입금</li>
                     <li><span class="mstep-n" aria-hidden="true">2</span>PAT-2 검사 코드 발송</li>
                     <li><span class="mstep-n" aria-hidden="true">3</span>온라인 부모상담 (1인 30분 · 부부 2인 60분)</li>
                     <li><span class="mstep-n" aria-hidden="true">4</span>검사기관 공식 결과지 PDF 발송</li>
-                  </ol>
-                </dd>
+                  </ol></dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>제공 자료</dt>
                 <dd>검사기관 공식 결과지 PDF (8가지 양육 태도 결과)</dd>
               </div>
-              <div class="mrow">
-                <dt>비용</dt>
-                <dd><strong>1인 55,000원 · 부부 2인 80,000원</strong> <span class="mprice-sub">(VAT 포함)</span></dd>
-              </div>
             </dl>
           </article>
-
-          <!-- 2 — 우리 아이와 나, 기질궁합 -->
-          <article class="mcard" id="temperament" aria-labelledby="temperament-title">
-            <div class="mcard-head">
-              <span class="mcard-num" aria-hidden="true">2</span>
-              <h2 class="mcard-title" id="temperament-title">우리 아이와 나, 기질궁합</h2>
-            </div>
-            <p class="mcard-meta">부모 TCI + 아이 기질검사 · 60분 · 12~35개월 STS 영아용 / 만 3~6세 JTCI</p>
-            <dl class="mrows">
-              <div class="mrow">
-                <dt>이런 고민일 때</dt>
-                <dd>분명 아이를 사랑하는데 유독 나랑 자꾸 부딪히는 이유가 궁금할 때</dd>
-              </div>
-              <div class="mrow">
+          <article class="mc-panel" id="temperament" role="tabpanel" aria-labelledby="tab-temperament" hidden>
+            <p class="mc-kicker"><span class="mc-num">02</span></p>
+            <h2 class="mc-title" id="temperament-title">우리 아이와 나, 기질궁합</h2>
+            <p class="mc-meta">부모 TCI + 아이 기질검사 · 60분 · 12~35개월 STS 영아용 / 만 3~6세 JTCI</p>
+            <p class="mc-empathy"><span class="mc-k">이런 고민일 때</span>분명 아이를 사랑하는데 유독 나랑 자꾸 부딪히는 이유가 궁금할 때</p>
+            <p class="mc-price"><span class="mc-k">비용</span><strong>80,000원</strong> <span class="mc-price-sub">(VAT 포함)</span></p>
+            <dl class="mc-detail">
+              <div class="mc-row">
                 <dt>상담 후 알게 되는 것</dt>
                 <dd>두 사람의 반응 경향 차이와 일상에서 덜 부딪히기 위한 대응 기준</dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>대상</dt>
                 <dd>12개월 이상 영유아 아이와 부모 1인</dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>검사 구성</dt>
                 <dd>부모 TCI + 아이 STS 영아용(12~35개월) 또는 JTCI(만 3~6세) · 약 10~15분<span class="mspec-sub">기본은 부모 1인 기준이며, 추가 검사는 카톡으로 문의해 주세요.</span></dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>진행 방식</dt>
-                <dd>
-                  <ol class="msteps">
+                <dd><ol class="msteps">
                     <li><span class="mstep-n" aria-hidden="true">1</span>카톡 신청·입금</li>
                     <li><span class="mstep-n" aria-hidden="true">2</span>온라인 검사 코드 발송</li>
                     <li><span class="mstep-n" aria-hidden="true">3</span>온라인 부모상담 60분</li>
                     <li><span class="mstep-n" aria-hidden="true">4</span>검사기관 공식 결과지 PDF 2부 발송</li>
-                  </ol>
-                </dd>
+                  </ol></dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>제공 자료</dt>
                 <dd>검사기관 공식 결과지 PDF 2부</dd>
               </div>
-              <div class="mrow">
-                <dt>비용</dt>
-                <dd><strong>80,000원</strong> <span class="mprice-sub">(VAT 포함)</span></dd>
-              </div>
             </dl>
-            <p class="mcard-note">기질 궁합 점수나 등급을 매기지 않습니다. 같은 장면에서 두 사람의 반응을 함께 살펴봅니다.</p>
+            <p class="mc-note">기질 궁합 점수나 등급을 매기지 않습니다. 같은 장면에서 두 사람의 반응을 함께 살펴봅니다.</p>
           </article>
-
-          <!-- 3 — 우리 아이 발달에 맞는 양육은? -->
-          <article class="mcard" id="development" aria-labelledby="development-title">
-            <div class="mcard-head">
-              <span class="mcard-num" aria-hidden="true">3</span>
-              <h2 class="mcard-title" id="development-title">우리 아이 발달에 맞는 양육은?</h2>
-            </div>
-            <p class="mcard-meta">K-CDI(아동발달 검사) + PAT-2(부모 양육태도 검사 2판) · 60분</p>
-            <dl class="mrows">
-              <div class="mrow">
-                <dt>이런 고민일 때</dt>
-                <dd>지금 하는 훈육과 놀이가 아이 발달 속도에 맞는지 헷갈릴 때</dd>
-              </div>
-              <div class="mrow">
+          <article class="mc-panel" id="development" role="tabpanel" aria-labelledby="tab-development" hidden>
+            <p class="mc-kicker"><span class="mc-num">03</span></p>
+            <h2 class="mc-title" id="development-title">우리 아이 발달에 맞는 양육은?</h2>
+            <p class="mc-meta">K-CDI(아동발달 검사) + PAT-2(부모 양육태도 검사 2판) · 60분</p>
+            <p class="mc-empathy"><span class="mc-k">이런 고민일 때</span>지금 하는 훈육과 놀이가 아이 발달 속도에 맞는지 헷갈릴 때</p>
+            <p class="mc-price"><span class="mc-k">비용</span><strong>80,000원</strong> <span class="mc-price-sub">(VAT 포함)</span></p>
+            <dl class="mc-detail">
+              <div class="mc-row">
                 <dt>상담 후 알게 되는 것</dt>
                 <dd>현재 발달 단계에 맞는 상호작용 방법</dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>대상</dt>
                 <dd>생후 0개월 ~ 만 6세 5개월 아이와 부모 1인<span class="mspec-sub">만 15개월 미만은 K-CDI infant 영아용, 만 15개월~만 6세 5개월은 K-CDI 부모용</span></dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>검사 구성</dt>
                 <dd>K-CDI — 부모용 · 300문항, 약 30~40분 + PAT-2 — 43문항, 약 20분<span class="mspec-sub">만 15개월 미만은 K-CDI infant 영아용, 만 15개월~만 6세 5개월은 K-CDI 부모용으로 진행합니다.</span></dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>진행 방식</dt>
-                <dd>
-                  <ol class="msteps">
+                <dd><ol class="msteps">
                     <li><span class="mstep-n" aria-hidden="true">1</span>카톡 신청·입금</li>
                     <li><span class="mstep-n" aria-hidden="true">2</span>온라인 검사 코드 2건 발송</li>
                     <li><span class="mstep-n" aria-hidden="true">3</span>1:1 Zoom 온라인 부모상담 60분</li>
                     <li><span class="mstep-n" aria-hidden="true">4</span>검사기관 공식 결과지 PDF 2부 발송</li>
-                  </ol>
-                </dd>
+                  </ol></dd>
               </div>
-              <div class="mrow">
+              <div class="mc-row">
                 <dt>제공 자료</dt>
                 <dd>검사기관 공식 결과지 PDF 2부</dd>
               </div>
-              <div class="mrow">
-                <dt>비용</dt>
-                <dd><strong>80,000원</strong> <span class="mprice-sub">(VAT 포함)</span></dd>
-              </div>
             </dl>
           </article>
-
+          <p class="cards-note">이 검사는 진단 도구가 아닙니다. 결과는 아이와 부모를 이해하기 위한 참고 자료이며, 의학적 진단이 필요하면 의료기관에 안내해 드립니다.</p>
         </div>
-        <p class="cards-note">이 검사는 진단 도구가 아닙니다. 결과는 아이와 부모를 이해하기 위한 참고 자료이며, 의학적 진단이 필요하면 의료기관에 안내해 드립니다.</p>
       </div>
     </section>
   <!-- 164: Signature thread divider — 본문 끝(푸터 .biz-footer 바로 위)으로 이동 -->
@@ -724,5 +802,54 @@
       <a href="./faq.html" aria-label="자주 묻는 질문">FAQ</a>
     </nav>
   </div>
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.mc-item[role="tab"]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.mc-panel[role="tabpanel"]'));
+      if (!tabs.length || !panels.length) return;
+      function activate(id, focus) {
+        var ok = false;
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('aria-controls') === id;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.setAttribute('tabindex', on ? '0' : '-1');
+          if (on) { ok = true; if (focus) t.focus(); }
+        });
+        if (!ok) return false;
+        panels.forEach(function (p) {
+          var on = p.id === id;
+          p.hidden = !on;
+          p.classList.toggle('is-active', on);
+        });
+        return true;
+      }
+      function fromHash() {
+        var h = (location.hash || '').replace('#', '');
+        if (h) activate(h, false);
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () {
+          var id = t.getAttribute('aria-controls');
+          activate(id, false);
+          try { history.replaceState(null, '', '#' + id); } catch (e) {}
+        });
+        t.addEventListener('keydown', function (e) {
+          var k = e.key, next = -1;
+          if (k === 'ArrowDown' || k === 'ArrowRight') next = (i + 1) % tabs.length;
+          else if (k === 'ArrowUp' || k === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+          else if (k === 'Home') next = 0;
+          else if (k === 'End') next = tabs.length - 1;
+          if (next < 0) return;
+          e.preventDefault();
+          var id = tabs[next].getAttribute('aria-controls');
+          activate(id, true);
+          try { history.replaceState(null, '', '#' + id); } catch (err) {}
+        });
+      });
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
 </body>
 </html>

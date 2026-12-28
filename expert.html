@@ -559,6 +559,65 @@
   @media (max-width: 459px) {
     .xcred { grid-template-columns: minmax(0, 1fr); }
   }
+
+  /* ============================================================
+     182-c — 이음 미술관 · 에디토리얼 2단 (박스 제거 · 좌 1/3 제목 / 우 2/3 본문)
+     ============================================================ */
+  body:not(.v157-index) .doc.mprice,
+  body:not(.v157-index) .doc.mexpert { padding: 4px 0 10px; background: transparent; }
+  body:not(.v157-index) .mprice .container,
+  body:not(.v157-index) .mexpert .container { max-width: 1160px; padding: 0 28px; }
+  .ed-rows { display: block; }
+  .ed-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 56px; align-items: start; padding: 22px 0;
+  }
+  .ed-row + .ed-row { border-top: 1px solid #F1EEE8; }
+  .ed-side { min-width: 0; }
+  .ed-body { min-width: 0; }
+  body:not(.v157-index) .ed-title {
+    margin: 0; font-size: 24px; font-weight: 600; line-height: 1.42;
+    letter-spacing: -0.022em; color: var(--ieum-ink); word-break: keep-all;
+  }
+  .ed-row[id] { scroll-margin-top: 80px; }
+  @media (max-width: 959px) {
+    .ed-row { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 10px; padding: 20px 0; }
+  }
+  @media (max-width: 767px) {
+    body:not(.v157-index) .mprice .container,
+    body:not(.v157-index) .mexpert .container { padding: 0 20px; }
+  }
+
+  /* 전문가 소개 — 본문 활자 (박스 없음) */
+  body:not(.v157-index) .mexpert .ed-title .x-eyebrow { margin-bottom: 6px; }
+  .mexpert .x-eyebrow { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0.02em; color: var(--ieum-green); }
+  body:not(.v157-index) .mexpert .x-bio { margin: 0; }
+  body:not(.v157-index) .mexpert .x-partner { margin: 14px 0 0; padding-top: 0; border-top: 0; font-size: 16px; line-height: 1.75; color: var(--ieum-ink-soft); }
+  body:not(.v157-index) .mexpert .xphil { gap: 16px; }
+  body:not(.v157-index) .mexpert .xphil li { font-size: 16px; line-height: 1.75; color: var(--ieum-ink-soft); }
+  body:not(.v157-index) .mexpert .xphil li + li { padding-top: 16px; border-top: 1px solid #F1EEE8; }
+  body:not(.v157-index) .mexpert .xsteps { gap: 10px; }
+  body:not(.v157-index) .mexpert .xsteps li { font-size: 16px; line-height: 1.75; color: var(--ieum-ink-soft); }
+  body:not(.v157-index) .mexpert .xvision { margin: 0; }
+  body:not(.v157-index) .mexpert .xvision li { padding: 12px 0; }
+  body:not(.v157-index) .mexpert .xvision li:first-child { padding-top: 0; }
+  body:not(.v157-index) .mexpert .xvision li:last-child { padding-bottom: 0; }
+  body:not(.v157-index) .mexpert .xvision li + li { border-top-color: #F1EEE8; }
+  body:not(.v157-index) .mexpert .xvision p { font-size: 16px; line-height: 1.75; }
+  /* 주요 자격 및 활동 — 2×2 활자 목록 (테두리·배경·모서리 없음) */
+  body:not(.v157-index) .mexpert .xcred { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+  body:not(.v157-index) .mexpert .xcred .cred-item {
+    display: flex; align-items: center; background: transparent; border: 0; border-radius: 0;
+    padding: 0; min-height: 28px; text-align: left; justify-content: flex-start;
+    font-size: 16px; font-weight: 600; line-height: 1.45; letter-spacing: -0.012em; color: var(--ieum-ink);
+  }
+  body:not(.v157-index) .mexpert .xcred .cred-item::before {
+    content: ""; flex: 0 0 auto; width: 5px; height: 5px; margin-right: 10px;
+    border-radius: 50%; background: var(--ieum-green);
+  }
+  @media (max-width: 459px) {
+    body:not(.v157-index) .mexpert .xcred { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
   <link rel="stylesheet" href="./ieum-common.css?v=2" />
@@ -615,41 +674,47 @@
       </div>
     </section>
 
+    <!-- 182-c: 에디토리얼 2단 (좌 1/3 섹션 제목 · 우 2/3 조용한 본문 · 박스 제거) -->
     <section class="doc mexpert" aria-label="전문가 소개">
       <div class="container">
-        <div class="expert-grid">
+        <div class="ed-rows">
 
-          <!-- 왼쪽 열 — 전문가 소개 · 이음의 철학 · 이렇게 일합니다 -->
-          <div class="xcol">
-            <section class="xcard" aria-labelledby="expert-name">
-              <h2 class="x-title" id="expert-name">이지선 대표</h2>
+          <section class="ed-row" aria-labelledby="expert-name">
+            <div class="ed-side"><h2 class="ed-title" id="expert-name">이지선 대표</h2></div>
+            <div class="ed-body">
               <p class="x-bio">아이의 행동 뒤에 담긴 정서와 발달의 흐름을, 부모님과 함께 차분히 살펴봅니다. 아이의 <span class="nw">행동·놀이·정서</span> 상호작용을 살피며 부모님과 함께 양육의 방향을 찾아갑니다.</p>
               <p class="x-partner">처음 문의부터 화상 상담, 마무리까지 이지선 대표가 직접 1:1로 함께합니다.</p>
-              <div class="x-philosophy">
-                <h3 class="x-sub" id="philosophy-title">이음의 철학</h3>
-                <ul class="xphil">
+            </div>
+          </section>
+
+          <section class="ed-row" aria-labelledby="philosophy-title">
+            <div class="ed-side"><h2 class="ed-title" id="philosophy-title">이음의 철학</h2></div>
+            <div class="ed-body">
+              <ul class="xphil">
                   <li><strong>아이의 입장에서 봅니다</strong><span>같은 행동도 아이가 지금 할 수 있는 일과 느끼는 감정에 따라 의미가 달라집니다. 아이의 기질, 그날의 상황, 어른과 주고받은 반응을 함께 살핍니다.</span></li>
                   <li><strong>부모와 함께 판단합니다</strong><span>이미 해 본 일과 잘된 날을 묻고, 그 가정에서 이어 갈 방법을 함께 찾습니다.</span></li>
                   <li><strong>필요한 만큼 돕습니다</strong><span>무엇을 지켜볼지, 언제 다른 도움이 필요할지 설명합니다.</span></li>
                 </ul>
-              </div>
-            </section>
+            </div>
+          </section>
 
-            <section class="xcard" aria-labelledby="how-title">
-              <h2 class="x-title" id="how-title">이렇게 일합니다</h2>
+          <section class="ed-row" aria-labelledby="how-title">
+            <div class="ed-side"><h2 class="ed-title" id="how-title">이렇게 일합니다</h2></div>
+            <div class="ed-body">
               <ol class="xsteps">
                 <li><span class="step-num" aria-hidden="true">1</span><span>부모님이 전해 주신 장면을 먼저 듣습니다.</span></li>
                 <li><span class="step-num" aria-hidden="true">2</span><span>검사로 확인된 것과 가능한 설명을 나눕니다.</span></li>
                 <li><span class="step-num" aria-hidden="true">3</span><span>집에서 해 볼 것과 다음에 볼 것을 함께 정합니다.</span></li>
               </ol>
-            </section>
-          </div>
+            </div>
+          </section>
 
-          <!-- 오른쪽 열 — 이음의 시선(홈에서 이동) · 주요 자격 및 활동 -->
-          <div class="xcol">
-            <section class="xcard" aria-labelledby="sec-vision">
+          <section class="ed-row" aria-labelledby="sec-vision">
+            <div class="ed-side">
               <span class="x-eyebrow">이음의 시선</span>
-              <h2 class="x-title" id="sec-vision">아이의 행동 너머를 함께 봅니다</h2>
+              <h2 class="ed-title" id="sec-vision">아이의 행동 너머를 함께 봅니다</h2>
+            </div>
+            <div class="ed-body">
               <ul class="xvision">
                 <li>
                   <span class="xvision-icon" aria-hidden="true">
@@ -689,18 +754,20 @@
                   </div>
                 </li>
               </ul>
-            </section>
+            </div>
+          </section>
 
-            <section class="xcard" aria-labelledby="cred-title">
-              <h2 class="x-title" id="cred-title">주요 자격 및 활동</h2>
+          <section class="ed-row" aria-labelledby="cred-title">
+            <div class="ed-side"><h2 class="ed-title" id="cred-title">주요 자격 및 활동</h2></div>
+            <div class="ed-body">
               <div class="xcred">
                 <div class="cred-item">놀이치료사</div>
                 <div class="cred-item">플로어타임<wbr />치료사</div>
                 <div class="cred-item">삼성아동행동<wbr />전문가</div>
                 <div class="cred-item">교원4대분야 정서심리강사</div>
               </div>
-            </section>
-          </div>
+            </div>
+          </section>
 
         </div>
       </div>
