@@ -182,21 +182,26 @@
       color: var(--ink);
       margin: 0 0 14px;
     }
+    /* 167: 모바일 전용 줄바꿈 (데스크톱에서는 무시) */
+    .mo-br { display: none; }
+    @media (max-width: 767px) {
+      .mo-br { display: inline; }
+    }
     .hero h1 .hl {
-      position: relative;
       display: inline-block;
-      color: var(--green-deep);
+      position: relative;
       z-index: 1;
+      color: var(--green-deep);
     }
     .hero h1 .hl::after {
       content: "";
       position: absolute;
-      left: -3px;
-      right: -3px;
-      bottom: 2px;
-      height: 11px;
-      background: #F7E9E6;
-      border-radius: 4px;
+      left: -4px;
+      right: -4px;
+      bottom: 3px;
+      height: 10px;
+      background: var(--pink-soft);
+      border-radius: 6px;
       z-index: -1;
     }
     .hero-sub {
@@ -657,7 +662,7 @@
         <div class="hero-grid">
           <div>
             <div class="hero-badge">프로그램 · 검사 및 해석상담 · 05</div>
-            <h1>‘우리 아이와 나’ <span class="hl">기질 궁합</span></h1>
+            <h1>우리 아이와 나의<br class="mo-br" /> <span class="hl">기질</span>을 함께 살펴봅니다</h1>
             <p class="hero-sub">
               같은 장면에서도 아이와 내가 다르게 반응할 때가 있나요?<br />
               부모와 아이는 반응 속도와 방식이 다를 수 있습니다.<br />
