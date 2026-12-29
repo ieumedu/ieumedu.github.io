@@ -434,14 +434,12 @@
   .mrow dd strong { color: var(--ieum-ink); font-weight: 600; }
   .mprice-sub { display: block; font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--ieum-muted); letter-spacing: -0.008em; }
   .mspec-sub { display: block; margin-top: 1px; font-size: 13px; font-weight: 400; line-height: 1.6; color: var(--ieum-muted); letter-spacing: -0.008em; }
-  .msteps { list-style: none; margin: 0; padding: 0; display: block; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
-  .msteps li { display: inline; }
-  .msteps li + li::before { content: " → "; color: #A9B3AE; }
+  .msteps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+  .msteps li { display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%; min-width: 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; }
   .mstep-n {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 20px; height: 20px; border-radius: 50%; background: var(--ieum-sage); color: var(--ieum-green);
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    width: 20px; height: 20px; margin-top: 3.6px; border-radius: 50%; background: var(--ieum-sage); color: var(--ieum-green);
     font-size: 13px; font-weight: 600; line-height: 1; padding-bottom: 1px;
-    margin-right: 4px; vertical-align: -4px;
   }
   .mcard-note { margin: 8px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: var(--ieum-muted); }
   body:not(.v157-index) .mcards .cards-note { margin: 8px auto 0; max-width: 760px; text-align: center; font-size: 13px; line-height: 1.6; color: var(--ieum-muted); }
@@ -617,7 +615,7 @@
         <a href="./index.html">홈</a>
         <a href="./price.html">이용 안내</a>
         <a href="./counseling.html">양육상담</a>
-        <a href="./test-programs.html" class="active" aria-current="page">검사 및 해석</a>
+        <a href="./test-programs.html" class="active" aria-current="page">검사 및 해석상담</a>
         <a href="./free-check.html">자가점검</a>
         <a href="./expert.html">전문가 소개</a>
         <a href="./faq.html">자주 묻는 질문</a>

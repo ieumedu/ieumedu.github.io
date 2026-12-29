@@ -521,23 +521,6 @@
     font-size: 13px; font-weight: 600; line-height: 1; padding-bottom: 1px;
   }
 
-  /* 이음의 시선 — 홈에서 옮겨 온 3항목 (기존 문구 그대로) */
-  .xvision { list-style: none; margin: 6px 0 0; padding: 0; display: grid; }
-  .xvision li { display: flex; align-items: flex-start; gap: 14px; padding: 10px 0; }
-  .xvision li + li { border-top: 1px solid var(--ieum-line); }
-  .xvision li:last-child { padding-bottom: 0; }
-  .xvision-icon {
-    flex: 0 0 auto; width: 44px; height: 44px; border-radius: 16px;
-    display: grid; place-items: center; border: 1px solid var(--ieum-line);
-  }
-  .xvision-icon svg { display: block; width: 30px; height: 30px; }
-  .xvision li:nth-child(1) .xvision-icon { background: var(--ieum-sage); border-color: var(--ieum-sage); }
-  .xvision li:nth-child(2) .xvision-icon { background: var(--ieum-bg-warm); }
-  .xvision li:nth-child(3) .xvision-icon { background: var(--ieum-blush); border-color: var(--ieum-blush); }
-  .xvision-txt { min-width: 0; }
-  body:not(.v157-index) .xvision h3.ts-title { margin: 0 0 2px; font-size: 19px; font-weight: 600; line-height: 1.42; letter-spacing: -0.018em; color: var(--ieum-ink); }
-  .xvision p { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
-
   /* 주요 자격 및 활동 — 2×2 (182-b) */
   .xcred { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .xcred .cred-item {
@@ -565,8 +548,6 @@
      ============================================================ */
   body:not(.v157-index) .doc.mprice,
   body:not(.v157-index) .doc.mexpert { padding: 4px 0 10px; background: transparent; }
-  body:not(.v157-index) .mprice .container,
-  body:not(.v157-index) .mexpert .container { max-width: 1160px; padding: 0 28px; }
   .ed-rows { display: block; }
   .ed-row {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -598,22 +579,12 @@
   body:not(.v157-index) .mexpert .xphil li + li { padding-top: 16px; border-top: 1px solid #F1EEE8; }
   body:not(.v157-index) .mexpert .xsteps { gap: 10px; }
   body:not(.v157-index) .mexpert .xsteps li { font-size: 16px; line-height: 1.75; color: var(--ieum-ink-soft); }
-  body:not(.v157-index) .mexpert .xvision { margin: 0; }
-  body:not(.v157-index) .mexpert .xvision li { padding: 12px 0; }
-  body:not(.v157-index) .mexpert .xvision li:first-child { padding-top: 0; }
-  body:not(.v157-index) .mexpert .xvision li:last-child { padding-bottom: 0; }
-  body:not(.v157-index) .mexpert .xvision li + li { border-top-color: #F1EEE8; }
-  body:not(.v157-index) .mexpert .xvision p { font-size: 16px; line-height: 1.75; }
   /* 주요 자격 및 활동 — 2×2 활자 목록 (테두리·배경·모서리 없음) */
   body:not(.v157-index) .mexpert .xcred { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
   body:not(.v157-index) .mexpert .xcred .cred-item {
     display: flex; align-items: center; background: transparent; border: 0; border-radius: 0;
     padding: 0; min-height: 28px; text-align: left; justify-content: flex-start;
     font-size: 16px; font-weight: 600; line-height: 1.45; letter-spacing: -0.012em; color: var(--ieum-ink);
-  }
-  body:not(.v157-index) .mexpert .xcred .cred-item::before {
-    content: ""; flex: 0 0 auto; width: 5px; height: 5px; margin-right: 10px;
-    border-radius: 50%; background: var(--ieum-green);
   }
   @media (max-width: 459px) {
     body:not(.v157-index) .mexpert .xcred { grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -651,7 +622,7 @@
         <a href="./index.html">홈</a>
         <a href="./price.html">이용 안내</a>
         <a href="./counseling.html">양육상담</a>
-        <a href="./test-programs.html">검사 및 해석</a>
+        <a href="./test-programs.html">검사 및 해석상담</a>
         <a href="./free-check.html">자가점검</a>
         <a href="./expert.html" class="active" aria-current="page">전문가 소개</a>
         <a href="./faq.html">자주 묻는 질문</a>
@@ -691,9 +662,9 @@
             <div class="ed-side"><h2 class="ed-title" id="philosophy-title">이음의 철학</h2></div>
             <div class="ed-body">
               <ul class="xphil">
-                  <li><strong>아이의 입장에서 봅니다</strong><span>같은 행동도 아이가 지금 할 수 있는 일과 느끼는 감정에 따라 의미가 달라집니다. 아이의 기질, 그날의 상황, 어른과 주고받은 반응을 함께 살핍니다.</span></li>
-                  <li><strong>부모와 함께 판단합니다</strong><span>이미 해 본 일과 잘된 날을 묻고, 그 가정에서 이어 갈 방법을 함께 찾습니다.</span></li>
-                  <li><strong>필요한 만큼 돕습니다</strong><span>무엇을 지켜볼지, 언제 다른 도움이 필요할지 설명합니다.</span></li>
+                  <li><strong>안내는 전문적으로, 판단은 부모가</strong><span>발달·기질·정서에 관한 안내는 전문적으로 하되, 아이와 양육에 관한 판단은 부모님의 자리에 둡니다.</span></li>
+                  <li><strong>검사는 아이를 이해하는 한 가지 방법</strong><span>검사는 아이를 이해하기 위한 여러 방법 가운데 하나로 씁니다. 검사 결과가 아이를 규정하지 않습니다.</span></li>
+                  <li><strong>언제든 다시 찾아올 수 있습니다</strong><span>상담을 하고 싶은 때가 오면 언제든 다시 방문해 주세요.</span></li>
                 </ul>
             </div>
           </section>
@@ -706,54 +677,6 @@
                 <li><span class="step-num" aria-hidden="true">2</span><span>검사로 확인된 것과 가능한 설명을 나눕니다.</span></li>
                 <li><span class="step-num" aria-hidden="true">3</span><span>집에서 해 볼 것과 다음에 볼 것을 함께 정합니다.</span></li>
               </ol>
-            </div>
-          </section>
-
-          <section class="ed-row" aria-labelledby="sec-vision">
-            <div class="ed-side">
-              <span class="x-eyebrow">이음의 시선</span>
-              <h2 class="ed-title" id="sec-vision">아이의 행동 너머를 함께 봅니다</h2>
-            </div>
-            <div class="ed-body">
-              <ul class="xvision">
-                <li>
-                  <span class="xvision-icon" aria-hidden="true">
-                    <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-                      <circle cx="19" cy="24" r="11.5" fill="#FFFFFF" stroke="#2A5C46" stroke-width="2.6"/>
-                      <circle cx="30.5" cy="27.5" r="7.5" fill="#F7E9E6" stroke="#C98C86" stroke-width="2.4"/>
-                    </svg>
-                  </span>
-                  <div class="xvision-txt">
-                    <h3 class="ts-title">함께 봅니다</h3>
-                    <p>행동 하나만 보지 않고, 아이의 발달 단계와 기질, 그날의 환경을 함께 살펴봅니다.</p>
-                  </div>
-                </li>
-                <li>
-                  <span class="xvision-icon" aria-hidden="true">
-                    <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-                      <circle cx="14.5" cy="33.5" r="3.6" fill="#2A5C46"/>
-                      <path d="M14.5 23.5a10 10 0 0 1 10 10" stroke="#2A5C46" stroke-width="2.6" stroke-linecap="round"/>
-                      <path d="M14.5 15a18.5 18.5 0 0 1 18.5 18.5" stroke="#C98C86" stroke-width="2.6" stroke-linecap="round"/>
-                    </svg>
-                  </span>
-                  <div class="xvision-txt">
-                    <h3 class="ts-title">신호를 읽습니다</h3>
-                    <p>부모와 아이 사이에 오가는 작은 신호를 읽고, 그 의미를 함께 풀어 봅니다.</p>
-                  </div>
-                </li>
-                <li>
-                  <span class="xvision-icon" aria-hidden="true">
-                    <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
-                      <path d="M9.5 33.5c1-9.5 7-15.5 15.5-15.5 7.2 0 12.4 5.2 13.5 13.5" stroke="#2A5C46" stroke-width="2.6" stroke-linecap="round"/>
-                      <circle cx="24" cy="33.5" r="5.6" fill="#FFFFFF" stroke="#C98C86" stroke-width="2.4"/>
-                    </svg>
-                  </span>
-                  <div class="xvision-txt">
-                    <h3 class="ts-title">이어 줍니다</h3>
-                    <p>집에서 바로 해 볼 수 있는 작은 방법으로, 오늘의 고민과 내일의 시도를 잇습니다.</p>
-                  </div>
-                </li>
-              </ul>
             </div>
           </section>
 
