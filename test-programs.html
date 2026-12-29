@@ -470,7 +470,7 @@
 
   /* ============================================================
      187 — 이음 미술관 · 검사 및 해석상담 (좌측 큐레이션 + 우측 무테 1작품)
-     01·02·03 동일 구조 · 강조색 이음 브랜드 초록 #2A5C46 · 연세이지 #E8F1EC
+     190 — 01 은은한 흰 박스 1페이지 · 활성 탭 연핑크 · H1 '어떤 검사' 형광펜
      ============================================================ */
   body:not(.v157-index) .museum {
     padding: 40px 0 8px; background: transparent;
@@ -479,16 +479,21 @@
     --room-underline: rgba(42, 92, 70, 0.13);
   }
   body:not(.v157-index) .museum .mc-layout {
-    max-width: 1200px; margin: 0 auto; padding: 0 28px;
-    display: grid; grid-template-columns: minmax(0, 370fr) minmax(0, 744fr);
-    column-gap: 86px; align-items: start;
+    max-width: 1240px; margin: 0 auto; padding: 0 28px;
+    display: grid; grid-template-columns: minmax(0, 390fr) minmax(0, 744fr);
+    column-gap: 70px; align-items: start;
   }
   .mc-side { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
   .mc-hero { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
   .mc-hero .hero-pill { margin-bottom: 16px; }
   body:not(.v157-index) .mc-hero h1 {
     margin: 0; font-size: 36px; font-weight: 600; line-height: 1.35;
-    letter-spacing: -0.03em; color: #1F2924;
+    letter-spacing: -0.03em; color: #1F2924; white-space: nowrap;
+  }
+  body:not(.v157-index) .mc-hero h1 .hl-pink { position: relative; z-index: 1; display: inline; }
+  body:not(.v157-index) .mc-hero h1 .hl-pink::after {
+    content: ""; position: absolute; left: -3px; right: -3px; bottom: 2px;
+    height: 10px; background: #F7E9E6; border-radius: 6px; z-index: -1;
   }
   .mc-hero .hub-sub {
     margin: 14px 0 0; max-width: 420px; font-size: 16px; font-weight: 400;
@@ -513,9 +518,10 @@
   .mc-item-num { flex: 0 0 auto; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--ieum-muted); font-variant-numeric: tabular-nums; }
   .mc-item-title { flex: 1 1 auto; min-width: 0; }
   .mc-item-sub { display: block; margin: 2px 0 0 30px; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; white-space: nowrap; }
-  .mc-item.is-active { background: var(--room-tint); }
-  .mc-item.is-active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--pink); }
-  .mc-item.is-active .mc-item-num { color: var(--room-ink); }
+  .mc-item.is-active { background: #F7E9E6; }
+  .mc-item.is-active:hover { background: #F7E9E6; }
+  .mc-item.is-active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #C98C86; }
+  .mc-item.is-active .mc-item-num { color: #8E4A41; }
   .mc-item.is-active .mc-item-title { color: var(--ieum-ink); font-weight: 600; }
 
   /* 우측 무테 1작품 — 01·02·03 통일 패널 (박스·테두리·그림자 없음) */
@@ -591,6 +597,58 @@
   .mc-disclaimer { margin: 12px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; }
 
   /* ============================================================
+     190 — 01 양육태도검사(PAT-2) 은은한 흰 박스 · 1페이지 완결
+     ============================================================ */
+  .mc-panel[data-single="1"] {
+    background: #FFFFFF; border: 1px solid #ECE8DF; border-radius: 24px;
+    padding: 26px 32px; box-shadow: none; overflow: visible;
+  }
+  .mc-single-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; margin: 0 0 12px;
+  }
+  .mc-single-top .mc-kicker { margin: 0; min-width: 0; }
+  .mc-single-top .mc-kicker::after { flex: 0 0 26px; }
+  .mc-preview-btn {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    padding: 8px 14px; border-radius: 999px; border: 1px solid #C98C86;
+    background: #F7E9E6; color: #8E4A41; -webkit-text-fill-color: #8E4A41;
+    font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.4;
+    letter-spacing: -0.008em; white-space: nowrap; cursor: default;
+  }
+  .mc-preview-btn[disabled] { opacity: 1; }
+  .mc-single-lead { margin-top: 8px; }
+  .mc-single-spec { margin-top: 18px; }
+  .mc-single-spec .mc-spec-row {
+    grid-template-columns: 74px minmax(0, 1fr); column-gap: 10px; padding: 9px 0;
+  }
+  .mc-single-spec .mc-spec-row:last-child { padding-bottom: 9px; }
+  .mc-single-note {
+    margin: 8px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6;
+    letter-spacing: -0.008em; color: #5B6660;
+  }
+  .mc-single-block { margin-top: 16px; }
+  .mc-single-label {
+    margin: 0; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.6;
+    letter-spacing: -0.008em; color: #2A5C46;
+  }
+  .mc-tags { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .mc-tags li {
+    padding: 5px 11px; border-radius: 999px; background: #E8F1EC; color: #2A5C46;
+    font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: -0.008em; white-space: nowrap;
+  }
+  .mc-flow-line {
+    list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap;
+    align-items: center; font-size: 16px; font-weight: 400; line-height: 1.7;
+    letter-spacing: -0.012em; color: #4B5751;
+  }
+  .mc-flow-line li { display: inline-flex; align-items: center; min-width: 0; white-space: nowrap; }
+  .mc-flow-line li:not(:last-child)::after { content: "→"; margin: 0 9px; font-size: 13px; line-height: 1; color: #5B6660; }
+  .mc-single-cost { margin-top: 18px; padding-top: 16px; gap: 4px 10px; }
+  .mc-cost-slash { font-size: 13px; font-weight: 400; line-height: 1.6; color: #5B6660; }
+  .mc-single-disclaimer { margin-top: 14px; }
+
+  /* ============================================================
      188 — PC 1화면 옆 슬라이드 (1면 검사 안내 ↔ 2면 결과·상담·비용) · ≥1024px
      ============================================================ */
   .mc-viewport { overflow: hidden; }
@@ -641,6 +699,26 @@
     .mc-ctrlbar { margin-top: 8px; }
   }
 
+  /* 190 — 1200px 미만 데스크톱: 01 1페이지가 1화면에 머물도록 여백·박스 패딩만 압축 */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    body:not(.v157-index) .museum .mc-layout {
+      padding: 0 20px; column-gap: 56px;
+      grid-template-columns: minmax(0, 335fr) minmax(0, 744fr);
+    }
+    .mc-panel[data-single="1"] { padding: 22px; }
+    .mc-single-top { margin-bottom: 8px; }
+    .mc-single-lead { margin-top: 6px; }
+    .mc-single-spec { margin-top: 12px; }
+    .mc-single-spec .mc-spec-row { padding: 6px 0; }
+    .mc-single-spec .mc-spec-row:last-child { padding-bottom: 6px; }
+    .mc-single-note { margin-top: 6px; }
+    .mc-single-block { margin-top: 12px; }
+    .mc-tags { margin-top: 6px; }
+    .mc-flow-line { margin-top: 4px; }
+    .mc-single-cost { margin-top: 12px; padding-top: 10px; gap: 4px 3px; }
+    .mc-single-disclaimer { margin-top: 8px; }
+  }
+
   /* 189 — 결과지 샘플 버튼은 16px 본문과 겹치지 않게 모든 폭에서 제목과 같은 흐름 안에 둡니다 */
   @media (max-width: 959px) {
     body:not(.v157-index) .museum .mc-layout { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 22px; max-width: 620px; }
@@ -663,6 +741,10 @@
     .mc-item-sub { margin-left: 26px; }
     .mc-spec { margin-top: 16px; }
     .mc-spec-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 11px 0; }
+    .mc-panel[data-single="1"] { padding: 24px 20px; }
+    .mc-single-top { flex-wrap: wrap; justify-content: flex-start; gap: 8px 14px; }
+    .mc-single-spec .mc-spec-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 9px 0; }
+    .mc-single-spec .mc-spec-row:last-child { padding-bottom: 10px; }
     .mc-sec { margin-top: 16px; padding-top: 22px; }
     .mc-face--overview .mc-sec:first-of-type { margin-top: 16px; }
     .mc-face--detail .mc-sec:first-of-type { margin-top: 16px; padding-top: 22px; }
@@ -672,6 +754,9 @@
   @media (max-width: 640px) {
     .mc-factors { grid-template-columns: minmax(0, 1fr); }
     .mc-arrow { display: none; }
+  }
+  @media (max-width: 370px) {
+    body:not(.v157-index) .mc-hero h1 { white-space: normal; }
   }
 
 </style>
@@ -725,8 +810,8 @@
         <div class="mc-side">
           <div class="mc-hero">
             <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
-            <h1 id="page-title">우리 아이를 더 잘<br />이해하려면, 어떤 검사를<br />해야 맞을까요?</h1>
-            <p class="hub-sub">부모의 양육 태도와 아이의 기질·발달을<br />검사로 살펴보고, 그 결과를 함께 읽는 시간입니다.</p>
+            <h1 id="page-title">우리 아이를 이해하는데<br /><span class="hl-pink">어떤 검사</span>가 도움이 될까요?</h1>
+            <p class="hub-sub">아이의 기질 · 발달 · 부모의 양육태도를 살펴볼 수 있습니다. 검사 결과를 바탕으로 아이와 부모의 특성과 기질 차이를 이해할 수 있습니다.</p>
           </div>
 
           <figure class="mc-object">
@@ -735,104 +820,63 @@
 
           <div class="mc-list" role="tablist" aria-label="검사 및 해석상담 프로그램" aria-orientation="vertical">
             <button type="button" class="mc-item is-active" role="tab" id="tab-parenting" aria-selected="true" aria-controls="parenting" tabindex="0">
-              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">01</span><span class="mc-item-title">나는 어떤 부모일까?</span></span>
-              <span class="mc-item-sub">8가지 양육 태도로 나를 살펴보기</span>
+              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">01</span><span class="mc-item-title">나는 어떤 부모일까요?</span></span>
+              <span class="mc-item-sub">양육 태도를 8가지 요인으로 알아보기</span>
             </button>
             <button type="button" class="mc-item" role="tab" id="tab-temperament" aria-selected="false" aria-controls="temperament" tabindex="-1">
               <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">02</span><span class="mc-item-title">아이와 나, 기질 궁합</span></span>
-              <span class="mc-item-sub">부모와 아이의 반응 차이 살펴보기</span>
+              <span class="mc-item-sub">부모와 아이의 기질과 특성 살펴보기</span>
             </button>
             <button type="button" class="mc-item" role="tab" id="tab-development" aria-selected="false" aria-controls="development" tabindex="-1">
-              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">03</span><span class="mc-item-title">발달에 맞는 양육은?</span></span>
-              <span class="mc-item-sub">지금 시기 발달에 맞는 양육 찾기</span>
+              <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">03</span><span class="mc-item-title">우리 아이 발달이 궁금해요</span></span>
+              <span class="mc-item-sub">아이의 영역별 발달 수준 살펴보기</span>
             </button>
           </div>
         </div>
 
         <div class="mc-stage">
-          <article class="mc-panel is-active" id="parenting" role="tabpanel" aria-labelledby="tab-parenting" data-face="0">
-            <div class="mc-viewport">
-              <div class="mc-track">
-                <div class="mc-face mc-face--overview">
-
-            <p class="mc-kicker"><span class="mc-num">01</span> PAT-2 부모 양육태도 검사</p>
-            <h2 class="mc-title" id="parenting-title">나는 어떤 부모일까?</h2>
-            <p class="mc-lead">나의 양육 태도를 8가지 요인으로 살펴보고, 일상에 맞는 양육 방향을 찾는 검사·해석상담입니다.</p>
-            <p class="mc-meta">PAT-2(부모 양육태도 검사 2판·43문항) | 약 20분 | 온라인 해석상담 30분</p>
-            <dl class="mc-spec">
+          <article class="mc-panel is-active" id="parenting" role="tabpanel" aria-labelledby="tab-parenting" data-single="1">
+            <div class="mc-single-top">
+              <p class="mc-kicker"><span class="mc-num">01</span> 부모 양육태도 검사 (PAT-2)</p>
+              <button type="button" class="mc-preview-btn" disabled aria-disabled="true">검사결과 미리보기 (준비 중)</button>
+            </div>
+            <h2 class="mc-title" id="parenting-title">나는 어떤 부모일까요?</h2>
+            <p class="mc-lead mc-single-lead">내가 너무 엄한 건지, 지금처럼 키워도 괜찮은지 궁금할 때, 평소 나의 양육 방식을 살펴보세요. 아이에게 애정을 표현하는 방식부터 훈육의 기준, 아이에게 거는 기대와 개입하는 정도까지 8가지 영역을 통해 나의 양육태도와 그 특징을 알아볼 수 있습니다.</p>
+            <dl class="mc-spec mc-single-spec">
               <div class="mc-spec-row">
                 <dt>대상</dt>
-                <dd>영유아 아이를 둔 부모 (1인 또는 부부 2인)</dd>
+                <dd>영유아 부모 1인</dd>
               </div>
               <div class="mc-spec-row">
-                <dt>이런 고민일 때</dt>
-                <dd>내가 너무 엄한지, 너무 무른지, 지금처럼 키워도 괜찮은지 궁금할 때</dd>
+                <dt>방법</dt>
+                <dd>온라인 검사 20분 후 해석상담 30분</dd>
               </div>
             </dl>
-            <section class="mc-sec">
-              <div class="mc-sec-head">
-                <h3 class="mc-h3">이 검사로 알 수 있는 8가지 양육 태도</h3>
-                <span class="mc-aside">공식 8요인 기반 · 쉬운 표현</span>
-              </div>
-              <ul class="mc-factors">
-                <li><strong>지지표현</strong><span>아이에게 애정과 격려를 표현하는 정도</span></li>
-                <li><strong>합리적 설명</strong><span>규칙이나 제한의 이유를 말로 설명하는 정도</span></li>
-                <li><strong>성취압력</strong><span>아이에게 목표와 성취를 요구하는 정도</span></li>
-                <li><strong>간섭</strong><span>아이의 선택과 행동에 개입하는 정도</span></li>
-                <li><strong>처벌</strong><span>잘못에 대해 꾸중하거나 벌을 쓰는 정도</span></li>
-                <li><strong>감독</strong><span>아이의 일상과 행동을 살피고 챙기는 정도</span></li>
-                <li><strong>과잉기대</strong><span>연령보다 높은 기대를 두는 정도</span></li>
-                <li><strong>비일관성</strong><span>상황이나 기분에 따라 기준이 달라지는 정도</span></li>
+            <p class="mc-single-note">이후, 해석상담에서는 실제 양육 장면을 바탕으로 나의 양육 강점을 살펴보고, 아이의 발달에 맞춰 어떤 부분을 조정하면 좋을지 함께 고민합니다.</p>
+            <div class="mc-single-block">
+              <h3 class="mc-single-label">알 수 있는 8가지 양육 태도</h3>
+              <ul class="mc-tags">
+                <li>지지표현</li>
+                <li>합리적 설명</li>
+                <li>성취압력</li>
+                <li>간섭</li>
+                <li>처벌</li>
+                <li>감독</li>
+                <li>과잉기대</li>
+                <li>비일관성</li>
               </ul>
-            </section>
-                </div>
-                <div class="mc-face mc-face--detail">
-                  <p class="mc-kicker mc-face-sum"><span class="mc-num">01</span> PAT-2 · 나는 어떤 부모일까? — 결과 · 해석상담 · 비용</p>
-            <section class="mc-sec">
-              <div class="mc-sec-head mc-sec-head--result">
-                <h3 class="mc-h3">결과는 이렇게 보여집니다</h3>
-                <button type="button" class="mc-sample-btn" disabled aria-disabled="true">결과지 샘플 보기 (준비 중)</button>
-              </div>
-              <p class="mc-copy">8가지 양육 태도의 백분위·수준과 나의 강점·흔들리기 쉬운 순간이 함께 나옵니다.</p>
-              <p class="mc-copy">부모를 평가하거나 점수 매기는 자료가 아니라, 일상을 편안하게 살피는 출발점으로 함께 읽습니다.</p>
-            </section>
-            <section class="mc-sec">
-              <h3 class="mc-h3">해석상담 30분에는 이렇게 이야기합니다</h3>
-              <ol class="mc-chips">
-                <li class="mc-chip"><span class="mc-chip-n" aria-hidden="true">1</span><span class="mc-chip-t">결과지 함께 읽기</span><span class="mc-chip-time">약 10분</span></li>
-                <li class="mc-arrow" aria-hidden="true">→</li>
-                <li class="mc-chip"><span class="mc-chip-n" aria-hidden="true">2</span><span class="mc-chip-t">일상과 맞대어 보기</span><span class="mc-chip-time">약 12분</span></li>
-                <li class="mc-arrow" aria-hidden="true">→</li>
-                <li class="mc-chip mc-chip--last"><span class="mc-chip-n" aria-hidden="true">3</span><span class="mc-chip-t">작은 한 가지 고르기</span><span class="mc-chip-time">약 8분</span></li>
-              </ol>
-              <p class="mc-note-line">부부 2인(60분)은 두 분의 양육 태도를 나란히 놓고 기준이 다른 지점을 함께 맞춰 봅니다.</p>
-            </section>
-            <section class="mc-sec">
-              <h3 class="mc-h3">진행 흐름</h3>
-              <ol class="mc-flow">
-                <li><span class="mc-flow-n" aria-hidden="true">1</span>카톡 신청·입금</li>
-                <li><span class="mc-flow-n" aria-hidden="true">2</span>PAT-2 검사 코드 발송</li>
-                <li><span class="mc-flow-n" aria-hidden="true">3</span>온라인 해석상담 30분</li>
-                <li><span class="mc-flow-n mc-flow-n--last" aria-hidden="true">4</span>공식 결과지 안내</li>
-              </ol>
-            </section>
-            <p class="mc-cost"><span class="mc-cost-k">비용</span><span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span><span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span><span class="mc-cost-vat">VAT 포함</span></p>
-            <p class="mc-disclaimer">이 검사는 양육 태도를 이해하기 위한 참고자료이며 진단 도구가 아닙니다. 부모 보고 특성을 고려해 상담에서 일상과 함께 살피며, 정밀 평가나 의학적 진단이 필요하다고 판단되면 전문기관·의료기관을 안내해 드립니다.</p>
-                </div>
-              </div>
             </div>
-            <div class="mc-ctrlbar">
-              <div class="mc-ctrl-info">
-                <span class="mc-dots" aria-hidden="true"><span class="mc-dot"></span><span class="mc-dot"></span></span>
-                <span class="mc-pos" aria-live="polite">1 / 2</span>
-              </div>
-              <div class="mc-ctrl-nav">
-                <button type="button" class="mc-nav-btn mc-nav-prev" aria-label="이전 면: 검사 안내" disabled>←</button>
-                <span class="mc-hint mc-hint--prev" aria-hidden="true">검사 안내</span>
-                <span class="mc-hint mc-hint--next" aria-hidden="true">결과 · 상담 · 비용</span>
-                <button type="button" class="mc-nav-btn mc-nav-next" aria-label="다음 면: 결과 · 상담 · 비용">→</button>
-              </div>
+            <div class="mc-single-block">
+              <h3 class="mc-single-label">진행 흐름</h3>
+              <ol class="mc-flow-line">
+                <li>카톡 신청·입금</li>
+                <li>검사 코드 발송</li>
+                <li>온라인 해석상담 30분</li>
+                <li>공식 결과지 안내</li>
+              </ol>
             </div>
+            <p class="mc-cost mc-single-cost"> <span class="mc-cost-k">비용</span> <span class="mc-cost-item">부모 양육태도 검사 + 해석상담</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item"><span class="mc-cost-couple">2인 60분</span> <strong>80,000원</strong></span> <span class="mc-cost-vat">(VAT 포함)</span></p>
+            <p class="mc-disclaimer mc-single-disclaimer">이 검사는 양육 태도를 이해하기 위한 참고자료이며 진단 도구가 아닙니다. 부모 보고 특성을 고려해 상담에서 일상과 함께 살피며, 정밀 평가나 의학적 진단이 필요하다고 판단되면 전문기관·의료기관을 안내해 드립니다.</p>
           </article>
           <article class="mc-panel" id="temperament" role="tabpanel" aria-labelledby="tab-temperament" data-face="0" hidden>
             <div class="mc-viewport">
@@ -1042,8 +1086,11 @@
       var mqDesktop = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: false };
 
       /* 188 — 우측 2면 슬라이드 (1면 검사 안내 ↔ 2면 결과·상담·비용) */
+      /* 190 — 01은 data-single="1" 1페이지 완결이라 슬라이드 조작을 걸지 않습니다 */
+      function isSingle(p) { return p.getAttribute('data-single') === '1'; }
       function faceOf(p) { return p.getAttribute('data-face') === '1' ? 1 : 0; }
       function setFace(p, face) {
+        if (isSingle(p)) return;
         face = face ? 1 : 0;
         if (faceOf(p) === face) { syncFace(p, face); return; }
         p.setAttribute('data-face', String(face));
@@ -1058,6 +1105,7 @@
         if (next) next.disabled = face === 1;
       }
       panels.forEach(function (p) {
+        if (isSingle(p)) return;
         setFace(p, 0);
         var prev = p.querySelector('.mc-nav-prev');
         var next = p.querySelector('.mc-nav-next');
@@ -1088,7 +1136,7 @@
         var t = e.target;
         if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
         var p = document.querySelector('.mc-panel.is-active');
-        if (!p) return;
+        if (!p || isSingle(p)) return;
         if (t !== document.body && !(t && p.contains(t))) return;
         e.preventDefault();
         setFace(p, e.key === 'ArrowRight' ? 1 : 0);
