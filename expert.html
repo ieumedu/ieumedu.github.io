@@ -25,7 +25,7 @@
       --rose-deep: #8C3E36;
       --ink: #1F2924;
       --ink-soft: #4B5751;
-      --muted: #6C7771;
+      --muted: #5B6660;
       --line: #ECE8DF;
       --radius-lg: 22px;
       --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
@@ -43,7 +43,7 @@
       flex-direction: column;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-family: var(--ieum-font);
       font-size: 16px;
       line-height: 1.62;
       word-break: keep-all;
@@ -103,7 +103,7 @@
       white-space: nowrap;
     }
     .nav-links a { text-decoration: none; padding: 4px 2px; white-space: nowrap; transition: color 0.15s ease; }
-    .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 700; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 600; }
     .nav-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .nav-cta {
       display: inline-flex;
@@ -157,9 +157,9 @@
       margin-bottom: 16px;
     }
     .hero h1 {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-family: var(--ieum-font);
       font-size: 32px;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.4;
       letter-spacing: -0.025em;
       color: var(--ink);
@@ -220,9 +220,9 @@
     .doc-title {
       display: flex;
       align-items: center;
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      font-size: 20px;
-      font-weight: 700;
+      font-family: var(--ieum-font);
+      font-size: 24px;
+      font-weight: 600;
       line-height: 1.4;
       letter-spacing: -0.02em;
       color: var(--ink);
@@ -233,8 +233,8 @@
 
     .doc-main {
       margin: 0;
-      font-size: 20px;
-      font-weight: 700;
+      font-size: 24px;
+      font-weight: 600;
       line-height: 1.4;
       letter-spacing: -0.02em;
       color: var(--green);
@@ -245,7 +245,7 @@
       color: var(--muted);
       letter-spacing: -0.01em;
       margin-left: 4px;
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-family: var(--ieum-font);
     }
     .vat-lead {
       margin: 0 0 16px;
@@ -255,7 +255,7 @@
       color: var(--muted);
       letter-spacing: -0.01em;
     }
-    .doc-main .go { color: var(--green); font-weight: 700; }
+    .doc-main .go { color: var(--green); font-weight: 600; }
     .doc-sub { margin: 8px 0 0; font-size: 16px; color: var(--ink-soft); line-height: 1.62; }
     .doc-meta { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
 
@@ -285,7 +285,7 @@
     /* lists */
     .tip-list, .rule-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
     .tip-list li, .rule-list li { font-size: 16px; color: var(--ink-soft); line-height: 1.62; }
-    .rule-list li strong { color: var(--ink); font-weight: 700; }
+    .rule-list li strong { color: var(--ink); font-weight: 600; }
 
     /* discount rows */
     .disc-list { display: grid; }
@@ -297,7 +297,7 @@
     .disc-note { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
     .disc-price { text-align: right; white-space: nowrap; }
     .disc-old { font-size: 13px; color: #8C8280; text-decoration: line-through; margin-right: 6px; }
-    .disc-new { font-size: 20px; font-weight: 700; color: var(--green); letter-spacing: -0.02em; }
+    .disc-new { font-size: 24px; font-weight: 600; color: var(--green); letter-spacing: -0.02em; }
 
     /* faq */
     .faq-list { display: grid; }
@@ -307,7 +307,7 @@
     .faq-item:last-child { padding-bottom: 0; }
     .faq-q { font-size: 16px; font-weight: 600; color: var(--green-deep); line-height: 1.55; letter-spacing: -0.01em; margin: 0 0 6px; }
     .faq-a { font-size: 16px; color: var(--ink-soft); line-height: 1.65; margin: 0; }
-    .faq-a a { color: var(--green); font-weight: 700; text-decoration: underline; }
+    .faq-a a { color: var(--green); font-weight: 600; text-decoration: underline; }
 
     /* expert */
     .expert-layout { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -337,9 +337,9 @@
     .expert-philosophy { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid rgba(42, 92, 70, 0.14); }
     .expert-philosophy-title {
       margin: 0 0 10px;
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      font-size: 20px;
-      font-weight: 700;
+      font-family: var(--ieum-font);
+      font-size: 24px;
+      font-weight: 600;
       color: var(--green-deep);
       letter-spacing: -0.02em;
       line-height: 1.4;
@@ -409,7 +409,7 @@
       white-space: nowrap;
     }
     .biz-line .nw { white-space: nowrap; }
-    .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 700; }
+    .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 600; }
     .biz-line a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
     .biz-line a:hover { color: var(--green); }
 
@@ -549,6 +549,16 @@
   body:not(.v157-index) .doc.mprice,
   body:not(.v157-index) .doc.mexpert { padding: 4px 0 10px; background: transparent; }
   .ed-rows { display: block; }
+  /* 191 — 홈(.gate) 기준 1겹 박스 복원: 전문가 소개 메인 정보 덩어리 (안쪽 행은 무테·구분선만) */
+  body:not(.v157-index) .mexpert .ed-rows {
+    background: var(--ieum-white);
+    border: 1px solid var(--ieum-line);
+    border-radius: var(--ieum-radius-lg);
+    box-shadow: var(--ieum-shadow-card);
+    padding: 28px 30px 26px;
+  }
+  body:not(.v157-index) .mexpert .ed-row:first-child { padding-top: 0; }
+  body:not(.v157-index) .mexpert .ed-row:last-child { padding-bottom: 0; }
   .ed-row {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     column-gap: 56px; align-items: start; padding: 22px 0;
@@ -567,6 +577,7 @@
   @media (max-width: 767px) {
     body:not(.v157-index) .mprice .container,
     body:not(.v157-index) .mexpert .container { padding: 0 20px; }
+    body:not(.v157-index) .mexpert .ed-rows { padding: 20px 20px 18px; }
   }
 
   /* 전문가 소개 — 본문 활자 (박스 없음) */
@@ -591,7 +602,7 @@
   }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
-  <link rel="stylesheet" href="./ieum-common.css?v=2" />
+  <link rel="stylesheet" href="./ieum-common.css?v=3" />
   <!-- 2026-12 SEO · 공유 메타 -->
   <link rel="canonical" href="https://ieumedu.co.kr/expert.html" />
   <meta property="og:type" content="website" />

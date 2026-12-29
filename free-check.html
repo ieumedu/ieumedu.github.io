@@ -34,7 +34,7 @@
       flex-direction: column;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-family: var(--ieum-font);
       font-size: 16px;
       line-height: 1.62;
       word-break: keep-all;
@@ -188,12 +188,20 @@
       width: 2px;
       background: var(--room-ink);
     }
-    .mc-item.is-active .mc-item-title { color: var(--ink); font-weight: 700; }
+    .mc-item.is-active .mc-item-title { color: var(--ink); font-weight: 600; }
 
     /* 우측 무테 작품 (기본 펼침 · 박스/테두리/그림자 없음) */
     .mc-stage { min-width: 0; width: 100%; max-width: 540px; padding-top: 4px; }
     .mc-panel { display: block; scroll-margin-top: 80px; }
     .mc-panel[hidden] { display: none; }
+    /* 191 — 홈(.gate) 기준 1겹 박스 복원: 우측 상세 패널 (좌측 큐레이션은 무테 유지) */
+    body:not(.v157-index) .mc-panel {
+      background: var(--ieum-white);
+      border: 1px solid var(--ieum-line);
+      border-radius: var(--ieum-radius-lg);
+      box-shadow: var(--ieum-shadow-card);
+      padding: 28px 30px 26px;
+    }
     .mc-kicker {
       margin: 0 0 10px;
       display: flex;
@@ -330,7 +338,8 @@
       .museum .container { padding: 0 20px; }
       .museum .mc-layout { row-gap: 18px; }
       body:not(.v157-index) .mc-hero h1 { font-size: 32px; line-height: 1.35; }
-      .mc-hero .hub-sub { margin-top: 10px; font-size: 15px; line-height: 1.65; }
+      .mc-hero .hub-sub { margin-top: 10px; font-size: 16px; line-height: 1.65; }
+      body:not(.v157-index) .mc-panel { padding: 20px 22px 18px; }
       .mc-item { min-height: 64px; padding: 13px 12px 13px 14px; }
       .mc-item-sub { margin-left: 38px; }
       .mc-detail { margin-top: 22px; }
@@ -350,7 +359,7 @@
     }
   </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
-  <link rel="stylesheet" href="./ieum-common.css?v=2" />
+  <link rel="stylesheet" href="./ieum-common.css?v=3" />
   <!-- 2026-12 SEO · 공유 메타 -->
   <link rel="canonical" href="https://ieumedu.co.kr/free-check.html" />
   <meta property="og:type" content="website" />

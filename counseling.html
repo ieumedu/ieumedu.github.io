@@ -21,21 +21,19 @@
       --pink-deep: #8E4A41;
       --ink: #1F2924;
       --ink-soft: #4B5751;
-      --muted: #6C7771;
+      --muted: #5B6660;
       --line: #ECE8DF;
       --top-line: #E3E6E2;
       --radius-lg: 22px;
       --radius-md: 16px;
       --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
       --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
-      /* 프로그램 상세 공통 강조색 (보류 유지: #A04B42) */
-      --accent: #A04B42;
-      --accent-deep: #7C4527;
+      /* 프로그램 상세 공통 강조색 (통일 로즈 #8E4A41) */
+      --accent: #8E4A41;
+      --accent-deep: #8E4A41;
       --accent-soft: #F7E9E6;
       --accent-line: #EFDCC5;
       --accent-tint: #FBF9F4;
-      --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      --font-heading: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -47,7 +45,7 @@
       flex-direction: column;
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--font-body);
+      font-family: var(--ieum-font);
       font-size: 16px;
       line-height: 1.62;
       word-break: keep-all;
@@ -94,7 +92,7 @@
       white-space: nowrap;
     }
     .nav-links a { text-decoration: none; padding: 4px 2px; white-space: nowrap; transition: color 0.15s ease; }
-    .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 700; }
+    .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 600; }
     .nav-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .nav-cta {
       display: inline-flex;
@@ -139,9 +137,9 @@
       margin-bottom: 16px;
     }
     .hero h1 {
-      font-family: var(--font-heading);
+      font-family: var(--ieum-font);
       font-size: 32px;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.4;
       letter-spacing: -0.025em;
       color: var(--ink);
@@ -200,9 +198,9 @@
     .pcard-top { display: flex; align-items: center; gap: 8px; }
     .pcard-num { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); }
     .pcard-title {
-      font-family: var(--font-heading);
-      font-size: 20px;
-      font-weight: 700;
+      font-family: var(--ieum-font);
+      font-size: 24px;
+      font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.3;
       color: var(--ink);
@@ -261,7 +259,7 @@
     .spec-row:last-child { border-bottom: 0; padding-bottom: 2px; }
     .spec dt { margin: 0; font-size: 13px; font-weight: 600; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.75; white-space: normal; overflow-wrap: anywhere; }
     .spec dd { margin: 0; min-width: 0; font-size: 16px; color: var(--ink-soft); line-height: 1.52; }
-    .spec dd strong { color: var(--ink); font-weight: 700; }
+    .spec dd strong { color: var(--ink); font-weight: 600; }
     .price-sub { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; white-space: nowrap; }
     .spec-sub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.52; }
 
@@ -309,7 +307,7 @@
     .biz-line { margin: 0; color: var(--muted); }
     .biz-line strong { font-size: 13px; font-weight: 600; color: var(--ink-soft); letter-spacing: -0.01em; }
     .biz-line .nw { white-space: nowrap; }
-    .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 700; }
+    .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 600; }
     .biz-line a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
     .biz-line a:hover { color: var(--green); }
 
@@ -358,7 +356,7 @@
       .cards { padding: 26px 0 30px; }
       .thread-divider--bottom { margin-bottom: 22px; }
       .pcard { padding: 20px 24px; }
-      .pcard-title { font-size: 20px; }
+      .pcard-title { font-size: 24px; }
       .spec { margin-top: 9px; }
       .spec-row { grid-template-columns: 86px minmax(0, 1fr); gap: 12px; padding: 7px 0; }
       .biz-footer { padding: 13px 20px 14px; }
@@ -487,16 +485,16 @@
       background: var(--green);
       color: #FFFFFF;
       font-size: clamp(13px, 4.4cqw, 18px);
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.2;
       letter-spacing: -0.01em;
       white-space: nowrap;
     }
     .poster-q {
       margin: 1.8cqw 0 0;
-      font-family: var(--font-heading);
+      font-family: var(--ieum-font);
       font-size: clamp(18px, 8.6cqw, 42px);
-      font-weight: 800;
+      font-weight: 600;
       line-height: 1.15;
       letter-spacing: -0.035em;
       color: var(--green-deep);
@@ -654,7 +652,7 @@
   .mc-item.is-active { background: var(--room-tint); }
   .mc-item.is-active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--room-ink); }
   .mc-item.is-active .mc-item-num { color: var(--room-ink); }
-  .mc-item.is-active .mc-item-title { color: var(--ieum-ink); font-weight: 700; }
+  .mc-item.is-active .mc-item-title { color: var(--ieum-ink); font-weight: 600; }
   .mc-object { width: 100%; margin: auto 0 0; padding: 24px 0 6px; display: flex; justify-content: flex-start; }
   .mc-object img { display: block; width: auto; max-width: 300px; max-height: 220px; height: auto; }
 
@@ -662,6 +660,14 @@
   .mc-stage { min-width: 0; width: 100%; max-width: 540px; padding-top: 4px; }
   .mc-panel { display: block; scroll-margin-top: 80px; }
   .mc-panel[hidden] { display: none; }
+  /* 191 — 홈(.gate) 기준 1겹 박스 복원: 우측 상세 패널 (좌측 큐레이션은 무테 유지) */
+  body:not(.v157-index) .mc-panel {
+    background: var(--ieum-white);
+    border: 1px solid var(--ieum-line);
+    border-radius: var(--ieum-radius-lg);
+    box-shadow: var(--ieum-shadow-card);
+    padding: 28px 30px 26px;
+  }
   .mc-kicker { margin: 0 0 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0.08em; color: var(--room-ink); font-variant-numeric: tabular-nums; }
   .mc-kicker::after { content: ""; width: 26px; height: 1px; background: var(--room-ink); opacity: 0.35; }
   body:not(.v157-index) .mc-panel h2.mc-title { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.022em; color: var(--ieum-ink); }
@@ -701,7 +707,8 @@
     body:not(.v157-index) .museum { padding: 18px 0 6px; }
     body:not(.v157-index) .museum .mc-layout { padding: 0 20px; row-gap: 18px; }
     body:not(.v157-index) .mc-hero h1 { font-size: 32px; line-height: 1.35; }
-    .mc-hero .hub-sub { margin-top: 10px; font-size: 15px; line-height: 1.65; }
+    .mc-hero .hub-sub { margin-top: 10px; font-size: 16px; line-height: 1.65; }
+    body:not(.v157-index) .mc-panel { padding: 20px 22px 18px; }
     .mc-item { min-height: 64px; padding: 13px 12px 13px 14px; }
     .mc-object img { max-width: 220px; }
     .mc-empathy { margin-top: 20px; }
@@ -712,7 +719,7 @@
   }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
-  <link rel="stylesheet" href="./ieum-common.css?v=2" />
+  <link rel="stylesheet" href="./ieum-common.css?v=3" />
   <!-- 2026-12 SEO · 공유 메타 -->
   <link rel="canonical" href="https://ieumedu.co.kr/counseling.html" />
   <meta property="og:type" content="website" />

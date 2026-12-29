@@ -8,7 +8,7 @@
 :root {
   --muted-strong: #5B6660;   /* 흰 바탕 5.98:1 · #F5F8F6 5.59:1 · #F7F2E6 5.35:1 */
   --pink-deep: #8E4A41;      /* '준비 중' 배지 등 4.12:1 → 5.59:1 */
-  --rose: #A04B42;           /* 양육 자료 배지·칼럼 기호 4.22:1 → 5.87:1 */
+  --rose: #8E4A41;           /* 양육 자료 배지·칼럼 기호 4.22:1 → 5.87:1 */
 }
 
 /* 1) 푸터 (전 페이지) — 4.35:1 → 5.59:1 (counseling 3.09 → 5.67) */
@@ -25,7 +25,7 @@
 .row-arrow { color: #6F9382; }
 
 /* 4) 검사 카드 대비 */
-.pcard--rose { --accent: #A04B42; }
+.pcard--rose { --accent: #8E4A41; }
 .spec-sub { color: #55605A; }
 .page-note { color: #5B6660; }
 .vat-global-note, .page-head .vat-global-note, .pillar-sub, .selfcheck-row-sub { color: #5B6660; }
@@ -33,7 +33,7 @@
 /* 5) 이용 안내 · 양육 자료 · 전문가 */
 .day--off { color: #5B6660; }
 .doc-grid { align-items: start; }
-.hub-pill--rose { background: #A04B42; }
+.hub-pill--rose { background: #8E4A41; }
 .cred-grid { gap: 6px; }
 .cred-item, .cert-list li { min-width: 0; padding: 12px 4px; font-size: 13px; line-height: 1.35; letter-spacing: -0.02em; word-break: keep-all; }
 
@@ -116,7 +116,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
   /* 색상 — 명도 대비 4.5:1 이상 (#4B5751: 흰 바탕 7.55:1 · 세이지 7.00:1 · 블러시 6.94:1) */
   --ieum-primary: #1E4433;
   --ieum-primary-hover: #173628;
-  --ieum-accent: #A04B42;
+  --ieum-accent: #8E4A41;
   --ieum-accent-muted: #8E4A41;
   --ieum-surface: #FFFFFF;
   --ieum-tint-sage: #F4F7F5;
@@ -183,7 +183,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
   color: var(--ieum-fg);
   font: inherit;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -212,7 +212,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
   padding: 4px 10px;
   border-radius: var(--ieum-radius-pill);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -235,7 +235,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
   cursor: pointer;
   color: var(--ieum-fg);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.45;
   letter-spacing: -0.01em;
   transition: color var(--ieum-duration) var(--ieum-ease);
@@ -382,7 +382,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
    - 바탕: 화이트 #FFFFFF · 맑은 아이보리 #FAFBF8 · #FBF9F4
    - 딥그린 #1E4433 · #2A5C46 은 로고·핵심 텍스트·버튼 포인트에만
    - 밝은 세이지 #E8F1EC · 블러시 #F7E9E6 / #C98C86 은은하게
-   - 타이포 4단계: h1 32px/700 · h2 20px/700 · body 15.5px · sm 13px
+   - 타이포 4단계: h1 36·32px/600 · h2 24px/600 · body 16px · sm 13px
    ============================================================ */
 :root {
   /* 밝은 기본 바탕 */
@@ -401,11 +401,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid #2A5C46; outline-offs
   /* 텍스트·헤어라인 */
   --ieum-ink-157: #1F2924;
   --ieum-ink-soft-157: #4B5751;
-  --ieum-muted-157: #6C7771;
+  --ieum-muted-157: #5B6660;
   --ieum-line-157: #ECE8DF;
   --ieum-line-soft-157: #F1EEE7;
   /* 타이포 4단계 (Pretendard 단일) */
-  --ieum-font-157: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --ieum-font-157: var(--ieum-font);
   --ieum-fs-h1: 36px;
   --ieum-fs-h2: 24px;
   --ieum-fs-body: 16px;
@@ -486,7 +486,7 @@ body.v157-index .gate-go { font-size: 14px; }
   --ieum-fs-h1: 36px;
   --ieum-fs-h1-sm: 32px;
   --ieum-fs-h2: 24px;
-  --ieum-fs-h3: 19px;
+  --ieum-fs-h3: 16px;
   --ieum-fs-body: 16px;
   --ieum-fs-sm: 13px;
   --ieum-lh-h1: 1.35;
@@ -642,7 +642,7 @@ body:not(.v157-index) .result-h {
     line-height: var(--ieum-lh-h1-sm);
   }
   .t-h3 {
-    font-size: 18px;
+    font-size: var(--ieum-fs-h3);
   }
 }
 
@@ -900,7 +900,7 @@ body:not(.v157-index) .result-h {
   flex-direction: column;
   align-items: center;
   gap: 0;
-  font-size: clamp(8.5px, 2.8vw, 13px);
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.55;
   letter-spacing: -0.03em;
@@ -936,7 +936,7 @@ body:not(.v157-index) .result-h {
   display: inline-block;
   margin: 0 2px;
   color: #93A39B;
-  font-weight: 700;
+  font-weight: 600;
 }
 .biz-item {
   white-space: nowrap;
@@ -945,6 +945,17 @@ body:not(.v157-index) .result-h {
   .biz-footer,
   .site-footer {
     padding: 13px 10px 14px;
+  }
+  /* 191 · 1번 — 모바일 푸터 13px 고정 · 4줄 자연 줄바꿈 (주소 1줄 · 홈페이지·전화 1줄 · 사업자번호 1줄) */
+  .biz-info .biz-line,
+  .biz-info .biz-row {
+    white-space: normal;
+  }
+  .biz-row {
+    flex-wrap: wrap;
+  }
+  .biz-row .sep:nth-child(4) {
+    display: none;
   }
 }
 @media (min-width: 768px) {
@@ -1159,6 +1170,7 @@ body:not(.v157-index) .cta-btn--primary {
   border-radius: 999px;
   background: var(--ieum-green);
   color: #FFFFFF;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -1267,7 +1279,7 @@ body:not(.v157-index) .spec-row dd {
 }
 body:not(.v157-index) .spec dd strong {
   color: var(--ieum-text-title);
-  font-weight: 700;
+  font-weight: 600;
 }
 body:not(.v157-index) .steps li {
   color: var(--ieum-text-body);
@@ -2111,7 +2123,7 @@ html[data-wide] .site-footer {
   margin-top: 28px;
 }
 
-/* counseling 포스터(HTML 오버레이) 안 강조 글자 — 구 로즈 #A04B42 → 통일 로즈 #8E4A41 (구 갈색 0건) */
+/* counseling 포스터(HTML 오버레이) 안 강조 글자 — 통일 로즈 #8E4A41 (폐기 색 0건) */
 body:not(.v157-index) .poster-q .pq2 {
   color: var(--ieum-text-test);
 }
@@ -2236,4 +2248,54 @@ html[data-wide] .q-num {
   border-radius: 50%;
   font-size: var(--ieum-fs-sm);
   line-height: 1;
+}
+
+/* ============================================================
+   191 — 홈(.gate) 기준 1겹 박스 복원
+   - 표면 --ieum-white · 1px --ieum-line · 모서리 --ieum-radius-lg · --ieum-shadow-card
+   - 클릭 카드 hover: 테두리 --ieum-sage-line · --ieum-shadow-hover
+   - 히어로·좌측 큐레이션·카드 내부 행은 무테 유지 (중첩 박스 금지)
+   ============================================================ */
+body:not(.v157-index) .pcard,
+body:not(.v157-index) .doc-card,
+body:not(.v157-index) .box,
+body:not(.v157-index) .gate-card.ieum-ui-card,
+body:not(.v157-index) .hub-card,
+body:not(.v157-index) .rec-card,
+body:not(.v157-index) .step-card,
+body:not(.v157-index) .table-wrap,
+body:not(.v157-index) .cta-box,
+body:not(.v157-index) .map-wrap {
+  background: var(--ieum-white);
+  border: 1px solid var(--ieum-line);
+  border-radius: var(--ieum-radius-lg);
+  box-shadow: var(--ieum-shadow-card);
+}
+body:not(.v157-index) a.doc-card:hover,
+body:not(.v157-index) a.doc-card:focus-visible,
+body:not(.v157-index) .gate-card.ieum-ui-card:hover,
+body:not(.v157-index) .gate-card.ieum-ui-card:focus-visible,
+body:not(.v157-index) .hub-card:hover,
+body:not(.v157-index) .hub-card:focus-visible {
+  border-color: var(--ieum-sage-line);
+  box-shadow: var(--ieum-shadow-hover);
+}
+body:not(.v157-index) .gate-card.ieum-ui-card:hover,
+body:not(.v157-index) .gate-card.ieum-ui-card:focus-visible {
+  transform: translateY(-3px);
+}
+/* columns.html — 우측 칼럼 목록 1겹 박스 (목록 행은 무테 · 구분선만) */
+body:not(.v157-index) .mcols .col-list {
+  background: var(--ieum-white);
+  border: 1px solid var(--ieum-line);
+  border-radius: var(--ieum-radius-lg);
+  box-shadow: var(--ieum-shadow-card);
+  padding: 10px 12px;
+  border-top: 1px solid var(--ieum-line);
+}
+body:not(.v157-index) .mcols .col-list li { border-bottom: 1px solid var(--ieum-line); }
+body:not(.v157-index) .mcols .col-list li:last-child { border-bottom: 0; }
+body:not(.v157-index) .mcols .col-item { border-radius: 14px; }
+@media (max-width: 767px) {
+  body:not(.v157-index) .mcols .col-list { padding: 8px 10px; }
 }

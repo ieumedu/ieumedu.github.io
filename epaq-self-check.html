@@ -53,7 +53,7 @@
     padding: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    font-family: var(--ieum-font);
     line-height: 1.6;
   }
   body {
@@ -125,6 +125,14 @@
   }
 
   .intro-panel { min-width: 0; }
+  /* 191 — 홈(.gate) 기준 1겹 박스 복원: 첫 화면 메인 안내 패널 (좌측 질문은 무테 유지) */
+  body:not(.v157-index) .intro-panel {
+    background: var(--ieum-white);
+    border: 1px solid var(--ieum-line);
+    border-radius: var(--ieum-radius-lg);
+    box-shadow: var(--ieum-shadow-card);
+    padding: 28px 30px 26px;
+  }
   .panel-kicker {
     margin: 4px 0 12px;
     display: flex;
@@ -285,7 +293,7 @@
   .q-text {
     margin: 0;
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--ink);
     line-height: 1.6;
     letter-spacing: -0.012em;
@@ -344,6 +352,14 @@
 
   /* 3) 결과 화면 */
   .result-card { margin: 0; }
+  /* 191 — 결과 패널 1겹 박스 */
+  body:not(.v157-index) .result-card {
+    background: var(--ieum-white);
+    border: 1px solid var(--ieum-line);
+    border-radius: var(--ieum-radius-lg);
+    box-shadow: var(--ieum-shadow-card);
+    padding: 28px 30px 26px;
+  }
   .result-h { margin: 0; }
   .result-sub { margin: 8px 0 0; font-size: 16px; color: var(--muted); line-height: 1.7; }
   .meter-grid {
@@ -487,7 +503,7 @@
     min-height: 52px;
   }
   details.acc summary::-webkit-details-marker { display: none; }
-  details.acc summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--muted); font-weight: 500; flex-shrink: 0; }
+  details.acc summary::after { content: "+"; font-size: 16px; line-height: 1; color: var(--muted); font-weight: 400; flex-shrink: 0; }
   details.acc[open] summary::after { content: "−"; }
   details.acc summary:hover { color: var(--green); }
   details.acc summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
@@ -527,6 +543,8 @@
     .panel-kicker { margin-top: 0; }
     .explain-card { margin-top: 32px; }
     .acc-group { margin-top: 26px; }
+    body:not(.v157-index) .intro-panel,
+    body:not(.v157-index) .result-card { padding: 20px 22px 18px; }
   }
   @media (max-width: 370px) {
     body:not(.v157-index) h1.title-ko { letter-spacing: -0.045em; }
@@ -536,7 +554,7 @@
   }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
-  <link rel="stylesheet" href="./ieum-common.css?v=2" />
+  <link rel="stylesheet" href="./ieum-common.css?v=3" />
   <!-- 2026-12 SEO · 공유 메타 -->
   <link rel="canonical" href="https://ieumedu.co.kr/epaq-self-check.html" />
   <meta property="og:type" content="website" />
