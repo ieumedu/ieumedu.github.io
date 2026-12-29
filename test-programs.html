@@ -472,7 +472,7 @@
      01·02·03 동일 구조 · 강조색 이음 브랜드 초록 #2A5C46 · 연세이지 #E8F1EC
      ============================================================ */
   body:not(.v157-index) .museum {
-    padding: 54px 0 10px; background: transparent;
+    padding: 40px 0 8px; background: transparent;
     --room-ink: #2A5C46;
     --room-tint: #E8F1EC;
     --room-underline: rgba(42, 92, 70, 0.13);
@@ -484,21 +484,24 @@
   }
   .mc-side { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
   .mc-hero { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-  .mc-hero .hero-pill { margin-bottom: 20px; }
+  .mc-hero .hero-pill { margin-bottom: 16px; }
   body:not(.v157-index) .mc-hero h1 {
     margin: 0; font-size: 34px; font-weight: 700; line-height: 1.36;
     letter-spacing: -0.03em; color: var(--ieum-ink);
   }
   .mc-hero .hub-sub {
-    margin: 16px 0 0; max-width: 420px; font-size: 16px; font-weight: 400;
+    margin: 14px 0 0; max-width: 420px; font-size: 16px; font-weight: 400;
     line-height: 1.62; letter-spacing: -0.012em; color: var(--ieum-ink-soft); text-align: left;
   }
 
   /* 좌측 3줄 큐레이션 목록 */
-  .mc-list { width: 100%; margin: 60px 0 0; border-top: 1px solid #ECE8DF; display: flex; flex-direction: column; }
+  /* 188 — 설명과 3탭 사이 무테 오브제 (obj-museum-test.png) */
+  .mc-object { width: 100%; margin: 12px 0 10px; padding: 0; display: flex; justify-content: center; }
+  .mc-object img { display: block; width: auto; max-width: 256px; max-height: 130px; height: auto; }
+  .mc-list { width: 100%; margin: 12px 0 0; border-top: 1px solid #ECE8DF; display: flex; flex-direction: column; }
   .mc-item {
-    position: relative; display: block; width: 100%; min-height: 82px;
-    margin: 0; padding: 16px 14px 16px 22px;
+    position: relative; display: block; width: 100%; min-height: 78px;
+    margin: 0; padding: 13px 14px 13px 22px;
     background: transparent; border: 0; border-bottom: 1px solid #ECE8DF;
     font-family: inherit; text-align: left; cursor: pointer;
     transition: background 0.15s ease;
@@ -510,7 +513,7 @@
   .mc-item-title { flex: 1 1 auto; min-width: 0; }
   .mc-item-sub { display: block; margin: 4px 0 0 30px; font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: -0.008em; color: #5B6660; white-space: nowrap; }
   .mc-item.is-active { background: var(--room-tint); }
-  .mc-item.is-active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--room-ink); }
+  .mc-item.is-active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--pink); }
   .mc-item.is-active .mc-item-num { color: var(--room-ink); }
   .mc-item.is-active .mc-item-title { color: var(--ieum-ink); font-weight: 700; }
 
@@ -519,7 +522,7 @@
   .mc-panel { display: block; scroll-margin-top: 80px; }
   .mc-panel[hidden] { display: none; }
   .mc-kicker { margin: 0 0 12px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0.08em; color: var(--room-ink); font-variant-numeric: tabular-nums; }
-  .mc-kicker::after { content: ""; width: 26px; height: 1px; background: var(--room-ink); opacity: 0.35; }
+  .mc-kicker::after { content: ""; width: 26px; height: 1px; background: var(--pink); opacity: 1; }
   body:not(.v157-index) .mc-panel h2.mc-title { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.3; letter-spacing: -0.022em; color: var(--ieum-ink); }
   .mc-lead { margin: 10px 0 0; font-size: 16px; font-weight: 400; line-height: 1.6; letter-spacing: -0.012em; color: var(--ieum-ink); }
   .mc-meta { margin: 7px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #6C7771; }
@@ -532,7 +535,8 @@
 
   /* 섹션 (얇은 구분선 + 제목) */
   .mc-sec { margin: 18px 0 0; padding: 27px 0 0; border-top: 1px solid #ECE8DF; }
-  .mc-sec:first-of-type { margin: 30px 0 0; padding-top: 0; border-top: 0; }
+  .mc-face--overview .mc-sec:first-of-type { margin: 24px 0 0; padding-top: 0; border-top: 0; }
+  .mc-face--detail .mc-sec:first-of-type { margin-top: 0; border-top: 0; }
   .mc-sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
   .mc-sec-head--result { align-items: center; }
   body:not(.v157-index) .mc-h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.45; letter-spacing: -0.012em; color: #1E4433; }
@@ -540,20 +544,20 @@
 
   /* 2열 요인·영역 그리드 (모바일 ≤640px 1열) */
   .mc-factors { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 46px; }
-  .mc-factors li { min-width: 0; padding: 11px 0 10px; border-bottom: 1px solid #ECE8DF; }
+  .mc-factors li { min-width: 0; padding: 10px 0 9px; border-bottom: 1px solid #ECE8DF; }
   .mc-factors strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.5; letter-spacing: -0.008em; color: var(--room-ink); }
   .mc-factors span { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; line-height: 1.55; letter-spacing: -0.008em; color: var(--ieum-ink-soft); }
-  .mc-footnote { margin: 13px 0 -10px; font-size: 13px; font-weight: 400; line-height: 1.65; letter-spacing: -0.008em; color: #848D88; }
+  .mc-footnote { margin: 8px 0 0; font-size: 13px; font-weight: 400; line-height: 1.65; letter-spacing: -0.008em; color: #848D88; }
 
   /* 결과 안내 + 결과지 샘플(준비 중) pill 버튼 */
   .mc-sample-btn {
     flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
     height: 43px; padding: 0 26px; border-radius: 999px;
-    background: #FFFFFF; border: 1px solid #2A5C46; color: #1E4433;
+    background: var(--pink-soft); border: 1px solid var(--pink); color: var(--pink-deep);
     font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: -0.008em;
     white-space: nowrap; cursor: default;
   }
-  .mc-sample-btn[disabled] { opacity: 1; color: #1E4433; -webkit-text-fill-color: #1E4433; }
+  .mc-sample-btn[disabled] { opacity: 1; color: var(--pink-deep); -webkit-text-fill-color: var(--pink-deep); }
   .mc-copy { margin: 10px 0 0; font-size: 14px; font-weight: 400; line-height: 1.65; letter-spacing: -0.012em; color: #6C7771; }
   .mc-copy + .mc-copy { margin-top: 0; }
 
@@ -563,6 +567,10 @@
   .mc-chip-n { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%; background: var(--room-ink); color: #FFFFFF; font-size: 12px; font-weight: 600; line-height: 1; padding-bottom: 1px; }
   .mc-chip-t { font-size: 14px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: #1E4433; }
   .mc-chip-time { margin-left: 1px; font-size: 12px; font-weight: 400; line-height: 1.3; letter-spacing: -0.008em; color: #6C7771; }
+  /* 188: 핑크 20% 포인트 — 칩 ③ · 흐름 4 · 비용 부부 라벨 (이음 blush 토큰 var(--pink-soft) / var(--pink) / var(--pink-deep)) */
+  .mc-chip--last { background: var(--pink-soft); }
+  .mc-chip--last .mc-chip-n { background: var(--pink-deep); color: #FFFFFF; }
+  .mc-chip--last .mc-chip-time { color: var(--pink-deep); }
   .mc-arrow { flex: 0 0 auto; margin: 0 9px; font-size: 13px; line-height: 1; color: #929A96; }
   .mc-note-line { margin: 12px 0 0; font-size: 14px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #6C7771; }
 
@@ -570,14 +578,68 @@
   .mc-flow { list-style: none; margin: 15px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; }
   .mc-flow li { display: inline-flex; align-items: center; gap: 9px; min-width: 0; font-size: 14px; font-weight: 400; line-height: 1.5; letter-spacing: -0.008em; color: var(--ieum-ink-soft); }
   .mc-flow-n { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 25px; height: 25px; border-radius: 50%; border: 1px solid #CFE0D7; background: #FFFFFF; color: #30604B; font-size: 13px; font-weight: 600; line-height: 1; padding-bottom: 1px; }
+  .mc-flow-n--last { background: var(--pink-soft); border-color: var(--pink); color: var(--pink-deep); }
 
   /* 비용 · 하단 안내 */
   .mc-cost { margin: 18px 0 0; padding: 22px 0 0; border-top: 1px solid #ECE8DF; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; }
   .mc-cost-k { font-size: 14px; font-weight: 600; line-height: 1.5; letter-spacing: -0.008em; color: var(--room-ink); }
   .mc-cost-item { font-size: 15px; font-weight: 400; line-height: 1.5; letter-spacing: -0.008em; color: var(--ieum-ink); white-space: nowrap; }
   .mc-cost-item strong { margin-left: 8px; font-size: 17px; font-weight: 700; letter-spacing: -0.012em; color: var(--ieum-ink); font-variant-numeric: tabular-nums; }
+  .mc-cost-couple { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--pink-soft); color: var(--pink-deep); font-weight: 600; line-height: 1.35; }
   .mc-cost-vat { font-size: 13px; font-weight: 400; line-height: 1.5; letter-spacing: -0.008em; color: #848D88; }
   .mc-disclaimer { margin: 24px 0 0; font-size: 13px; font-weight: 400; line-height: 1.55; letter-spacing: -0.008em; color: #848D88; }
+
+  /* ============================================================
+     188 — PC 1화면 옆 슬라이드 (1면 검사 안내 ↔ 2면 결과·상담·비용) · ≥1024px
+     ============================================================ */
+  .mc-viewport { overflow: hidden; }
+  .mc-track { display: flex; width: 200%; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .mc-face { flex: 0 0 50%; width: 50%; min-width: 0; }
+  .mc-panel[data-face="1"] .mc-track { transform: translateX(-50%); }
+
+  .mc-ctrlbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  .mc-ctrl-info { display: inline-flex; align-items: center; gap: 10px; }
+  .mc-dots { display: inline-flex; align-items: center; gap: 6px; }
+  .mc-dot { width: 7px; height: 7px; border-radius: 50%; background: #CFE0D7; transition: background 0.2s ease; }
+  .mc-dot:first-child { background: var(--room-ink); }
+  .mc-panel[data-face="1"] .mc-dot:first-child { background: #CFE0D7; }
+  .mc-panel[data-face="1"] .mc-dot:last-child { background: var(--room-ink); }
+  .mc-pos { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--room-ink); font-variant-numeric: tabular-nums; }
+  .mc-ctrl-nav { display: inline-flex; align-items: center; gap: 8px; }
+  .mc-hint { margin: 0 2px; font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: -0.008em; color: #5B6660; white-space: nowrap; }
+  .mc-hint--prev { display: none; }
+  .mc-panel[data-face="1"] .mc-hint--prev { display: inline; }
+  .mc-panel[data-face="1"] .mc-hint--next { display: none; }
+  .mc-nav-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid #D6E4DC; background: #FFFFFF; color: var(--room-ink); font-family: inherit; font-size: 16px; line-height: 1; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+  .mc-nav-btn:hover:not(:disabled) { background: var(--pink-soft); border-color: var(--pink); color: var(--pink-deep); }
+  .mc-nav-btn:focus-visible { outline: 2px solid var(--room-ink); outline-offset: 2px; }
+  .mc-nav-btn:disabled { opacity: 0.35; cursor: default; }
+  @media (prefers-reduced-motion: reduce) {
+    .mc-track { transition: none; }
+  }
+  @media (max-width: 1023px) {
+    .mc-viewport { overflow: visible; }
+    .mc-track { display: block; width: 100%; transform: none !important; transition: none; }
+    .mc-face { flex: none; width: 100%; }
+    .mc-ctrlbar { display: none; }
+    .mc-face-sum { display: none; }
+    .mc-face--detail .mc-sec:first-of-type { margin-top: 18px; border-top: 1px solid #ECE8DF; }
+  }
+  /* 1024~1099 좁은 PC에서도 1화면 유지 (좌측 오브제·간격만 압축) */
+  @media (min-width: 1024px) and (max-width: 1099px) {
+    body:not(.v157-index) .mc-hero h1 { font-size: 28px; }
+    body:not(.v157-index) .mc-hero .hub-sub { font-size: 15px; }
+    .mc-hero .hero-pill { margin-bottom: 12px; }
+    .mc-object { margin: 8px 0 6px; }
+    .mc-object img { max-width: 220px; max-height: 110px; }
+    .mc-factors { column-gap: 30px; }
+    .mc-face--overview .mc-sec:first-of-type { margin-top: 22px; }
+    .mc-spec { margin-top: 18px; }
+    .mc-spec-row { padding: 12px 0; }
+    .mc-face--detail .mc-sec { margin-top: 14px; padding-top: 18px; }
+    .mc-face--detail .mc-sec:first-of-type { margin-top: 0; padding-top: 18px; }
+    .mc-ctrlbar { margin-top: 8px; }
+  }
 
   @media (min-width: 1200px) {
     .mc-sec-head--result { position: relative; display: block; }
@@ -588,6 +650,8 @@
     .mc-side { align-items: stretch; }
     .mc-hero { order: 1; align-items: center; text-align: center; }
     .mc-hero .hub-sub { max-width: 520px; text-align: center; }
+    .mc-object { order: 2; margin: 14px 0 6px; padding: 0; }
+    .mc-object img { max-width: 220px; max-height: 120px; }
     .mc-list { order: 3; margin-top: 8px; }
     .mc-stage { max-width: none; }
   }
@@ -605,7 +669,8 @@
     .mc-spec { margin-top: 18px; }
     .mc-spec-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 11px 0; }
     .mc-sec { margin-top: 16px; padding-top: 22px; }
-    .mc-sec:first-of-type { margin-top: 24px; }
+    .mc-face--overview .mc-sec:first-of-type { margin-top: 24px; }
+    .mc-face--detail .mc-sec:first-of-type { margin-top: 16px; padding-top: 22px; }
     body:not(.v157-index) .mc-h3 { font-size: 16px; }
     .mc-factors { margin-top: 8px; }
     .mc-sec-head--result { align-items: center; }
@@ -673,6 +738,10 @@
             <p class="hub-sub">부모의 양육 태도와 아이의 기질·발달을<br />검사로 살펴보고, 그 결과를 함께 읽는 시간입니다.</p>
           </div>
 
+          <figure class="mc-object">
+            <img src="./assets/obj-museum-test.png" alt="아이보리·연분홍·연세이지 무광 찰흙 덩어리 세 개와 작은 원목 링, 테라코타 구슬이 나란히 놓인 오브제" width="871" height="426" decoding="async" />
+          </figure>
+
           <div class="mc-list" role="tablist" aria-label="검사 및 해석상담 프로그램" aria-orientation="vertical">
             <button type="button" class="mc-item is-active" role="tab" id="tab-parenting" aria-selected="true" aria-controls="parenting" tabindex="0">
               <span class="mc-item-head"><span class="mc-item-num" aria-hidden="true">01</span><span class="mc-item-title">나는 어떤 부모일까?</span></span>
@@ -690,7 +759,11 @@
         </div>
 
         <div class="mc-stage">
-          <article class="mc-panel is-active" id="parenting" role="tabpanel" aria-labelledby="tab-parenting">
+          <article class="mc-panel is-active" id="parenting" role="tabpanel" aria-labelledby="tab-parenting" data-face="0">
+            <div class="mc-viewport">
+              <div class="mc-track">
+                <div class="mc-face mc-face--overview">
+
             <p class="mc-kicker"><span class="mc-num">01</span> PAT-2 부모 양육태도 검사</p>
             <h2 class="mc-title" id="parenting-title">나는 어떤 부모일까?</h2>
             <p class="mc-lead">나의 양육 태도를 8가지 요인으로 살펴보고, 일상에 맞는 양육 방향을 찾는 검사·해석상담입니다.</p>
@@ -721,6 +794,9 @@
                 <li><strong>비일관성</strong><span>상황이나 기분에 따라 기준이 달라지는 정도</span></li>
               </ul>
             </section>
+                </div>
+                <div class="mc-face mc-face--detail">
+                  <p class="mc-kicker mc-face-sum"><span class="mc-num">01</span> PAT-2 · 나는 어떤 부모일까? — 결과 · 해석상담 · 비용</p>
             <section class="mc-sec">
               <div class="mc-sec-head mc-sec-head--result">
                 <h3 class="mc-h3">결과는 이렇게 보여집니다</h3>
@@ -736,7 +812,7 @@
                 <li class="mc-arrow" aria-hidden="true">→</li>
                 <li class="mc-chip"><span class="mc-chip-n" aria-hidden="true">2</span><span class="mc-chip-t">일상과 맞대어 보기</span><span class="mc-chip-time">약 12분</span></li>
                 <li class="mc-arrow" aria-hidden="true">→</li>
-                <li class="mc-chip"><span class="mc-chip-n" aria-hidden="true">3</span><span class="mc-chip-t">작은 한 가지 고르기</span><span class="mc-chip-time">약 8분</span></li>
+                <li class="mc-chip mc-chip--last"><span class="mc-chip-n" aria-hidden="true">3</span><span class="mc-chip-t">작은 한 가지 고르기</span><span class="mc-chip-time">약 8분</span></li>
               </ol>
               <p class="mc-note-line">부부 2인(60분)은 두 분의 양육 태도를 나란히 놓고 기준이 다른 지점을 함께 맞춰 봅니다.</p>
             </section>
@@ -746,13 +822,32 @@
                 <li><span class="mc-flow-n" aria-hidden="true">1</span>카톡 신청·입금</li>
                 <li><span class="mc-flow-n" aria-hidden="true">2</span>PAT-2 검사 코드 발송</li>
                 <li><span class="mc-flow-n" aria-hidden="true">3</span>온라인 해석상담 30분</li>
-                <li><span class="mc-flow-n" aria-hidden="true">4</span>공식 결과지 안내</li>
+                <li><span class="mc-flow-n mc-flow-n--last" aria-hidden="true">4</span>공식 결과지 안내</li>
               </ol>
             </section>
-            <p class="mc-cost"><span class="mc-cost-k">비용</span><span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span><span class="mc-cost-item">부부 2인 60분 <strong>80,000원</strong></span><span class="mc-cost-vat">VAT 포함</span></p>
+            <p class="mc-cost"><span class="mc-cost-k">비용</span><span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span><span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span><span class="mc-cost-vat">VAT 포함</span></p>
             <p class="mc-disclaimer">이 검사는 양육 태도를 이해하기 위한 참고자료이며 진단 도구가 아닙니다. 부모 보고 특성을 고려해 상담에서 일상과 함께 살피며, 정밀 평가나 의학적 진단이 필요하다고 판단되면 전문기관·의료기관을 안내해 드립니다.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mc-ctrlbar">
+              <div class="mc-ctrl-info">
+                <span class="mc-dots" aria-hidden="true"><span class="mc-dot"></span><span class="mc-dot"></span></span>
+                <span class="mc-pos" aria-live="polite">1 / 2</span>
+              </div>
+              <div class="mc-ctrl-nav">
+                <button type="button" class="mc-nav-btn mc-nav-prev" aria-label="이전 면: 검사 안내" disabled>←</button>
+                <span class="mc-hint mc-hint--prev" aria-hidden="true">검사 안내</span>
+                <span class="mc-hint mc-hint--next" aria-hidden="true">결과 · 상담 · 비용</span>
+                <button type="button" class="mc-nav-btn mc-nav-next" aria-label="다음 면: 결과 · 상담 · 비용">→</button>
+              </div>
+            </div>
           </article>
-          <article class="mc-panel" id="temperament" role="tabpanel" aria-labelledby="tab-temperament" hidden>
+          <article class="mc-panel" id="temperament" role="tabpanel" aria-labelledby="tab-temperament" data-face="0" hidden>
+            <div class="mc-viewport">
+              <div class="mc-track">
+                <div class="mc-face mc-face--overview">
+
             <p class="mc-kicker"><span class="mc-num">02</span> STS 6요인 기질검사</p>
             <h2 class="mc-title" id="temperament-title">아이와 나, 기질 궁합</h2>
             <p class="mc-lead">아이의 타고난 기질 6요인을 살펴보고, 편안한 양육 방향을 찾는 검사·해석상담입니다.</p>
@@ -782,6 +877,9 @@
               </ul>
               <p class="mc-footnote">※ 부모·아이 쌍 비교(JTCI·TCI 연계)는 준비 중입니다.</p>
             </section>
+                </div>
+                <div class="mc-face mc-face--detail">
+                  <p class="mc-kicker mc-face-sum"><span class="mc-num">02</span> STS · 아이와 나, 기질 궁합 — 결과 · 해석상담 · 비용</p>
             <section class="mc-sec">
               <div class="mc-sec-head mc-sec-head--result">
                 <h3 class="mc-h3">결과는 이렇게 보여집니다</h3>
@@ -797,7 +895,7 @@
                 <li class="mc-arrow" aria-hidden="true">→</li>
                 <li class="mc-chip"><span class="mc-chip-n" aria-hidden="true">2</span><span class="mc-chip-t">일상과 맞대어 보기</span><span class="mc-chip-time">약 12분</span></li>
                 <li class="mc-arrow" aria-hidden="true">→</li>
-                <li class="mc-chip"><span class="mc-chip-n" aria-hidden="true">3</span><span class="mc-chip-t">작은 한 가지 고르기</span><span class="mc-chip-time">약 8분</span></li>
+                <li class="mc-chip mc-chip--last"><span class="mc-chip-n" aria-hidden="true">3</span><span class="mc-chip-t">작은 한 가지 고르기</span><span class="mc-chip-time">약 8분</span></li>
               </ol>
               <p class="mc-note-line">부부 2인(60분)은 두 분이 각자 본 아이의 기질과 양육 반응 차이를 나란히 이야기합니다.</p>
             </section>
@@ -807,13 +905,32 @@
                 <li><span class="mc-flow-n" aria-hidden="true">1</span>카톡 신청·입금</li>
                 <li><span class="mc-flow-n" aria-hidden="true">2</span>검사 코드 발송</li>
                 <li><span class="mc-flow-n" aria-hidden="true">3</span>온라인 해석상담 30분</li>
-                <li><span class="mc-flow-n" aria-hidden="true">4</span>공식 결과지 안내</li>
+                <li><span class="mc-flow-n mc-flow-n--last" aria-hidden="true">4</span>공식 결과지 안내</li>
               </ol>
             </section>
-            <p class="mc-cost"><span class="mc-cost-k">비용</span><span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span><span class="mc-cost-item">부부 2인 60분 <strong>80,000원</strong></span><span class="mc-cost-vat">VAT 포함</span></p>
+            <p class="mc-cost"><span class="mc-cost-k">비용</span><span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span><span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span><span class="mc-cost-vat">VAT 포함</span></p>
             <p class="mc-disclaimer">이 검사는 진단이 아닌 이해를 돕는 참고자료입니다. 양육자 보고 특성을 고려해 상담에서 일상과 함께 살피며, 의학적 진단이 필요하다고 판단되면 의료기관을 안내해 드립니다.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mc-ctrlbar">
+              <div class="mc-ctrl-info">
+                <span class="mc-dots" aria-hidden="true"><span class="mc-dot"></span><span class="mc-dot"></span></span>
+                <span class="mc-pos" aria-live="polite">1 / 2</span>
+              </div>
+              <div class="mc-ctrl-nav">
+                <button type="button" class="mc-nav-btn mc-nav-prev" aria-label="이전 면: 검사 안내" disabled>←</button>
+                <span class="mc-hint mc-hint--prev" aria-hidden="true">검사 안내</span>
+                <span class="mc-hint mc-hint--next" aria-hidden="true">결과 · 상담 · 비용</span>
+                <button type="button" class="mc-nav-btn mc-nav-next" aria-label="다음 면: 결과 · 상담 · 비용">→</button>
+              </div>
+            </div>
           </article>
-          <article class="mc-panel" id="development" role="tabpanel" aria-labelledby="tab-development" hidden>
+          <article class="mc-panel" id="development" role="tabpanel" aria-labelledby="tab-development" data-face="0" hidden>
+            <div class="mc-viewport">
+              <div class="mc-track">
+                <div class="mc-face mc-face--overview">
+
             <p class="mc-kicker"><span class="mc-num">03</span> K-CDI · K-CDI infant</p>
             <h2 class="mc-title" id="development-title">발달에 맞는 양육은?</h2>
             <p class="mc-lead">아이의 지금 발달을 영역별로 살펴보고, 일상에 맞는 양육 방향을 찾는 검사·해석상담입니다.</p>
@@ -845,6 +962,9 @@
               </ul>
               <p class="mc-footnote">※ K-CDI infant(0~24개월)는 글자·숫자를 제외한 6영역과 문제항목 12문항으로 살핍니다.</p>
             </section>
+                </div>
+                <div class="mc-face mc-face--detail">
+                  <p class="mc-kicker mc-face-sum"><span class="mc-num">03</span> K-CDI · 발달에 맞는 양육은? — 결과 · 해석상담 · 비용</p>
             <section class="mc-sec">
               <div class="mc-sec-head mc-sec-head--result">
                 <h3 class="mc-h3">결과는 이렇게 보여집니다</h3>
@@ -860,7 +980,7 @@
                 <li class="mc-arrow" aria-hidden="true">→</li>
                 <li class="mc-chip"><span class="mc-chip-n" aria-hidden="true">2</span><span class="mc-chip-t">일상과 맞대어 보기</span><span class="mc-chip-time">약 12분</span></li>
                 <li class="mc-arrow" aria-hidden="true">→</li>
-                <li class="mc-chip"><span class="mc-chip-n" aria-hidden="true">3</span><span class="mc-chip-t">작은 한 가지 고르기</span><span class="mc-chip-time">약 8분</span></li>
+                <li class="mc-chip mc-chip--last"><span class="mc-chip-n" aria-hidden="true">3</span><span class="mc-chip-t">작은 한 가지 고르기</span><span class="mc-chip-time">약 8분</span></li>
               </ol>
               <p class="mc-note-line">부부 2인(60분)은 두 분이 일상에서 본 아이의 모습을 나란히 두고 양육 방향을 맞춰 봅니다.</p>
             </section>
@@ -870,11 +990,26 @@
                 <li><span class="mc-flow-n" aria-hidden="true">1</span>카톡 신청·입금</li>
                 <li><span class="mc-flow-n" aria-hidden="true">2</span>검사 코드 발송</li>
                 <li><span class="mc-flow-n" aria-hidden="true">3</span>온라인 해석상담 30분</li>
-                <li><span class="mc-flow-n" aria-hidden="true">4</span>공식 결과지 안내</li>
+                <li><span class="mc-flow-n mc-flow-n--last" aria-hidden="true">4</span>공식 결과지 안내</li>
               </ol>
             </section>
-            <p class="mc-cost"><span class="mc-cost-k">비용</span><span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span><span class="mc-cost-item">부부 2인 60분 <strong>80,000원</strong></span><span class="mc-cost-vat">VAT 포함</span></p>
+            <p class="mc-cost"><span class="mc-cost-k">비용</span><span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span><span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span><span class="mc-cost-vat">VAT 포함</span></p>
             <p class="mc-disclaimer">이 검사는 발달 선별 참고자료이며 진단 도구가 아닙니다. 부모 보고 특성을 고려해 상담에서 일상과 함께 살피며, 정밀 평가나 의학적 진단이 필요하다고 판단되면 전문기관·의료기관을 안내해 드립니다.</p>
+                </div>
+              </div>
+            </div>
+            <div class="mc-ctrlbar">
+              <div class="mc-ctrl-info">
+                <span class="mc-dots" aria-hidden="true"><span class="mc-dot"></span><span class="mc-dot"></span></span>
+                <span class="mc-pos" aria-live="polite">1 / 2</span>
+              </div>
+              <div class="mc-ctrl-nav">
+                <button type="button" class="mc-nav-btn mc-nav-prev" aria-label="이전 면: 검사 안내" disabled>←</button>
+                <span class="mc-hint mc-hint--prev" aria-hidden="true">검사 안내</span>
+                <span class="mc-hint mc-hint--next" aria-hidden="true">결과 · 상담 · 비용</span>
+                <button type="button" class="mc-nav-btn mc-nav-next" aria-label="다음 면: 결과 · 상담 · 비용">→</button>
+              </div>
+            </div>
           </article>
         </div>
       </div>
@@ -913,6 +1048,61 @@
       var tabs = Array.prototype.slice.call(document.querySelectorAll('.mc-item[role="tab"]'));
       var panels = Array.prototype.slice.call(document.querySelectorAll('.mc-panel[role="tabpanel"]'));
       if (!tabs.length || !panels.length) return;
+      var mqDesktop = window.matchMedia ? window.matchMedia('(min-width: 1024px)') : { matches: false };
+
+      /* 188 — 우측 2면 슬라이드 (1면 검사 안내 ↔ 2면 결과·상담·비용) */
+      function faceOf(p) { return p.getAttribute('data-face') === '1' ? 1 : 0; }
+      function setFace(p, face) {
+        face = face ? 1 : 0;
+        if (faceOf(p) === face) { syncFace(p, face); return; }
+        p.setAttribute('data-face', String(face));
+        syncFace(p, face);
+      }
+      function syncFace(p, face) {
+        var pos = p.querySelector('.mc-pos');
+        if (pos) pos.textContent = (face + 1) + ' / 2';
+        var prev = p.querySelector('.mc-nav-prev');
+        var next = p.querySelector('.mc-nav-next');
+        if (prev) prev.disabled = face === 0;
+        if (next) next.disabled = face === 1;
+      }
+      panels.forEach(function (p) {
+        setFace(p, 0);
+        var prev = p.querySelector('.mc-nav-prev');
+        var next = p.querySelector('.mc-nav-next');
+        if (prev) prev.addEventListener('click', function () { setFace(p, 0); });
+        if (next) next.addEventListener('click', function () { setFace(p, 1); });
+        var vp = p.querySelector('.mc-viewport');
+        if (vp) {
+          var acc = 0;
+          var lockUntil = 0;
+          vp.addEventListener('wheel', function (e) {
+            if (!mqDesktop.matches) return;
+            if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+            e.preventDefault();
+            var now = Date.now();
+            if (now < lockUntil) return;
+            acc += e.deltaX;
+            if (Math.abs(acc) >= 30) {
+              setFace(p, acc > 0 ? 1 : 0);
+              acc = 0;
+              lockUntil = now + 650;
+            }
+          }, { passive: false });
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!mqDesktop.matches) return;
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        var p = document.querySelector('.mc-panel.is-active');
+        if (!p) return;
+        if (t !== document.body && !(t && p.contains(t))) return;
+        e.preventDefault();
+        setFace(p, e.key === 'ArrowRight' ? 1 : 0);
+      });
+
       function activate(id, focus) {
         var ok = false;
         tabs.forEach(function (t) {
@@ -927,6 +1117,7 @@
           var on = p.id === id;
           p.hidden = !on;
           p.classList.toggle('is-active', on);
+          setFace(p, 0); /* 탭 전환 시 항상 1면으로 초기화 */
         });
         return true;
       }
