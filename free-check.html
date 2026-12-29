@@ -16,28 +16,17 @@
       --green-deep: #1E4433;
       --green-soft: #E8F1EC;
       --green-line: #D6E4DC;
-      --pink: #C98C86;
       --pink-soft: #F7E9E6;
       --pink-deep: #8E4A41;
-      --cream-band: #FBF9F4;
       --ink: #1F2924;
       --ink-soft: #4B5751;
-      --muted: #6C7771;
+      --muted: #5B6660;
       --line: #ECE8DF;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --shadow-sm: 0 2px 10px rgba(31, 41, 36, 0.04);
-      --shadow-md: 0 10px 30px rgba(42, 92, 70, 0.08);
-      --accent: #2A5C46;
-      --accent-deep: #1E4433;
-      --accent-soft: #E8F1EC;
-      --accent-line: #D6E4DC;
-      --accent-tint: #FAFBF8;
+      --hair: #F1EEE8;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; background: #FAFBF8; }
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -49,9 +38,8 @@
       font-size: 16px;
       line-height: 1.62;
       word-break: keep-all;
-      padding-bottom: calc(72px + env(safe-area-inset-bottom));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
     }
-
     main { flex: 1 0 auto; display: flex; flex-direction: column; }
     a { color: inherit; }
 
@@ -61,7 +49,7 @@
       background: linear-gradient(90deg, #2A5C46 0%, #7FA694 34%, #E8F1EC 58%, #F7E9E6 78%, #C98C86 100%);
     }
 
-    /* Sticky Top Navigation (same as index.html) */
+    /* Sticky Top Navigation (공통 헤더 기준 · ieum-common.css) */
     .topnav {
       position: sticky;
       top: 0;
@@ -71,360 +59,295 @@
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
-    .topnav-inner {
-      max-width: 1080px;
+
+    /* ============================================================
+       184 · 3묶음 — 자가점검 전시실 (이음 미술관 · 1200px 기준선)
+       ============================================================ */
+    .museum {
+      padding: 30px 0 8px;
+      background: transparent;
+      --room-ink: #2A5C46;
+      --room-tint: #F2F7F4;
+      --room-underline: rgba(42, 92, 70, 0.14);
+    }
+    .museum .container {
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      padding: 0 28px;
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
-    .brand img { width: 34px; height: 34px; border-radius: 50%; display: block; }
-    .brand-name { font-size: 16px; font-weight: 600; color: var(--green); letter-spacing: -0.02em; white-space: nowrap; }
-    .nav-links {
-      display: none;
-      align-items: center;
-      gap: 20px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink-soft);
-      white-space: nowrap;
+    .museum .mc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+      column-gap: 72px;
+      align-items: stretch;
     }
-    .nav-links a { text-decoration: none; padding: 4px 2px; white-space: nowrap; transition: color 0.15s ease; }
-    .nav-links a:hover, .nav-links a.active { color: var(--green); font-weight: 700; }
-    .nav-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--green);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 16px;
-      border-radius: 999px;
-      transition: background 0.15s ease, transform 0.15s ease;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .nav-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
-
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-
-    /* ================= COMPACT MINT HERO (~190px, no big banner) ================= */
-    .hero--compact { padding: 16px 0 13px; background: #FAFBF8; }
-    .hero--compact .hero-inner { max-width: none; margin: 0; text-align: center; }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-deep);
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-    }
-    .hero--compact h1 {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.025em;
-      color: var(--ink);
+    .mc-side { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+    .mc-hero { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .mc-hero .hero-pill { margin-bottom: 14px; }
+    body:not(.v157-index) .mc-hero h1 {
       margin: 0;
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.03em;
+      color: var(--ink);
     }
-    .hero h1 .hl {
-      display: inline-block;
-      position: relative;
-      z-index: 1;
-      color: var(--green-deep);
-    }
-    .hero h1 .hl::after {
+    .mc-hero h1 .hl { display: inline-block; position: relative; z-index: 1; color: var(--ink); }
+    .mc-hero h1 .hl::after {
       content: "";
       position: absolute;
       left: -4px;
       right: -4px;
       bottom: 3px;
       height: 10px;
-      background: var(--pink-soft);
+      background: var(--room-underline);
       border-radius: 6px;
       z-index: -1;
     }
-    .hero--compact .hero-sub { margin: 5px auto 0; max-width: 800px; font-size: 13px; color: var(--ink-soft); line-height: 1.45; }
-    .jump-chips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 10px 0 0; padding: 0; }
-    .jump-chips a {
+    .mc-hero .hub-sub {
+      margin: 12px 0 0;
+      max-width: 400px;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: -0.012em;
+      color: var(--ink-soft);
+      text-align: left;
+    }
+
+    /* 좌측 2줄 큐레이션 목록 (연세이지 원형 번호 1 · 2) */
+    .mc-list {
+      width: 100%;
+      margin: 38px 0 0;
+      border-top: 1px solid #ECE8DF;
+      display: flex;
+      flex-direction: column;
+    }
+    .mc-item {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-height: 64px;
+      margin: 0;
+      padding: 13px 14px 13px 16px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid #ECE8DF;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .mc-item:hover { background: rgba(31, 41, 36, 0.035); }
+    .mc-item:focus-visible { outline: 2px solid var(--room-ink); outline-offset: -2px; }
+    .mc-item-head {
       display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 11px;
-      background: #FFFFFF;
-      border: 1px solid var(--accent-line);
-      text-decoration: none;
-      color: var(--ink);
-      font-size: 13px;
+      gap: 10px;
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.35;
-      text-align: left;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .jump-chips a:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .chip-num { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; flex-shrink: 0; }
-    .chip-tail { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--green); white-space: nowrap; flex-shrink: 0; }
-
-    /* Signature thread divider (same SVG as index.html) */
-    .thread-divider { display: block; width: 100%; height: 24px; }
-    /* 164: 본문 끝 곡선 — 푸터 .biz-footer 바로 위 · 아래 여백 */
-    .thread-divider--bottom { margin: auto 0 20px; }
-
-    /* ================= SELF-CONTAINED CARDS ================= */
-    .cards { padding: 32px 0 24px; }
-    .card-list { display: grid; gap: 18px; }
-    .pcard {
-      background: var(--surface);
-      border: 1px solid var(--accent-line);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 2px 10px rgba(31, 41, 36, 0.04), 0 12px 30px rgba(42, 92, 70, 0.05);
-      padding: 20px 18px;
-      scroll-margin-top: 72px;
-    }
-    .pcard--cream { background: var(--cream-band); border-color: #ECE8DF; }
-    .pcard--soft { background: #FAFBF8; border-color: #ECE8DF; box-shadow: none; }
-    .pcard-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .pcard-media { margin: 0; border-radius: 16px; overflow: hidden; background: #E8F1EC; aspect-ratio: 4 / 3; }
-    .pcard-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .pcard-body { min-width: 0; }
-    .pcard-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .pcard-num { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); }
-    .pcard-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-deep);
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-    }
-    .pcard-pill-soon {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: var(--pink-soft);
-      color: var(--pink-deep);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.35;
-      white-space: nowrap;
-    }
-    .pcard-title {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      font-size: 20px;
-      font-weight: 700;
+      line-height: 1.42;
       letter-spacing: -0.02em;
-      line-height: 1.3;
-      color: var(--green-deep);
-      margin: 8px 0 0;
+      color: var(--ink);
     }
-    .pcard-meta { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.5; }
-    .pcard-meta .vat { font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 1px; white-space: nowrap; }
-    .brief {
-      margin: 9px 0 0;
-      padding: 8px 12px 9px;
-      border-radius: 12px;
-      background: var(--accent-tint);
-      border: 1px solid var(--accent-line);
-      border-left: 3px solid var(--accent);
-      display: grid;
-      gap: 4px;
-    }
-    .pcard--cream .brief { background: #FFFFFF; }
-    .brief-row { margin: 0; font-size: 13px; color: var(--ink); line-height: 1.52; font-weight: 600; letter-spacing: -0.01em; }
-    .brief-k {
-      display: inline-block;
-      margin-right: 7px;
-      padding: 1px 8px;
-      border-radius: 999px;
-      background: #FFFFFF;
-      border: 1px solid var(--accent-line);
-      color: var(--accent-deep);
+    .fc-num {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.55;
-      vertical-align: 1px;
+      line-height: 1;
+      padding-bottom: 1px;
+      letter-spacing: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .mc-item-title { flex: 1 1 auto; min-width: 0; }
+    .mc-item-sub {
+      display: block;
+      margin: 3px 0 0 38px;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.008em;
+      color: #5B6660;
       white-space: nowrap;
     }
+    .mc-item.is-active { background: var(--room-tint); }
+    .mc-item.is-active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--room-ink);
+    }
+    .mc-item.is-active .mc-item-title { color: var(--ink); font-weight: 700; }
 
-    .spec { margin: 12px 0 0; border-top: 1px solid var(--accent-line); }
-    .spec-row { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 9px; padding: 8px 0; border-bottom: 1px dashed var(--accent-line); }
-    .spec-row:last-child { border-bottom: 0; padding-bottom: 2px; }
-    .spec dt { margin: 0; font-size: 13px; font-weight: 600; color: var(--accent-deep); letter-spacing: -0.01em; line-height: 1.75; white-space: normal; overflow-wrap: anywhere; }
-    .spec dd { margin: 0; min-width: 0; font-size: 16px; color: var(--ink-soft); line-height: 1.52; }
-    .spec dd strong { color: var(--ink); font-weight: 700; }
-    .spec-sub { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); line-height: 1.52; }
-    .dot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
-
-    .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 6px; }
-    .steps li {
-      display: inline-flex;
+    /* 우측 무테 작품 (기본 펼침 · 박스/테두리/그림자 없음) */
+    .mc-stage { min-width: 0; width: 100%; max-width: 540px; padding-top: 4px; }
+    .mc-panel { display: block; scroll-margin-top: 80px; }
+    .mc-panel[hidden] { display: none; }
+    .mc-kicker {
+      margin: 0 0 10px;
+      display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 8px 2px 5px;
-      border-radius: 8px;
-      background: var(--accent-tint);
-      border: 1px solid var(--accent-line);
+      gap: 8px;
       font-size: 13px;
       font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+      color: var(--room-ink);
+    }
+    .mc-kicker::after { content: ""; width: 26px; height: 1px; background: var(--room-ink); opacity: 0.35; }
+    .fc-num--sm { width: 24px; height: 24px; }
+    body:not(.v157-index) .mc-panel h2.mc-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.42;
+      letter-spacing: -0.022em;
       color: var(--ink);
-      letter-spacing: -0.01em;
-      line-height: 1.45;
     }
-    .step-n {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #FFFFFF;
+    .mc-meta {
+      margin: 10px 0 0;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.6;
+      letter-spacing: -0.008em;
+      color: var(--muted);
+    }
+    .mc-identity {
+      margin: 12px 0 0;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.7;
+      letter-spacing: -0.012em;
+      color: var(--ink-soft);
+    }
+    .mc-detail {
+      margin: 24px 0 0;
+      padding: 6px 0;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+    .mc-row {
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      column-gap: 14px;
+      align-items: baseline;
+      padding: 8px 0;
+    }
+    .mc-row dt {
+      margin: 0;
       font-size: 13px;
       font-weight: 600;
-      flex-shrink: 0;
+      line-height: 1.75;
+      letter-spacing: -0.008em;
+      color: var(--muted);
     }
-
-    .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-    .flow li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 9px; align-items: start; }
-    .flow-badge { display: inline-block; text-align: center; padding: 2px 6px; border-radius: 999px; background: var(--accent); color: #FFFFFF; font-size: 13px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
-    .flow-k { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; line-height: 1.45; }
-    .flow-d { margin: 1px 0 0; font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
-
-    .pcard-actions { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .pcard-cta {
+    .mc-row dd {
+      margin: 0;
+      min-width: 0;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.75;
+      letter-spacing: -0.012em;
+      color: var(--ink-soft);
+    }
+    .mc-row dd strong { color: var(--ink); font-weight: 600; }
+    .mc-action { margin: 22px 0 0; }
+    .mc-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 11px 20px;
-      border-radius: 12px;
+      min-height: 48px;
+      padding: 0 26px;
+      border-radius: 999px;
       background: var(--green);
       color: #FFFFFF;
       text-decoration: none;
       font-size: 16px;
       font-weight: 600;
       letter-spacing: -0.01em;
-      box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16);
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: background 0.15s ease;
     }
-    .pcard-cta:hover { background: var(--green-deep); transform: translateY(-1px); }
-    .pcard--rose { --accent: #BA6258; --accent-deep: #8C3E36; --accent-soft: #F7E9E6; --accent-line: #EBD3CD; --accent-tint: #FDF6F4; border-color: #EBD3CD; }
-    .pcard--rose .pcard-title { color: var(--ink); }
-    .pcard--rose .pcard-cta { background: #FFFFFF; color: #8C3E36; border: 1.5px solid #C98C86; box-shadow: none; }
-    .pcard--rose .pcard-cta:hover { background: #F7E9E6; border-color: #BA6258; }
+    .mc-cta:hover { background: var(--green-deep); }
+    .mc-cta:focus-visible { outline: 2px solid var(--green-deep); outline-offset: 2px; }
+    .mc-note {
+      margin: 22px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--hair);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.65;
+      letter-spacing: -0.008em;
+      color: var(--muted);
+    }
 
-    /* ================= BOTTOM CTA / NOTE / BACK ================= */
-    .page-cta { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .cta-btn { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 100%; max-width: 320px; padding: 13px 22px; border-radius: 14px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; text-align: center; transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
-    .cta-btn--primary { background: var(--green); color: #FFFFFF; box-shadow: 0 6px 18px rgba(42, 92, 70, 0.16); }
-    .cta-btn--primary:hover { background: var(--green-deep); transform: translateY(-1px); }
-    .cta-btn--ghost { background: #FFFFFF; color: var(--green); border: 1px solid var(--green-line); }
-    .cta-btn--ghost:hover { border-color: var(--green); transform: translateY(-1px); }
-    .page-note { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.6; letter-spacing: -0.01em; }
-    .page-note a { color: var(--green); font-weight: 700; text-decoration: none; }
-    .page-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .back-wrap { margin-top: 16px; text-align: center; }
-    .back-link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: 999px; border: 1px solid var(--green-line); background: #FFFFFF; color: var(--green); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; transition: border-color 0.15s ease, transform 0.15s ease; }
-    .back-link:hover { border-color: var(--green); transform: translateY(-1px); }
-
-    /* ================= FOOTER (2 editorial lines, same as index.html) ================= */
-    .biz-footer { padding: 16px 20px 18px; font-size: 13px; color: var(--muted); line-height: 1.55; background: #FAFBF8; border-top: 1px solid #ECE8DF; }
-    .biz-footer-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
-    .biz-line { margin: 0; }
-    .biz-line strong { font-size: 13px; font-weight: 600; color: var(--ink-soft); letter-spacing: -0.01em; white-space: nowrap; }
-    .biz-line .nw { white-space: nowrap; }
-    .biz-line .sep { display: inline-block; margin: 0 7px; color: #b3c0b9; font-weight: 700; }
-    .biz-line a { color: inherit; font-weight: 400; text-decoration: none; white-space: nowrap; }
-    .biz-line a:hover { color: var(--green); }
+    /* Signature thread divider (same SVG as index.html) */
+    .thread-divider { display: block; width: 100%; height: 24px; }
+    .thread-divider--bottom { margin: auto 0 20px; }
 
     /* ================= MOBILE STICKY BAR ================= */
-    .sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(250, 251, 248, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); }
+    .sticky {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 50;
+      background: rgba(250, 251, 248, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    }
     .sticky-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
     .sticky-nav a { text-decoration: none; font-size: 13px; font-weight: 600; color: var(--ink-soft); padding: 6px 2px; border-radius: 8px; text-align: center; white-space: nowrap; }
     .sticky-nav a:hover, .sticky-nav a.on { background: var(--green-soft); color: var(--green); }
 
     /* ================= BREAKPOINTS ================= */
-    @media (max-width: 859px) {
-      .pcard-media { max-width: 440px; margin-left: auto; margin-right: auto; }
+    @media (max-width: 959px) {
+      .museum .mc-layout {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+        row-gap: 22px;
+        max-width: 620px;
+      }
+      .mc-side { align-items: stretch; }
+      .mc-hero { order: 1; align-items: center; text-align: center; }
+      .mc-hero .hub-sub { max-width: 520px; text-align: center; }
+      .mc-list { order: 3; margin-top: 8px; }
+      .mc-stage { max-width: none; }
     }
     @media (max-width: 767px) {
-      .spec-row { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 8px 0 9px; }
-      .spec dt { line-height: 1.45; }
-    }
-    @media (min-width: 768px) and (max-width: 959px) {
-      .topnav-inner { padding: 10px 16px; gap: 10px; }
-      .brand-name { display: none; }
-      .nav-links { display: flex; gap: 10px; font-size: 13px; }
-      .nav-cta { padding: 7px 12px; font-size: 13px; }
-      .jump-chips a { padding: 7px 10px; font-size: 13px; gap: 5px; }
-      .chip-tail { font-size: 13px; }
+      html body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+      .museum { padding: 18px 0 6px; }
+      .museum .container { padding: 0 20px; }
+      .museum .mc-layout { row-gap: 18px; }
+      body:not(.v157-index) .mc-hero h1 { font-size: 32px; line-height: 1.35; }
+      .mc-hero .hub-sub { margin-top: 10px; font-size: 15px; line-height: 1.65; }
+      .mc-item { min-height: 64px; padding: 13px 12px 13px 14px; }
+      .mc-item-sub { margin-left: 38px; }
+      .mc-detail { margin-top: 22px; }
+      .mc-row { grid-template-columns: minmax(0, 1fr); row-gap: 1px; padding: 10px 0; }
+      .mc-row dt { line-height: 1.5; }
+      .mc-action { margin-top: 20px; }
+      .mc-cta { width: 100%; }
     }
     @media (min-width: 768px) {
       body { padding-bottom: 36px; }
-      .nav-links { display: flex; }
       .sticky { display: none; }
-      .hero--compact { padding: 18px 0 14px; }
-      .hero--compact h1 { font-size: 32px; }
-      .hero--compact .hero-sub { font-size: 13px; }
-      .jump-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .jump-chips--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .jump-chips a { padding: 7px 12px; font-size: 13px; }
-      .thread-divider { height: 26px; }
-      .cards { padding: 26px 0 30px; }
       .thread-divider--bottom { margin-bottom: 22px; }
-      .pcard { padding: 20px 24px; }
-      .pcard-title { font-size: 20px; }
-      .pcard-meta { font-size: 13px; }
-      .spec { margin-top: 9px; }
-      .spec-row { grid-template-columns: 86px minmax(0, 1fr); gap: 12px; padding: 7px 0; }
-      .spec dt { font-size: 13px; }
-      .spec dd { font-size: 16px; }
-      .pcard-actions { margin-top: 12px; }
-      .pcard-cta { padding: 10px 22px; font-size: 16px; }
-      .cta-btn { flex: 0 0 auto; max-width: none; padding: 14px 30px; }
-      .biz-footer { padding: 13px 20px 14px; }
-      .biz-footer-inner { align-items: flex-start; text-align: left; }
-    }
-    @media (min-width: 860px) {
-      .pcard-grid { grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr); gap: 24px; align-items: start; }
     }
     @media (min-width: 960px) {
       body { padding-bottom: 0; }
-      .topnav-inner { padding: 9px 20px; }
-      .brand img { width: 30px; height: 30px; }
-      .brand-name { font-size: 16px; }
-      .nav-links { gap: 20px; font-size: 13px; }
-      .nav-cta { padding: 7px 14px; font-size: 13px; }
-      .hero--compact h1 { font-size: 32px; }
-      .cards { padding: 28px 0 32px; }
       .thread-divider--bottom { margin-bottom: 24px; }
-      .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
     }
-    @media (min-width: 960px) and (max-width: 1080px) {
-      .nav-links { gap: 13px; font-size: 13px; }
-    }
-
   </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
   <link rel="stylesheet" href="./ieum-common.css?v=2" />
@@ -470,103 +393,81 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Compact mint hero (~190px) -->
-    <section class="hero hero--compact">
-      <div class="container">
-        <div class="hero-inner">
-          <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
-          <h1>부담 없이 해 보는<br /><span class="hl">자가점검</span></h1>
-          <nav class="jump-chips jump-chips--2" aria-label="바로 가기">
-          <a href="#saessak"><span class="chip-num" aria-hidden="true">1</span>새싹과 단비<span class="chip-tail">12개월~5세</span></a>
-          <a href="#epaq"><span class="chip-num" aria-hidden="true">2</span>EPAQ 양육신념 자기점검<span class="chip-tail">24문항 · 3~5분</span></a>
-          </nav>
-        </div>
-      </div>
-    </section>
+    <!-- 184 · 3묶음: 자가점검 전시실 — 좌측 큐레이션(질문형 H1 · 2줄 목록) + 우측 무테 작품 -->
+    <section class="museum" aria-label="부모 자가점검">
+      <div class="container mc-layout">
+        <div class="mc-side">
+          <div class="mc-hero">
+            <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
+            <h1>아이 발달과 양육 생각,<br /><span class="hl">어디서부터</span> 볼까요?</h1>
+            <p class="hub-sub">기관이 공개한 두 가지 자가점검으로, 아이의 발달 흐름과 나의 양육신념을 살펴봅니다.</p>
+          </div>
 
-    <!-- Self-contained cards (left image + right full details) -->
-    <section class="cards">
-      <div class="container">
-        <div class="card-list">
-          <!-- #saessak — 새싹과 단비 -->
-          <article class="pcard" id="saessak" aria-labelledby="saessak-title">
-            <div class="pcard-grid">
-              <figure class="pcard-media">
-                <img src="./freecheck_saessak.webp" alt="새싹과 단비 카드 삽화 — 빛나는 유리 새싹" width="800" height="600" decoding="async" />
-              </figure>
-              <div class="pcard-body">
-                <div class="pcard-top">
-                  <span class="pcard-num" aria-hidden="true">1</span>
-                  <span class="pcard-tag">아이 발달</span>
-                </div>
-                <h2 class="pcard-title" id="saessak-title">우리 아이, 잘 크고 있나요?</h2>
-                <p class="pcard-meta">새싹과 단비 · 삼성복지재단 · 육아정책연구소</p>
-                <dl class="spec">
-                  <div class="spec-row">
-                    <dt>대상</dt>
-                    <dd>생후 12개월 ~ 만 5세 영유아의 부모 (7개 월령·연령 구간)</dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>구성</dt>
-                    <dd>K-SIED 발달체크(부모용) · 시기별 발달안내 · 함께놀이 · 우리동네 지원정보</dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>분량·시간</dt>
-                    <dd>온라인 체크 · 기간 제한 없음 (연달아 할 때는 3개월 간격 권장)</dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>하는 일 / 아닌 것</dt>
-                    <dd>일상에서 관찰한 아이의 행동으로 발달 흐름을 살펴보고 지원 정보를 연결해 주는 <strong>참고용 기초 도구</strong>입니다. 병원 검사나 판정을 대신하지 않습니다.</dd>
-                  </div>
-                </dl>
-                <div class="pcard-actions">
-                  <a class="pcard-cta" href="https://www.xn--vb0b95ij3kspcfxd.org/child/index.do" target="_blank" rel="noopener">새싹과 단비 이동 ↗</a>
-                </div>
+          <div class="mc-list" role="tablist" aria-label="자가점검 두 가지" aria-orientation="vertical">
+            <button type="button" class="mc-item is-active" role="tab" id="tab-saessak" aria-selected="true" aria-controls="saessak" tabindex="0">
+              <span class="mc-item-head"><span class="fc-num" aria-hidden="true">1</span><span class="mc-item-title">새싹과 단비</span></span>
+              <span class="mc-item-sub">연령 구간별 아이 발달 흐름 살펴보기</span>
+            </button>
+            <button type="button" class="mc-item" role="tab" id="tab-epaq" aria-selected="false" aria-controls="epaq" tabindex="-1">
+              <span class="mc-item-head"><span class="fc-num" aria-hidden="true">2</span><span class="mc-item-title">EPAQ 양육신념 자기점검</span></span>
+              <span class="mc-item-sub">24문항으로 돌아보는 나의 양육 생각</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mc-stage">
+          <article class="mc-panel" id="saessak" role="tabpanel" aria-labelledby="tab-saessak">
+            <p class="mc-kicker"><span class="fc-num fc-num--sm" aria-hidden="true">1</span>아이 발달</p>
+            <h2 class="mc-title" id="saessak-title">우리 아이, 잘 크고 있나요?</h2>
+            <p class="mc-meta">새싹과 단비 · 삼성복지재단 · 육아정책연구소</p>
+            <p class="mc-identity">일상에서 관찰한 아이의 행동으로 발달 흐름을 살펴보는 기초 점검</p>
+            <dl class="mc-detail">
+              <div class="mc-row">
+                <dt>대상</dt>
+                <dd>생후 12개월 ~ 만 5세 영유아의 부모 (7개 월령·연령 구간)</dd>
               </div>
-            </div>
+              <div class="mc-row">
+                <dt>구성</dt>
+                <dd>K-SIED 발달체크(부모용) · 시기별 발달안내 · 함께놀이 · 우리동네 지원정보</dd>
+              </div>
+              <div class="mc-row">
+                <dt>분량·시간</dt>
+                <dd>온라인 체크 · 기간 제한 없음 (연달아 할 때는 3개월 간격 권장)</dd>
+              </div>
+              <div class="mc-row">
+                <dt>하는 일 / 아닌 것</dt>
+                <dd>일상에서 관찰한 아이의 행동으로 발달 흐름을 살펴보고 지원 정보를 연결해 주는 <strong>참고용 기초 도구</strong>입니다. 병원 검사나 판정을 대신하지 않습니다.</dd>
+              </div>
+            </dl>
+            <p class="mc-action"><a class="mc-cta" href="https://www.xn--vb0b95ij3kspcfxd.org/child/index.do" target="_blank" rel="noopener">새싹과 단비 이동</a></p>
           </article>
 
-          <!-- #epaq — EPAQ 양육신념 자기점검 -->
-          <article class="pcard pcard--rose" id="epaq" aria-labelledby="epaq-title">
-            <div class="pcard-grid">
-              <figure class="pcard-media">
-                <img src="./freecheck_epaq.webp" alt="EPAQ 양육 신념 점검 카드 삽화 — 거울을 보며 생각하는 새싹 캐릭터" width="800" height="600" loading="lazy" decoding="async" />
-              </figure>
-              <div class="pcard-body">
-                <div class="pcard-top">
-                  <span class="pcard-num" aria-hidden="true">2</span>
-                  <span class="pcard-tag">내 양육 생각</span>
-                </div>
-                <h2 class="pcard-title" id="epaq-title">나는 어떤 걸 중요하게 여길까요?</h2>
-                <p class="pcard-meta">EPAQ 양육신념 자기점검 · 스탠퍼드대 연구진 공개 (Hembacher &amp; Frank, 2020 · CC BY 4.0)</p>
-                <dl class="spec">
-                  <div class="spec-row">
-                    <dt>대상</dt>
-                    <dd>부모를 비롯한 성인 — 영유아의 발달과 양육에 대한 평소 생각을 돌아보고 싶은 분</dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>분량·시간</dt>
-                    <dd>총 24문항 · 약 3~5분 · 문항마다 0~6점 선택</dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>살펴보는 것</dt>
-                    <dd>애정과 애착 · 초기 학습 · 규칙과 존중 — 세 영역별 점수(각 0~48점), 정답 없음</dd>
-                  </div>
-                  <div class="spec-row">
-                    <dt>하는 일 / 아닌 것</dt>
-                    <dd>내 양육신념을 돌아보는 <strong>참고용 자기점검</strong>입니다. 양육능력이나 아이의 발달 상태를 평가하는 검사가 아니며, 정상범위·등급·유형 분류를 제공하지 않습니다. 문항은 임시 번역본이고, 응답은 이 기기 브라우저에만 저장됩니다.</dd>
-                  </div>
-                </dl>
-                <div class="pcard-actions">
-                  <a class="pcard-cta" href="./epaq-self-check.html">양육신념 자가점검 시작 →</a>
-                </div>
+          <article class="mc-panel" id="epaq" role="tabpanel" aria-labelledby="tab-epaq" hidden>
+            <p class="mc-kicker"><span class="fc-num fc-num--sm" aria-hidden="true">2</span>내 양육 생각</p>
+            <h2 class="mc-title" id="epaq-title">나는 어떤 걸 중요하게 여길까요?</h2>
+            <p class="mc-meta">EPAQ 양육신념 자기점검 · 스탠퍼드대 연구진 공개 (Hembacher &amp; Frank, 2020 · CC BY 4.0)</p>
+            <p class="mc-identity">24개의 질문으로 내 양육신념을 돌아보는 자기점검</p>
+            <dl class="mc-detail">
+              <div class="mc-row">
+                <dt>대상</dt>
+                <dd>부모를 비롯한 성인 — 영유아의 발달과 양육에 대한 평소 생각을 돌아보고 싶은 분</dd>
               </div>
-            </div>
+              <div class="mc-row">
+                <dt>분량·시간</dt>
+                <dd>총 24문항 · 약 3~5분 · 문항마다 0~6점 선택</dd>
+              </div>
+              <div class="mc-row">
+                <dt>살펴보는 것</dt>
+                <dd>애정과 애착 · 초기 학습 · 규칙과 존중 — 세 영역별 점수(각 0~48점), 정답 없음</dd>
+              </div>
+              <div class="mc-row">
+                <dt>하는 일 / 아닌 것</dt>
+                <dd>내 양육신념을 돌아보는 <strong>참고용 자기점검</strong>입니다. 양육능력이나 아이의 발달 상태를 평가하는 검사가 아니며, 정상범위·등급·유형 분류를 제공하지 않습니다. 문항은 임시 번역본이고, 응답은 이 기기 브라우저에만 저장됩니다.</dd>
+              </div>
+            </dl>
+            <p class="mc-action"><a class="mc-cta" href="./epaq-self-check.html">양육신념 자가점검 시작</a></p>
           </article>
-        </div>
-        <p class="page-note">각 기관·연구진이 공개한 외부 자료입니다. 외부 사이트로 이동하면 그 기관의 개인정보 처리 기준이 적용됩니다.</p>
-        <div class="back-wrap">
-          <a class="back-link" href="./programs.html">← 프로그램 전체 보기</a>
+          <p class="mc-note">각 기관·연구진이 공개한 외부 자료입니다. 외부 사이트로 이동하면 그 기관의 개인정보 처리 기준이 적용됩니다.</p>
         </div>
       </div>
     </section>
@@ -598,5 +499,49 @@
       <a href="./faq.html" aria-label="자주 묻는 질문">FAQ</a>
     </nav>
   </div>
+  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.mc-item[role="tab"]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.mc-panel[role="tabpanel"]'));
+      if (!tabs.length || !panels.length) return;
+      function activate(id, focus) {
+        var ok = false;
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('aria-controls') === id;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.setAttribute('tabindex', on ? '0' : '-1');
+          if (on) { ok = true; if (focus) t.focus(); }
+        });
+        if (!ok) return false;
+        panels.forEach(function (p) {
+          var on = p.id === id;
+          p.hidden = !on;
+          p.classList.toggle('is-active', on);
+        });
+        return true;
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          var id = t.getAttribute('aria-controls');
+          if (activate(id, false) && history.replaceState) history.replaceState(null, '', '#' + id);
+        });
+        t.addEventListener('keydown', function (e) {
+          var i = tabs.indexOf(t), n = tabs.length, next = -1;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % n;
+          else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + n) % n;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = n - 1;
+          if (next >= 0) { e.preventDefault(); activate(tabs[next].getAttribute('aria-controls'), true); }
+        });
+      });
+      function fromHash() {
+        var h = (location.hash || '').replace('#', '');
+        if (h) activate(h, false);
+      }
+      window.addEventListener('hashchange', fromHash);
+      fromHash();
+    })();
+  </script>
 </body>
 </html>
