@@ -1016,5 +1016,223 @@
 })();
 </script>
 <!-- 이음 인트로: 끝 -->
+<!-- ===== 199 오픈 준비 중 팝업 — 시작 (이 블록만 통째로 넣거나 빼면 됩니다) ===== -->
+<style id="ieum-open-notice-style">
+  /* 199: 홈화면 '오픈 준비 중' 안내 팝업 — #ieum-open-notice 하위로만 적용 */
+  #ieum-open-notice.open-notice {
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0;
+    z-index: 90000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    background: rgba(31, 41, 36, 0.38);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    word-break: keep-all;
+    opacity: 0;
+    transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  #ieum-open-notice.open-notice.is-open { opacity: 1; }
+  #ieum-open-notice.open-notice[hidden] { display: none; }
+
+  #ieum-open-notice .open-notice-card {
+    width: 100%; max-width: 420px;
+    background: #FFFFFF;
+    border: 1px solid #ECE8DF;
+    border-radius: 24px;
+    padding: 30px 32px 16px;
+    box-shadow: 0 1px 2px rgba(31, 41, 36, 0.03), 0 14px 36px rgba(30, 68, 51, 0.055);
+    transform: translateY(10px);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #ieum-open-notice.is-open .open-notice-card { transform: translateY(0); }
+
+  #ieum-open-notice .open-notice-label {
+    display: inline-flex; align-items: center;
+    margin: 0 0 14px;
+    padding: 4px 12px; border-radius: 999px;
+    background: #E8F1EC; color: #5B6660;
+    font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0;
+  }
+  #ieum-open-notice .open-notice-title {
+    margin: 0 0 12px;
+    color: #1F2924;
+    font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.02em;
+  }
+  #ieum-open-notice .open-notice-body {
+    margin: 0;
+    color: #4B5751;
+    font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.01em;
+  }
+  #ieum-open-notice .open-notice-body + .open-notice-body { margin-top: 6px; }
+
+  #ieum-open-notice .open-notice-foot {
+    margin-top: 22px; padding-top: 16px;
+    border-top: 1px solid #ECE8DF;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  #ieum-open-notice .open-notice-btn {
+    -webkit-appearance: none; appearance: none;
+    min-height: 44px; border: 0; border-radius: 999px;
+    font-family: inherit;
+    font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2;
+    white-space: nowrap; cursor: pointer;
+    transition: background 160ms ease, color 160ms ease;
+  }
+  #ieum-open-notice .open-notice-mute { padding: 0 10px; background: transparent; color: #5B6660; }
+  #ieum-open-notice .open-notice-mute:hover { color: #1F2924; background: #FAFBF8; }
+  #ieum-open-notice .open-notice-ok { padding: 0 26px; background: #2A5C46; color: #FFFFFF; }
+  #ieum-open-notice .open-notice-ok:hover { background: #1E4433; }
+  #ieum-open-notice .open-notice-btn:focus-visible { outline: 2px solid #1E4433; outline-offset: 2px; }
+
+  @media (max-width: 640px) {
+    #ieum-open-notice.open-notice { padding: 18px; }
+    #ieum-open-notice .open-notice-card { padding: 24px 20px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #ieum-open-notice.open-notice,
+    #ieum-open-notice .open-notice-card { transition: none; }
+  }
+</style>
+
+<div id="ieum-open-notice" class="open-notice" role="dialog" aria-modal="true"
+     aria-labelledby="ieum-open-notice-title" aria-describedby="ieum-open-notice-desc" hidden>
+  <div class="open-notice-card">
+    <p class="open-notice-label">오픈 안내</p>
+    <h2 id="ieum-open-notice-title" class="open-notice-title">오픈 준비 중입니다</h2>
+    <div id="ieum-open-notice-desc">
+      <p class="open-notice-body">이음 정서발달연구소는 2027년 2월 1일 정식 오픈을 준비하고 있습니다.</p>
+      <p class="open-notice-body">현재 홈페이지를 정리하는 중이라 일부 안내와 정보가 실제와 다를 수 있어요.</p>
+    </div>
+    <div class="open-notice-foot">
+      <button id="ieum-open-notice-mute" class="open-notice-btn open-notice-mute" type="button">오늘 하루 보지 않기</button>
+      <button id="ieum-open-notice-ok" class="open-notice-btn open-notice-ok" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<script id="ieum-open-notice-script">
+(function () {
+  "use strict";
+
+  var overlay = document.getElementById("ieum-open-notice");
+  if (!overlay) return;
+  var okBtn = document.getElementById("ieum-open-notice-ok");
+  var muteBtn = document.getElementById("ieum-open-notice-mute");
+  var HIDE_KEY = "ieum-open-notice-hide-date";
+
+  var opened = false;
+  var lastFocus = null;
+  var prevOverflow = null;
+  var closeTimer = null;
+
+  /* 오늘 날짜(한국 시간 YYYY-MM-DD) */
+  function todayKst() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date());
+    } catch (e) {
+      var d = new Date(Date.now() + 9 * 3600 * 1000);
+      var m = String(d.getUTCMonth() + 1);
+      var day = String(d.getUTCDate());
+      if (m.length < 2) m = "0" + m;
+      if (day.length < 2) day = "0" + day;
+      return d.getUTCFullYear() + "-" + m + "-" + day;
+    }
+  }
+  function readHide() {
+    try { return window.localStorage.getItem(HIDE_KEY); } catch (e) { return null; }
+  }
+  function writeHide(v) {
+    try { window.localStorage.setItem(HIDE_KEY, v); } catch (e) {}
+  }
+  function hiddenToday() { return readHide() === todayKst(); }
+
+  /* 인트로 영상(#ieum-intro)이 떠 있는 동안에는 팝업을 띄우지 않습니다 */
+  function introShowing() {
+    if (document.documentElement.classList.contains("ieum-intro-seen")) return false;
+    var intro = document.getElementById("ieum-intro");
+    if (!intro) return false;
+    return window.getComputedStyle(intro).display !== "none";
+  }
+
+  function lockScroll() {
+    prevOverflow = { html: document.documentElement.style.overflow, body: document.body.style.overflow };
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+  }
+  function unlockScroll() {
+    if (!prevOverflow) return;
+    document.documentElement.style.overflow = prevOverflow.html;
+    document.body.style.overflow = prevOverflow.body;
+    prevOverflow = null;
+  }
+
+  function onKeydown(e) {
+    if (!opened) return;
+    if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); close(false); return; }
+    if (e.key === "Tab") {
+      var f = overlay.querySelectorAll("button");
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !overlay.contains(document.activeElement))) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement))) {
+        e.preventDefault(); first.focus();
+      }
+    }
+  }
+  function onOverlayClick(e) { if (e.target === overlay) close(false); }
+
+  function open() {
+    if (opened || hiddenToday()) return;
+    opened = true;
+    lastFocus = document.activeElement;
+    window.clearTimeout(closeTimer);
+    overlay.hidden = false;
+    lockScroll();
+    void overlay.offsetWidth;
+    overlay.classList.add("is-open");
+    document.addEventListener("keydown", onKeydown, true);
+    overlay.addEventListener("click", onOverlayClick);
+    try { okBtn.focus({ preventScroll: true }); } catch (e) { okBtn.focus(); }
+  }
+
+  function close(remember) {
+    if (!opened) return;
+    opened = false;
+    if (remember) writeHide(todayKst());
+    overlay.classList.remove("is-open");
+    document.removeEventListener("keydown", onKeydown, true);
+    overlay.removeEventListener("click", onOverlayClick);
+    unlockScroll();
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    closeTimer = window.setTimeout(function () {
+      if (!opened) overlay.hidden = true;
+    }, 260);
+  }
+
+  okBtn.addEventListener("click", function () { close(false); });
+  muteBtn.addEventListener("click", function () { close(true); });
+
+  function start() {
+    if (hiddenToday()) return;
+    if (!introShowing()) { open(); return; }
+    var done = false;
+    var obs = new MutationObserver(function () {
+      if (done) return;
+      if (!introShowing()) { done = true; obs.disconnect(); open(); }
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] });
+    if (document.body) obs.observe(document.body, { childList: true });
+    window.setTimeout(function () { if (!done) { done = true; obs.disconnect(); open(); } }, 12000);
+  }
+  start();
+})();
+</script>
+<!-- ===== 199 오픈 준비 중 팝업 — 끝 ===== -->
 </body>
 </html>
