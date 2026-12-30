@@ -161,7 +161,7 @@
       font-size: 32px;
       font-weight: 600;
       line-height: 1.4;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       color: var(--ink);
       margin: 0;
     }
@@ -390,7 +390,7 @@
       font-size: 16px;
       font-weight: 600;
       line-height: 1.4;
-      letter-spacing: 0.02em;
+      letter-spacing: 0;
       color: #4B5751;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -541,7 +541,7 @@
       .nav-cta { padding: 7px 14px; font-size: 13px; }
       .hero { padding: 36px 0 32px; }
       .hub-badge { margin-bottom: 12px; }
-      .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.03em; }
+      .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.02em; }
       .doc { padding: 28px 0 32px; }
       .thread-divider--bottom { margin-bottom: 24px; }
       .box { padding: 30px 32px; }
@@ -564,7 +564,7 @@
   body:not(.v157-index) .mprice .doc-grid { gap: 10px; }
   body:not(.v157-index) .mprice .doc-quad { gap: 10px; }
   body:not(.v157-index) .mprice .box { padding: 14px 22px 14px; border-radius: 22px; }
-  body:not(.v157-index) .mprice .box-title { margin: 0 0 6px; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.022em; color: var(--ieum-ink); }
+  body:not(.v157-index) .mprice .box-title { margin: 0 0 6px; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.02em; color: var(--ieum-ink); }
 
   /* 이용 절차 — 제목 왼쪽 · 가로 수평 1·2·3 */
   body:not(.v157-index) .mprice .box--steps { display: flex; flex-direction: row; align-items: center; gap: 26px; padding: 8px 20px; }
@@ -578,8 +578,8 @@
     font-size: 13px; font-weight: 600; line-height: 1; padding-bottom: 1px;
   }
   body:not(.v157-index) .mprice .steps-flow .step-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  body:not(.v157-index) .mprice .steps-flow .step-title { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.42; letter-spacing: -0.012em; color: var(--ieum-ink); }
-  body:not(.v157-index) .mprice .steps-flow .step-desc { margin: 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: var(--ieum-muted); }
+  body:not(.v157-index) .mprice .steps-flow .step-title { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.42; letter-spacing: -0.01em; color: var(--ieum-ink); }
+  body:not(.v157-index) .mprice .steps-flow .step-desc { margin: 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: var(--ieum-muted); }
 
   /* 2×2 카드 안쪽 — 181 규칙(목록 14px·구분선 #ECE8DF) 유지하되 한 화면에 맞게 압축 */
   body:not(.v157-index) .mprice .rule-list li { padding: 9px 0; }
@@ -588,7 +588,7 @@
   body:not(.v157-index) .mprice .info-row { padding: 8px 0; }
   body:not(.v157-index) .mprice .info-row:first-child { padding-top: 0; }
   body:not(.v157-index) .mprice .info-row:last-child { padding-bottom: 0; }
-  body:not(.v157-index) .mprice .time-main { font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.022em; color: var(--ieum-ink); }
+  body:not(.v157-index) .mprice .time-main { font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.02em; color: var(--ieum-ink); }
   body:not(.v157-index) .mprice .time-list { margin-top: 8px; padding-top: 8px; gap: 2px; }
   body:not(.v157-index) .mprice .time-days { margin-top: 10px; }
   body:not(.v157-index) .mprice .day { height: 30px; max-width: 34px; }
@@ -655,7 +655,7 @@
   .ed-body { min-width: 0; }
   body:not(.v157-index) .ed-title {
     margin: 0; font-size: 24px; font-weight: 600; line-height: 1.42;
-    letter-spacing: -0.022em; color: var(--ieum-ink); word-break: keep-all;
+    letter-spacing: -0.02em; color: var(--ieum-ink); word-break: keep-all;
   }
   .ed-row[id] { scroll-margin-top: 80px; }
   @media (max-width: 959px) {
@@ -689,6 +689,167 @@
     body:not(.v157-index) .mprice .ed-body .bank-box { display: block; }
     body:not(.v157-index) .mprice .ed-body .bank-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid #F1EEE8; }
     body:not(.v157-index) .mprice .ed-rows { padding: 20px 20px 18px; }
+  }
+
+  /* ============================================================
+     197 — 이음 미술관 · 이용 안내 (정갈한 아이보리 · 연세이지 방)
+     - 195 역할 A~F 6조합 · 자간 [-0.02em, -0.01em, 0] · 글자색 3색
+     - 홈 .gate 1겹 흰 박스 · 새 오브제(obj-museum-price.png) 무테 배치
+     ============================================================ */
+  body:not(.v157-index) main {
+    background:
+      radial-gradient(46% 70% at 82% 24%, rgba(232,241,236,.82) 0%, rgba(232,241,236,0) 72%),
+      radial-gradient(34% 55% at 8% 4%,  rgba(251,249,244,.95) 0%, rgba(251,249,244,0) 75%),
+      radial-gradient(26% 44% at 66% 96%, rgba(247,233,230,.28) 0%, rgba(247,233,230,0) 72%),
+      #FAFBF8;
+  }
+  body:not(.v157-index) .hero.mhero-c { padding: 0; background: transparent; }
+  body:not(.v157-index) .hero.mhero-c .container.hero-split {
+    max-width: 1200px; padding: 12px 28px 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center; column-gap: 36px;
+  }
+  body:not(.v157-index) .mhero-c .hero-inner { max-width: none; margin: 0; text-align: left; }
+  body:not(.v157-index) .mhero-c .hero-pill {
+    margin-bottom: 12px; padding: 6px 14px; border-radius: 999px;
+    background: #E8F1EC; color: #5B6660;
+    font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0;
+  }
+  body:not(.v157-index) .mhero-c h1 {
+    margin: 0; color: #1F2924;
+    font-size: 32px; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em;
+  }
+  body:not(.v157-index) .mhero-c h1 .hl { color: #1F2924; }
+  body:not(.v157-index) .mhero-c h1 .hl::after {
+    left: -4px; right: -4px; bottom: 2px; height: 12px; border-radius: 6px;
+    background: #E8F1EC;
+  }
+  body:not(.v157-index) .mhero-c .room-object { margin: 0; padding: 0; display: flex; justify-content: flex-end; }
+  body:not(.v157-index) .mhero-c .room-object img { display: block; width: auto; max-width: 200px; max-height: 132px; height: auto; }
+
+  /* 1겹 흰 박스 — 홈 .gate 기준 (안쪽 행은 무테 · 구분선만) */
+  body:not(.v157-index) .doc.mprice { padding: 2px 0 4px; background: transparent; }
+  body:not(.v157-index) .doc.mprice .container { max-width: 1200px; padding: 0 28px; }
+  body:not(.v157-index) .mprice .ed-rows {
+    background: #FFFFFF; border: 1px solid #ECE8DF; border-radius: 24px;
+    box-shadow: var(--ieum-shadow-card); padding: 20px 30px 20px;
+  }
+  body:not(.v157-index) .mprice .ed-title {
+    margin: 0; color: #1F2924; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.02em;
+  }
+
+  /* 이용 절차 3단계 — 전폭 가로 수평 1·2·3 */
+  body:not(.v157-index) .mprice .ed-rows > #steps {
+    display: grid; grid-template-columns: 236px minmax(0, 1fr); column-gap: 36px; align-items: center;
+    padding: 0 0 16px; border-bottom: 1px solid #ECE8DF;
+  }
+  body:not(.v157-index) .mprice .ed-rows > #steps > .ed-side,
+  body:not(.v157-index) .mprice .ed-rows > #steps > .ed-body { min-width: 0; }
+  body:not(.v157-index) .mprice .steps-flow { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 20px; }
+  body:not(.v157-index) .mprice .steps-flow .step-item { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; padding: 0; }
+  body:not(.v157-index) .mprice .steps-flow .step-num {
+    flex: 0 0 auto; width: 28px; height: 28px; margin: -2px 0 0; padding-bottom: 1px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; background: #E8F1EC; color: #5B6660;
+    font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0;
+  }
+  body:not(.v157-index) .mprice .steps-flow .step-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  body:not(.v157-index) .mprice .steps-flow .step-title { margin: 0; color: #1F2924; font-size: 16px; font-weight: 600; line-height: 1.42; letter-spacing: -0.01em; }
+  body:not(.v157-index) .mprice .steps-flow .step-desc { margin: 0; color: #5B6660; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0; }
+
+  /* 아래 4덩이 — 2열 대칭(좌: 상담 시간 · 결제 안내 / 우: 예약 변경·환불 · 위치 안내) */
+  body:not(.v157-index) .mprice .ed-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  body:not(.v157-index) .mprice .ed-cols > .ed-row {
+    display: flex; flex-direction: column; gap: 8px; align-items: stretch;
+    padding: 14px 0 0; column-gap: 0;
+  }
+  body:not(.v157-index) .mprice .ed-cols > .ed-row + .ed-row { border-top: 0; }
+  body:not(.v157-index) .mprice .ed-cols > .ed-row:nth-child(odd) { padding-right: 34px; }
+  body:not(.v157-index) .mprice .ed-cols > .ed-row:nth-child(even) { padding-left: 34px; border-left: 1px solid #ECE8DF; }
+  body:not(.v157-index) .mprice .ed-cols > .ed-row:nth-child(n+3) { margin-top: 12px; padding-top: 12px; border-top: 1px solid #ECE8DF; }
+
+  body:not(.v157-index) .mprice .ed-cols .time-main { margin: 0; color: #1F2924; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.02em; }
+  body:not(.v157-index) .mprice .ed-cols .time-list { margin-top: 8px; padding-top: 8px; border-top: 1px solid #F1EEE8; gap: 0; }
+  body:not(.v157-index) .mprice .ed-cols .time-list li { color: #4B5751; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.01em; }
+  body:not(.v157-index) .mprice .ed-cols .time-days { margin-top: 10px; gap: 6px; }
+  body:not(.v157-index) .mprice .ed-cols .day {
+    flex: 1 1 0; max-width: 32px; height: 30px; border-radius: 50%;
+    background: #E8F1EC; border: 1px solid #D6E4DC; color: #5B6660;
+    font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0;
+  }
+  body:not(.v157-index) .mprice .ed-cols .day.day--off { background: transparent; border: 1px dashed #D6E4DC; color: #5B6660; }
+
+  body:not(.v157-index) .mprice .ed-cols .rule-list { gap: 0; }
+  body:not(.v157-index) .mprice .ed-cols .rule-list li {
+    padding: 6px 0; color: #4B5751; font-size: 16px; font-weight: 400;
+    line-height: 1.7; letter-spacing: -0.01em; border-top: 0;
+  }
+  body:not(.v157-index) .mprice .ed-cols .rule-list li:first-child { padding-top: 0; }
+  body:not(.v157-index) .mprice .ed-cols .rule-list li:last-child { padding-bottom: 0; }
+  body:not(.v157-index) .mprice .ed-cols .rule-list li strong { color: #1F2924; font-weight: 600; letter-spacing: -0.01em; }
+
+  /* 계좌 안내 — 중첩 박스 없이 구분선 한 줄 + 연세이지 알약 */
+  body:not(.v157-index) .mprice .ed-cols .bank-box {
+    margin-top: 10px; padding: 12px 0 0; display: grid;
+    grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center;
+    background: transparent; border: 0; border-top: 1px solid #ECE8DF; border-radius: 0;
+  }
+  body:not(.v157-index) .mprice .ed-cols .bank-name { grid-column: 1; grid-row: 1; color: #5B6660; font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0; }
+  body:not(.v157-index) .mprice .ed-cols .bank-holder { grid-column: 1; grid-row: 2; margin-top: 0; color: #5B6660; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0; }
+  body:not(.v157-index) .mprice .ed-cols .bank-row { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; padding-top: 0; border-top: 0; flex-wrap: nowrap; gap: 8px; align-items: center; }
+  body:not(.v157-index) .mprice .ed-cols .bank-number {
+    margin: 0; color: #1F2924; font-size: 16px; font-weight: 600; line-height: 1.7;
+    letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  body:not(.v157-index) .mprice .ed-cols .copy-btn {
+    min-height: 44px; padding: 0 14px; border-radius: 999px;
+    background: #E8F1EC; border: 1px solid #D6E4DC; color: #5B6660;
+    font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0;
+  }
+  body:not(.v157-index) .mprice .ed-cols .copy-btn:hover { background: #D6E4DC; border-color: #D6E4DC; }
+  body:not(.v157-index) .mprice .ed-cols .copy-btn.copied { background: #E8F1EC; border-color: #D6E4DC; color: #5B6660; }
+
+  body:not(.v157-index) .mprice .ed-cols .location-body { gap: 10px; }
+  body:not(.v157-index) .mprice .ed-cols .info-row { display: flex; padding: 6px 0; gap: 12px; align-items: baseline; border-top: 0; }
+  body:not(.v157-index) .mprice .ed-cols .info-row:first-child { padding-top: 0; }
+  body:not(.v157-index) .mprice .ed-cols .info-row:last-child { padding-bottom: 0; }
+  body:not(.v157-index) .mprice .ed-cols .info-key { flex: 0 0 auto; width: 86px; color: #5B6660; font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0; }
+  body:not(.v157-index) .mprice .ed-cols .info-val { min-width: 0; color: #4B5751; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.01em; }
+  body:not(.v157-index) .mprice .ed-cols .info-val a { color: #1F2924; font-weight: 600; letter-spacing: -0.01em; }
+  body:not(.v157-index) .mprice .ed-cols .map-link {
+    margin-top: 0; align-self: flex-start; min-height: 44px; padding: 8px 18px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none;
+    border-radius: 999px; background: #E8F1EC; border: 1px solid #D6E4DC; color: #1F2924;
+    font-size: 16px; font-weight: 600; line-height: 1.7; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  body:not(.v157-index) .mprice .ed-cols .map-link:hover { background: #D6E4DC; }
+  body:not(.v157-index) .mprice .ed-cols .map-link span { color: #5B6660; font-size: 13px; font-weight: 400; line-height: 1; letter-spacing: 0; }
+
+  body:not(.v157-index) .doc.mprice .thread-divider--bottom { margin-bottom: 14px; }
+  @media (max-width: 959px) {
+    body:not(.v157-index) .hero.mhero-c .container.hero-split { padding: 18px 24px 2px; }
+    body:not(.v157-index) .mprice .ed-rows > #steps { grid-template-columns: minmax(0, 1fr); row-gap: 12px; align-items: start; }
+    body:not(.v157-index) .mprice .ed-cols { grid-template-columns: minmax(0, 1fr); }
+    body:not(.v157-index) .mprice .ed-cols > .ed-row { padding: 16px 0 0; }
+    body:not(.v157-index) .mprice .ed-cols > .ed-row:nth-child(odd) { padding-right: 0; }
+    body:not(.v157-index) .mprice .ed-cols > .ed-row:nth-child(even) { padding-left: 0; border-left: 0; }
+    body:not(.v157-index) .mprice .ed-cols > .ed-row:nth-child(n+2) { margin-top: 0; padding-top: 16px; border-top: 1px solid #ECE8DF; }
+  }
+  @media (max-width: 767px) {
+    body:not(.v157-index) .hero.mhero-c .container.hero-split {
+      padding: 14px 20px 2px; grid-template-columns: minmax(0, 1fr); row-gap: 12px; justify-items: center; text-align: center;
+    }
+    body:not(.v157-index) .mhero-c .hero-inner { text-align: center; }
+    body:not(.v157-index) .mhero-c .room-object { justify-content: center; }
+    body:not(.v157-index) .mhero-c .room-object img { max-width: 200px; max-height: 132px; }
+    body:not(.v157-index) .doc.mprice { padding: 8px 0 10px; }
+    body:not(.v157-index) .doc.mprice .container { padding: 0 20px; }
+    body:not(.v157-index) .mprice .ed-rows { padding: 20px 18px 18px; }
+    body:not(.v157-index) .mprice .steps-flow { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    body:not(.v157-index) .mprice .ed-cols .info-row { flex-direction: column; gap: 2px; }
+    body:not(.v157-index) .mprice .ed-cols .info-key { width: auto; }
+    body:not(.v157-index) .mprice .ed-cols .bank-box { display: block; }
+    body:not(.v157-index) .mprice .ed-cols .bank-row { margin-top: 8px; padding-top: 8px; border-top: 1px solid #ECE8DF; }
   }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
@@ -736,13 +897,16 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- 182: 슬림 히어로 -->
+    <!-- 197: 이용 안내 미술관 방 — 왼쪽 제목 · 오른쪽 무테 오브제 -->
     <section class="hero mhero-c">
-      <div class="container">
+      <div class="container hero-split">
         <div class="hero-inner">
           <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
           <h1>신청부터 상담까지<br /><span class="hl">이용 안내</span></h1>
         </div>
+        <figure class="room-object">
+          <img src="./assets/obj-museum-price.png" alt="아이보리 원반 위에 연세이지 사각 조각과 크림빛 조약돌 두 개가 균형 있게 놓인 무광 찰흙 오브제" width="857" height="588" decoding="async" />
+        </figure>
       </div>
     </section>
 
@@ -780,6 +944,7 @@
             </div>
           </section>
 
+          <div class="ed-cols">
           <section class="ed-row" aria-labelledby="time-title">
             <div class="ed-side"><h2 class="ed-title" id="time-title">상담 시간</h2></div>
             <div class="ed-body">
@@ -856,6 +1021,7 @@
               </div>
             </div>
           </section>
+          </div>
 
         </div>
       </div>

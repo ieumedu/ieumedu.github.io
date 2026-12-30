@@ -161,7 +161,7 @@
       font-size: 32px;
       font-weight: 600;
       line-height: 1.4;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       color: var(--ink);
       margin: 0;
     }
@@ -461,7 +461,7 @@
       .nav-cta { padding: 7px 14px; font-size: 13px; }
       .hero { padding: 36px 0 32px; }
       .hub-badge { margin-bottom: 12px; }
-      .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.03em; }
+      .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.02em; }
       .doc { padding: 28px 0 32px; }
       .thread-divider--bottom { margin-bottom: 24px; }
       .biz-footer { padding: 11px 20px 12px; line-height: 1.5; }
@@ -477,7 +477,100 @@
     @media (min-width: 768px) {
       .d-br { display: inline; }
     }
-  </style>
+  
+  /* ============================================================
+     197 — 이음 미술관 · 상담 전 준비 (따뜻한 크림 · 연블러시 방)
+     - 195 역할 A~F 6조합 · 자간 [-0.02em, -0.01em, 0] · 글자색 3색
+     - 홈 .gate 1겹 흰 박스 · 새 오브제(obj-museum-process.png) 무테 배치
+     ============================================================ */
+  body:not(.v157-index) main {
+    background:
+      radial-gradient(46% 70% at 82% 24%, rgba(247,233,230,.72) 0%, rgba(247,233,230,0) 72%),
+      radial-gradient(34% 55% at 8% 4%,  rgba(251,249,244,.95) 0%, rgba(251,249,244,0) 75%),
+      radial-gradient(26% 44% at 66% 96%, rgba(232,241,236,.60) 0%, rgba(232,241,236,0) 72%),
+      #FAFBF8;
+  }
+  body:not(.v157-index) .doc.mproc { padding: 34px 0 24px; background: transparent; }
+  body:not(.v157-index) .mproc .proc-layout {
+    max-width: 1200px; margin: 0 auto; padding: 0 28px;
+    display: grid; grid-template-columns: minmax(0, 366fr) minmax(0, 778fr);
+    column-gap: 56px; align-items: start;
+  }
+  body:not(.v157-index) .mproc .proc-side { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  body:not(.v157-index) .mproc .proc-side .hero-inner {
+    max-width: none; margin: 0; text-align: left;
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+  body:not(.v157-index) .mproc .proc-side .hero-pill {
+    margin-bottom: 14px; padding: 6px 14px; border-radius: 999px;
+    background: #F7E9E6; color: #5B6660;
+    font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0;
+  }
+  body:not(.v157-index) .mproc .proc-side h1 {
+    margin: 0; color: #1F2924; font-size: 32px; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em;
+  }
+  body:not(.v157-index) .mproc .proc-side h1 .hl { color: #1F2924; }
+  body:not(.v157-index) .mproc .proc-side h1 .hl::after {
+    left: -4px; right: -4px; bottom: 3px; height: 10px; border-radius: 6px;
+    background: #F7E9E6;
+  }
+  body:not(.v157-index) .mproc .proc-side .room-object { width: 100%; margin: 26px 0 0; padding: 0; display: flex; justify-content: flex-start; }
+  body:not(.v157-index) .mproc .proc-side .room-object img { display: block; width: auto; max-width: 316px; max-height: 208px; height: auto; }
+
+  /* 오른쪽 1겹 흰 박스 — 홈 .gate 기준 (안쪽 두 덩이는 무테 · 구분선만) */
+  body:not(.v157-index) .mproc .proc-panel {
+    min-width: 0; background: #FFFFFF; border: 1px solid #ECE8DF; border-radius: 24px;
+    box-shadow: var(--ieum-shadow-card); padding: 26px 32px 26px;
+  }
+  body:not(.v157-index) .mproc .doc-card {
+    display: block; background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0;
+  }
+  body:not(.v157-index) .mproc .doc-card--soft { background: transparent; }
+  body:not(.v157-index) .mproc .doc-card + .doc-card { margin-top: 20px; padding-top: 20px; border-top: 1px solid #ECE8DF; }
+  body:not(.v157-index) .mproc .doc-title {
+    display: flex; align-items: center; gap: 12px; margin: 0 0 10px;
+    color: #1F2924; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.02em;
+  }
+  body:not(.v157-index) .mproc .doc-title::after { content: ""; flex: 0 0 26px; height: 1px; background: #C98C86; }
+  body:not(.v157-index) .mproc .doc-card--soft .doc-title::after { background: #A9C6B8; }
+
+  body:not(.v157-index) .mproc .info-rows { display: flex; flex-direction: column; }
+  body:not(.v157-index) .mproc .info-row {
+    display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; align-items: baseline;
+    padding: 8px 0; border-top: 0;
+  }
+  body:not(.v157-index) .mproc .info-row + .info-row { border-top: 1px solid #ECE8DF; }
+  body:not(.v157-index) .mproc .info-row:first-child { padding-top: 4px; }
+  body:not(.v157-index) .mproc .info-row:last-child { padding-bottom: 0; }
+  body:not(.v157-index) .mproc .info-key {
+    justify-self: start; width: auto; flex: none; padding: 3px 10px; border-radius: 999px;
+    background: #F7E9E6; color: #5B6660;
+    font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0; white-space: nowrap;
+  }
+  body:not(.v157-index) .mproc .doc-card--soft .info-key { background: #E8F1EC; }
+  body:not(.v157-index) .mproc .info-val {
+    min-width: 0; color: #4B5751; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.01em;
+  }
+  body:not(.v157-index) .mproc .info-val--strong { color: #1F2924; font-weight: 600; letter-spacing: -0.01em; }
+
+  @media (max-width: 959px) {
+    body:not(.v157-index) .mproc .proc-layout { grid-template-columns: minmax(0, 1fr); row-gap: 20px; max-width: 720px; }
+    body:not(.v157-index) .mproc .proc-side { align-items: center; }
+    body:not(.v157-index) .mproc .proc-side .hero-inner { align-items: center; text-align: center; }
+    body:not(.v157-index) .mproc .proc-side .room-object { margin: 18px 0 0; justify-content: center; }
+    body:not(.v157-index) .mproc .proc-side .room-object img { max-width: 240px; max-height: 160px; }
+  }
+  @media (max-width: 767px) {
+    body:not(.v157-index) .doc.mproc { padding: 22px 0 8px; }
+    body:not(.v157-index) .mproc .proc-layout { padding: 0 20px; row-gap: 16px; }
+    body:not(.v157-index) .mproc .proc-side .room-object { margin: 14px 0 0; }
+    body:not(.v157-index) .mproc .proc-side .room-object img { max-width: 218px; max-height: 144px; }
+    body:not(.v157-index) .mproc .proc-panel { padding: 22px 20px 20px; }
+    body:not(.v157-index) .mproc .doc-card + .doc-card { margin-top: 18px; padding-top: 18px; }
+    body:not(.v157-index) .mproc .info-row { grid-template-columns: minmax(0, 1fr); row-gap: 4px; padding: 10px 0; }
+    body:not(.v157-index) .mproc .info-row:first-child { padding-top: 4px; }
+  }
+</style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
   <link rel="stylesheet" href="./ieum-common.css?v=3" />
   <!-- 2026-12 SEO · 공유 메타 -->
@@ -523,19 +616,19 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-inner">
-          <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
-          <h1>편안한 참여를 위한<br /><span class="hl">상담 전 준비</span></h1>
+    <!-- 197: 상담 전 준비 미술관 방 — 왼쪽 제목·무테 오브제 | 오른쪽 1겹 흰 박스 -->
+    <section class="doc mproc" aria-label="상담 전 준비">
+      <div class="container proc-layout">
+        <div class="proc-side">
+          <div class="hero-inner">
+            <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
+            <h1>편안한 참여를 위한<br /><span class="hl">상담 전 준비</span></h1>
+          </div>
+          <figure class="room-object">
+            <img src="./assets/obj-museum-process.png" alt="연세이지빛 아치 조각과 연분홍 조약돌이 나란히 기대어 놓인 무광 찰흙 오브제" width="827" height="526" decoding="async" />
+          </figure>
         </div>
-      </div>
-    </section>
-
-    <section class="doc" aria-label="상담 전 준비">
-      <div class="container">
-        <div class="doc-stack">
+        <div class="proc-panel">
           <section class="doc-card" aria-labelledby="part-title">
             <h2 class="doc-title" id="part-title">참여 안내</h2>
             <div class="info-rows">
