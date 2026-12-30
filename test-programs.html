@@ -10,9 +10,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     /* ============================================================
-       192 — 이음 미술관 · 검사 및 해석상담 (한 페이지 = 한 방)
+       195 — 이음 미술관 · 검사 및 해석상담 타이포 통일 (역할 A~F 6조합)
+       - A 32/600/-0.02em/#1F2924 · B 24/600/-0.02em/#1F2924 · F 16/600/-0.01em/#1F2924
+       - C 13/600/0/#5B6660 · D 16/400/-0.01em/#4B5751 · E 13/400/0/#5B6660
        - 01·02·03 모두 data-single="1" 1페이지 · 홈 .gate 1겹 흰 박스
-       - 초록 80% + 연핑크 20% · DESIGN_RULES.md 1~8절
        ============================================================ */
     :root {
       --room-ink: #2A5C46;
@@ -59,10 +60,10 @@
     }
     .mc-side { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
     .mc-hero { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-    .mc-hero .hero-pill { margin-bottom: 16px; }
+    .mc-hero .hero-pill { margin-bottom: 16px; font-size: 13px; font-weight: 400; letter-spacing: 0; color: #5B6660; }
     body:not(.v157-index) .mc-hero h1 {
-      margin: 0; font-size: 36px; font-weight: 600; line-height: 1.35;
-      letter-spacing: -0.03em; color: #1F2924; white-space: nowrap;
+      margin: 0; font-size: 32px; font-weight: 600; line-height: 1.35;
+      letter-spacing: -0.02em; color: #1F2924; white-space: nowrap;
     }
     body:not(.v157-index) .mc-hero h1 .hl-pink { position: relative; z-index: 1; display: inline; }
     body:not(.v157-index) .mc-hero h1 .hl-pink::after {
@@ -71,7 +72,7 @@
     }
     .mc-hero .hub-sub {
       margin: 14px 0 0; max-width: 420px; font-size: 16px; font-weight: 400;
-      line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); text-align: left;
+      line-height: 1.7; letter-spacing: -0.01em; color: #4B5751; text-align: left;
     }
 
     /* 무테 오브제 — assets/obj-museum-test.png 1점 (제목·부제와 3탭 사이) */
@@ -89,15 +90,14 @@
     }
     .mc-item:hover { background: rgba(31, 41, 36, 0.035); }
     .mc-item:focus-visible { outline: 2px solid var(--room-ink); outline-offset: -2px; }
-    .mc-item-head { display: flex; align-items: baseline; gap: 14px; font-size: 16px; font-weight: 600; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink); }
-    .mc-item-num { flex: 0 0 auto; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--ieum-muted); font-variant-numeric: tabular-nums; }
+    .mc-item-head { display: flex; align-items: baseline; gap: 14px; font-size: 16px; font-weight: 600; line-height: 1.7; letter-spacing: -0.01em; color: #1F2924; }
+    .mc-item-num { flex: 0 0 auto; font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0; color: #5B6660; font-variant-numeric: tabular-nums; }
     .mc-item-title { flex: 1 1 auto; min-width: 0; }
-    .mc-item-sub { display: block; margin: 2px 0 0 30px; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; white-space: nowrap; }
+    .mc-item-sub { display: block; margin: 2px 0 0 30px; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: #5B6660; white-space: nowrap; }
     .mc-item.is-active { background: #F7E9E6; }
     .mc-item.is-active:hover { background: #F7E9E6; }
     .mc-item.is-active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #C98C86; }
-    .mc-item.is-active .mc-item-num { color: #8E4A41; }
-    .mc-item.is-active .mc-item-title { color: var(--ieum-ink); font-weight: 600; }
+    .mc-item.is-active .mc-item-title { color: #1F2924; font-weight: 600; }
 
     /* ------------------------------------------------------------
        우측 1페이지 패널 — 01·02·03 공통 · 홈 .gate 기준 1겹 흰 박스
@@ -109,17 +109,17 @@
       background: #FFFFFF; border: 1px solid #ECE8DF; border-radius: 24px;
       padding: 28px 32px; box-shadow: var(--ieum-shadow-card); overflow: visible;
     }
-    .mc-kicker { margin: 0 0 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0.08em; color: var(--room-ink); font-variant-numeric: tabular-nums; }
+    .mc-kicker { margin: 0 0 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: #5B6660; font-variant-numeric: tabular-nums; }
     .mc-kicker::after { content: ""; width: 26px; height: 1px; background: var(--ieum-blush-mid); opacity: 1; }
-    body:not(.v157-index) .mc-panel h2.mc-title { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.022em; color: var(--ieum-ink); }
-    .mc-lead { margin: 8px 0 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
-    .mc-meta { margin: 5px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; }
+    body:not(.v157-index) .mc-panel h2.mc-title { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.42; letter-spacing: -0.02em; color: #1F2924; }
+    .mc-lead { margin: 8px 0 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.01em; color: #4B5751; }
+    .mc-meta { margin: 6px 0 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.01em; color: #4B5751; }
 
     /* 얇은 구분선 표 (대상 · 이런 고민일 때) */
     .mc-spec { margin: 16px 0 0; border-top: 1px solid #ECE8DF; }
     .mc-spec-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #ECE8DF; }
-    .mc-spec dt { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: -0.008em; color: var(--room-ink); }
-    .mc-spec dd { margin: 0; min-width: 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); }
+    .mc-spec dt { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0; color: #5B6660; }
+    .mc-spec dd { margin: 0; min-width: 0; font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.01em; color: #4B5751; }
 
     /* 1페이지 공통 블록 (요인·영역 태그 · 진행 흐름) */
     .mc-single-top {
@@ -133,7 +133,7 @@
       padding: 6px 12px; border-radius: 999px; border: 1px solid #ECE8DF;
       background: transparent; color: #5B6660; -webkit-text-fill-color: #5B6660;
       font-family: inherit; font-size: 13px; font-weight: 400; line-height: 1.4;
-      letter-spacing: -0.008em; white-space: nowrap; cursor: default;
+      letter-spacing: 0; white-space: nowrap; cursor: default;
     }
     .mc-sample-btn[disabled] { opacity: 1; color: #5B6660; -webkit-text-fill-color: #5B6660; }
     .mc-single-lead { margin-top: 8px; }
@@ -141,44 +141,41 @@
     .mc-single-spec .mc-spec-row { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; padding: 10px 0; }
     .mc-single-spec .mc-spec-row:last-child { padding-bottom: 10px; }
     .mc-single-note {
-      margin: 10px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6;
-      letter-spacing: -0.008em; color: #5B6660;
+      margin: 10px 0 0; font-size: 16px; font-weight: 400; line-height: 1.7;
+      letter-spacing: -0.01em; color: #4B5751;
     }
     .mc-single-block { margin-top: 18px; }
     body:not(.v157-index) .mc-single-label {
-      margin: 0; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.7;
-      letter-spacing: -0.012em; color: #1F2924;
+      margin: 0; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.6;
+      letter-spacing: 0; color: #5B6660;
     }
     .mc-tags { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
     .mc-tags li {
-      padding: 5px 11px; border-radius: 999px; background: #E8F1EC; color: #2A5C46;
-      font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: -0.008em; white-space: nowrap;
+      padding: 5px 11px; border-radius: 999px; background: #E8F1EC; color: #5B6660;
+      font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: 0; white-space: nowrap;
     }
-    .mc-footnote { margin: 8px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; }
+    .mc-footnote { margin: 8px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: #5B6660; }
     .mc-flow-line {
       list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap;
       align-items: center; font-size: 16px; font-weight: 400; line-height: 1.7;
-      letter-spacing: -0.012em; color: #4B5751;
+      letter-spacing: -0.01em; color: #4B5751;
     }
     .mc-flow-line li { display: inline-flex; align-items: center; min-width: 0; white-space: nowrap; }
-    .mc-flow-line li:not(:last-child)::after { content: "→"; margin: 0 9px; font-size: 13px; line-height: 1; color: #5B6660; }
+    .mc-flow-line li:not(:last-child)::after { content: "→"; margin: 0 9px; font-size: 13px; font-weight: 400; line-height: 1; letter-spacing: 0; color: #5B6660; }
 
     /* 비용 1줄 · 하단 고지 */
     .mc-cost { margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid #ECE8DF; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 26px; }
-    .mc-cost-k { font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: -0.008em; color: var(--room-ink); }
-    .mc-cost-item { font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink-soft); white-space: nowrap; }
-    .mc-cost-item strong { margin-left: 6px; font-size: 16px; font-weight: 600; line-height: 1.7; letter-spacing: -0.012em; color: var(--ieum-ink); font-variant-numeric: tabular-nums; }
-    .mc-cost-couple { display: inline-block; padding: 2px 9px; border-radius: 999px; background: #F7E9E6; color: #8E4A41; font-weight: 600; line-height: 1.4; }
-    .mc-cost-slash { font-size: 13px; font-weight: 400; line-height: 1.6; color: #5B6660; }
-    .mc-cost-dot { font-size: 13px; font-weight: 400; line-height: 1.6; color: #5B6660; }
-    .mc-cost-vat { font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; }
+    .mc-cost-k { font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0; color: #5B6660; }
+    .mc-cost-item { font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.01em; color: #4B5751; white-space: nowrap; }
+    .mc-cost-item strong { margin-left: 6px; font-size: 16px; font-weight: 600; line-height: 1.7; letter-spacing: -0.01em; color: #1F2924; font-variant-numeric: tabular-nums; }
+    .mc-cost-slash { font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: #5B6660; }
+    .mc-cost-dot { font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: #5B6660; }
+    .mc-cost-vat { font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: #5B6660; }
     .mc-single-cost { margin-top: 18px; padding-top: 16px; gap: 4px 8px; }
-    /* 193 — 비용 묶음: [비용+검사명] · [1인 30분 55,000원] [/ 부부 2인 60분 80,000원] (VAT 포함) */
-    .mc-cost-head { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
-    .mc-cost-head .mc-cost-item { font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; }
+    /* 195 — 비용 줄: [비용] · [1인 30분 55,000원] [/ 부부 2인 60분 80,000원] (VAT 포함) — 중복 상품명·연핑크 pill 제거 */
     .mc-cost-prices { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
     .mc-cost-alt { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
-    .mc-disclaimer { margin: 12px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; }
+    .mc-disclaimer { margin: 12px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: 0; color: #5B6660; }
     .mc-single-disclaimer { margin-top: 14px; }
 
     /* ------------------------------------------------------------
@@ -251,7 +248,6 @@
       .mc-single-spec .mc-spec-row:last-child { padding-bottom: 10px; }
       .mc-cost { gap: 6px 8px; padding-top: 14px; }
       .mc-single-cost { gap: 6px 8px; padding-top: 14px; }
-      .mc-cost-head { gap: 6px; }
     }
     /* 193 — 모바일 비용 줄: 줄머리 구분 기호(· /) 숨김 (텍스트 노드 유지, 시각만) */
     @media (max-width: 640px) {
@@ -377,7 +373,7 @@
                 <li>공식 결과지 안내</li>
               </ol>
             </div>
-            <p class="mc-cost mc-single-cost"><span class="mc-cost-head"><span class="mc-cost-k">비용</span> <span class="mc-cost-item">부모 양육태도 검사 + 해석상담</span></span> <span class="mc-cost-prices"><span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-alt"><span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span></span> <span class="mc-cost-vat">(VAT 포함)</span></span></p>
+            <p class="mc-cost mc-single-cost"><span class="mc-cost-k">비용</span> <span class="mc-cost-prices"><span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-alt"><span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item">부부 2인 60분 <strong>80,000원</strong></span></span> <span class="mc-cost-vat">(VAT 포함)</span></span></p>
             <p class="mc-disclaimer mc-single-disclaimer">이 검사는 양육 태도를 이해하기 위한 참고자료이며 진단 도구가 아닙니다. 부모 보고 특성을 고려해 상담에서 일상과 함께 살피며, 정밀 평가나 의학적 진단이 필요하다고 판단되면 전문기관·의료기관을 안내해 드립니다.</p>
           </article>
           <article class="mc-panel" id="temperament" role="tabpanel" aria-labelledby="tab-temperament" data-single="1" hidden>
@@ -419,7 +415,7 @@
                 <li>공식 결과지 안내</li>
               </ol>
             </div>
-            <p class="mc-cost mc-single-cost"><span class="mc-cost-head"><span class="mc-cost-k">비용</span> <span class="mc-cost-item">STS 6요인 기질검사 + 해석상담</span></span> <span class="mc-cost-prices"><span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-alt"><span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span></span> <span class="mc-cost-vat">(VAT 포함)</span></span></p>
+            <p class="mc-cost mc-single-cost"><span class="mc-cost-k">비용</span> <span class="mc-cost-prices"><span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-alt"><span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item">부부 2인 60분 <strong>80,000원</strong></span></span> <span class="mc-cost-vat">(VAT 포함)</span></span></p>
             <p class="mc-disclaimer mc-single-disclaimer">이 검사는 진단이 아닌 이해를 돕는 참고자료입니다. 양육자 보고 특성을 고려해 상담에서 일상과 함께 살피며, 의학적 진단이 필요하다고 판단되면 의료기관을 안내해 드립니다.</p>
           </article>
           <article class="mc-panel" id="development" role="tabpanel" aria-labelledby="tab-development" data-single="1" hidden>
@@ -463,7 +459,7 @@
                 <li>공식 결과지 안내</li>
               </ol>
             </div>
-            <p class="mc-cost mc-single-cost"><span class="mc-cost-head"><span class="mc-cost-k">비용</span> <span class="mc-cost-item">K-CDI·K-CDI infant + 해석상담</span></span> <span class="mc-cost-prices"><span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-alt"><span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span></span> <span class="mc-cost-vat">(VAT 포함)</span></span></p>
+            <p class="mc-cost mc-single-cost"><span class="mc-cost-k">비용</span> <span class="mc-cost-prices"><span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-alt"><span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item">부부 2인 60분 <strong>80,000원</strong></span></span> <span class="mc-cost-vat">(VAT 포함)</span></span></p>
             <p class="mc-disclaimer mc-single-disclaimer">이 검사는 발달 선별 참고자료이며 진단 도구가 아닙니다. 부모 보고 특성을 고려해 상담에서 일상과 함께 살피며, 정밀 평가나 의학적 진단이 필요하다고 판단되면 전문기관·의료기관을 안내해 드립니다.</p>
           </article>
         </div>
