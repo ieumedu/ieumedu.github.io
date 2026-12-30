@@ -176,7 +176,7 @@
       font-size: 32px;
       font-weight: 600;
       line-height: 1.4;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       color: var(--ink);
       margin: 0;
     }
@@ -189,7 +189,7 @@
       display: inline-block;
       position: relative;
       z-index: 1;
-      color: var(--green-deep);
+      color: #1F2924;
     }
     .hero h1 .hl::after {
       content: "";
@@ -245,7 +245,7 @@
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.3;
-      color: var(--ieum-primary);
+      color: #1F2924;
       white-space: nowrap;
     }
     .gate-go {
@@ -258,9 +258,10 @@
       height: 30px;
       border-radius: 999px;
       background: var(--ieum-tint-sage);
-      color: var(--ieum-primary);
-      font-size: 16px;
-      font-weight: 600;
+      color: #5B6660;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
       line-height: 1;
       white-space: nowrap;
       transition: background-color var(--ieum-duration) var(--ieum-ease),
@@ -274,7 +275,9 @@
     }
     .gate-desc {
       font-size: 16px;
-      color: var(--ieum-fg-muted);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: #4B5751;
       line-height: 1.5;
     }
 
@@ -365,7 +368,7 @@
       body { padding-bottom: 0; }
       .hero { padding: 36px 0 32px; }
       .hub-badge { margin-bottom: 12px; }
-      .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.03em; }
+      .hero h1 { font-size: 32px; line-height: 1.32; letter-spacing: -0.02em; }
       .thread-divider--bottom { margin-bottom: 24px; }
       .topnav-inner { padding: 9px 20px; }
       .brand img { width: 30px; height: 30px; }
@@ -387,7 +390,7 @@
       .gate-section { padding: 28px 0 32px; }
       .gate-card.ieum-ui-card { padding: 20px 22px; }
       .gate-title { font-size: 24px; }
-      .gate-go { width: 32px; height: 32px; font-size: 16px; }
+      .gate-go { width: 32px; height: 32px; font-size: 13px; }
       .gate-desc { font-size: 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -400,7 +403,7 @@
      182 — 이음 미술관 · 프로그램 입구 (한 페이지 = 한 방)
      ============================================================ */
   body:not(.v157-index) .hero.mhero-c { padding: 10px 0 0; }
-  body:not(.v157-index) .hero.mhero-c .hero-pill { margin-bottom: 14px; }
+  body:not(.v157-index) .hero.mhero-c .hero-pill { margin-bottom: 14px; font-size: 13px; font-weight: 400; letter-spacing: 0; color: #5B6660; }
   body:not(.v157-index) .gate-section.mgates { flex: 1 1 auto; display: flex; align-items: center; padding: 16px 0 24px; }
   body:not(.v157-index) .mgates .container { width: 100%; max-width: 1200px; padding: 0 28px; }
   body:not(.v157-index) .mgates .gate-grid { gap: 22px; }
@@ -409,18 +412,18 @@
   body:not(.v157-index) .mgates .gate-num {
     flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
     width: 32px; height: 32px; padding: 0; border-radius: 50%;
-    background: var(--ieum-sage); color: var(--ieum-green);
-    font-size: 16px; font-weight: 600; line-height: 1; padding-bottom: 1px;
+    background: var(--ieum-sage); color: #1F2924;
+    font-size: 16px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; padding-bottom: 1px;
   }
   body:not(.v157-index) .mgates .gate-card[href="./counseling.html"] .gate-num,
   body:not(.v157-index) .mgates .gate-card[href="./test-programs.html"] .gate-num,
   body:not(.v157-index) .mgates .gate-card[href="./free-check.html"] .gate-num {
-    background: var(--ieum-sage); color: var(--ieum-green);
+    background: var(--ieum-sage); color: #1F2924;
   }
   body:not(.v157-index) .mgates .gate-card[href="./counseling.html"] .gate-go,
   body:not(.v157-index) .mgates .gate-card[href="./test-programs.html"] .gate-go,
   body:not(.v157-index) .mgates .gate-card[href="./free-check.html"] .gate-go {
-    background: var(--ieum-sage); color: var(--ieum-green);
+    background: var(--ieum-sage); color: #5B6660;
   }
   body:not(.v157-index) .mgates .gate-card:hover .gate-go,
   body:not(.v157-index) .mgates .gate-card:focus-visible .gate-go {
@@ -431,6 +434,18 @@
   body:not(.v157-index) .mgates .gate-card.ieum-ui-card:focus-visible {
     border-color: var(--ieum-sage-line); box-shadow: none; transform: none;
   }
+
+  /* ============================================================
+     196 — 195 단일 타이포 규칙 (역할 A~F 6조합 이내)
+     A 32/600/-0.02em/#1F2924 · B 24/600/-0.02em/#1F2924 · F 16/600/-0.01em/#1F2924
+     D 16/400/-0.01em/#4B5751 · C 13/600/0/#5B6660 · E 13/400/0/#5B6660
+     common CSS가 이 <style> 뒤에 로드되므로 같은 선택자에 body:not(.v157-index)로 덮어쓴다.
+     ============================================================ */
+  body:not(.v157-index) .hero.mhero-c h1 { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; color: #1F2924; }
+  body:not(.v157-index) .hero.mhero-c h1 .hl { color: #1F2924; }
+  body:not(.v157-index) .mgates .gate-title { letter-spacing: -0.02em; color: #1F2924; }
+  body:not(.v157-index) .mgates .gate-desc { font-size: 16px; font-weight: 400; letter-spacing: -0.01em; color: #4B5751; }
+  body:not(.v157-index) .mgates .gate-go { font-size: 13px; font-weight: 400; letter-spacing: 0; color: #5B6660; }
 
   @media (max-width: 767px) {
     body:not(.v157-index) .hero.mhero-c { padding: 12px 0 0; }
@@ -489,7 +504,7 @@
       <div class="container">
         <div class="hero-inner">
           <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
-          <h1>지금 상황에 맞는<br /><span class="hl">프로그램</span>을 골라 보세요</h1>
+          <h1><span class="hl">어디서부터</span> 시작할까요?</h1>
         </div>
       </div>
     </section>
@@ -512,7 +527,7 @@
               <span class="gate-title">검사 및 해석상담</span>
               <span class="gate-go" aria-hidden="true">→</span>
             </span>
-            <span class="gate-desc">검사 결과로 아이와 부모의 특성을 보고 싶을 때</span>
+            <span class="gate-desc">기질·발달·양육태도 검사로 특성을 이해하고 싶을 때</span>
           </a>
           <a class="gate-card ieum-ui-card" href="./free-check.html">
             <span class="gate-head">
@@ -520,7 +535,7 @@
               <span class="gate-title">자가점검</span>
               <span class="gate-go" aria-hidden="true">→</span>
             </span>
-            <span class="gate-desc">공개 도구로 발달·양육신념을 살펴볼 때</span>
+            <span class="gate-desc">상담 전에 혼자 조용히 아이와 나의 생각을 돌아보고 싶을 때</span>
           </a>
         </div>
       </div>
