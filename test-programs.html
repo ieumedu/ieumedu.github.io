@@ -44,7 +44,14 @@
     /* ------------------------------------------------------------
        좌측 큐레이션(제목 · 오브제 · 3탭) + 우측 1페이지 패널
        ------------------------------------------------------------ */
-    body:not(.v157-index) .museum { padding: 40px 0 8px; background: transparent; }
+    body:not(.v157-index) .museum {
+      padding: 40px 0 8px;
+      background:
+        radial-gradient(46% 70% at 82% 26%, rgba(232,241,236,.85) 0%, rgba(232,241,236,0) 72%),
+        radial-gradient(34% 55% at 8% 4%,  rgba(251,249,244,.95) 0%, rgba(251,249,244,0) 75%),
+        radial-gradient(26% 44% at 66% 96%, rgba(247,233,230,.5) 0%, rgba(247,233,230,0) 72%),
+        #FAFBF8;
+    }
     body:not(.v157-index) .museum .mc-layout {
       max-width: 1240px; margin: 0 auto; padding: 0 28px;
       display: grid; grid-template-columns: minmax(0, 390fr) minmax(0, 744fr);
@@ -68,7 +75,7 @@
     }
 
     /* 무테 오브제 — assets/obj-museum-test.png 1점 (제목·부제와 3탭 사이) */
-    .mc-object { width: 100%; margin: 12px 0 10px; padding: 0; display: flex; justify-content: center; }
+    .mc-object { width: 100%; margin: 16px 0 12px; padding: 0; display: flex; justify-content: center; }
     .mc-object img { display: block; width: auto; max-width: 256px; max-height: 130px; height: auto; }
 
     /* 좌측 3탭 목록 */
@@ -100,7 +107,7 @@
     .mc-panel[hidden] { display: none; }
     .mc-panel[data-single="1"] {
       background: #FFFFFF; border: 1px solid #ECE8DF; border-radius: 24px;
-      padding: 26px 32px; box-shadow: var(--ieum-shadow-card); overflow: visible;
+      padding: 28px 32px; box-shadow: var(--ieum-shadow-card); overflow: visible;
     }
     .mc-kicker { margin: 0 0 10px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; line-height: 1.6; letter-spacing: 0.08em; color: var(--room-ink); font-variant-numeric: tabular-nums; }
     .mc-kicker::after { content: ""; width: 26px; height: 1px; background: var(--ieum-blush-mid); opacity: 1; }
@@ -123,33 +130,33 @@
     .mc-single-top .mc-kicker::after { flex: 0 0 26px; }
     .mc-sample-btn {
       flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
-      padding: 8px 14px; border-radius: 999px; border: 1px solid #C98C86;
-      background: #F7E9E6; color: #8E4A41; -webkit-text-fill-color: #8E4A41;
-      font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1.4;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid #ECE8DF;
+      background: transparent; color: #5B6660; -webkit-text-fill-color: #5B6660;
+      font-family: inherit; font-size: 13px; font-weight: 400; line-height: 1.4;
       letter-spacing: -0.008em; white-space: nowrap; cursor: default;
     }
-    .mc-sample-btn[disabled] { opacity: 1; color: #8E4A41; -webkit-text-fill-color: #8E4A41; }
+    .mc-sample-btn[disabled] { opacity: 1; color: #5B6660; -webkit-text-fill-color: #5B6660; }
     .mc-single-lead { margin-top: 8px; }
     .mc-single-spec { margin-top: 18px; }
-    .mc-single-spec .mc-spec-row { grid-template-columns: 74px minmax(0, 1fr); column-gap: 10px; padding: 9px 0; }
-    .mc-single-spec .mc-spec-row:last-child { padding-bottom: 9px; }
+    .mc-single-spec .mc-spec-row { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; padding: 10px 0; }
+    .mc-single-spec .mc-spec-row:last-child { padding-bottom: 10px; }
     .mc-single-note {
-      margin: 8px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6;
+      margin: 10px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6;
       letter-spacing: -0.008em; color: #5B6660;
     }
-    .mc-single-block { margin-top: 16px; }
+    .mc-single-block { margin-top: 18px; }
     body:not(.v157-index) .mc-single-label {
-      margin: 0; font-family: inherit; font-size: 24px; font-weight: 600; line-height: 1.42;
-      letter-spacing: -0.022em; color: #1F2924;
+      margin: 0; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.7;
+      letter-spacing: -0.012em; color: #1F2924;
     }
-    .mc-tags { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+    .mc-tags { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
     .mc-tags li {
       padding: 5px 11px; border-radius: 999px; background: #E8F1EC; color: #2A5C46;
       font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: -0.008em; white-space: nowrap;
     }
-    .mc-footnote { margin: 6px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; }
+    .mc-footnote { margin: 8px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; }
     .mc-flow-line {
-      list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap;
+      list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap;
       align-items: center; font-size: 16px; font-weight: 400; line-height: 1.7;
       letter-spacing: -0.012em; color: #4B5751;
     }
@@ -165,7 +172,12 @@
     .mc-cost-slash { font-size: 13px; font-weight: 400; line-height: 1.6; color: #5B6660; }
     .mc-cost-dot { font-size: 13px; font-weight: 400; line-height: 1.6; color: #5B6660; }
     .mc-cost-vat { font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; }
-    .mc-single-cost { margin-top: 18px; padding-top: 16px; gap: 4px 7px; }
+    .mc-single-cost { margin-top: 18px; padding-top: 16px; gap: 4px 8px; }
+    /* 193 — 비용 묶음: [비용+검사명] · [1인 30분 55,000원] [/ 부부 2인 60분 80,000원] (VAT 포함) */
+    .mc-cost-head { display: inline-flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .mc-cost-head .mc-cost-item { font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; }
+    .mc-cost-prices { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
+    .mc-cost-alt { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; }
     .mc-disclaimer { margin: 12px 0 0; font-size: 13px; font-weight: 400; line-height: 1.6; letter-spacing: -0.008em; color: #5B6660; }
     .mc-single-disclaimer { margin-top: 14px; }
 
@@ -201,7 +213,7 @@
       .mc-single-top { margin-bottom: 8px; }
       .mc-single-lead { margin-top: 6px; }
       .mc-single-spec { margin-top: 12px; }
-      .mc-single-spec .mc-spec-row { padding: 6px 0; }
+      .mc-single-spec .mc-spec-row { grid-template-columns: 74px minmax(0, 1fr); column-gap: 10px; padding: 6px 0; }
       .mc-single-spec .mc-spec-row:last-child { padding-bottom: 6px; }
       .mc-single-note { margin-top: 6px; }
       .mc-single-block { margin-top: 12px; }
@@ -216,9 +228,9 @@
       .mc-side { align-items: stretch; }
       .mc-hero { order: 1; align-items: center; text-align: center; }
       .mc-hero .hub-sub { max-width: 520px; text-align: center; }
-      .mc-object { order: 2; margin: 14px 0 6px; padding: 0; }
+      .mc-object { order: 2; margin: 16px 0 8px; padding: 0; }
       .mc-object img { max-width: 220px; max-height: 120px; }
-      .mc-list { order: 3; margin-top: 8px; }
+      .mc-list { order: 3; margin-top: 10px; }
       .mc-stage { max-width: none; }
     }
     @media (max-width: 767px) {
@@ -233,11 +245,17 @@
       .mc-spec { margin-top: 16px; }
       .mc-spec-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 11px 0; }
       .mc-panel[data-single="1"] { padding: 24px 20px; }
-      .mc-single-top { flex-wrap: wrap; justify-content: flex-start; gap: 8px 14px; }
-      .mc-single-spec .mc-spec-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 9px 0; }
+      .mc-single-top { flex-wrap: wrap; justify-content: flex-start; gap: 8px 12px; margin-bottom: 12px; }
+      .mc-sample-btn { padding: 5px 11px; }
+      .mc-single-spec .mc-spec-row { grid-template-columns: minmax(0, 1fr); row-gap: 2px; padding: 10px 0; }
       .mc-single-spec .mc-spec-row:last-child { padding-bottom: 10px; }
-      .mc-cost { gap: 4px 18px; padding-top: 14px; }
-      .mc-single-cost { gap: 4px 6px; padding-top: 14px; }
+      .mc-cost { gap: 6px 8px; padding-top: 14px; }
+      .mc-single-cost { gap: 6px 8px; padding-top: 14px; }
+      .mc-cost-head { gap: 6px; }
+    }
+    /* 193 — 모바일 비용 줄: 줄머리 구분 기호(· /) 숨김 (텍스트 노드 유지, 시각만) */
+    @media (max-width: 640px) {
+      .mc-cost-dot, .mc-cost-slash { display: none; }
     }
     @media (max-width: 370px) {
       body:not(.v157-index) .mc-hero h1 { white-space: normal; }
@@ -294,8 +312,8 @@
         <div class="mc-side">
           <div class="mc-hero">
             <span class="hero-pill">영유아 발달·양육상담 전문기관</span>
-            <h1 id="page-title">우리 아이를 이해하는데<br /><span class="hl-pink">어떤 검사</span>가 도움이 될까요?</h1>
-            <p class="hub-sub">아이의 기질 · 발달 · 부모의 양육태도를 살펴볼 수 있습니다. 검사 결과를 바탕으로 아이와 부모의 특성과 기질 차이를 이해할 수 있습니다.</p>
+            <h1 id="page-title">아이와 나를 이해하는 데 <br /><span class="hl-pink">어떤 검사</span>가 도움이 될까요?</h1>
+            <p class="hub-sub">양육태도·기질·발달 검사를 통해 아이와 부모의 특성을 함께 살펴봅니다.</p>
           </div>
 
           <figure class="mc-object">
@@ -325,7 +343,7 @@
               <button type="button" class="mc-sample-btn" disabled aria-disabled="true">결과지 샘플 보기 (준비 중)</button>
             </div>
             <h2 class="mc-title" id="parenting-title">나는 어떤 부모일까요?</h2>
-            <p class="mc-lead mc-single-lead">내가 너무 엄한 건지, 지금처럼 키워도 괜찮은지 궁금할 때, 평소 나의 양육 방식을 살펴보세요. 아이에게 애정을 표현하는 방식부터 훈육의 기준, 아이에게 거는 기대와 개입하는 정도까지 8가지 영역을 통해 나의 양육태도와 그 특징을 알아볼 수 있습니다.</p>
+            <p class="mc-lead mc-single-lead">요즘 내 훈육이 맞는지, 지금처럼 해도 괜찮은지 마음이 복잡할 때 평소 나의 양육 방식을 편하게 돌아보세요. 애정 표현부터 이유를 설명해 주는 방식, 기대와 개입 정도까지 8가지로 살펴봅니다.</p>
             <dl class="mc-spec mc-single-spec">
               <div class="mc-spec-row">
                 <dt>대상</dt>
@@ -336,7 +354,7 @@
                 <dd>온라인 검사 20분 후 해석상담 30분</dd>
               </div>
             </dl>
-            <p class="mc-single-note">이후, 해석상담에서는 실제 양육 장면을 바탕으로 나의 양육 강점을 살펴보고, 아이의 발달에 맞춰 어떤 부분을 조정하면 좋을지 함께 고민합니다.</p>
+            <p class="mc-single-note">30분 해석상담에서는 이미 잘 해 오신 강점을 먼저 찾고, 지금 아이에게 맞게 덜어 내거나 더할 작은 한 가지를 함께 고릅니다.</p>
             <div class="mc-single-block">
               <h3 class="mc-single-label">알 수 있는 8가지 양육 태도</h3>
               <ul class="mc-tags">
@@ -359,7 +377,7 @@
                 <li>공식 결과지 안내</li>
               </ol>
             </div>
-            <p class="mc-cost mc-single-cost"> <span class="mc-cost-k">비용</span> <span class="mc-cost-item">부모 양육태도 검사 + 해석상담</span> <span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span> <span class="mc-cost-vat">(VAT 포함)</span></p>
+            <p class="mc-cost mc-single-cost"><span class="mc-cost-head"><span class="mc-cost-k">비용</span> <span class="mc-cost-item">부모 양육태도 검사 + 해석상담</span></span> <span class="mc-cost-prices"><span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-alt"><span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span></span> <span class="mc-cost-vat">(VAT 포함)</span></span></p>
             <p class="mc-disclaimer mc-single-disclaimer">이 검사는 양육 태도를 이해하기 위한 참고자료이며 진단 도구가 아닙니다. 부모 보고 특성을 고려해 상담에서 일상과 함께 살피며, 정밀 평가나 의학적 진단이 필요하다고 판단되면 전문기관·의료기관을 안내해 드립니다.</p>
           </article>
           <article class="mc-panel" id="temperament" role="tabpanel" aria-labelledby="tab-temperament" data-single="1" hidden>
@@ -401,7 +419,7 @@
                 <li>공식 결과지 안내</li>
               </ol>
             </div>
-            <p class="mc-cost mc-single-cost"> <span class="mc-cost-k">비용</span> <span class="mc-cost-item">STS 6요인 기질검사 + 해석상담</span> <span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span> <span class="mc-cost-vat">(VAT 포함)</span></p>
+            <p class="mc-cost mc-single-cost"><span class="mc-cost-head"><span class="mc-cost-k">비용</span> <span class="mc-cost-item">STS 6요인 기질검사 + 해석상담</span></span> <span class="mc-cost-prices"><span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-alt"><span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span></span> <span class="mc-cost-vat">(VAT 포함)</span></span></p>
             <p class="mc-disclaimer mc-single-disclaimer">이 검사는 진단이 아닌 이해를 돕는 참고자료입니다. 양육자 보고 특성을 고려해 상담에서 일상과 함께 살피며, 의학적 진단이 필요하다고 판단되면 의료기관을 안내해 드립니다.</p>
           </article>
           <article class="mc-panel" id="development" role="tabpanel" aria-labelledby="tab-development" data-single="1" hidden>
@@ -445,7 +463,7 @@
                 <li>공식 결과지 안내</li>
               </ol>
             </div>
-            <p class="mc-cost mc-single-cost"> <span class="mc-cost-k">비용</span> <span class="mc-cost-item">K-CDI·K-CDI infant + 해석상담</span> <span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span> <span class="mc-cost-vat">(VAT 포함)</span></p>
+            <p class="mc-cost mc-single-cost"><span class="mc-cost-head"><span class="mc-cost-k">비용</span> <span class="mc-cost-item">K-CDI·K-CDI infant + 해석상담</span></span> <span class="mc-cost-prices"><span class="mc-cost-dot" aria-hidden="true">·</span> <span class="mc-cost-item">1인 30분 <strong>55,000원</strong></span> <span class="mc-cost-alt"><span class="mc-cost-slash" aria-hidden="true">/</span> <span class="mc-cost-item"><span class="mc-cost-couple">부부 2인 60분</span> <strong>80,000원</strong></span></span> <span class="mc-cost-vat">(VAT 포함)</span></span></p>
             <p class="mc-disclaimer mc-single-disclaimer">이 검사는 발달 선별 참고자료이며 진단 도구가 아닙니다. 부모 보고 특성을 고려해 상담에서 일상과 함께 살피며, 정밀 평가나 의학적 진단이 필요하다고 판단되면 전문기관·의료기관을 안내해 드립니다.</p>
           </article>
         </div>
