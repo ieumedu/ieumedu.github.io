@@ -363,34 +363,91 @@
   
   /* ============================================================
      182 — 이음 미술관 · 양육 칼럼 (한 페이지 = 한 방)
+     2026-12-31 — 시선 밸런스 시안: 왼쪽 전시작(카드)이 주인공, 오른쪽은 조용한 목차
+     · 195 단일 타이포: 역할 A(32/600/-0.02/#1F2924) · F(16/600/-0.01/#1F2924)
+       · D(16/400/-0.01/#4B5751) · E(13/400/0/#5B6660) 4조합만 — 새 조합 0
+     · 공통 CSS 와 겹치는 선택자는 특이도 우선(body:not(.v157-index) .columns.mcols …)
      ============================================================ */
-  body:not(.v157-index) .hero.mhero-c { padding: 10px 0 0; }
-  body:not(.v157-index) .hero.mhero-c .hero-pill { margin-bottom: 14px; }
-  body:not(.v157-index) .hero.mhero-c .hub-sub { margin: 12px auto 0; }
-  body:not(.v157-index) .columns.mcols { padding: 14px 0 10px; }
-  body:not(.v157-index) .mcols .container { max-width: 1200px; padding: 0 28px; }
-  .col-layout { display: grid; grid-template-columns: 452px minmax(0, 1fr); gap: 40px; align-items: center; }
-  body:not(.v157-index) .mcols .col-viewer { margin: 0; max-width: none; width: 100%; }
-  body:not(.v157-index) .mcols .col-viewer img {
-    border-radius: 20px; border: 1px solid var(--ieum-line); box-shadow: none;
-    aspect-ratio: 4 / 5; width: 100%; height: auto;
+  body:not(.v157-index) .hero.mhero-c { padding: 4px 0 0; }
+  body:not(.v157-index) .hero.mhero-c .hero-pill {
+    margin-bottom: 8px;
+    font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: #5B6660;
   }
-  body:not(.v157-index) .mcols .col-list { margin: 0; max-width: none; border-top: 1px solid var(--ieum-line); }
-  body:not(.v157-index) .mcols .col-item { min-height: 76px; padding: 18px 18px; font-size: 16px; font-weight: 600; line-height: 1.42; letter-spacing: -0.02em; }
-  body:not(.v157-index) .mcols .col-item .col-item-arrow { font-size: 16px; }
-  body:not(.v157-index) .mcols .col-item:hover { background: var(--ieum-bg-warm); color: var(--ieum-ink); }
-  body:not(.v157-index) .mcols .col-item.is-active { background: var(--ieum-sage); color: var(--ieum-green-deep); font-weight: 600; }
+  body:not(.v157-index) .hero.mhero-c h1 {
+    font-size: 32px; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; color: #1F2924;
+  }
+  body:not(.v157-index) .hero.mhero-c h1 .hl { color: #1F2924; }
+  body:not(.v157-index) .hero.mhero-c .hub-sub {
+    margin: 8px auto 0;
+    font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.01em; color: #4B5751;
+  }
+  body:not(.v157-index) .columns.mcols { padding: 8px 0 6px; }
+  body:not(.v157-index) .mcols .container { max-width: 1200px; padding: 0 28px; }
 
+  /* 2단: 왼쪽 카드 520px 액자 + 오른쪽 목차 380px, 가운데 정렬로 좌우 여백 확보 */
+  .col-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) 380px;
+    gap: 64px;
+    justify-content: center;
+    align-items: center;
+  }
+  body:not(.v157-index) .mcols .col-viewer {
+    margin: 0; max-width: none; width: 100%;
+    background: var(--ieum-white);
+    border: 1px solid var(--ieum-line);
+    border-radius: 24px;
+    padding: 12px;
+    box-shadow: var(--ieum-shadow-card);
+  }
+  body:not(.v157-index) .mcols .col-viewer img {
+    border-radius: 12px; border: 0; box-shadow: none;
+    aspect-ratio: 4 / 5; width: 100%; height: auto; display: block;
+  }
+  /* 오른쪽 목록 — 흰 박스·그림자 없이 헤어라인만: 배경에 스며드는 조용한 목차 */
+  body:not(.v157-index) .columns.mcols .col-list {
+    margin: 0; max-width: none;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--ieum-line);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  body:not(.v157-index) .columns.mcols .col-list li { border-bottom: 1px solid var(--ieum-line); }
+  body:not(.v157-index) .columns.mcols .col-list li:last-child { border-bottom: 1px solid var(--ieum-line); }
+  body:not(.v157-index) .columns.mcols .col-item {
+    min-height: 54px; padding: 13px 6px 13px 16px;
+    border-radius: 0;
+    background: transparent;
+    gap: 10px;
+    font-size: 16px; font-weight: 400; line-height: 1.7; letter-spacing: -0.01em; color: #4B5751;
+  }
+  body:not(.v157-index) .columns.mcols .col-item .col-item-arrow {
+    font-size: 13px; font-weight: 400; line-height: 1; letter-spacing: 0; color: #5B6660;
+  }
+  body:not(.v157-index) .columns.mcols .col-item:hover { background: rgba(232, 241, 236, 0.45); color: #1F2924; }
+  body:not(.v157-index) .columns.mcols .col-item.is-active {
+    background: linear-gradient(90deg, rgba(232, 241, 236, 0.92) 0%, rgba(232, 241, 236, 0.5) 60%, rgba(232, 241, 236, 0) 100%);
+    color: #1F2924; font-weight: 600;
+  }
+  body:not(.v157-index) .columns.mcols .col-item.is-active .col-item-arrow { color: #5B6660; transform: translateX(2px); }
+
+  @media (min-width: 900px) and (max-width: 1039px) {
+    .col-layout { grid-template-columns: minmax(0, 468px) 320px; gap: 36px; }
+    body:not(.v157-index) .mcols .col-viewer { padding: 10px; }
+  }
   @media (max-width: 899px) {
     .col-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    .mcols .col-viewer { max-width: 460px; margin: 0 auto; }
-    .mcols .col-list { max-width: 460px; margin: 0 auto; }
+    body:not(.v157-index) .mcols .col-viewer { max-width: 460px; margin: 0 auto; }
+    body:not(.v157-index) .columns.mcols .col-list { width: 100%; max-width: 460px; margin: 0 auto; }
   }
   @media (max-width: 767px) {
-    body:not(.v157-index) .hero.mhero-c { padding: 12px 0 0; }
-    body:not(.v157-index) .columns.mcols { padding: 10px 0 8px; }
+    body:not(.v157-index) .hero.mhero-c { padding: 6px 0 0; }
+    body:not(.v157-index) .columns.mcols { padding: 8px 0 6px; }
     body:not(.v157-index) .mcols .container { padding: 0 20px; }
-    body:not(.v157-index) .mcols .col-item { min-height: 60px; padding: 14px 12px; }
+    body:not(.v157-index) .mcols .col-viewer { padding: 10px; }
+    body:not(.v157-index) .columns.mcols .col-item { min-height: 52px; padding: 12px 4px 12px 14px; }
   }
 </style>
   <!-- 공통 스타일시트 (index.html 기준 · 181) -->
